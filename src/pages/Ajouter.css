@@ -1,5 +1,69 @@
-/* Liste de test provisoire (étape 3), remplacée par la recherche à l'étape 4 */
-.test-list {
+/* Écran « J'ai vu cet artiste » */
+
+/* Place pour la barre de confirmation fixée en bas */
+.add.has-selection {
+  padding-bottom: calc(var(--nav-height) + 230px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Champ de recherche ---------- */
+.search {
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+  min-height: var(--touch-primary);
+  padding: 0 var(--space-lg) 0 48px;
+  border: 2px solid var(--trait);
+  border-radius: var(--radius-md);
+  background: var(--coulisse);
+  color: var(--papier);
+  font: 600 17px var(--body);
+}
+
+.search input::placeholder {
+  color: var(--brume);
+  opacity: 1;
+}
+
+.search input:focus {
+  border-color: var(--surligneur);
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  translate: 0 -50%;
+  fill: none;
+  stroke: var(--brume);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.search-status:empty {
+  display: none;
+}
+
+.search-error {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.btn-ghost {
+  min-height: var(--touch-min);
+  border: 1.5px solid var(--trait);
+  border-radius: 16px;
+  background: transparent;
+  font: 700 16px var(--body);
+}
+
+/* ---------- Résultats ---------- */
+.results {
   display: grid;
   gap: var(--space-sm);
   margin: 0;
@@ -7,38 +71,120 @@
   list-style: none;
 }
 
-.test-row {
+.result {
+  width: 100%;
   display: grid;
-  grid-template-columns: 24px 1fr auto;
+  grid-template-columns: 24px 1fr;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+  min-height: 64px;
+  padding: var(--space-md) var(--space-lg);
+  border: 2px solid transparent;
   border-radius: var(--radius-md);
   background: var(--coulisse);
+  text-align: left;
 }
 
-.test-row > svg {
+.result > svg {
   width: 22px;
   height: 22px;
   color: var(--g);
 }
 
-.test-name {
+.result[aria-pressed='true'] {
+  border-color: var(--surligneur);
+  background: var(--coulisse-2);
+}
+
+.result-text {
   display: grid;
+  gap: 2px;
   min-width: 0;
 }
 
-.test-add {
-  min-height: var(--touch-min);
-  padding: 0 var(--space-lg);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--surligneur);
-  color: var(--encre);
-  font: 800 15px var(--body);
-  white-space: nowrap;
+.result-details {
+  font: 500 14px/1.35 var(--body);
+  color: var(--brume);
 }
 
-.test-add:active {
-  transform: translateY(2px);
+.result-owned {
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--surligneur);
+}
+
+/* ---------- Barre de confirmation ---------- */
+.confirm-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  z-index: 9;
+  display: grid;
+  gap: var(--space-md);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 40px var(--space-lg) var(--space-lg);
+  background: linear-gradient(to top, var(--nuit) 84%, rgba(21, 17, 29, 0));
+}
+
+.genre-pick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.genre-pick legend {
+  margin-bottom: var(--space-sm);
+  padding: 0;
+}
+
+.genre-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--touch-min);
+  border: 1.5px solid var(--trait);
+  border-radius: var(--radius-pill);
+  font: 600 15px var(--body);
+  cursor: pointer;
+}
+
+.genre-option svg {
+  width: 18px;
+  height: 18px;
+  color: var(--g);
+}
+
+.genre-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.genre-option:has(input:checked) {
+  background: var(--papier);
+  border-color: var(--papier);
+  color: var(--encre);
+}
+
+.genre-option:has(input:checked) svg {
+  color: var(--encre);
+}
+
+.genre-option:has(input:focus-visible) {
+  outline: 3px solid var(--surligneur);
+  outline-offset: 3px;
+}
+
+.btn-primary:disabled {
+  background: var(--coulisse-2);
+  color: var(--brume);
+  box-shadow: none;
+  cursor: default;
 }

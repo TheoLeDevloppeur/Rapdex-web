@@ -69,11 +69,14 @@ Fini quand : une carte ajoutée reste là après fermeture du navigateur.
 
 ### Étape 4 — Écran « J'ai vu cet artiste » (semaine 3, ~10 h)
 
-- [ ] Champ de recherche relié à l'API MusicBrainz (`/ws/2/artist?query=...&fmt=json`)
-- [ ] Attendre 400 ms après la frappe avant de chercher (debounce) et respecter 1 requête par seconde
-- [ ] Afficher les résultats et ajouter la carte au clic, avec la date du jour
-- [ ] Animation de déblocage de la carte (le moment « wow » de l'appli)
-- [ ] Gérer les erreurs : pas de réseau, aucun résultat
+- [x] Champ de recherche relié à l'API MusicBrainz (`/ws/2/artist?query=...&fmt=json`)
+- [x] Attendre 400 ms après la frappe avant de chercher (debounce) et respecter 1 requête par seconde
+- [x] Afficher les résultats et ajouter la carte au clic, avec la date du jour
+- [x] Choisir le genre (rap, chant, DJ) avant l'ajout, pré-rempli d'après la description et les tags MusicBrainz
+- [x] Animation de déblocage de la carte (le moment « wow » de l'appli)
+- [x] Gérer les erreurs : pas de réseau, aucun résultat, MusicBrainz surchargé (réessai automatique)
+
+À surveiller : MusicBrainz répond souvent 503 (trop de requêtes) aux navigateurs, qui ne peuvent pas envoyer de User-Agent identifiant l'appli. Si ça gêne les testeurs, passer par une petite fonction Netlify/Vercel qui relaie la recherche avec un User-Agent « RapDex/1.0 » (étape 7).
 
 Fini quand : tu cherches un vrai rappeur et sa carte apparaît dans ta collection.
 

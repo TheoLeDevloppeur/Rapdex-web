@@ -1,0 +1,411 @@
+/* Révélation d'une carte, reprise de design/maquette-v1.html. --g : couleur du genre. */
+
+.reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(40px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));
+  background: rgba(14, 11, 20, 0.96);
+  overflow: hidden;
+  animation: rv-in 0.25s ease-out;
+}
+
+/* Le fond sombre couvre tout l'écran, même sur ordinateur */
+.reveal::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(14, 11, 20, 0.96);
+}
+
+@keyframes rv-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.rv-stage {
+  position: relative;
+  flex: 1;
+  min-height: 330px;
+}
+
+/* ---------- Rayons et halo ---------- */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity 0.45s,
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+  -webkit-mask: radial-gradient(circle, #000 14%, transparent 60%);
+  mask: radial-gradient(circle, #000 14%, transparent 60%);
+}
+
+.burst::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(var(--g) 0 7deg, transparent 7deg 18deg);
+  animation: spin 36s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--g) 0 1.6px, transparent 2px) 0 0 / 10px 10px;
+  -webkit-mask: radial-gradient(circle, transparent 40%, #000 55%, transparent 70%);
+  mask: radial-gradient(circle, transparent 40%, #000 55%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+/* ---------- Billet ---------- */
+.ticket {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 290px;
+  height: 128px;
+  margin: -64px 0 0 -145px;
+  display: flex;
+  opacity: 0;
+  transform: translateY(170%) rotate(-5deg);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    opacity 0.3s;
+}
+
+.tk-main {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 12px solid var(--g);
+  border-radius: 12px 0 0 12px;
+  background: var(--papier);
+  color: var(--encre);
+  transition: transform 0.5s;
+}
+
+.tk-main small {
+  font: 600 9px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tk-main strong {
+  font: 900 36px/0.85 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tk-stub {
+  width: 72px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-top: 12px solid var(--g);
+  border-left: 2px dashed rgba(21, 17, 29, 0.45);
+  border-radius: 0 12px 12px 0;
+  background: var(--papier);
+  color: var(--encre);
+  transition:
+    transform 0.65s cubic-bezier(0.5, 0, 0.9, 0.6),
+    opacity 0.65s;
+}
+
+.tk-stub span {
+  font: 600 10px/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* ---------- Carte qui se retourne ---------- */
+.flip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 226px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    opacity 0.25s;
+  perspective: 1100px;
+}
+
+.flip-in {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.face.front {
+  transform: rotateY(180deg);
+}
+
+/* Dos de carte : logo RapDex */
+.card-back {
+  container-type: inline-size;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6cqi;
+  background: #1b1526;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.85);
+}
+
+.back-pat {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    color-mix(in srgb, var(--surligneur) 14%, transparent) 0 6deg,
+    transparent 6deg 14deg
+  );
+}
+
+.back-mark {
+  position: relative;
+  padding: 7cqi 9cqi 6cqi;
+  border: 1.2cqi solid var(--surligneur);
+  border-radius: 5cqi;
+  background: #1b1526;
+  color: var(--surligneur);
+  font: 900 30cqi/0.8 var(--display);
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+
+.back-sub {
+  position: relative;
+  margin-top: 9cqi;
+  padding: 1cqi 2cqi;
+  background: #1b1526;
+  color: var(--surligneur);
+  font: 600 5cqi/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, #fff, rgba(255, 255, 255, 0) 58%);
+  opacity: 0;
+}
+
+.stamp {
+  position: absolute;
+  top: -16px;
+  right: -34px;
+  z-index: 5;
+  padding: 8px 11px 7px;
+  border: 2px dashed var(--encre);
+  border-radius: 7px;
+  background: var(--surligneur);
+  color: var(--encre);
+  font: 900 22px/1 var(--display);
+  text-transform: uppercase;
+  box-shadow:
+    0 0 0 3px var(--surligneur),
+    0 8px 20px -6px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: rotate(10deg) scale(2.6);
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1),
+    opacity 0.12s;
+}
+
+/* ---------- Texte et boutons ---------- */
+.rv-copy {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.35s 0.1s,
+    transform 0.35s 0.1s;
+}
+
+.rv-copy h2 {
+  font: 900 36px/0.9 var(--display);
+  text-transform: uppercase;
+}
+
+.rv-copy p {
+  color: var(--brume);
+}
+
+.rv-copy p b {
+  color: var(--papier);
+}
+
+.rv-count {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border-radius: 99px;
+  background: var(--coulisse);
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rv-count b {
+  color: var(--surligneur);
+}
+
+.rv-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  transition:
+    opacity 0.35s 0.22s,
+    transform 0.35s 0.22s,
+    visibility 0s 0.22s;
+}
+
+.rv-skip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(34px + env(safe-area-inset-bottom));
+  color: var(--brume);
+  font: 400 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- Les étapes (classes cumulées posées par Reveal.tsx) ---------- */
+.reveal.st1 .ticket {
+  opacity: 1;
+  transform: rotate(-5deg);
+}
+
+.reveal.st2 .tk-stub {
+  transform: translate(50px, 320px) rotate(42deg);
+  opacity: 0;
+}
+
+.reveal.st2 .tk-main {
+  transform: translateX(18px) rotate(2deg);
+}
+
+.reveal.st3 .ticket {
+  opacity: 0;
+  transform: scale(0.7) rotate(-5deg);
+  transition:
+    transform 0.3s,
+    opacity 0.25s;
+}
+
+.reveal.st3 .flip {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.reveal.st4 .flip-in {
+  transform: rotateY(180deg);
+}
+
+.reveal.st4 .burst {
+  opacity: 0.5;
+  transform: scale(1);
+}
+
+.reveal.st4 .halo {
+  animation: halo 0.9s ease-out forwards;
+}
+
+.reveal.st4 .flash {
+  animation: flash 0.55s ease-out;
+}
+
+@keyframes halo {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.reveal.st5 .stamp {
+  opacity: 1;
+  transform: rotate(10deg) scale(1);
+}
+
+.reveal.st5 .rv-copy,
+.reveal.st5 .rv-actions {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+/* Mouvement réduit : tout apparaît d'un coup, en fondu */
+.reveal.instant *,
+.reveal.instant *::before {
+  transition: none !important;
+  animation: none !important;
+}
