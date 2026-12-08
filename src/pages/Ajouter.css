@@ -1,0 +1,44 @@
+/* Liste de test provisoire (étape 3), remplacée par la recherche à l'étape 4 */
+.test-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.test-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--coulisse);
+}
+
+.test-row > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--g);
+}
+
+.test-name {
+  display: grid;
+  min-width: 0;
+}
+
+.test-add {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surligneur);
+  color: var(--encre);
+  font: 800 15px var(--body);
+  white-space: nowrap;
+}
+
+.test-add:active {
+  transform: translateY(2px);
+}

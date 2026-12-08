@@ -60,10 +60,10 @@ Fini quand : la grille ressemble à ta maquette.
 
 ### Étape 3 — Stockage local (semaine 2, ~5 h)
 
-- [ ] Installer Dexie et créer la base `rapdex` avec une table `cards`
-- [ ] Écrire les fonctions `addCard`, `getCards`, `removeCard`
-- [ ] Brancher l'écran Collection sur la base au lieu du JSON
-- [ ] Empêcher les doublons (un artiste = une carte ; un 2e concert incrémente un compteur)
+- [x] Installer Dexie et créer la base `rapdex` avec une table `cards`
+- [x] Écrire les fonctions `addCard`, `getCards`, `removeCard`
+- [x] Brancher l'écran Collection sur la base au lieu du JSON
+- [x] Empêcher les doublons (un artiste = une carte ; un 2e concert incrémente un compteur)
 
 Fini quand : une carte ajoutée reste là après fermeture du navigateur.
 

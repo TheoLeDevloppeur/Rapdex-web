@@ -1,11 +1,11 @@
 import { useState, type CSSProperties } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link } from 'react-router'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
-import { artists } from '../data/artists'
 import { GENRES, GENRE_INFO, genreWord, type Genre } from '../lib/genre'
 import { RARITIES, RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { useCards } from '../lib/useCards'
 import './Collection.css'
 
 const plural = (n: number) => (n > 1 ? 'cartes' : 'carte')
@@ -14,13 +14,15 @@ const plural = (n: number) => (n > 1 ? 'cartes' : 'carte')
 const accent = (key: string) => ({ '--g': `var(--${key})` }) as CSSProperties
 
 export function Collection() {
-  // Provisoire : /?vide affiche l'état vide, en attendant la vraie base de l'étape 3.
-  const [params] = useSearchParams()
-  const collection = params.has('vide') ? [] : artists
-
+  const cards = useCards()
   const [genre, setGenre] = useState<Genre | 'all'>('all')
   const [rarity, setRarity] = useState<Rarity | 'all'>('all')
 
+  // Pendant le chargement de la base (quelques millisecondes), on n'affiche rien.
+  if (!cards) return <section className="screen collection" aria-busy="true" />
+
+  // La dernière carte débloquée en premier.
+  const collection = [...cards].reverse()
   const total = collection.length
   const countBy = <K extends 'genre' | 'rarity'>(key: K, value: string) =>
     collection.filter((a) => a[key] === value).length
@@ -116,14 +118,19 @@ export function Collection() {
           </div>
 
           <ul className="grid">
-            {shown.map((artist) => (
-              <li key={artist.id}>
+            {shown.map((card) => (
+              <li key={card.id}>
                 <Link
-                  to={`/carte/${artist.id}`}
+                  to={`/carte/${card.id}`}
                   className="card-link"
-                  aria-label={`${artist.name}, ${genreWord(artist.genre)},${RARITY_LABELS[artist.rarity].toLowerCase()}`}
+                  aria-label={`${card.name}, ${genreWord(card.genre)}, ${RARITY_LABELS[card.rarity].toLowerCase()}${card.timesSeen > 1 ? `, vu ${card.timesSeen} fois` : ''}`}
                 >
-                  <Card artist={artist} number={artists.indexOf(artist) + 1} />
+                  {card.timesSeen > 1 && (
+                    <span className="seen-tag" aria-hidden="true">
+                      Vu {card.timesSeen}×
+                    </span>
+                  )}
+                  <Card artist={card} number={card.number} />
                 </Link>
               </li>
             ))}
