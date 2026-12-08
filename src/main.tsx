@@ -8,6 +8,8 @@ import './styles/global.css'
 
 // Importé tôt pour ne pas rater la proposition d'installation du navigateur.
 import './lib/install'
+// Pose tout de suite la classe « reduce-motion » sur <html> selon le réglage des animations.
+import './lib/motion'
 
 import { Layout } from './components/Layout'
 import { loadRarities } from './lib/rarity'

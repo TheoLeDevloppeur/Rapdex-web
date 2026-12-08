@@ -224,8 +224,7 @@
   transition: opacity 0.48s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .detail-card {
-    animation: none;
-  }
+/* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
+.reduce-motion .detail-card {
+  animation: none;
 }

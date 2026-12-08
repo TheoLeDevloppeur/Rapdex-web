@@ -253,8 +253,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .r-legendaire .card-in::after {
-    animation: none;
-  }
+/* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
+.reduce-motion .r-legendaire .card-in::after {
+  animation: none;
 }

@@ -5,6 +5,12 @@ import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
 import { GENRES, GENRE_INFO } from '../lib/genre'
 import { isInstalled, isIOS, useInstallPrompt } from '../lib/install'
+import {
+  setAnimationSetting,
+  useAnimationSetting,
+  useReducedMotion,
+  type AnimationSetting,
+} from '../lib/motion'
 import { RARITIES, RARITY_LABELS } from '../lib/rarity'
 import { useCards, type CollectionCard } from '../lib/useCards'
 import './Profil.css'
@@ -101,6 +107,7 @@ export function Profil() {
         </>
       )}
 
+      <AnimationsBlock />
       <InstallBlock />
     </section>
   )
@@ -130,6 +137,49 @@ function Milestone({ title, card }: { title: string; card: CollectionCard }) {
       <Card artist={card} number={card.number} />
       <span className="milestone-date">{longDate(card.unlockedAt)}</span>
     </Link>
+  )
+}
+
+const ANIMATION_CHOICES: { value: AnimationSetting; label: string }[] = [
+  { value: 'auto', label: 'Auto' },
+  { value: 'on', label: 'Toujours' },
+  { value: 'off', label: 'Jamais' },
+]
+
+/** Réglage des animations : suivre l'appareil, toujours animer, ou jamais. */
+function AnimationsBlock() {
+  const setting = useAnimationSetting()
+  const reduced = useReducedMotion()
+  const hint =
+    setting === 'auto' && reduced
+      ? "Ton appareil demande de réduire les animations, donc elles sont coupées. Choisis « Toujours » pour les voir quand même."
+      : setting === 'auto'
+        ? "Les animations suivent le réglage de ton appareil."
+        : setting === 'on'
+          ? "Les animations sont toujours jouées, même si ton appareil demande de les réduire."
+          : 'Les cartes apparaissent directement, sans animation.'
+
+  return (
+    <section className="block" aria-labelledby="animations-title">
+      <h2 id="animations-title" className="t-label">
+        Animations
+      </h2>
+      <div className="segmented" role="radiogroup" aria-labelledby="animations-title">
+        {ANIMATION_CHOICES.map(({ value, label }) => (
+          <label key={value} className="segment">
+            <input
+              type="radio"
+              name="animations"
+              value={value}
+              checked={setting === value}
+              onChange={() => setAnimationSetting(value)}
+            />
+            {label}
+          </label>
+        ))}
+      </div>
+      <p className="t-body-small">{hint}</p>
+    </section>
   )
 }
 

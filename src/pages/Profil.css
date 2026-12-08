@@ -110,6 +110,41 @@
   color: var(--papier);
 }
 
+/* Choix Auto / Toujours / Jamais */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--coulisse);
+}
+
+.segment {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  font: 600 15px var(--body);
+  color: var(--brume);
+  cursor: pointer;
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segment:has(input:checked) {
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.segment:has(input:focus-visible) {
+  outline: 3px solid var(--surligneur);
+  outline-offset: 2px;
+}
+
 .install {
   padding: var(--space-lg);
   border: 2px dashed var(--trait);

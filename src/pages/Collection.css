@@ -264,15 +264,14 @@
   margin-top: var(--space-md);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card-link {
-    transition: none;
-  }
-  .card-link:hover {
-    transform: none;
-  }
-  .card-link.landing,
-  .counter b.bump {
-    animation: none;
-  }
+/* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
+.reduce-motion .card-link {
+  transition: none;
+}
+.reduce-motion .card-link:hover {
+  transform: none;
+}
+.reduce-motion .card-link.landing,
+.reduce-motion .counter b.bump {
+  animation: none;
 }
