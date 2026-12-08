@@ -90,8 +90,8 @@ export function Ajouter() {
           {state.results.map((artist, _, all) => {
             const card = owned.get(artist.id)
             const genre = card?.genre ?? artist.genre
-            // « Rap français · FR » : le style en français et le pays.
-            const details = [artist.style, artist.country].filter(Boolean).join(' · ')
+            // Le pays de l'artiste : FR, US, UK… (MusicBrainz écrit GB pour le Royaume-Uni)
+            const country = artist.country === 'GB' ? 'UK' : artist.country
             // La description MusicBrainz (en anglais) n'apparaît que pour départager des homonymes.
             const homonym = all.filter((a) => a.name.toLowerCase() === artist.name.toLowerCase()).length > 1
             return (
@@ -106,7 +106,7 @@ export function Ajouter() {
                   <GenreIcon genre={genre} />
                   <span className="result-text">
                     <span className="t-item">{artist.name}</span>
-                    <span className="result-details">{details}</span>
+                    {country && <span className="result-details">{country}</span>}
                     {homonym && artist.disambiguation && (
                       <span className="result-note">{artist.disambiguation}</span>
                     )}

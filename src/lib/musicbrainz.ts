@@ -1,5 +1,4 @@
 import type { Genre } from './genre'
-import { musicStyle } from './musicStyle'
 
 /**
  * Recherche d'artistes dans MusicBrainz (gratuit, sans clé).
@@ -24,8 +23,6 @@ export type MbArtist = {
   country?: string
   /** Genre deviné à partir de la description et des tags MusicBrainz. */
   genre: Genre
-  /** Style de musique en français : « Rap français », « R&B », « French touch »… */
-  style: string
 }
 
 export type SearchErrorKind = 'offline' | 'busy' | 'unknown'
@@ -162,17 +159,13 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
     const results = (data.artists ?? [])
       // Les entrées spéciales comme « [unknown] » ne sont pas de vrais artistes.
       .filter((a) => a.score >= 40 && !a.name.startsWith('['))
-      .map((a) => {
-        const genre = guessGenre(a)
-        return {
-          id: a.id,
-          name: a.name,
-          disambiguation: a.disambiguation || undefined,
-          country: a.country,
-          genre,
-          style: musicStyle(genre, a.tags, a.disambiguation),
-        }
-      })
+      .map((a) => ({
+        id: a.id,
+        name: a.name,
+        disambiguation: a.disambiguation || undefined,
+        country: a.country,
+        genre: guessGenre(a),
+      }))
     cache.set(key, results)
     return results
   }
