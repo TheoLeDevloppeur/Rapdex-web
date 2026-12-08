@@ -91,10 +91,11 @@ Fini quand : chaque carte a un visuel unique, sans aucune photo.
 
 ### Étape 6 — Profil et transformation en PWA (semaine 5, ~8 h)
 
-- [ ] Profil : total de cartes, répartition par rareté, première et dernière carte
-- [ ] Installer `vite-plugin-pwa` et remplir le manifest (nom, icônes 192 et 512 px, couleurs)
-- [ ] Mettre en cache l'appli pour qu'elle s'ouvre hors ligne
-- [ ] Vérifier avec l'onglet Lighthouse de Chrome que l'appli est installable
+- [x] Profil : total de cartes, répartition par rareté, première et dernière carte (+ concerts, répartition par genre, artiste le plus vu)
+- [x] Installer `vite-plugin-pwa` et remplir le manifest (nom, icônes 192 et 512 px, couleurs)
+- [x] Mettre en cache l'appli pour qu'elle s'ouvre hors ligne
+- [x] Vérifier que l'appli est installable : Chrome a retiré l'audit PWA de Lighthouse, on vérifie dans DevTools → Application → Manifest (et Service workers)
+- [x] Bouton « Installer RapDex » dans le Profil (Android/Chrome) et explication pour iPhone
 
 Fini quand : l'icône RapDex est sur ton écran d'accueil et l'appli s'ouvre en mode avion.
 

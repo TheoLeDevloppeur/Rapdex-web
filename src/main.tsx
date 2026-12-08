@@ -6,6 +6,9 @@ import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/global.css'
 
+// Importé tôt pour ne pas rater la proposition d'installation du navigateur.
+import './lib/install'
+
 import { Layout } from './components/Layout'
 import { Ajouter } from './pages/Ajouter'
 import { Collection } from './pages/Collection'

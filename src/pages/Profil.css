@@ -1,0 +1,121 @@
+/* Écran Profil */
+
+.profil-empty {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* Les deux gros chiffres */
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.stat {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--coulisse);
+}
+
+.stat b {
+  color: var(--surligneur);
+  font: 900 56px/0.9 var(--display);
+}
+
+.stat span {
+  font: 600 11px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brume);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Barres de répartition */
+.bars {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--coulisse);
+  list-style: none;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 118px 1fr 28px;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font: 600 15px var(--body);
+}
+
+.bar-label svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--g);
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--nuit);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--g);
+}
+
+.bar-count {
+  font: 600 14px var(--mono);
+  text-align: right;
+}
+
+/* Première et dernière carte */
+.milestones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.milestone {
+  display: grid;
+  gap: var(--space-sm);
+  text-decoration: none;
+}
+
+.milestone-date {
+  font: 500 14px var(--body);
+  color: var(--brume);
+}
+
+.most-seen b {
+  color: var(--papier);
+}
+
+.install {
+  padding: var(--space-lg);
+  border: 2px dashed var(--trait);
+  border-radius: var(--radius-lg);
+}
+
+.install b {
+  color: var(--papier);
+}

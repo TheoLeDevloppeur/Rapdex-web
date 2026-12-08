@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#15111D"/>
-  <rect x="17" y="9" width="30" height="42" rx="5" fill="#FFD23F" transform="rotate(-6 32 30)"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Impact, 'Arial Narrow', sans-serif" font-weight="900" font-size="26" fill="#15111D" transform="rotate(-6 32 30)">RD</text>
-</svg>
