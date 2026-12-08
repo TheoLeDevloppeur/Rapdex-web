@@ -87,10 +87,13 @@ export function Ajouter() {
 
       {state.status === 'done' && state.results.length > 0 && (
         <ul className="results" aria-label="Résultats : touche un artiste pour ajouter sa carte">
-          {state.results.map((artist) => {
+          {state.results.map((artist, _, all) => {
             const card = owned.get(artist.id)
             const genre = card?.genre ?? artist.genre
-            const details = [artist.disambiguation, artist.country].filter(Boolean).join(' · ')
+            // « Rap français · FR » : le style en français et le pays.
+            const details = [artist.style, artist.country].filter(Boolean).join(' · ')
+            // La description MusicBrainz (en anglais) n'apparaît que pour départager des homonymes.
+            const homonym = all.filter((a) => a.name.toLowerCase() === artist.name.toLowerCase()).length > 1
             return (
               <li key={artist.id}>
                 <button
@@ -103,7 +106,10 @@ export function Ajouter() {
                   <GenreIcon genre={genre} />
                   <span className="result-text">
                     <span className="t-item">{artist.name}</span>
-                    {details && <span className="result-details">{details}</span>}
+                    <span className="result-details">{details}</span>
+                    {homonym && artist.disambiguation && (
+                      <span className="result-note">{artist.disambiguation}</span>
+                    )}
                     {card && (
                       <span className="result-owned">
                         Dans ta collection · vu {card.timesSeen}×

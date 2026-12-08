@@ -1,4 +1,5 @@
 import type { Genre } from './genre'
+import { musicStyle } from './musicStyle'
 
 /**
  * Recherche d'artistes dans MusicBrainz (gratuit, sans clé).
@@ -21,8 +22,10 @@ export type MbArtist = {
   disambiguation?: string
   /** Code pays : FR, BE, US… */
   country?: string
-  /** Genre deviné à partir des tags MusicBrainz (modifiable avant l'ajout). */
+  /** Genre deviné à partir de la description et des tags MusicBrainz. */
   genre: Genre
+  /** Style de musique en français : « Rap français », « R&B », « French touch »… */
+  style: string
 }
 
 export type SearchErrorKind = 'offline' | 'busy' | 'unknown'
@@ -47,16 +50,20 @@ type RawArtist = {
 // ---------- Devinette du genre ----------
 
 const RAP = /\b(rap|rapper|rappeur|rappeuse|hip[ -]?hop|trap|drill|grime)\b/i
+/** « rapper », « hip hop » : sûrement du rap. (« trap » seul ne suffit pas : DJ Snake est « EDM/trap producer ».) */
+const RAP_STRONG = /\b(rap|rapper|rappeur|rappeuse|hip[ -]?hop|mc)\b/i
 const DJ = /\b(dj|electronic|electro|house|techno|edm|dance|trance|dubstep|drum and bass|producer)\b/i
 
 /**
- * Rap, chant ou DJ d'après la description puis les tags (les plus votés d'abord).
+ * Rap, chant ou DJ d'après le nom, la description puis les tags (les plus votés d'abord).
  * La description passe avant les tags : Orelsan a le tag « dubstep » mais la description « French rapper ».
  */
 export function guessGenre(artist: Pick<RawArtist, 'name' | 'disambiguation' | 'tags'>): Genre {
   const text = artist.disambiguation ?? ''
+  if (/^dj\b/i.test(artist.name)) return 'dj'
+  if (RAP_STRONG.test(text)) return 'rap'
+  if (DJ.test(text)) return 'dj'
   if (RAP.test(text)) return 'rap'
-  if (/^dj\b/i.test(artist.name) || DJ.test(text)) return 'dj'
   const tags = [...(artist.tags ?? [])].sort((a, b) => b.count - a.count)
   for (const tag of tags) {
     if (RAP.test(tag.name)) return 'rap'
@@ -155,13 +162,17 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
     const results = (data.artists ?? [])
       // Les entrées spéciales comme « [unknown] » ne sont pas de vrais artistes.
       .filter((a) => a.score >= 40 && !a.name.startsWith('['))
-      .map((a) => ({
-        id: a.id,
-        name: a.name,
-        disambiguation: a.disambiguation || undefined,
-        country: a.country,
-        genre: guessGenre(a),
-      }))
+      .map((a) => {
+        const genre = guessGenre(a)
+        return {
+          id: a.id,
+          name: a.name,
+          disambiguation: a.disambiguation || undefined,
+          country: a.country,
+          genre,
+          style: musicStyle(genre, a.tags, a.disambiguation),
+        }
+      })
     cache.set(key, results)
     return results
   }
