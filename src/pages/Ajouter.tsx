@@ -87,13 +87,11 @@ export function Ajouter() {
 
       {state.status === 'done' && state.results.length > 0 && (
         <ul className="results" aria-label="Résultats : touche un artiste pour ajouter sa carte">
-          {state.results.map((artist, _, all) => {
+          {state.results.map((artist) => {
             const card = owned.get(artist.id)
             const genre = card?.genre ?? artist.genre
-            // Le pays de l'artiste : FR, US, UK… (MusicBrainz écrit GB pour le Royaume-Uni)
+            // Seulement le pays de l'artiste : FR, US, UK… ou rien (MusicBrainz écrit GB pour le Royaume-Uni)
             const country = artist.country === 'GB' ? 'UK' : artist.country
-            // La description MusicBrainz (en anglais) n'apparaît que pour départager des homonymes.
-            const homonym = all.filter((a) => a.name.toLowerCase() === artist.name.toLowerCase()).length > 1
             return (
               <li key={artist.id}>
                 <button
@@ -107,9 +105,6 @@ export function Ajouter() {
                   <span className="result-text">
                     <span className="t-item">{artist.name}</span>
                     {country && <span className="result-details">{country}</span>}
-                    {homonym && artist.disambiguation && (
-                      <span className="result-note">{artist.disambiguation}</span>
-                    )}
                     {card && (
                       <span className="result-owned">
                         Dans ta collection · vu {card.timesSeen}×
