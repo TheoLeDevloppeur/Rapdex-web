@@ -1,0 +1,12 @@
+/* Polices hébergées avec l'app (pas d'appel à Google Fonts : ça marchera hors ligne). */
+
+/* Ce paquet ajoute lui-même « .css » (champ exports du package.json) : on importe sans extension. */
+@import '@fontsource/big-shoulders-display/900';
+
+@import '@fontsource/schibsted-grotesk/500.css';
+@import '@fontsource/schibsted-grotesk/600.css';
+@import '@fontsource/schibsted-grotesk/700.css';
+@import '@fontsource/schibsted-grotesk/800.css';
+
+@import '@fontsource/martian-mono/400.css';
+@import '@fontsource/martian-mono/600.css';

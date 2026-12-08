@@ -1,0 +1,71 @@
+import { NavLink } from 'react-router'
+
+const svgProps = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+} as const
+
+function IconCollection() {
+  return (
+    <svg {...svgProps}>
+      <rect x="3" y="3" width="7.5" height="10" rx="1.5" />
+      <rect x="13.5" y="3" width="7.5" height="10" rx="1.5" />
+      <rect x="3" y="16" width="7.5" height="5" rx="1.5" />
+      <rect x="13.5" y="16" width="7.5" height="5" rx="1.5" />
+    </svg>
+  )
+}
+
+function IconPlus() {
+  return (
+    <svg {...svgProps} strokeWidth={2.75}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  )
+}
+
+function IconProfil() {
+  return (
+    <svg {...svgProps}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+    </svg>
+  )
+}
+
+const linkClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'nav-link active' : 'nav-link')
+
+export function NavBar() {
+  return (
+    <nav className="nav" aria-label="Navigation principale">
+      <ul className="nav-list">
+        <li>
+          <NavLink to="/" end className={linkClass}>
+            <IconCollection />
+            Collection
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="/ajouter"
+            className={({ isActive }) => (isActive ? 'nav-add active' : 'nav-add')}
+          >
+            <IconPlus />
+            <span className="visually-hidden">Ajouter une carte</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/profil" className={linkClass}>
+            <IconProfil />
+            Profil
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
+  )
+}

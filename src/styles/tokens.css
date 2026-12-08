@@ -1,0 +1,84 @@
+/*
+ * Système de design RapDex, repris de RapDex/src/theme/theme.ts et de design/maquette-v1.html.
+ * L'interface est sombre (la salle avant le show), la couleur vient des cartes.
+ */
+:root {
+  /* Couleurs */
+  --nuit: #15111d; /* fond de l'app */
+  --coulisse: #211b2c; /* surfaces, champs */
+  --coulisse-2: #2c2439;
+  --trait: #433857; /* bordures, pointillés */
+  --papier: #f3eee6; /* texte principal (15,9:1 sur nuit) */
+  --brume: #b3a9c2; /* texte secondaire (8,2:1 sur nuit) */
+  --surligneur: #ffd23f; /* action principale (12,9:1 avec encre) */
+  --surligneur-ombre: #b38a12;
+  --encre: #15111d; /* texte posé sur un fond clair */
+  --danger: #ff6b6b;
+
+  /* Couleurs de genre */
+  --rap: #ff6b2c;
+  --chant: #c59bff;
+  --dj: #2ee6c8;
+
+  /* Polices */
+  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Martian Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Espacements (base 4) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Zones de tap */
+  --touch-min: 48px;
+  --touch-primary: 56px;
+
+  /* Barre de navigation */
+  --nav-height: 72px;
+
+  color-scheme: dark;
+}
+
+/* Styles de texte */
+.t-counter {
+  font: 900 64px/58px var(--display);
+  text-transform: uppercase;
+}
+.t-title {
+  font: 900 42px/40px var(--display);
+  text-transform: uppercase;
+}
+.t-heading {
+  font: 900 34px/34px var(--display);
+  text-transform: uppercase;
+}
+.t-item {
+  font: 700 17px/22px var(--body);
+}
+.t-body {
+  font: 500 16px/24px var(--body);
+}
+.t-body-small {
+  font: 500 15px/22px var(--body);
+  color: var(--brume);
+}
+.t-label {
+  font: 600 11px/14px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brume);
+}
+.t-mono {
+  font: 400 12px/18px var(--mono);
+  letter-spacing: 0.04em;
+}

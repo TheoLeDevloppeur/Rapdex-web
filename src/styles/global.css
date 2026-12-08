@@ -1,0 +1,160 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--nuit);
+  color: var(--papier);
+}
+
+body {
+  font: 500 16px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  /* Grain léger, comme sur la maquette */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--surligneur);
+  outline-offset: 3px;
+}
+
+/* ---------- Coque de l'app ---------- */
+.app {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+}
+
+.screen {
+  display: grid;
+  gap: var(--space-xl);
+  align-content: start;
+  padding: calc(var(--space-xl) + env(safe-area-inset-top)) var(--space-lg)
+    calc(var(--nav-height) + var(--space-xl) + env(safe-area-inset-bottom));
+}
+
+.screen-head {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.placeholder {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+  padding: var(--space-xl);
+  border: 2px dashed var(--trait);
+  border-radius: var(--radius-lg);
+  color: var(--brume);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  font-weight: 700;
+  color: var(--surligneur);
+}
+
+/* ---------- Barre de navigation ---------- */
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--nuit) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--trait);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  max-width: 480px;
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 var(--space-sm);
+  list-style: none;
+}
+
+.nav-link {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: var(--touch-min);
+  align-content: center;
+  text-decoration: none;
+  font: 600 11px/14px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brume);
+}
+
+.nav-link svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-link.active {
+  color: var(--papier);
+}
+
+.nav-link.active svg {
+  color: var(--surligneur);
+}
+
+/* Le bouton « Ajouter » est l'action principale : rond jaune au centre */
+.nav-add {
+  width: var(--touch-primary);
+  height: var(--touch-primary);
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--surligneur);
+  color: var(--encre);
+  box-shadow: 0 4px 0 var(--surligneur-ombre);
+}
+
+.nav-add svg {
+  width: 28px;
+  height: 28px;
+}
+
+.nav-add.active {
+  outline: 3px solid var(--papier);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
