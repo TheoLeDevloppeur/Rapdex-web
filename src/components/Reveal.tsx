@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
-import type { Artist } from '../data/artists'
+import type { Artist } from '../lib/artist'
 import { Card } from './Card'
 import './Reveal.css'
 

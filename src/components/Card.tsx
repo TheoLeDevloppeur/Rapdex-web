@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Artist } from '../data/artists'
+import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
 import { visualFor } from '../lib/visual'
 import { CardVisual } from './CardVisual'

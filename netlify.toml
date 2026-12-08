@@ -1,0 +1,34 @@
+# Hébergement Netlify : chaque push sur main reconstruit et met en ligne l'appli.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  directory = "netlify/functions"
+
+# Relais MusicBrainz (voir netlify/functions/musicbrainz.mjs)
+[[redirects]]
+  from = "/api/musicbrainz"
+  to = "/.netlify/functions/musicbrainz"
+  status = 200
+
+# Appli à une seule page : /carte/xyz, /profil… renvoient index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Le service worker et le fichier de rareté doivent toujours être relus, pour que les mises à jour arrivent.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/rarity.json"
+  [headers.values]
+    Cache-Control = "no-cache"

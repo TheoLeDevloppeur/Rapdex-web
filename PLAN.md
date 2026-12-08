@@ -101,10 +101,12 @@ Fini quand : l'icône RapDex est sur ton écran d'accueil et l'appli s'ouvre en 
 
 ### Étape 7 — Mise en ligne et test (semaine 6-7, ~10 h)
 
-- [ ] Brancher le dépôt GitHub sur Netlify ou Vercel (déploiement à chaque push)
+- [x] Préparer Netlify : `netlify.toml` (build, redirections de l'appli à une page, en-têtes de cache)
+- [x] Relais MusicBrainz sur Netlify (`netlify/functions/musicbrainz.mjs`) : s'identifie et met en cache, contre les 503
+- [ ] Pousser le code sur GitHub et brancher le dépôt sur Netlify (déploiement à chaque push)
 - [ ] Tester sur Android (Chrome) et iPhone (Safari, « Ajouter à l'écran d'accueil »)
-- [ ] Brancher le fichier de rareté produit par le script (section suivante)
-- [ ] Faire tester par 5 à 10 potes et noter leurs retours
+- [x] Brancher le fichier de rareté produit par le script : l'appli lit `public/rarity.json` au démarrage
+- [ ] Faire tester par 5 à 10 potes et noter leurs retours (fiche : `TESTS-POTES.md`)
 - [ ] Corriger les bugs bloquants, puis taguer la version `v1.0`
 
 Fini quand : des amis utilisent RapDex sans ton aide.
@@ -116,13 +118,13 @@ La rareté se calcule une fois par semaine par un petit script, pas par l'appli 
 Formule de départ : rareté = demande ÷ offre, soit auditeurs Last.fm ÷ (concerts sur 12 mois + 1).
 
 - [ ] Créer une clé API Last.fm et une clé API setlist.fm (gratuites ; vérifier les conditions d'usage de setlist.fm, prévue pour un usage non commercial)
-- [ ] Script Python ou Node : pour chaque artiste de la liste, récupérer les auditeurs (Last.fm) et compter les concerts des 12 derniers mois (setlist.fm)
-- [ ] Calculer le score, puis le classer par centiles : 60 % commune, 25 % rare, 12 % épique, 3 % légendaire (à ajuster)
-- [ ] Écrire `rarity.json` : `{ mbid: "legendaire", ... }`
-- [ ] Le lancer chaque semaine avec GitHub Actions (gratuit) ou un cron sur ton homelab Debian
+- [x] Script Node (`scripts/rarity.mjs`, `npm run rarity`) : pour chaque artiste de la liste, récupérer les auditeurs (Last.fm) et compter les concerts des 12 derniers mois (setlist.fm)
+- [x] Calculer le score, puis le classer par centiles : 60 % commune, 25 % rare, 12 % épique, 3 % légendaire (à ajuster dans `TIERS`)
+- [x] Écrire `rarity.json` : `{ mbid: "legendaire", ... }` (+ `scripts/rarity-report.md` pour vérifier)
+- [x] Le lancer chaque semaine avec GitHub Actions (`.github/workflows/rarity.yml`, le lundi à 4 h)
 - [ ] Vérifier sur 20 rappeurs que tu connais : le résultat doit te paraître crédible
 
-Un artiste absent du fichier reçoit « commune » par défaut, puis il est ajouté à la liste au prochain calcul.
+La liste suivie est `scripts/seed-artists.txt` (au départ les 169 artistes de l'app mobile). Un artiste absent du fichier reçoit « commune » par défaut. Sans serveur ni comptes, le script ne peut pas savoir ce que les potes ajoutent : ajoute leurs artistes à la main dans la liste.
 
 ## Structure du projet et modèle de données
 
@@ -141,7 +143,9 @@ rapdex/
 │  │  ├─ musicbrainz.ts recherche d'artistes
 │  │  └─ visual.ts      nom → hash → couleurs et motif
 │  └─ styles/tokens.css ton design system
-├─ scripts/rarity.py    calcul hebdomadaire
+├─ scripts/rarity.mjs   calcul hebdomadaire (+ seed-artists.txt, artists.json)
+├─ netlify/functions/   relais MusicBrainz
+├─ netlify.toml         hébergement Netlify
 └─ vite.config.ts       configuration PWA
 ```
 

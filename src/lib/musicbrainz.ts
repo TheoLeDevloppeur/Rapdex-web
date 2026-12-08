@@ -8,6 +8,8 @@ import type { Genre } from './genre'
  */
 
 const API = 'https://musicbrainz.org/ws/2/artist'
+/** Relais Netlify (netlify/functions/musicbrainz.mjs) : s'identifie auprès de MusicBrainz et met en cache. */
+const PROXY = '/api/musicbrainz'
 const MIN_GAP_MS = 1100
 const RETRY_DELAYS_MS = [1500, 3000]
 
@@ -104,24 +106,35 @@ function waitForSlot(signal?: AbortSignal) {
 
 const cache = new Map<string, MbArtist[]>()
 
+/** En ligne (build de production), on passe par le relais ; en développement, directement par MusicBrainz. */
+let useProxy = import.meta.env.PROD
+
 /** Cherche des artistes. Les résultats sont gardés en mémoire pour ne pas refaire la même requête. */
 export async function searchArtists(input: string, signal?: AbortSignal): Promise<MbArtist[]> {
   const key = input.trim().toLowerCase()
   const cached = cache.get(key)
   if (cached) return cached
 
-  const url = `${API}?fmt=json&limit=10&query=${encodeURIComponent(buildQuery(input))}`
+  const query = `query=${encodeURIComponent(buildQuery(input))}`
 
   for (let attempt = 0; ; attempt++) {
     await waitForSlot(signal)
     if (!navigator.onLine) throw new SearchError('offline')
 
+    const url = useProxy ? `${PROXY}?${query}` : `${API}?fmt=json&limit=10&${query}`
     let response: Response
     try {
       response = await fetch(url, { signal, headers: { Accept: 'application/json' } })
     } catch (err) {
       if (signal?.aborted) throw err
       throw new SearchError(navigator.onLine ? 'unknown' : 'offline')
+    }
+
+    // Pas de relais ici (npm run dev, npm run preview) : on passe en direct, sans compter d'essai.
+    if (useProxy && (response.status === 404 || !response.headers.get('content-type')?.includes('json'))) {
+      useProxy = false
+      attempt--
+      continue
     }
 
     if (response.status === 503 && attempt < RETRY_DELAYS_MS.length) {

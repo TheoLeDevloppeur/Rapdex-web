@@ -1,0 +1,172 @@
+# Liste des artistes dont le script de rareté calcule la rareté (un nom par ligne).
+# Ajoute ici les artistes que tes potes ajoutent dans l'appli. Les lignes qui commencent par # sont ignorées.
+# Départ : les 169 artistes de l'app mobile RapDex.
+Damso
+Angèle
+DJ Snake
+Orelsan
+Kavinsky
+Aya Nakamura
+Nekfeu
+PNL
+Stromae
+Charlotte de Witte
+Tiakola
+Kendrick Lamar
+Laylow
+Booba
+Ninho
+Gazo
+SDM
+Travis Scott
+Freeze Corleone
+Josman
+Hamza
+Zola
+Yamê
+Theodora
+Tayc
+SZA
+Burna Boy
+Clara Luciani
+Christine and the Queens
+Amelie Lens
+Peggy Gou
+Gesaffelstein
+Vladimir Cauchemar
+Bob Sinclar
+Folamour
+Jul
+SCH
+Niska
+Lomepal
+Vald
+Kaaris
+Alpha Wann
+Dinos
+Kalash Criminel
+Leto
+Koba LaD
+Rim'K
+Soolking
+Lacrim
+Naps
+Heuss L'enfoiré
+Werenoi
+Kerchak
+Bigflo & Oli
+Youssoupha
+Médine
+MC Solaar
+IAM
+Diam's
+Oxmo Puccino
+Rohff
+La Fouine
+Sofiane
+Maes
+Guy2Bezbar
+Luv Resval
+Green Montana
+Ziak
+Jok'Air
+Lefa
+Disiz
+Georgio
+Lujipeka
+Rilès
+Captaine Roshi
+Shay
+Roméo Elvis
+Caballero & JeanJass
+Favé
+Zuukou Mayzie
+Drake
+J. Cole
+Tyler, The Creator
+A$AP Rocky
+Future
+Lil Baby
+21 Savage
+Playboi Carti
+Eminem
+Nicki Minaj
+Cardi B
+Megan Thee Stallion
+Central Cee
+Stormzy
+Dave
+Skepta
+Little Simz
+Lil Uzi Vert
+Jay-Z
+Snoop Dogg
+50 Cent
+Nas
+Denzel Curry
+Doechii
+Gims
+Dadju
+Zaho de Sagazan
+Pomme
+Juliette Armanet
+Vianney
+Louane
+Indila
+Slimane
+Amel Bent
+Imen Es
+Wejdene
+Joé Dwèt Filé
+Ronisia
+The Weeknd
+Beyoncé
+Rihanna
+Frank Ocean
+Daniel Caesar
+H.E.R.
+Jorja Smith
+Tems
+Rema
+Wizkid
+Ayra Starr
+Tyla
+Billie Eilish
+Dua Lipa
+Rosalía
+Bad Bunny
+Lana Del Rey
+Doja Cat
+Post Malone
+Bruno Mars
+Kehlani
+Summer Walker
+Victoria Monét
+David Guetta
+Martin Solveig
+Petit Biscuit
+Madeon
+Justice
+Calvin Harris
+Martin Garrix
+Tiësto
+Fred again..
+Skrillex
+Diplo
+Black Coffee
+Solomun
+Carl Cox
+Nina Kraviz
+Boris Brejcha
+Kungs
+Ofenbach
+Polo & Pan
+Keinemusik
+Disclosure
+Kaytranada
+Agoria
+Laurent Garnier
+Joris Delacroix
+Bon Entendeur
+Anyma
+Mochakk

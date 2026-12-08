@@ -1,0 +1,46 @@
+# Calcule la rareté des artistes chaque lundi et met à jour public/rarity.json.
+# Le commit déclenche un nouveau déploiement Netlify : l'appli a les nouvelles raretés.
+#
+# À configurer une fois sur GitHub (Settings → Secrets and variables → Actions) :
+#   Secrets   : LASTFM_API_KEY, SETLISTFM_API_KEY
+#   Variable  : RAPDEX_CONTACT (optionnel, contact demandé par MusicBrainz)
+# Lancement à la main : onglet Actions → « Rareté hebdomadaire » → Run workflow.
+name: Rareté hebdomadaire
+
+on:
+  schedule:
+    - cron: '0 4 * * 1' # lundi 4 h (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rarity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Calculer la rareté
+        run: node scripts/rarity.mjs
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
+          RAPDEX_CONTACT: ${{ vars.RAPDEX_CONTACT }}
+
+      - name: Enregistrer les fichiers mis à jour
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/rarity.json scripts/artists.json scripts/rarity-report.md
+          if git diff --cached --quiet; then
+            echo "Pas de changement."
+          else
+            git commit -m "Rareté : mise à jour hebdomadaire"
+            git push
+          fi

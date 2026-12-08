@@ -10,6 +10,7 @@ import './styles/global.css'
 import './lib/install'
 
 import { Layout } from './components/Layout'
+import { loadRarities } from './lib/rarity'
 import { Ajouter } from './pages/Ajouter'
 import { Collection } from './pages/Collection'
 import { Detail } from './pages/Detail'
@@ -26,6 +27,9 @@ const router = createBrowserRouter([
     ],
   },
 ])
+
+// La rareté des artistes vient de public/rarity.json : on le lit avant d'afficher les cartes.
+await loadRarities()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

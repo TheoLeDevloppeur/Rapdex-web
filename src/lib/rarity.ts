@@ -1,5 +1,3 @@
-import testArtists from '../data/artists.json'
-
 /** Les 4 niveaux de rareté, du plus courant au plus rare. */
 export const RARITIES = ['commune', 'rare', 'epique', 'legendaire'] as const
 
@@ -12,15 +10,29 @@ export const RARITY_LABELS: Record<Rarity, string> = {
   legendaire: 'Légendaire',
 }
 
+const isRarity = (value: unknown): value is Rarity => RARITIES.includes(value as Rarity)
+
+/** Table MBID → rareté, lue dans public/rarity.json (produit chaque semaine par scripts/rarity.mjs). */
+let rarities: Record<string, Rarity> = {}
+
 /**
- * Table provisoire id → rareté, tirée des artistes de test.
- * Remplacée à l'étape 7 par public/rarity.json, produit chaque semaine par le script de rareté.
+ * Charge le fichier de rareté. Appelé une fois au démarrage (main.tsx).
+ * Hors ligne, le fichier vient du cache de l'appli ; s'il manque, tout le monde est « commune ».
  */
-const TEST_RARITIES: Record<string, Rarity> = Object.fromEntries(
-  testArtists.map((a) => [a.id, a.rarity as Rarity]),
-)
+export async function loadRarities() {
+  try {
+    const response = await fetch('/rarity.json')
+    if (!response.ok) return
+    const data: unknown = await response.json()
+    if (data && typeof data === 'object') {
+      rarities = Object.fromEntries(Object.entries(data).filter(([, value]) => isRarity(value)))
+    }
+  } catch {
+    // Pas de fichier ou pas de réseau : on garde « commune » par défaut.
+  }
+}
 
 /** Rareté d'un artiste. Un artiste absent du fichier de rareté est « commune » par défaut. */
 export function rarityOf(id: string): Rarity {
-  return TEST_RARITIES[id] ?? 'commune'
+  return rarities[id] ?? 'commune'
 }

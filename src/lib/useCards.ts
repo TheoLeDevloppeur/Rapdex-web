@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import type { Artist } from '../data/artists'
+import type { Artist } from './artist'
 import { getCards, type StoredCard } from './db'
 import { rarityOf } from './rarity'
 

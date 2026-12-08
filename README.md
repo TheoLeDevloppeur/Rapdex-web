@@ -15,6 +15,17 @@ Ouvre l'adresse affichée (http://localhost:5173). Pour tester sur ton télépho
 
 Autres commandes : `npm run build` (vérifie les types et construit le site), `npm run lint`, `npm run preview`.
 
+## Mise en ligne (Netlify)
+
+Chaque push sur `main` reconstruit l'appli (`netlify.toml`). La recherche passe par un relais Netlify
+(`netlify/functions/musicbrainz.mjs`). Variable Netlify optionnelle : `RAPDEX_CONTACT` (contact demandé par MusicBrainz).
+
+## Rareté
+
+`npm run rarity` calcule `public/rarity.json` (auditeurs Last.fm ÷ concerts setlist.fm des 12 derniers mois).
+Il faut les variables `LASTFM_API_KEY` et `SETLISTFM_API_KEY`. Sur GitHub, le calcul tourne chaque lundi
+(`.github/workflows/rarity.yml`). La liste des artistes suivis est dans `scripts/seed-artists.txt`.
+
 ## Organisation
 
 - `src/pages/` : les 4 écrans (Collection, Ajouter, Détail, Profil)
