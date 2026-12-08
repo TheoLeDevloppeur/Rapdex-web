@@ -1,27 +1,40 @@
 import { useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Card } from '../components/Card'
+import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
 import { artists } from '../data/artists'
+import { GENRES, GENRE_INFO, genreWord, type Genre } from '../lib/genre'
 import { RARITIES, RARITY_LABELS, type Rarity } from '../lib/rarity'
 import './Collection.css'
 
-type Filter = Rarity | 'all'
-
 const plural = (n: number) => (n > 1 ? 'cartes' : 'carte')
+
+/** Couleur d'accent d'un filtre (icône), lue dans tokens.css : --rap, --rare… */
+const accent = (key: string) => ({ '--g': `var(--${key})` }) as CSSProperties
 
 export function Collection() {
   // Provisoire : /?vide affiche l'état vide, en attendant la vraie base de l'étape 3.
   const [params] = useSearchParams()
   const collection = params.has('vide') ? [] : artists
 
-  const [filter, setFilter] = useState<Filter>('all')
+  const [genre, setGenre] = useState<Genre | 'all'>('all')
+  const [rarity, setRarity] = useState<Rarity | 'all'>('all')
 
   const total = collection.length
-  const counts = Object.fromEntries(
-    RARITIES.map((r) => [r, collection.filter((a) => a.rarity === r).length]),
-  ) as Record<Rarity, number>
-  const shown = filter === 'all' ? collection : collection.filter((a) => a.rarity === filter)
+  const countBy = <K extends 'genre' | 'rarity'>(key: K, value: string) =>
+    collection.filter((a) => a[key] === value).length
+  const shown = collection.filter(
+    (a) => (genre === 'all' || a.genre === genre) && (rarity === 'all' || a.rarity === rarity),
+  )
+
+  // « Aucune carte rap légendaire pour l'instant. »
+  const filterLabel = [
+    genre !== 'all' ? genreWord(genre) : null,
+    rarity !== 'all' ? RARITY_LABELS[rarity].toLowerCase() : null,
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <section className="screen collection">
@@ -50,29 +63,56 @@ export function Collection() {
         </div>
       ) : (
         <>
-          <div className="chips" role="group" aria-label="Filtrer par rareté">
-            <button
-              type="button"
-              className="chip"
-              aria-pressed={filter === 'all'}
-              onClick={() => setFilter('all')}
-            >
-              Tout<span className="n">{total}</span>
-            </button>
-            {RARITIES.map((r) => (
+          <div className="filters">
+            <div className="chips" role="group" aria-label="Filtrer par genre">
               <button
-                key={r}
                 type="button"
                 className="chip"
-                aria-pressed={filter === r}
-                onClick={() => setFilter(r)}
-                style={{ '--g': `var(--${r})` } as CSSProperties}
+                aria-pressed={genre === 'all'}
+                onClick={() => setGenre('all')}
               >
-                <RarityIcon rarity={r} />
-                {RARITY_LABELS[r]}
-                <span className="n">{counts[r]}</span>
+                Tout<span className="n">{total}</span>
               </button>
-            ))}
+              {GENRES.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  className="chip"
+                  aria-pressed={genre === g}
+                  onClick={() => setGenre(g)}
+                  style={accent(g)}
+                >
+                  <GenreIcon genre={g} />
+                  {GENRE_INFO[g].label}
+                  <span className="n">{countBy('genre', g)}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="chips" role="group" aria-label="Filtrer par rareté">
+              <button
+                type="button"
+                className="chip"
+                aria-pressed={rarity === 'all'}
+                onClick={() => setRarity('all')}
+              >
+                Toutes raretés
+              </button>
+              {RARITIES.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  className="chip"
+                  aria-pressed={rarity === r}
+                  onClick={() => setRarity(r)}
+                  style={accent(r)}
+                >
+                  <RarityIcon rarity={r} />
+                  {RARITY_LABELS[r]}
+                  <span className="n">{countBy('rarity', r)}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           <ul className="grid">
@@ -81,16 +121,14 @@ export function Collection() {
                 <Link
                   to={`/carte/${artist.id}`}
                   className="card-link"
-                  aria-label={`${artist.name}, ${RARITY_LABELS[artist.rarity].toLowerCase()}`}
+                  aria-label={`${artist.name}, ${genreWord(artist.genre)},${RARITY_LABELS[artist.rarity].toLowerCase()}`}
                 >
                   <Card artist={artist} number={artists.indexOf(artist) + 1} />
                 </Link>
               </li>
             ))}
-            {shown.length === 0 && filter !== 'all' && (
-              <li className="none">
-                Aucune carte {RARITY_LABELS[filter].toLowerCase()} pour l'instant.
-              </li>
+            {shown.length === 0 && (
+              <li className="none">Aucune carte {filterLabel} pour l'instant.</li>
             )}
             <li>
               <Link to="/ajouter" className="slot">

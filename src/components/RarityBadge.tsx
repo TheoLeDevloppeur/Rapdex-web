@@ -17,7 +17,7 @@ export function RarityIcon({ rarity, className }: { rarity: Rarity; className?: 
   )
 }
 
-/** Pastille « icône + libellé » affichée en haut de la carte. */
+/** « Icône + libellé » de rareté, affiché en bas de la carte. */
 export function RarityBadge({ rarity }: { rarity: Rarity }) {
   return (
     <span className="rarity-badge">

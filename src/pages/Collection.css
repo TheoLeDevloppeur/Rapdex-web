@@ -40,7 +40,12 @@
   font-weight: 900;
 }
 
-/* ---------- Filtres ---------- */
+/* ---------- Filtres (une ligne genre, une ligne rareté) ---------- */
+.filters {
+  display: grid;
+  gap: var(--space-sm);
+}
+
 .chips {
   display: flex;
   gap: var(--space-sm);
@@ -70,8 +75,8 @@
 }
 
 .chip svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   color: var(--g, var(--papier));
 }
 

@@ -1,12 +1,12 @@
 [
-  { "id": "damso", "name": "Damso", "rarity": "epique" },
-  { "id": "orelsan", "name": "Orelsan", "rarity": "commune" },
-  { "id": "nekfeu", "name": "Nekfeu", "rarity": "rare" },
-  { "id": "pnl", "name": "PNL", "rarity": "legendaire" },
-  { "id": "laylow", "name": "Laylow", "rarity": "rare" },
-  { "id": "booba", "name": "Booba", "rarity": "commune" },
-  { "id": "ninho", "name": "Ninho", "rarity": "commune" },
-  { "id": "tiakola", "name": "Tiakola", "rarity": "commune" },
-  { "id": "kendrick-lamar", "name": "Kendrick Lamar", "rarity": "epique" },
-  { "id": "freeze-corleone", "name": "Freeze Corleone", "rarity": "rare" }
+  { "id": "damso", "name": "Damso", "genre": "rap", "rarity": "epique" },
+  { "id": "orelsan", "name": "Orelsan", "genre": "rap", "rarity": "commune" },
+  { "id": "angele", "name": "Angèle", "genre": "chant", "rarity": "rare" },
+  { "id": "pnl", "name": "PNL", "genre": "rap", "rarity": "legendaire" },
+  { "id": "laylow", "name": "Laylow", "genre": "rap", "rarity": "rare" },
+  { "id": "dj-snake", "name": "DJ Snake", "genre": "dj", "rarity": "commune" },
+  { "id": "aya-nakamura", "name": "Aya Nakamura", "genre": "chant", "rarity": "commune" },
+  { "id": "tiakola", "name": "Tiakola", "genre": "rap", "rarity": "commune" },
+  { "id": "kendrick-lamar", "name": "Kendrick Lamar", "genre": "rap", "rarity": "epique" },
+  { "id": "peggy-gou", "name": "Peggy Gou", "genre": "dj", "rarity": "rare" }
 ]

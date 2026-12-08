@@ -64,7 +64,8 @@
   letter-spacing: 0.02em;
 }
 
-.rarity-badge {
+/* Pastille du genre (en haut à droite) */
+.genre-badge {
   display: inline-flex;
   align-items: center;
   gap: 1.6cqi;
@@ -72,13 +73,35 @@
   border-radius: 99px;
   background: var(--c2);
   color: var(--c1);
-  font-size: 5.4cqi;
+  font-size: 6cqi;
+  text-transform: uppercase;
+}
+
+.genre-badge svg {
+  width: 6.8cqi;
+  height: 6.8cqi;
+}
+
+/* Ligne de rareté (en bas) */
+.card-foot {
+  position: relative;
+  z-index: 1;
+  padding-top: 2.4cqi;
+  border-top: 0.5cqi dashed currentColor;
+}
+
+.rarity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqi;
+  font: 600 5.4cqi/1 var(--mono);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .rarity-badge svg {
-  width: 6cqi;
-  height: 6cqi;
+  width: 5.6cqi;
+  height: 5.6cqi;
 }
 
 .card-art {
@@ -118,12 +141,14 @@
   text-overflow: ellipsis;
 }
 
-/* ---------- Styles par rareté (provisoires, en attendant le visuel généré de l'étape 5) ---------- */
+/*
+ * ---------- Styles par rareté ----------
+ * Les couleurs de la carte viennent du genre (--c1, --c2 posées par Card.tsx).
+ * La rareté ajoute la bordure, le halo et le reflet. Les motifs sont provisoires (visuel généré à l'étape 5).
+ */
 
-/* Commune : carte papier, quadrillage, fin liseré */
+/* Commune : quadrillage, fin liseré */
 .r-commune {
-  --c1: #f3eee6;
-  --c2: #2c2439;
   --ring: var(--trait);
   --ring-w: 1.5px;
 }
@@ -134,10 +159,8 @@
   opacity: 0.22;
 }
 
-/* Rare : bleu, rayures, bordure bleue */
+/* Rare : rayures, bordure bleue */
 .r-rare {
-  --c1: #2f5bff;
-  --c2: #f1f4ff;
   --ring: var(--rare);
   --ring-w: 2.5px;
 }
@@ -146,10 +169,8 @@
   opacity: 0.22;
 }
 
-/* Épique : violet, rayons, bordure et halo violets */
+/* Épique : rayons, bordure et halo violets */
 .r-epique {
-  --c1: #c59bff;
-  --c2: #1e0b3a;
   --ring: var(--epique);
   --ring-w: 3px;
   --glow: 0 0 18px -2px color-mix(in srgb, var(--epique) 70%, transparent);
@@ -159,10 +180,8 @@
   opacity: 0.3;
 }
 
-/* Légendaire : or, trame, halo doré et reflet holographique qui balaie la carte */
+/* Légendaire : trame, bordure et halo dorés, reflet holographique qui balaie la carte */
 .r-legendaire {
-  --c1: #ffd23f;
-  --c2: #2a1500;
   --ring: var(--legendaire);
   --ring-w: 3px;
   --glow: 0 0 24px 0 color-mix(in srgb, var(--legendaire) 60%, transparent);

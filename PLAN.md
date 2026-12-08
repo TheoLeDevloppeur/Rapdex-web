@@ -49,7 +49,8 @@ Fini quand : tu navigues entre les 4 écrans vides sur ton PC.
 
 ### Étape 2 — Écran Collection avec fausses données (semaine 1-2, ~8 h)
 
-- [x] Écrire un fichier `artists.json` avec 10 rappeurs de test (nom, id, rareté)
+- [x] Écrire un fichier `artists.json` avec 10 rappeurs de test (nom, id, genre, rareté)
+- [x] Garder le code couleur par genre (rap, chant, DJ) en plus de la rareté : le genre colore la carte, la rareté donne bordure, halo et reflet
 - [x] Créer le composant `Card` (nom, rareté, visuel provisoire)
 - [x] Afficher la grille de cartes, avec un style différent par rareté (bordure, couleur)
 - [x] Ajouter un filtre par rareté et un compteur « X cartes »
@@ -144,6 +145,7 @@ rapdex/
 | --- | --- | --- |
 | id | texte (MBID MusicBrainz) | identifiant unique de l'artiste |
 | name | texte | Nom de l'artiste |
+| genre | `rap`, `chant` ou `dj` | rap (donne la couleur de la carte) |
 | unlockedAt | date | 2026-12-20 |
 | timesSeen | nombre | 1 |
 | lastSeenAt | date | 2026-12-20 |
