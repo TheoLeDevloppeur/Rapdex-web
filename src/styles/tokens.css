@@ -20,6 +20,12 @@
   --chant: #c59bff;
   --dj: #2ee6c8;
 
+  /* Couleurs de rareté (toujours doublées d'une icône et d'un libellé) */
+  --commune: #b3a9c2;
+  --rare: #5aa9ff;
+  --epique: #c59bff;
+  --legendaire: #ffd23f;
+
   /* Polices */
   --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
   --body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;

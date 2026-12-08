@@ -71,6 +71,32 @@ button {
   color: var(--brume);
 }
 
+/* Bouton principal jaune (action principale de l'écran) */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--touch-primary);
+  padding: 0 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surligneur);
+  color: var(--encre);
+  font: 800 17px/1.2 var(--body);
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--surligneur-ombre);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--surligneur-ombre);
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;

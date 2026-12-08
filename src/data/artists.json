@@ -1,0 +1,12 @@
+[
+  { "id": "damso", "name": "Damso", "rarity": "epique" },
+  { "id": "orelsan", "name": "Orelsan", "rarity": "commune" },
+  { "id": "nekfeu", "name": "Nekfeu", "rarity": "rare" },
+  { "id": "pnl", "name": "PNL", "rarity": "legendaire" },
+  { "id": "laylow", "name": "Laylow", "rarity": "rare" },
+  { "id": "booba", "name": "Booba", "rarity": "commune" },
+  { "id": "ninho", "name": "Ninho", "rarity": "commune" },
+  { "id": "tiakola", "name": "Tiakola", "rarity": "commune" },
+  { "id": "kendrick-lamar", "name": "Kendrick Lamar", "rarity": "epique" },
+  { "id": "freeze-corleone", "name": "Freeze Corleone", "rarity": "rare" }
+]

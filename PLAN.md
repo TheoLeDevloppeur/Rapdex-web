@@ -49,11 +49,11 @@ Fini quand : tu navigues entre les 4 écrans vides sur ton PC.
 
 ### Étape 2 — Écran Collection avec fausses données (semaine 1-2, ~8 h)
 
-- [ ] Écrire un fichier `artists.json` avec 10 rappeurs de test (nom, id, rareté)
-- [ ] Créer le composant `Card` (nom, rareté, visuel provisoire)
-- [ ] Afficher la grille de cartes, avec un style différent par rareté (bordure, couleur)
-- [ ] Ajouter un filtre par rareté et un compteur « X cartes »
-- [ ] Gérer l'état vide : « Aucune carte, va voir un concert ! »
+- [x] Écrire un fichier `artists.json` avec 10 rappeurs de test (nom, id, rareté)
+- [x] Créer le composant `Card` (nom, rareté, visuel provisoire)
+- [x] Afficher la grille de cartes, avec un style différent par rareté (bordure, couleur)
+- [x] Ajouter un filtre par rareté et un compteur « X cartes »
+- [x] Gérer l'état vide : « Aucune carte, va voir un concert ! » (aperçu provisoire : `/?vide`)
 
 Fini quand : la grille ressemble à ta maquette.
 
