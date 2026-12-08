@@ -97,6 +97,22 @@ button {
   box-shadow: 0 1px 0 var(--surligneur-ombre);
 }
 
+.btn-primary:disabled {
+  background: var(--coulisse-2);
+  color: var(--brume);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Bouton secondaire, contour seul */
+.btn-ghost {
+  min-height: var(--touch-min);
+  border: 1.5px solid var(--trait);
+  border-radius: 16px;
+  background: transparent;
+  font: 700 16px var(--body);
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;

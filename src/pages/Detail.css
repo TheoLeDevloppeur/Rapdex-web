@@ -1,0 +1,163 @@
+/* Écran Détail d'une carte */
+
+.detail {
+  gap: var(--space-lg);
+}
+
+.back-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-min);
+  margin-left: -8px;
+  padding: 0 14px 0 8px;
+  border-radius: var(--radius-md);
+  font: 600 16px var(--body);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  background: var(--coulisse);
+}
+
+.back-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Grande carte, centrée */
+.detail-card {
+  width: min(300px, 78vw);
+  justify-self: center;
+  margin-block: var(--space-sm) var(--space-md);
+  animation: rise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(30px) rotateX(18deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--trait);
+  border-radius: var(--radius-pill);
+  font: 600 15px var(--body);
+}
+
+.tag svg {
+  width: 16px;
+  height: 16px;
+  color: var(--g);
+}
+
+/* Infos de la carte */
+.facts {
+  display: grid;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  background: var(--coulisse);
+  overflow: hidden;
+}
+
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-lg);
+  padding: 14px var(--space-lg);
+}
+
+.facts > div + div {
+  border-top: 1px solid var(--trait);
+}
+
+.facts dt {
+  color: var(--brume);
+  font: 500 15px var(--body);
+}
+
+.facts dd {
+  margin: 0;
+  font: 600 15px var(--body);
+  text-align: right;
+}
+
+.facts dd b {
+  color: var(--surligneur);
+  font: 900 22px/1 var(--display);
+}
+
+/* Bouton « Retirer » : discret, en rouge */
+.btn-danger {
+  min-height: var(--touch-min);
+  border: 1.5px solid color-mix(in srgb, var(--danger) 55%, transparent);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--danger);
+  font: 700 16px var(--body);
+}
+
+.btn-danger.solid {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--encre);
+}
+
+/* Fenêtre de confirmation */
+.confirm {
+  width: min(400px, calc(100vw - 32px));
+  padding: var(--space-xl);
+  border: 1px solid var(--trait);
+  border-radius: var(--radius-lg);
+  background: var(--coulisse);
+  color: var(--papier);
+}
+
+.confirm[open] {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.confirm::backdrop {
+  background: rgba(14, 11, 20, 0.75);
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.empty-detail {
+  display: grid;
+  gap: var(--space-sm);
+  padding-top: var(--space-xxl);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-card {
+    animation: none;
+  }
+}

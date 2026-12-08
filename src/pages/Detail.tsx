@@ -1,21 +1,127 @@
-import { Link, useParams } from 'react-router'
+import { useRef, type CSSProperties } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
+import { Card } from '../components/Card'
+import { GenreIcon } from '../components/GenreBadge'
+import { RarityIcon } from '../components/RarityBadge'
+import { removeCard } from '../lib/db'
+import { GENRE_INFO } from '../lib/genre'
+import { RARITY_LABELS } from '../lib/rarity'
+import { useCards } from '../lib/useCards'
+import './Detail.css'
+
+const longDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export function Detail() {
   const { id } = useParams()
+  const navigate = useNavigate()
+  const cards = useCards()
+  const dialog = useRef<HTMLDialogElement>(null)
+
+  // Pendant le chargement de la base, on n'affiche rien.
+  if (!cards) return <section className="screen detail" aria-busy="true" />
+
+  const card = cards.find((c) => c.id === id)
+
+  if (!card) {
+    return (
+      <section className="screen detail">
+        <BackLink />
+        <div className="empty-detail">
+          <h1 className="t-heading">Carte introuvable</h1>
+          <p className="t-body-small">Elle a peut-être été retirée de ta collection.</p>
+        </div>
+      </section>
+    )
+  }
+
+  async function confirmRemove() {
+    dialog.current?.close()
+    await removeCard(card!.id)
+    navigate('/', { replace: true })
+  }
+
+  const sameDay = card.unlockedAt.slice(0, 10) === card.lastSeenAt.slice(0, 10)
 
   return (
-    <section className="screen">
-      <Link to="/" className="text-link">
-        ← Collection
-      </Link>
-      <header className="screen-head">
-        <p className="t-label">Carte</p>
-        <h1 className="t-title">Détail</h1>
-        <p className="t-mono">id : {id}</p>
-      </header>
-      <div className="placeholder">
-        <p className="t-body">Le grand visuel et les infos de la carte arrivent à l'étape 5.</p>
+    <section className="screen detail">
+      <BackLink />
+
+      <div className="detail-card">
+        <Card artist={card} number={card.number} />
       </div>
+
+      <h1 className="visually-hidden">{card.name}</h1>
+
+      <div className="detail-tags">
+        <span className="tag" style={{ '--g': `var(--${card.genre})` } as CSSProperties}>
+          <GenreIcon genre={card.genre} />
+          {GENRE_INFO[card.genre].label}
+        </span>
+        <span className="tag" style={{ '--g': `var(--${card.rarity})` } as CSSProperties}>
+          <RarityIcon rarity={card.rarity} />
+          {RARITY_LABELS[card.rarity]}
+        </span>
+      </div>
+
+      <dl className="facts">
+        <div>
+          <dt>Obtenue le</dt>
+          <dd>{longDate(card.unlockedAt)}</dd>
+        </div>
+        <div>
+          <dt>Vu en concert</dt>
+          <dd>
+            <b>{card.timesSeen}</b> fois
+          </dd>
+        </div>
+        {!sameDay && (
+          <div>
+            <dt>Dernier concert</dt>
+            <dd>{longDate(card.lastSeenAt)}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Numéro</dt>
+          <dd>
+            #{String(card.number).padStart(3, '0')} sur {cards.length}
+          </dd>
+        </div>
+      </dl>
+
+      <button type="button" className="btn-danger" onClick={() => dialog.current?.showModal()}>
+        Retirer de ma collection
+      </button>
+
+      <dialog ref={dialog} className="confirm" aria-labelledby="confirm-title">
+        <h2 id="confirm-title" className="t-heading">
+          Retirer {card.name}{' '}?
+        </h2>
+        <p className="t-body-small">
+          La carte disparaît de ta collection
+          {card.timesSeen > 1 ? `, avec ses ${card.timesSeen} concerts` : ''}. Tu pourras la rajouter
+          plus tard, mais elle repartira de zéro.
+        </p>
+        <div className="confirm-actions">
+          <button type="button" className="btn-ghost" onClick={() => dialog.current?.close()} autoFocus>
+            Garder la carte
+          </button>
+          <button type="button" className="btn-danger solid" onClick={confirmRemove}>
+            Retirer
+          </button>
+        </div>
+      </dialog>
     </section>
+  )
+}
+
+function BackLink() {
+  return (
+    <Link to="/" className="back-link">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+      Collection
+    </Link>
   )
 }

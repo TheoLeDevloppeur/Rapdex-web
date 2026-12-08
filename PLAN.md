@@ -72,7 +72,7 @@ Fini quand : une carte ajoutée reste là après fermeture du navigateur.
 - [x] Champ de recherche relié à l'API MusicBrainz (`/ws/2/artist?query=...&fmt=json`)
 - [x] Attendre 400 ms après la frappe avant de chercher (debounce) et respecter 1 requête par seconde
 - [x] Afficher les résultats et ajouter la carte au clic, avec la date du jour
-- [x] Choisir le genre (rap, chant, DJ) avant l'ajout, pré-rempli d'après la description et les tags MusicBrainz
+- [x] Genre (rap, chant, DJ) ajouté automatiquement d'après la description et les tags MusicBrainz, sans rien demander : un toucher sur un résultat ajoute la carte
 - [x] Animation de déblocage de la carte (le moment « wow » de l'appli)
 - [x] Gérer les erreurs : pas de réseau, aucun résultat, MusicBrainz surchargé (réessai automatique)
 
@@ -82,10 +82,10 @@ Fini quand : tu cherches un vrai rappeur et sa carte apparaît dans ta collectio
 
 ### Étape 5 — Visuel généré et écran Détail (semaine 4, ~10 h)
 
-- [ ] Écrire une fonction qui transforme le nom en nombre (hash), puis en couleurs et en motif
-- [ ] Dessiner le visuel en SVG : même nom = même visuel, toujours
-- [ ] Écran Détail : grand visuel, nom, rareté, date d'obtention, nombre de fois vu
-- [ ] Bouton pour retirer une carte (avec confirmation)
+- [x] Écrire une fonction qui transforme le nom en nombre (hash), puis en couleurs et en motif
+- [x] Dessiner le visuel en SVG : même nom = même visuel, toujours
+- [x] Écran Détail : grand visuel, nom, rareté, date d'obtention, nombre de fois vu
+- [x] Bouton pour retirer une carte (avec confirmation)
 
 Fini quand : chaque carte a un visuel unique, sans aucune photo.
 

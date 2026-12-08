@@ -113,20 +113,75 @@
   overflow: hidden;
 }
 
-.card-pat {
+/* Motif SVG généré à partir du nom (CardVisual.tsx) */
+.card-visual {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--c1);
 }
 
+/* ---------- Texte de la zone de dessin : 3 mises en page ---------- */
 .card-mono {
   position: absolute;
   z-index: 2;
+  color: var(--c1);
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* Initiales géantes */
+.l-giant .card-mono {
   left: 4cqi;
   bottom: 1.5cqi;
-  color: var(--c1);
-  font: 900 58cqi/0.8 var(--display);
+  font-size: 58cqi;
+  line-height: 0.8;
   letter-spacing: -0.01em;
-  text-transform: uppercase;
+}
+
+/* Nom empilé, un mot par ligne */
+.l-stack .card-mono {
+  left: 5cqi;
+  right: 4cqi;
+  bottom: 4.5cqi;
+  font-size: var(--fs);
+  line-height: 0.86;
+}
+
+/* Nom à la verticale, avec un disque */
+.l-vert .card-mono {
+  left: 3.5cqw;
+  bottom: 4cqw;
+  font-size: var(--fs);
+  line-height: 0.9;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.card-orb {
+  position: absolute;
+  z-index: 1;
+  top: 6cqi;
+  right: 6cqi;
+  width: 36cqi;
+  height: 36cqi;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    var(--c1) 0 2.2cqi,
+    color-mix(in srgb, var(--c1) 70%, var(--c2)) 2.2cqi 2.8cqi
+  );
+}
+
+.card-orb::after {
+  content: '';
+  position: absolute;
+  inset: 40%;
+  border-radius: 50%;
+  background: var(--c2);
 }
 
 .card-name {
@@ -143,54 +198,34 @@
 
 /*
  * ---------- Styles par rareté ----------
- * Les couleurs de la carte viennent du genre (--c1, --c2 posées par Card.tsx).
- * La rareté ajoute la bordure, le halo et le reflet. Les motifs sont provisoires (visuel généré à l'étape 5).
+ * Les couleurs et le motif viennent du nom et du genre (Card.tsx, CardVisual.tsx).
+ * La rareté ajoute la bordure, le halo et le reflet.
  */
 
-/* Commune : quadrillage, fin liseré */
+/* Commune : fin liseré */
 .r-commune {
   --ring: var(--trait);
   --ring-w: 1.5px;
 }
-.r-commune .card-pat {
-  background:
-    linear-gradient(var(--c1) 1px, transparent 1px) 0 0 / 13px 13px,
-    linear-gradient(90deg, var(--c1) 1px, transparent 1px) 0 0 / 13px 13px;
-  opacity: 0.22;
-}
 
-/* Rare : rayures, bordure bleue */
+/* Rare : bordure bleue */
 .r-rare {
   --ring: var(--rare);
   --ring-w: 2.5px;
 }
-.r-rare .card-pat {
-  background: repeating-linear-gradient(-55deg, var(--c1) 0 7px, transparent 7px 16px);
-  opacity: 0.22;
-}
 
-/* Épique : rayons, bordure et halo violets */
+/* Épique : bordure et halo violets */
 .r-epique {
   --ring: var(--epique);
   --ring-w: 3px;
   --glow: 0 0 18px -2px color-mix(in srgb, var(--epique) 70%, transparent);
 }
-.r-epique .card-pat {
-  background: repeating-conic-gradient(from -4deg at 50% 118%, var(--c1) 0 5deg, transparent 5deg 12deg);
-  opacity: 0.3;
-}
 
-/* Légendaire : trame, bordure et halo dorés, reflet holographique qui balaie la carte */
+/* Légendaire : bordure et halo dorés, reflet holographique qui balaie la carte */
 .r-legendaire {
   --ring: var(--legendaire);
   --ring-w: 3px;
   --glow: 0 0 24px 0 color-mix(in srgb, var(--legendaire) 60%, transparent);
-}
-.r-legendaire .card-pat {
-  background: radial-gradient(circle, var(--c1) 36%, transparent 41%) 0 0 / 9px 9px;
-  -webkit-mask: linear-gradient(205deg, #000, transparent 78%);
-  mask: linear-gradient(205deg, #000, transparent 78%);
-  opacity: 0.6;
 }
 .r-legendaire .card-in::after {
   background: linear-gradient(

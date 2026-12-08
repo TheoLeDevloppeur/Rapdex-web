@@ -2,7 +2,6 @@ import { useState, type CSSProperties, type ReactNode } from 'react'
 import { GenreIcon } from '../components/GenreBadge'
 import { Reveal, type RevealInfo } from '../components/Reveal'
 import { addCard } from '../lib/db'
-import { GENRES, GENRE_INFO, type Genre } from '../lib/genre'
 import type { MbArtist } from '../lib/musicbrainz'
 import { rarityOf } from '../lib/rarity'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
@@ -15,33 +14,28 @@ const ERROR_TEXT = {
   unknown: "La recherche n'a pas marché. Réessaie dans un instant.",
 }
 
-const accent = (genre: Genre) => ({ '--g': `var(--${genre})` }) as CSSProperties
-
 export function Ajouter() {
   const [query, setQuery] = useState('')
   const { state, retry } = useArtistSearch(query)
   const cards = useCards()
   const owned = new Map(cards?.map((c) => [c.id, c]))
 
-  const [selected, setSelected] = useState<MbArtist | null>(null)
-  const [genre, setGenre] = useState<Genre>('rap')
   const [reveal, setReveal] = useState<RevealInfo | null>(null)
   const [saving, setSaving] = useState(false)
 
-  function select(artist: MbArtist) {
-    setSelected(artist)
-    // Un artiste déjà dans la collection garde son genre.
-    setGenre(owned.get(artist.id)?.genre ?? artist.genre)
-  }
-
-  async function confirm() {
-    if (!selected || !cards || saving) return
+  /**
+   * Un toucher sur un résultat ajoute la carte.
+   * Le genre est deviné automatiquement (voir guessGenre) ; un artiste déjà vu garde le sien.
+   */
+  async function add(artist: MbArtist) {
+    if (!cards || saving) return
     setSaving(true)
-    const before = owned.get(selected.id)
+    const before = owned.get(artist.id)
+    const genre = before?.genre ?? artist.genre
     try {
-      const result = await addCard({ id: selected.id, name: selected.name, genre: before?.genre ?? genre })
+      const result = await addCard({ id: artist.id, name: artist.name, genre })
       setReveal({
-        artist: { id: selected.id, name: selected.name, genre: before?.genre ?? genre, rarity: rarityOf(selected.id) },
+        artist: { id: artist.id, name: artist.name, genre, rarity: rarityOf(artist.id) },
         number: before?.number ?? cards.length + 1,
         result,
         timesSeen: (before?.timesSeen ?? 0) + 1,
@@ -54,14 +48,11 @@ export function Ajouter() {
 
   function another() {
     setReveal(null)
-    setSelected(null)
     setQuery('')
   }
 
-  const ownedSelected = selected ? owned.get(selected.id) : undefined
-
   return (
-    <section className={`screen add${selected ? ' has-selection' : ''}`}>
+    <section className="screen add">
       <header className="screen-head">
         <p className="t-label">Nouvelle carte</p>
         <h1 className="t-title">J'ai vu cet artiste</h1>
@@ -84,10 +75,7 @@ export function Ajouter() {
           enterKeyHint="search"
           placeholder="Rappeur, chanteuse, DJ…"
           value={query}
-          onChange={(e) => {
-            setQuery(e.target.value)
-            setSelected(null)
-          }}
+          onChange={(e) => setQuery(e.target.value)}
           autoFocus
         />
       </div>
@@ -95,20 +83,21 @@ export function Ajouter() {
       <SearchStatus state={state} query={query} onRetry={retry} />
 
       {state.status === 'done' && state.results.length > 0 && (
-        <ul className="results" aria-label="Résultats">
+        <ul className="results" aria-label="Résultats : touche un artiste pour ajouter sa carte">
           {state.results.map((artist) => {
             const card = owned.get(artist.id)
+            const genre = card?.genre ?? artist.genre
             const details = [artist.disambiguation, artist.country].filter(Boolean).join(' · ')
             return (
               <li key={artist.id}>
                 <button
                   type="button"
                   className="result"
-                  aria-pressed={selected?.id === artist.id}
-                  onClick={() => select(artist)}
-                  style={accent(card?.genre ?? artist.genre)}
+                  onClick={() => add(artist)}
+                  disabled={saving}
+                  style={{ '--g': `var(--${genre})` } as CSSProperties}
                 >
-                  <GenreIcon genre={card?.genre ?? artist.genre} />
+                  <GenreIcon genre={genre} />
                   <span className="result-text">
                     <span className="t-item">{artist.name}</span>
                     {details && <span className="result-details">{details}</span>}
@@ -118,41 +107,14 @@ export function Ajouter() {
                       </span>
                     )}
                   </span>
+                  <span className="result-action" aria-hidden="true">
+                    {card ? '+1' : '+'}
+                  </span>
                 </button>
               </li>
             )
           })}
         </ul>
-      )}
-
-      {selected && (
-        <div className="confirm-bar">
-          {ownedSelected ? (
-            <p className="t-body-small">
-              Déjà dans ta collection : ce concert sera compté en plus.
-            </p>
-          ) : (
-            <fieldset className="genre-pick">
-              <legend className="t-label">Genre de {selected.name}</legend>
-              {GENRES.map((g) => (
-                <label key={g} className="genre-option" style={accent(g)}>
-                  <input
-                    type="radio"
-                    name="genre"
-                    value={g}
-                    checked={genre === g}
-                    onChange={() => setGenre(g)}
-                  />
-                  <GenreIcon genre={g} />
-                  {GENRE_INFO[g].label}
-                </label>
-              ))}
-            </fieldset>
-          )}
-          <button type="button" className="btn-primary" onClick={confirm} disabled={saving}>
-            {ownedSelected ? `+1 concert pour ${selected.name}` : `J'ai vu ${selected.name}`}
-          </button>
-        </div>
       )}
 
       {reveal && <Reveal info={reveal} onAnother={another} />}
@@ -180,6 +142,8 @@ function SearchStatus({
         Aucun artiste trouvé pour « {query.trim()} ». Vérifie l'orthographe ou essaie son nom de scène.
       </p>
     )
+  } else if (state.status === 'done') {
+    content = <p className="t-body-small">Touche l'artiste que tu as vu pour ajouter sa carte.</p>
   } else if (state.status === 'error') {
     content = (
       <div className="search-error">
