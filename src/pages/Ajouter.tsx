@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react'
 import { GenreIcon } from '../components/GenreBadge'
 import { Reveal, type RevealInfo } from '../components/Reveal'
 import { addCard } from '../lib/db'
+import { setLastAdded } from '../lib/lastAdded'
 import type { MbArtist } from '../lib/musicbrainz'
 import { rarityOf } from '../lib/rarity'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
@@ -34,6 +35,8 @@ export function Ajouter() {
     const genre = before?.genre ?? artist.genre
     try {
       const result = await addCard({ id: artist.id, name: artist.name, genre })
+      // Une nouvelle carte « atterrira » dans la collection, avec l'étiquette NEW.
+      if (result === 'new') setLastAdded(artist.id)
       setReveal({
         artist: { id: artist.id, name: artist.name, genre, rarity: rarityOf(artist.id) },
         number: before?.number ?? cards.length + 1,

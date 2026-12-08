@@ -127,7 +127,14 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
       response = await fetch(url, { signal, headers: { Accept: 'application/json' } })
     } catch (err) {
       if (signal?.aborted) throw err
-      throw new SearchError(navigator.onLine ? 'unknown' : 'offline')
+      if (!navigator.onLine) throw new SearchError('offline')
+      // MusicBrainz renvoie parfois ses refus (503) sans en-tête CORS : le navigateur n'y voit
+      // qu'une erreur réseau. On la traite comme un 503 : on attend et on réessaie.
+      if (attempt < RETRY_DELAYS_MS.length) {
+        await sleep(RETRY_DELAYS_MS[attempt], signal)
+        continue
+      }
+      throw new SearchError('unknown')
     }
 
     // Pas de relais ici (npm run dev, npm run preview) : on passe en direct, sans compter d'essai.

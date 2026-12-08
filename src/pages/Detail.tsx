@@ -1,10 +1,11 @@
-import { useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
 import { removeCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
+import { haptic, prefersReducedMotion } from '../lib/motion'
 import { RARITY_LABELS } from '../lib/rarity'
 import { useCards } from '../lib/useCards'
 import './Detail.css'
@@ -17,6 +18,11 @@ export function Detail() {
   const navigate = useNavigate()
   const cards = useCards()
   const dialog = useRef<HTMLDialogElement>(null)
+
+  // Animation de retrait (comme l'app Expo) : tampon « RETIRÉE », puis la carte tombe.
+  const [removing, setRemoving] = useState<'stamp' | 'fall' | null>(null)
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   // Pendant le chargement de la base, on n'affiche rien.
   if (!cards) return <section className="screen detail" aria-busy="true" />
@@ -35,20 +41,40 @@ export function Detail() {
     )
   }
 
-  async function confirmRemove() {
-    dialog.current?.close()
-    await removeCard(card!.id)
+  const cardId = card.id
+  function finishRemove() {
+    // On quitte l'écran d'abord, puis on retire : pas de « Carte introuvable » entre les deux.
     navigate('/', { replace: true })
+    void removeCard(cardId)
+  }
+
+  function confirmRemove() {
+    dialog.current?.close()
+    if (prefersReducedMotion()) return finishRemove()
+    haptic.warning()
+    // Le tampon frappe (240 ms), on le laisse lire, la carte tombe à 520 ms, on part à 1 s.
+    setRemoving('stamp')
+    timers.current.push(
+      setTimeout(() => setRemoving('fall'), 520),
+      setTimeout(finishRemove, 1000),
+    )
   }
 
   const sameDay = card.unlockedAt.slice(0, 10) === card.lastSeenAt.slice(0, 10)
 
   return (
-    <section className="screen detail">
+    <section className={`screen detail${removing ? ` removing ${removing}` : ''}`} inert={removing !== null}>
       <BackLink />
 
       <div className="detail-card">
-        <Card artist={card} number={card.number} />
+        <div className="detail-fall">
+          <Card artist={card} number={card.number} />
+          {removing && (
+            <div className="removed-layer" aria-hidden="true">
+              <span className="removed-stamp">Retirée</span>
+            </div>
+          )}
+        </div>
       </div>
 
       <h1 className="visually-hidden">{card.name}</h1>

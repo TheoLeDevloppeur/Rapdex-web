@@ -137,8 +137,8 @@
   background: var(--papier);
   color: var(--encre);
   transition:
-    transform 0.65s cubic-bezier(0.5, 0, 0.9, 0.6),
-    opacity 0.65s;
+    transform 0.65s cubic-bezier(0.55, 0.085, 0.68, 0.53),
+    opacity 0.65s cubic-bezier(0.55, 0.085, 0.68, 0.53);
 }
 
 .tk-stub span {
@@ -191,7 +191,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 6cqi;
-  background: #1b1526;
+  background: var(--back);
   overflow: hidden;
   text-align: center;
   box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.85);
@@ -202,7 +202,7 @@
   inset: 0;
   background: repeating-conic-gradient(
     from 0deg at 50% 50%,
-    color-mix(in srgb, var(--surligneur) 14%, transparent) 0 6deg,
+    color-mix(in srgb, var(--g) 14%, transparent) 0 6deg,
     transparent 6deg 14deg
   );
 }
@@ -210,10 +210,10 @@
 .back-mark {
   position: relative;
   padding: 7cqi 9cqi 6cqi;
-  border: 1.2cqi solid var(--surligneur);
+  border: 1.2cqi solid var(--g);
   border-radius: 5cqi;
-  background: #1b1526;
-  color: var(--surligneur);
+  background: var(--back);
+  color: var(--g);
   font: 900 30cqi/0.8 var(--display);
   text-transform: uppercase;
   transform: rotate(-6deg);
@@ -223,8 +223,8 @@
   position: relative;
   margin-top: 9cqi;
   padding: 1cqi 2cqi;
-  background: #1b1526;
-  color: var(--surligneur);
+  background: var(--back);
+  color: var(--g);
   font: 600 5cqi/1.4 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -241,8 +241,8 @@
 
 .stamp {
   position: absolute;
-  top: -16px;
-  right: -34px;
+  top: -34px;
+  right: -26px;
   z-index: 5;
   padding: 8px 11px 7px;
   border: 2px dashed var(--encre);
@@ -257,7 +257,7 @@
   opacity: 0;
   transform: rotate(10deg) scale(2.6);
   transition:
-    transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1),
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
     opacity 0.12s;
 }
 
@@ -314,6 +314,16 @@
     visibility 0s 0.22s;
 }
 
+.rv-another {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--brume);
+  font: 500 15px var(--body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .rv-skip {
   position: absolute;
   left: 0;
@@ -359,7 +369,7 @@
 }
 
 .reveal.st4 .burst {
-  opacity: 0.5;
+  opacity: 0.55;
   transform: scale(1);
 }
 
@@ -368,7 +378,7 @@
 }
 
 .reveal.st4 .flash {
-  animation: flash 0.55s ease-out;
+  animation: flash 0.56s ease-out 0.25s;
 }
 
 @keyframes halo {
@@ -384,6 +394,9 @@
 
 @keyframes flash {
   0% {
+    opacity: 0;
+  }
+  11% {
     opacity: 0.85;
   }
   100% {

@@ -156,6 +156,74 @@
   text-align: center;
 }
 
+/* ---------- Retrait (comme l'app Expo) ---------- */
+
+/* Le tampon « RETIRÉE » frappe la carte : arrive grand, se pose penché (240 ms) */
+.removed-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.removed-stamp {
+  padding: 6px 18px;
+  border: 4px solid var(--danger);
+  border-radius: 10px;
+  background: rgba(21, 17, 29, 0.82);
+  color: var(--danger);
+  font: 900 44px/46px var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  animation: stamp-hit 0.24s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+@keyframes stamp-hit {
+  0% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(2.4);
+  }
+  33% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+/* Puis la carte tombe en tournant (480 ms) et les infos s'effacent */
+.detail-fall {
+  position: relative;
+}
+
+.removing.fall .detail-fall {
+  animation: card-fall 0.48s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+}
+
+@keyframes card-fall {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(260px) rotate(14deg) scale(0.8);
+  }
+}
+
+.removing.fall .detail-tags,
+.removing.fall .facts,
+.removing.fall .btn-danger {
+  opacity: 0;
+  transition: opacity 0.48s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .detail-card {
     animation: none;
