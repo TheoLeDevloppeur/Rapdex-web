@@ -3,7 +3,12 @@
  * Script de rareté RapDex — à lancer une fois par semaine (GitHub Actions : .github/workflows/rarity.yml).
  *
  * Rareté = demande ÷ offre
- *        = vues Wikipédia sur 12 mois (pages française + anglaise) ÷ (concerts des 12 derniers mois + 1)
+ *   demande = vues de la page Wikipédia française sur 12 mois (le public de RapDex est francophone :
+ *             la page anglaise rendait légendaires toutes les stars américaines)
+ *   offre   = concerts des 3 dernières années, les plus récents comptant plus :
+ *             × 1 pour les 12 derniers mois, × 0,5 pour l'année d'avant, × 0,25 pour celle d'encore avant
+ *             (une pause d'un an ne rend plus un artiste rare d'un coup)
+ *   score   = demande ÷ (offre + 1)
  * Puis classement par centiles : 3 % légendaire, 12 % épique, 25 % rare, 60 % commune.
  *
  * Toutes les sources sont gratuites et ouvertes, sauf setlist.fm qui demande une clé (gratuite).
@@ -23,6 +28,8 @@
  *
  * Options :
  *   --resolve-only      seulement compléter le cache (MBID, Wikidata, pages Wikipédia) : pas besoin de clé
+ *   --dry-run           calculer et écrire le rapport, sans toucher public/rarity.json (pour vérifier
+ *                       le classement avant qu'il ne se fige dans les cartes)
  *   --limit=N           ne traiter que les N premiers artistes (pour tester)
  */
 import { readFile, writeFile } from 'node:fs/promises'
@@ -39,11 +46,14 @@ const TIERS = [
   { rarity: 'rare', upTo: 0.4 },
   { rarity: 'commune', upTo: 1 },
 ]
-/** Au-delà, on arrête de compter les concerts (garde le quota setlist.fm de 1 440 requêtes/jour). */
-const MAX_SETLIST_PAGES = 10
+/** Poids des concerts selon leur ancienneté : 12 derniers mois, année d'avant, année encore avant. */
+const YEAR_WEIGHTS = [1, 0.5, 0.25]
+/** Au-delà (20 concerts par page), on arrête de compter (garde le quota setlist.fm de 1 440 requêtes/jour). */
+const MAX_SETLIST_PAGES = 12
 
 const args = process.argv.slice(2)
 const resolveOnly = args.includes('--resolve-only')
+const dryRun = args.includes('--dry-run')
 const limitArg = args.find((a) => a.startsWith('--limit='))
 const limit = limitArg ? Number(limitArg.split('=')[1]) : Infinity
 
@@ -70,7 +80,7 @@ function throttle(gapMs) {
 }
 
 const waitMusicBrainz = throttle(1100) // 1 requête/s
-const waitWikimedia = throttle(400) // Wikimedia limite les scripts sans contact : on reste prudent
+const waitWikimedia = throttle(1000) // Wikimedia limite les scripts sans contact : 1 requête/s
 const waitSetlist = throttle(600) // 2 requêtes/s max
 
 /** fetch JSON avec réessais quand le service répond « trop de requêtes » (429/503). 404 → null. */
@@ -79,7 +89,8 @@ async function getJson(url, { wait, headers = {} }) {
     await wait()
     const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...headers } })
     if (response.status === 429 || response.status === 503) {
-      await sleep(2000 * (attempt + 1))
+      // Attente qui s'allonge : 5 s, 10 s, 15 s, 20 s.
+      await sleep(5000 * (attempt + 1))
       continue
     }
     if (response.status === 404) return null
@@ -152,7 +163,7 @@ async function pageViews(project, title) {
   return (data?.items ?? []).reduce((sum, item) => sum + item.views, 0)
 }
 
-// ---------- 4. Offre : concerts des 12 derniers mois (setlist.fm) ----------
+// ---------- 4. Offre : concerts des 3 dernières années (setlist.fm) ----------
 
 /** « 21-06-2026 » → Date */
 const parseSetlistDate = (s) => {
@@ -160,13 +171,21 @@ const parseSetlistDate = (s) => {
   return new Date(Date.UTC(y, m - 1, d))
 }
 
-async function concertsLastYear(mbid) {
+/**
+ * Nombre de concerts par année glissante : [12 derniers mois, 12-24 mois, 24-36 mois].
+ * Les concerts à venir (dates futures) ne comptent pas.
+ */
+async function concertsByYear(mbid) {
   const key = process.env.SETLISTFM_API_KEY
   const now = new Date()
-  const cutoff = new Date(now)
-  cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1)
+  const yearsAgo = (n) => {
+    const d = new Date(now)
+    d.setUTCFullYear(d.getUTCFullYear() - n)
+    return d
+  }
+  const limits = [yearsAgo(1), yearsAgo(2), yearsAgo(3)]
 
-  let count = 0
+  const counts = [0, 0, 0]
   for (let page = 1; page <= MAX_SETLIST_PAGES; page++) {
     const data = await getJson(`https://api.setlist.fm/rest/1.0/artist/${mbid}/setlists?p=${page}`, {
       wait: waitSetlist,
@@ -177,17 +196,22 @@ async function concertsLastYear(mbid) {
     let reachedOld = false
     for (const s of setlists) {
       const date = parseSetlistDate(s.eventDate)
-      if (date < cutoff) {
+      if (date > now) continue
+      const year = limits.findIndex((limit) => date >= limit)
+      if (year === -1) {
         reachedOld = true
         break
       }
-      if (date <= now) count++
+      counts[year]++
     }
     // Les setlists arrivent de la plus récente à la plus ancienne.
     if (reachedOld || page * data.itemsPerPage >= data.total) break
   }
-  return count
+  return counts
 }
+
+/** Offre pondérée : les concerts récents comptent plus (voir YEAR_WEIGHTS). */
+const weightedSupply = (counts) => counts.reduce((sum, n, i) => sum + n * YEAR_WEIGHTS[i], 0)
 
 // ---------- Programme principal ----------
 
@@ -266,11 +290,13 @@ async function main() {
     throw new Error('Variable SETLISTFM_API_KEY manquante (mets ta clé setlist.fm dans .env.local, voir .env.example).')
   }
 
-  // 3 et 4. Demande (vues Wikipédia) et offre (concerts) pour chaque artiste
-  console.log(`\nVues Wikipédia du ${PERIOD.start} au ${PERIOD.end}, concerts des 12 derniers mois :`)
+  // 3 et 4. Demande (vues Wikipédia en français) et offre (concerts sur 3 ans) pour chaque artiste
+  console.log(`\nVues Wikipédia (fr) du ${PERIOD.start} au ${PERIOD.end}, concerts des 3 dernières années :`)
+  const noFrPage = seed.filter((name) => cache[name]?.wikiEn && !cache[name].wikiFr)
+  if (noFrPage.length) console.log(`Sans page Wikipédia française (donc « commune ») : ${noFrPage.join(', ')}`)
   const rows = []
   const failed = []
-  const todo = seed.filter((name) => cache[name]?.mbid && (cache[name].wikiFr || cache[name].wikiEn))
+  const todo = seed.filter((name) => cache[name]?.mbid && cache[name].wikiFr)
   for (const [pass, names] of [
     [1, todo],
     [2, failed],
@@ -285,17 +311,18 @@ async function main() {
       if (pass === 2) failed.splice(failed.indexOf(name), 1)
       const entry = cache[name]
       try {
-        const viewsFr = await pageViews('fr.wikipedia', entry.wikiFr)
-        const viewsEn = await pageViews('en.wikipedia', entry.wikiEn)
-        const views = viewsFr + viewsEn
+        const views = await pageViews('fr.wikipedia', entry.wikiFr)
         if (views === 0) {
           console.log(`  ? ${name} : aucune vue Wikipédia, ignoré`)
           continue
         }
-        const concerts = await concertsLastYear(entry.mbid)
-        const score = views / (concerts + 1)
-        rows.push({ name, mbid: entry.mbid, views, concerts, score })
-        console.log(`  ${name} : ${views.toLocaleString('fr-FR')} vues, ${concerts} concerts → ${Math.round(score).toLocaleString('fr-FR')}`)
+        const concerts = await concertsByYear(entry.mbid)
+        const supply = weightedSupply(concerts)
+        const score = views / (supply + 1)
+        rows.push({ name, mbid: entry.mbid, views, concerts, supply, score })
+        console.log(
+          `  ${name} : ${views.toLocaleString('fr-FR')} vues, concerts ${concerts.join(' / ')} → offre ${supply} → ${Math.round(score).toLocaleString('fr-FR')}`,
+        )
       } catch (err) {
         console.log(`  ! ${name} : ${err.message}`)
         if (pass === 1) failed.push(name)
@@ -314,11 +341,12 @@ async function main() {
 
   // 6. Fichiers de sortie
   const rarity = sortKeys(Object.fromEntries(rows.map((r) => [r.mbid, r.rarity])))
-  await writeFile(OUTPUT_FILE, JSON.stringify(rarity, null, 2) + '\n')
+  if (!dryRun) await writeFile(OUTPUT_FILE, JSON.stringify(rarity, null, 2) + '\n')
   await writeFile(REPORT_FILE, report(rows))
 
   const counts = TIERS.map((t) => `${rows.filter((r) => r.rarity === t.rarity).length} ${t.rarity}`).join(', ')
-  console.log(`\n${OUTPUT_FILE} : ${rows.length} artistes (${counts}).`)
+  console.log(`\n${dryRun ? `Essai (${OUTPUT_FILE} inchangé)` : OUTPUT_FILE} : ${rows.length} artistes (${counts}).`)
+  console.log(`Rapport : ${REPORT_FILE}`)
 }
 
 function sortKeys(object) {
@@ -331,12 +359,16 @@ function report(rows) {
   const lines = [
     `# Rareté RapDex — ${date}`,
     '',
-    `Score = vues Wikipédia (fr + en, du ${PERIOD.start} au ${PERIOD.end}) ÷ (concerts des 12 derniers mois + 1).`,
+    `Score = vues de la page Wikipédia française (du ${PERIOD.start} au ${PERIOD.end}) ÷ (offre + 1).`,
+    `Offre = concerts des 12 derniers mois × ${YEAR_WEIGHTS[0]} + de l'année d'avant × ${YEAR_WEIGHTS[1]} + de celle d'encore avant × ${YEAR_WEIGHTS[2]}.`,
     'Du plus rare au plus commun.',
     '',
-    '| # | Artiste | Vues Wikipédia | Concerts (12 mois) | Score | Rareté |',
-    '| --- | --- | ---: | ---: | ---: | --- |',
-    ...rows.map((r, i) => `| ${i + 1} | ${r.name} | ${fmt(r.views)} | ${r.concerts} | ${fmt(r.score)} | ${r.rarity} |`),
+    '| # | Artiste | Vues Wikipédia (fr) | Concerts (0-12 / 12-24 / 24-36 mois) | Offre | Score | Rareté |',
+    '| --- | --- | ---: | :---: | ---: | ---: | --- |',
+    ...rows.map(
+      (r, i) =>
+        `| ${i + 1} | ${r.name} | ${fmt(r.views)} | ${r.concerts.join(' / ')} | ${r.supply} | ${fmt(r.score)} | ${r.rarity} |`,
+    ),
     '',
   ]
   return lines.join('\n')

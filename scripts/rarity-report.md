@@ -1,165 +1,168 @@
 # Rareté RapDex — 2026-12-10
 
-Score = vues Wikipédia (fr + en, du 20251201 au 20261130) ÷ (concerts des 12 derniers mois + 1).
+Score = vues de la page Wikipédia française (du 20251201 au 20261130) ÷ (offre + 1).
+Offre = concerts des 12 derniers mois × 1 + de l'année d'avant × 0.5 + de celle d'encore avant × 0.25.
 Du plus rare au plus commun.
 
-| # | Artiste | Vues Wikipédia | Concerts (12 mois) | Score | Rareté |
-| --- | --- | ---: | ---: | ---: | --- |
-| 1 | Nicki Minaj | 4 156 823 | 0 | 4 156 823 | legendaire |
-| 2 | Beyoncé | 2 854 831 | 0 | 2 854 831 | legendaire |
-| 3 | Dua Lipa | 5 752 228 | 2 | 1 917 409 | legendaire |
-| 4 | Rihanna | 3 814 986 | 1 | 1 907 493 | legendaire |
-| 5 | Billie Eilish | 3 648 343 | 1 | 1 824 172 | epique |
-| 6 | Eminem | 3 642 072 | 1 | 1 821 036 | epique |
-| 7 | Drake | 2 865 526 | 1 | 1 432 763 | epique |
-| 8 | Lana Del Rey | 2 386 330 | 1 | 1 193 165 | epique |
-| 9 | Frank Ocean | 1 071 601 | 0 | 1 071 601 | epique |
-| 10 | Stromae | 1 031 994 | 0 | 1 031 994 | epique |
-| 11 | H.E.R. | 773 784 | 0 | 773 784 | epique |
-| 12 | Kavinsky | 1 367 402 | 1 | 683 701 | epique |
-| 13 | Indila | 563 042 | 0 | 563 042 | epique |
-| 14 | Megan Thee Stallion | 1 503 739 | 2 | 501 246 | epique |
-| 15 | Kendrick Lamar | 1 924 957 | 4 | 384 991 | epique |
-| 16 | Stormzy | 363 649 | 0 | 363 649 | epique |
-| 17 | Werenoi | 359 593 | 0 | 359 593 | epique |
-| 18 | SZA | 1 056 609 | 2 | 352 203 | epique |
-| 19 | Travis Scott | 2 400 928 | 7 | 300 116 | epique |
-| 20 | 21 Savage | 888 520 | 2 | 296 173 | epique |
-| 21 | Diam's | 258 813 | 0 | 258 813 | epique |
-| 22 | Lil Uzi Vert | 699 310 | 2 | 233 103 | epique |
-| 23 | PNL | 226 016 | 0 | 226 016 | epique |
-| 24 | Koba LaD | 224 868 | 0 | 224 868 | rare |
-| 25 | Jay-Z | 2 209 041 | 10 | 200 822 | rare |
-| 26 | Dadju | 191 431 | 0 | 191 431 | rare |
-| 27 | Vianney | 371 410 | 1 | 185 705 | rare |
-| 28 | Tayc | 715 942 | 3 | 178 986 | rare |
-| 29 | SCH | 166 084 | 0 | 166 084 | rare |
-| 30 | Booba | 318 915 | 1 | 159 458 | rare |
-| 31 | Ninho | 304 528 | 1 | 152 264 | rare |
-| 32 | Nekfeu | 152 172 | 0 | 152 172 | rare |
-| 33 | IAM | 149 484 | 0 | 149 484 | rare |
-| 34 | Bad Bunny | 8 211 659 | 55 | 146 637 | rare |
-| 35 | Maes | 137 671 | 0 | 137 671 | rare |
-| 36 | Sofiane | 134 988 | 0 | 134 988 | rare |
-| 37 | Kaaris | 130 069 | 0 | 130 069 | rare |
-| 38 | Jul | 603 141 | 4 | 120 628 | rare |
-| 39 | Future | 843 862 | 6 | 120 552 | rare |
-| 40 | Lacrim | 120 390 | 0 | 120 390 | rare |
-| 41 | Gazo | 118 536 | 0 | 118 536 | rare |
-| 42 | Naps | 116 275 | 0 | 116 275 | rare |
-| 43 | Freeze Corleone | 107 991 | 0 | 107 991 | rare |
-| 44 | Wejdene | 107 414 | 0 | 107 414 | rare |
-| 45 | Vald | 106 244 | 0 | 106 244 | rare |
-| 46 | Snoop Dogg | 2 525 547 | 23 | 105 231 | rare |
-| 47 | Alpha Wann | 97 770 | 0 | 97 770 | rare |
-| 48 | Lomepal | 92 816 | 0 | 92 816 | rare |
-| 49 | Shay | 91 925 | 0 | 91 925 | rare |
-| 50 | Ayra Starr | 360 661 | 3 | 90 165 | rare |
-| 51 | Nas | 962 307 | 10 | 87 482 | rare |
-| 52 | SDM | 170 505 | 1 | 85 253 | rare |
-| 53 | Rema | 339 097 | 3 | 84 774 | rare |
-| 54 | Heuss L'enfoiré | 84 239 | 0 | 84 239 | rare |
-| 55 | Juliette Armanet | 165 495 | 1 | 82 748 | rare |
-| 56 | Wizkid | 247 031 | 2 | 82 344 | rare |
-| 57 | Martin Solveig | 81 918 | 0 | 81 918 | rare |
-| 58 | Soolking | 78 784 | 0 | 78 784 | rare |
-| 59 | Zaho de Sagazan | 234 930 | 2 | 78 310 | rare |
-| 60 | Tyler, The Creator | 1 543 241 | 19 | 77 162 | rare |
-| 61 | Tems | 456 847 | 5 | 76 141 | rare |
-| 62 | Joé Dwèt Filé | 74 318 | 0 | 74 318 | rare |
-| 63 | Roméo Elvis | 141 058 | 1 | 70 529 | rare |
-| 64 | MC Solaar | 199 896 | 2 | 66 632 | commune |
-| 65 | Christine and the Queens | 379 708 | 5 | 63 285 | commune |
-| 66 | Amel Bent | 421 548 | 6 | 60 221 | commune |
-| 67 | Lil Baby | 353 809 | 5 | 58 968 | commune |
-| 68 | Aya Nakamura | 823 733 | 13 | 58 838 | commune |
-| 69 | Ronisia | 58 197 | 0 | 58 197 | commune |
-| 70 | Angèle | 518 378 | 8 | 57 598 | commune |
-| 71 | Doechii | 631 983 | 10 | 57 453 | commune |
-| 72 | Luv Resval | 56 826 | 0 | 56 826 | commune |
-| 73 | Cardi B | 2 879 671 | 51 | 55 378 | commune |
-| 74 | Imen Es | 54 863 | 0 | 54 863 | commune |
-| 75 | Justice | 435 406 | 7 | 54 426 | commune |
-| 76 | Bruno Mars | 4 496 479 | 83 | 53 530 | commune |
-| 77 | Rohff | 94 866 | 1 | 47 433 | commune |
-| 78 | Central Cee | 823 720 | 17 | 45 762 | commune |
-| 79 | Post Malone | 1 386 415 | 31 | 43 325 | commune |
-| 80 | Petit Biscuit | 41 457 | 0 | 41 457 | commune |
-| 81 | Fred again.. | 646 951 | 15 | 40 434 | commune |
-| 82 | A$AP Rocky | 2 318 077 | 58 | 39 289 | commune |
-| 83 | Lefa | 38 195 | 0 | 38 195 | commune |
-| 84 | Burna Boy | 641 502 | 16 | 37 735 | commune |
-| 85 | Niska | 175 522 | 4 | 35 104 | commune |
-| 86 | Theodora | 728 224 | 20 | 34 677 | commune |
-| 87 | The Weeknd | 2 173 517 | 65 | 32 932 | commune |
-| 88 | Kalash Criminel | 58 687 | 1 | 29 344 | commune |
-| 89 | Hamza | 79 017 | 2 | 26 339 | commune |
-| 90 | Louane | 428 642 | 16 | 25 214 | commune |
-| 91 | Tiakola | 167 107 | 6 | 23 872 | commune |
-| 92 | La Fouine | 142 465 | 5 | 23 744 | commune |
-| 93 | Pomme | 279 738 | 11 | 23 312 | commune |
-| 94 | Doja Cat | 1 299 980 | 56 | 22 807 | commune |
-| 95 | Youssoupha | 122 297 | 5 | 20 383 | commune |
-| 96 | Kehlani | 1 143 129 | 57 | 19 709 | commune |
-| 97 | Rim'K | 96 815 | 4 | 19 363 | commune |
-| 98 | Vladimir Cauchemar | 75 208 | 3 | 18 802 | commune |
-| 99 | Clara Luciani | 257 515 | 13 | 18 394 | commune |
-| 100 | Ziak | 36 713 | 1 | 18 357 | commune |
-| 101 | Skepta | 341 435 | 19 | 17 072 | commune |
-| 102 | Kerchak | 33 691 | 1 | 16 846 | commune |
-| 103 | Skrillex | 629 517 | 37 | 16 566 | commune |
-| 104 | Leto | 49 320 | 2 | 16 440 | commune |
-| 105 | Favé | 32 425 | 1 | 16 213 | commune |
-| 106 | Playboi Carti | 886 000 | 55 | 15 821 | commune |
-| 107 | J. Cole | 1 123 687 | 72 | 15 393 | commune |
-| 108 | Laylow | 30 271 | 1 | 15 136 | commune |
-| 109 | David Guetta | 1 034 595 | 73 | 13 981 | commune |
-| 110 | Gims | 885 417 | 66 | 13 215 | commune |
-| 111 | Disiz | 310 680 | 23 | 12 945 | commune |
-| 112 | Bigflo & Oli | 482 787 | 37 | 12 705 | commune |
-| 113 | Anyma | 477 605 | 37 | 12 569 | commune |
-| 114 | Jok'Air | 37 532 | 2 | 12 511 | commune |
-| 115 | Dinos | 24 436 | 1 | 12 218 | commune |
-| 116 | Bob Sinclar | 181 977 | 14 | 12 132 | commune |
-| 117 | Green Montana | 12 127 | 0 | 12 127 | commune |
-| 118 | Peggy Gou | 329 114 | 29 | 10 970 | commune |
-| 119 | Summer Walker | 236 388 | 21 | 10 745 | commune |
-| 120 | Médine | 103 371 | 9 | 10 337 | commune |
-| 121 | Zuukou Mayzie | 10 102 | 0 | 10 102 | commune |
-| 122 | Jorja Smith | 376 304 | 37 | 9 903 | commune |
-| 123 | Calvin Harris | 768 490 | 80 | 9 488 | commune |
-| 124 | Dave | 402 306 | 45 | 8 746 | commune |
-| 125 | Daniel Caesar | 423 923 | 49 | 8 478 | commune |
-| 126 | Bon Entendeur | 24 472 | 2 | 8 157 | commune |
-| 127 | Slimane | 284 562 | 34 | 8 130 | commune |
-| 128 | Kaytranada | 155 991 | 19 | 7 800 | commune |
-| 129 | Nina Kraviz | 68 128 | 8 | 7 570 | commune |
-| 130 | Diplo | 719 957 | 97 | 7 347 | commune |
-| 131 | Solomun | 151 390 | 20 | 7 209 | commune |
-| 132 | Victoria Monét | 300 273 | 42 | 6 983 | commune |
-| 133 | Kungs | 48 505 | 6 | 6 929 | commune |
-| 134 | Little Simz | 238 559 | 34 | 6 816 | commune |
-| 135 | Yamê | 74 750 | 10 | 6 795 | commune |
-| 136 | Orelsan | 410 131 | 68 | 5 944 | commune |
-| 137 | DJ Snake | 272 186 | 47 | 5 671 | commune |
-| 138 | Agoria | 5 649 | 0 | 5 649 | commune |
-| 139 | Rilès | 112 017 | 19 | 5 601 | commune |
-| 140 | Denzel Curry | 256 315 | 55 | 4 577 | commune |
-| 141 | Charlotte de Witte | 249 399 | 62 | 3 959 | commune |
-| 142 | Ofenbach | 56 862 | 14 | 3 791 | commune |
-| 143 | Damso | 161 330 | 45 | 3 507 | commune |
-| 144 | Carl Cox | 200 887 | 57 | 3 464 | commune |
-| 145 | Boris Brejcha | 109 556 | 31 | 3 424 | commune |
-| 146 | Disclosure | 120 804 | 35 | 3 356 | commune |
-| 147 | Tiësto | 288 552 | 90 | 3 171 | commune |
-| 148 | Martin Garrix | 324 625 | 104 | 3 092 | commune |
-| 149 | Lujipeka | 34 967 | 11 | 2 914 | commune |
-| 150 | Josman | 48 517 | 16 | 2 854 | commune |
-| 151 | Black Coffee | 172 380 | 69 | 2 463 | commune |
-| 152 | Amelie Lens | 81 786 | 35 | 2 272 | commune |
-| 153 | Madeon | 90 473 | 50 | 1 774 | commune |
-| 154 | Polo & Pan | 66 175 | 43 | 1 504 | commune |
-| 155 | Joris Delacroix | 2 986 | 1 | 1 493 | commune |
-| 156 | Mochakk | 23 058 | 16 | 1 356 | commune |
-| 157 | Georgio | 42 248 | 34 | 1 207 | commune |
-| 158 | Tyla | 235 | 0 | 235 | commune |
+| # | Artiste | Vues Wikipédia (fr) | Concerts (0-12 / 12-24 / 24-36 mois) | Offre | Score | Rareté |
+| --- | --- | ---: | :---: | ---: | ---: | --- |
+| 1 | Stromae | 334 036 | 0 / 0 / 0 | 0 | 334 036 | legendaire |
+| 2 | Indila | 236 928 | 0 / 0 / 0 | 0 | 236 928 | legendaire |
+| 3 | Diam's | 236 457 | 0 / 0 / 0 | 0 | 236 457 | legendaire |
+| 4 | PNL | 191 581 | 0 / 0 / 0 | 0 | 191 581 | legendaire |
+| 5 | Vianney | 355 605 | 1 / 0 / 0 | 1 | 177 803 | epique |
+| 6 | Rihanna | 480 697 | 1 / 1 / 1 | 1.75 | 174 799 | epique |
+| 7 | Nekfeu | 139 449 | 0 / 0 / 0 | 0 | 139 449 | epique |
+| 8 | Kaaris | 115 085 | 0 / 0 / 0 | 0 | 115 085 | epique |
+| 9 | Maes | 111 117 | 0 / 0 / 0 | 0 | 111 117 | epique |
+| 10 | Wejdene | 101 051 | 0 / 0 / 0 | 0 | 101 051 | epique |
+| 11 | Tayc | 668 972 | 3 / 5 / 1 | 5.75 | 99 107 | epique |
+| 12 | Lomepal | 86 581 | 0 / 0 / 0 | 0 | 86 581 | epique |
+| 13 | Naps | 107 665 | 0 / 0 / 1 | 0.25 | 86 132 | epique |
+| 14 | Koba LaD | 211 237 | 0 / 1 / 4 | 1.5 | 84 495 | epique |
+| 15 | Sofiane | 121 984 | 0 / 1 / 0 | 0.5 | 81 323 | epique |
+| 16 | Jul | 519 078 | 4 / 4 / 0 | 6 | 74 154 | epique |
+| 17 | Eminem | 314 582 | 1 / 1 / 7 | 3.25 | 74 019 | epique |
+| 18 | Juliette Armanet | 154 045 | 1 / 0 / 1 | 1.25 | 68 464 | epique |
+| 19 | Werenoi | 324 123 | 0 / 2 / 13 | 4.25 | 61 738 | epique |
+| 20 | Luv Resval | 56 826 | 0 / 0 / 0 | 0 | 56 826 | epique |
+| 21 | Amel Bent | 395 741 | 6 / 1 / 0 | 6.5 | 52 765 | epique |
+| 22 | Alpha Wann | 49 406 | 0 / 0 / 0 | 0 | 49 406 | epique |
+| 23 | Kavinsky | 652 958 | 1 / 19 / 8 | 12.5 | 48 367 | epique |
+| 24 | Imen Es | 48 240 | 0 / 0 / 0 | 0 | 48 240 | epique |
+| 25 | Frank Ocean | 47 336 | 0 / 0 / 0 | 0 | 47 336 | rare |
+| 26 | Booba | 275 736 | 1 / 6 / 4 | 5 | 45 956 | rare |
+| 27 | Heuss L'enfoiré | 74 498 | 0 / 1 / 1 | 0.75 | 42 570 | rare |
+| 28 | Dadju | 167 049 | 0 / 4 / 4 | 3 | 41 762 | rare |
+| 29 | Angèle | 382 404 | 8 / 2 / 0 | 9 | 38 240 | rare |
+| 30 | Lacrim | 104 474 | 0 / 3 / 1 | 1.75 | 37 991 | rare |
+| 31 | Aya Nakamura | 577 356 | 13 / 1 / 3 | 14.25 | 37 859 | rare |
+| 32 | Rohff | 85 064 | 1 / 0 / 1 | 1.25 | 37 806 | rare |
+| 33 | Roméo Elvis | 116 650 | 1 / 1 / 3 | 2.25 | 35 892 | rare |
+| 34 | Freeze Corleone | 92 710 | 0 / 2 / 3 | 1.75 | 33 713 | rare |
+| 35 | Lefa | 33 384 | 0 / 0 / 0 | 0 | 33 384 | rare |
+| 36 | Shay | 80 797 | 0 / 1 / 6 | 2 | 26 932 | rare |
+| 37 | Joé Dwèt Filé | 46 408 | 0 / 1 / 1 | 0.75 | 26 519 | rare |
+| 38 | Ninho | 275 038 | 1 / 9 / 16 | 9.5 | 26 194 | rare |
+| 39 | Christine and the Queens | 240 431 | 5 / 3 / 7 | 8.25 | 25 993 | rare |
+| 40 | Theodora | 668 860 | 20 / 19 / 0 | 29.5 | 21 930 | rare |
+| 41 | Petit Biscuit | 29 841 | 0 / 1 / 0 | 0.5 | 19 894 | rare |
+| 42 | Kalash Criminel | 49 622 | 1 / 0 / 2 | 1.5 | 19 849 | rare |
+| 43 | SCH | 146 682 | 0 / 6 / 17 | 7.25 | 17 780 | rare |
+| 44 | Lana Del Rey | 149 755 | 1 / 10 / 10 | 8.5 | 15 764 | rare |
+| 45 | La Fouine | 127 451 | 5 / 5 / 0 | 7.5 | 14 994 | rare |
+| 46 | Niska | 146 153 | 4 / 7 / 7 | 9.25 | 14 259 | rare |
+| 47 | Beyoncé | 252 763 | 0 / 33 / 1 | 16.75 | 14 240 | rare |
+| 48 | Louane | 394 779 | 16 / 16 / 12 | 27 | 14 099 | rare |
+| 49 | Vald | 98 769 | 0 / 13 / 0 | 6.5 | 13 169 | rare |
+| 50 | Dua Lipa | 619 234 | 2 / 70 / 38 | 46.5 | 13 037 | rare |
+| 51 | Laylow | 25 733 | 1 / 0 / 0 | 1 | 12 867 | rare |
+| 52 | Rim'K | 88 252 | 4 / 2 / 4 | 6 | 12 607 | rare |
+| 53 | Kerchak | 33 691 | 1 / 0 / 3 | 1.75 | 12 251 | rare |
+| 54 | Ronisia | 57 492 | 0 / 5 / 5 | 3.75 | 12 104 | rare |
+| 55 | Jay-Z | 130 812 | 10 / 0 / 1 | 10.25 | 11 628 | rare |
+| 56 | Disiz | 298 018 | 23 / 1 / 5 | 24.75 | 11 574 | rare |
+| 57 | Gazo | 101 920 | 0 / 12 / 9 | 8.25 | 11 018 | rare |
+| 58 | Leto | 45 658 | 2 / 2 / 2 | 3.5 | 10 146 | rare |
+| 59 | Zuukou Mayzie | 10 102 | 0 / 0 / 0 | 0 | 10 102 | rare |
+| 60 | Nicki Minaj | 208 961 | 0 / 0 / 82 | 20.5 | 9 719 | rare |
+| 61 | Youssoupha | 110 075 | 5 / 12 / 0 | 11 | 9 173 | rare |
+| 62 | Martin Solveig | 41 018 | 0 / 1 / 12 | 3.5 | 9 115 | rare |
+| 63 | Bigflo & Oli | 453 315 | 37 / 13 / 22 | 49 | 9 066 | rare |
+| 64 | SDM | 154 183 | 1 / 24 / 13 | 16.25 | 8 938 | rare |
+| 65 | Pomme | 219 474 | 11 / 8 / 38 | 24.5 | 8 607 | commune |
+| 66 | Bad Bunny | 755 863 | 55 / 48 / 46 | 90.5 | 8 261 | commune |
+| 67 | IAM | 129 821 | 0 / 14 / 31 | 14.75 | 8 243 | commune |
+| 68 | Wizkid | 26 283 | 2 / 0 / 1 | 2.25 | 8 087 | commune |
+| 69 | Laurent Garnier | 35 091 | 0 / 5 / 4 | 3.5 | 7 798 | commune |
+| 70 | Kendrick Lamar | 84 126 | 4 / 11 / 3 | 10.25 | 7 478 | commune |
+| 71 | Rema | 64 661 | 3 / 4 / 11 | 7.75 | 7 390 | commune |
+| 72 | Dinos | 21 269 | 1 / 0 / 4 | 2 | 7 090 | commune |
+| 73 | Ziak | 32 475 | 1 / 3 / 5 | 3.75 | 6 837 | commune |
+| 74 | MC Solaar | 164 743 | 2 / 26 / 34 | 23.5 | 6 724 | commune |
+| 75 | Gesaffelstein | 67 915 | 0 / 14 / 9 | 9.25 | 6 626 | commune |
+| 76 | Favé | 32 425 | 1 / 4 / 4 | 4 | 6 485 | commune |
+| 77 | H.E.R. | 14 116 | 0 / 1 / 3 | 1.25 | 6 274 | commune |
+| 78 | Green Montana | 10 175 | 0 / 1 / 1 | 0.75 | 5 814 | commune |
+| 79 | Soolking | 60 695 | 0 / 17 / 4 | 9.5 | 5 780 | commune |
+| 80 | Vladimir Cauchemar | 68 346 | 3 / 10 / 12 | 11 | 5 696 | commune |
+| 81 | Orelsan | 382 866 | 68 / 0 / 0 | 68 | 5 549 | commune |
+| 82 | Oxmo Puccino | 88 520 | 10 / 10 / 1 | 15.25 | 5 447 | commune |
+| 83 | Billie Eilish | 288 115 | 1 / 81 / 43 | 52.25 | 5 411 | commune |
+| 84 | Lil Uzi Vert | 21 616 | 2 / 0 / 4 | 3 | 5 404 | commune |
+| 85 | Tiakola | 135 595 | 6 / 36 / 5 | 25.25 | 5 166 | commune |
+| 86 | Slimane | 247 145 | 34 / 10 / 37 | 48.25 | 5 018 | commune |
+| 87 | Bob Sinclar | 110 341 | 14 / 10 / 8 | 21 | 5 016 | commune |
+| 88 | Gims | 762 728 | 66 / 170 / 4 | 152 | 4 985 | commune |
+| 89 | Rosalía | 330 146 | 64 / 4 / 0 | 66 | 4 928 | commune |
+| 90 | Médine | 96 474 | 9 / 20 / 0 | 19 | 4 824 | commune |
+| 91 | Clara Luciani | 203 409 | 13 / 58 / 4 | 43 | 4 623 | commune |
+| 92 | Drake | 148 609 | 1 / 50 / 36 | 35 | 4 128 | commune |
+| 93 | Hamza | 64 717 | 2 / 23 / 6 | 15 | 4 045 | commune |
+| 94 | Jok'Air | 35 227 | 2 / 10 / 3 | 7.75 | 4 026 | commune |
+| 95 | Snoop Dogg | 158 793 | 23 / 21 / 21 | 38.75 | 3 995 | commune |
+| 96 | Future | 39 170 | 6 / 7 / 2 | 10 | 3 561 | commune |
+| 97 | Rilès | 96 250 | 19 / 16 / 0 | 27 | 3 438 | commune |
+| 98 | 50 Cent | 190 709 | 26 / 36 / 43 | 54.75 | 3 421 | commune |
+| 99 | David Guetta | 435 781 | 73 / 72 / 78 | 128.5 | 3 365 | commune |
+| 100 | Bruno Mars | 375 119 | 83 / 25 / 65 | 111.75 | 3 327 | commune |
+| 101 | Travis Scott | 155 062 | 7 / 37 / 86 | 47 | 3 230 | commune |
+| 102 | Zaho de Sagazan | 197 933 | 2 / 89 / 66 | 63 | 3 093 | commune |
+| 103 | Damso | 143 364 | 45 / 8 / 0 | 49 | 2 867 | commune |
+| 104 | Megan Thee Stallion | 40 344 | 2 / 4 / 40 | 14 | 2 690 | commune |
+| 105 | A$AP Rocky | 169 944 | 58 / 7 / 4 | 62.5 | 2 676 | commune |
+| 106 | Lujipeka | 32 902 | 11 / 1 / 0 | 11.5 | 2 632 | commune |
+| 107 | Ofenbach | 55 141 | 14 / 8 / 9 | 20.25 | 2 595 | commune |
+| 108 | SZA | 29 825 | 2 / 2 / 31 | 10.75 | 2 538 | commune |
+| 109 | Ayra Starr | 50 018 | 3 / 18 / 29 | 19.25 | 2 470 | commune |
+| 110 | Burna Boy | 87 817 | 16 / 25 / 26 | 35 | 2 439 | commune |
+| 111 | Yamê | 50 254 | 10 / 5 / 29 | 19.75 | 2 422 | commune |
+| 112 | Bon Entendeur | 24 472 | 2 / 8 / 13 | 9.25 | 2 388 | commune |
+| 113 | The Weeknd | 218 883 | 65 / 49 / 6 | 91 | 2 379 | commune |
+| 114 | Cardi B | 135 212 | 51 / 9 / 3 | 56.25 | 2 362 | commune |
+| 115 | Agoria | 3 501 | 0 / 0 / 2 | 0.5 | 2 334 | commune |
+| 116 | Josman | 43 749 | 16 / 0 / 15 | 19.75 | 2 108 | commune |
+| 117 | Justice | 104 879 | 7 / 67 / 42 | 51 | 2 017 | commune |
+| 118 | Kungs | 22 543 | 6 / 5 / 9 | 10.75 | 1 919 | commune |
+| 119 | Nas | 53 548 | 10 / 20 / 47 | 31.75 | 1 635 | commune |
+| 120 | Central Cee | 77 486 | 17 / 54 / 13 | 47.25 | 1 606 | commune |
+| 121 | DJ Snake | 101 592 | 47 / 36 / 34 | 73.5 | 1 364 | commune |
+| 122 | 21 Savage | 25 626 | 2 / 7 / 55 | 19.25 | 1 265 | commune |
+| 123 | Tems | 26 613 | 5 / 13 / 44 | 22.5 | 1 132 | commune |
+| 124 | Stormzy | 7 911 | 0 / 3 / 18 | 6 | 1 130 | commune |
+| 125 | Georgio | 39 267 | 34 / 2 / 5 | 36.25 | 1 054 | commune |
+| 126 | Joris Delacroix | 2 986 | 1 / 1 / 2 | 2 | 995 | commune |
+| 127 | Doja Cat | 64 121 | 56 / 19 / 27 | 72.25 | 875 | commune |
+| 128 | Fred again.. | 36 923 | 15 / 25 / 61 | 42.75 | 844 | commune |
+| 129 | Tyler, The Creator | 61 442 | 19 / 103 / 9 | 72.75 | 833 | commune |
+| 130 | Jorja Smith | 57 099 | 37 / 50 / 28 | 69 | 816 | commune |
+| 131 | Skepta | 20 170 | 19 / 5 / 20 | 26.5 | 733 | commune |
+| 132 | Post Malone | 56 866 | 31 / 68 / 58 | 79.5 | 706 | commune |
+| 133 | Lil Baby | 12 009 | 5 / 24 / 6 | 18.5 | 616 | commune |
+| 134 | Doechii | 21 988 | 10 / 41 / 24 | 36.5 | 586 | commune |
+| 135 | Charlotte de Witte | 58 081 | 62 / 66 / 63 | 110.75 | 520 | commune |
+| 136 | Kehlani | 42 328 | 57 / 31 / 38 | 82 | 510 | commune |
+| 137 | Skrillex | 27 901 | 37 / 20 / 28 | 54 | 507 | commune |
+| 138 | Playboi Carti | 42 969 | 55 / 81 / 8 | 97.5 | 436 | commune |
+| 139 | Nina Kraviz | 8 958 | 8 / 17 / 20 | 21.5 | 398 | commune |
+| 140 | Solomun | 14 117 | 20 / 23 / 13 | 34.75 | 395 | commune |
+| 141 | Amelie Lens | 28 366 | 35 / 56 / 43 | 73.75 | 379 | commune |
+| 142 | Calvin Harris | 35 239 | 80 / 37 / 41 | 108.75 | 321 | commune |
+| 143 | J. Cole | 25 524 | 72 / 2 / 24 | 79 | 319 | commune |
+| 144 | Boris Brejcha | 15 624 | 31 / 29 / 33 | 53.75 | 285 | commune |
+| 145 | Peggy Gou | 15 566 | 29 / 33 / 51 | 58.25 | 263 | commune |
+| 146 | Martin Garrix | 40 634 | 104 / 93 / 43 | 161.25 | 250 | commune |
+| 147 | Little Simz | 13 935 | 34 / 42 / 4 | 56 | 244 | commune |
+| 148 | Victoria Monét | 11 262 | 42 / 0 / 15 | 45.75 | 241 | commune |
+| 149 | Daniel Caesar | 14 094 | 49 / 16 / 9 | 59.25 | 234 | commune |
+| 150 | Polo & Pan | 17 028 | 43 / 60 / 4 | 74 | 227 | commune |
+| 151 | Kaytranada | 13 735 | 19 / 62 / 45 | 61.25 | 221 | commune |
+| 152 | Carl Cox | 19 751 | 57 / 61 / 30 | 95 | 206 | commune |
+| 153 | Diplo | 28 495 | 97 / 101 / 41 | 157.75 | 179 | commune |
+| 154 | Tiësto | 22 835 | 90 / 107 / 41 | 153.75 | 148 | commune |
+| 155 | Summer Walker | 5 439 | 21 / 29 / 13 | 38.75 | 137 | commune |
+| 156 | Madeon | 8 011 | 50 / 10 / 19 | 59.75 | 132 | commune |
+| 157 | Disclosure | 5 480 | 35 / 31 / 34 | 59 | 91 | commune |
+| 158 | Denzel Curry | 6 815 | 55 / 62 / 38 | 95.5 | 71 | commune |
+| 159 | Dave | 4 929 | 45 / 37 / 66 | 80 | 61 | commune |
+| 160 | Mochakk | 1 456 | 16 / 20 / 16 | 30 | 47 | commune |
