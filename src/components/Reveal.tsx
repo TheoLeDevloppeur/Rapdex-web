@@ -40,6 +40,8 @@ export function Reveal({ info, onAnother }: { info: RevealInfo; onAnother: () =>
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
   const primary = useRef<HTMLButtonElement>(null)
   const { artist } = info
+  // La carte révélée porte la date du jour (« Ajoutée le … »), calculée une seule fois.
+  const [unlockedAt] = useState(() => new Date().toISOString())
 
   useEffect(() => {
     if (reduced) return
@@ -119,7 +121,7 @@ export function Reveal({ info, onAnother }: { info: RevealInfo; onAnother: () =>
               </div>
             </div>
             <div className="face front">
-              <Card artist={artist} number={info.number} />
+              <Card artist={{ ...artist, unlockedAt }} number={info.number} />
               <div className="flash" />
             </div>
           </div>

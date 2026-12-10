@@ -1,81 +1,75 @@
 import type { CSSProperties } from 'react'
 import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
-import { visualFor } from '../lib/visual'
+import { RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { visualFor, type Pattern } from '../lib/visual'
 import { CardVisual } from './CardVisual'
-import { GenreBadge } from './GenreBadge'
-import { RarityBadge } from './RarityBadge'
+import { GenreIcon } from './GenreBadge'
 import './Card.css'
 
-/** Initiales affichées en grand : « Kendrick Lamar » → « KL », « Damso » → « DA ». */
+/** Initiales affichées en grand : « Kendrick Lamar » → « KL », « Damso » → « DA », mais « PNL » reste « PNL ». */
 function initials(name: string) {
   const words = name.trim().split(/\s+/)
+  if (words.length === 1 && name.trim().length <= 3) return name.trim().toUpperCase()
   const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : name.slice(0, 2)
   return letters.toUpperCase()
 }
 
 const pad = (n: number) => String(n).padStart(3, '0')
 
+/** « 2026-02-02T… » → « 02.02.2026 » */
+const shortDate = (iso: string) => {
+  const d = new Date(iso)
+  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`
+}
+
+/** Chaque rareté a son motif ; le nom de l'artiste en règle l'angle, le centre et la taille. */
+const RARITY_PATTERN: Record<Rarity, Pattern> = {
+  commune: 'stripes',
+  rare: 'grooves',
+  epique: 'grid',
+  legendaire: 'rays',
+}
+
 type Props = {
-  artist: Artist
+  artist: Artist & { unlockedAt?: string }
   /** Numéro affiché en haut à gauche (#001). */
   number: number
 }
 
 /**
- * Carte d'artiste au format 5:7, reprise de la maquette.
- * - Le nom donne le visuel (voir lib/visual.ts) : laquelle des 3 encres du genre, motif SVG, mise en page.
- * - Le genre (rap, chant, DJ) donne la famille de couleurs et la pastille en haut.
- * - La rareté donne la bordure, le halo et le reflet (classe r-<rareté>), et la ligne du bas.
+ * Carte d'artiste au format 5:7, façon billet de concert.
+ * - La rareté donne tout l'habillage : cadre, pastille, couleur des initiales, motif, halo (classe r-<rareté>).
+ * - Le nom règle le motif (voir lib/visual.ts) : chaque carte est unique.
+ * - Le genre (rap, chant, DJ) garde son code couleur : la pastille ronde en bas à droite.
  */
 export function Card({ artist, number }: Props) {
-  const visual = visualFor(artist.name)
-  const { stock, ink } = GENRE_INFO[artist.genre].inks[visual.ink]
-  const upper = artist.name.toUpperCase()
-  const words = upper.split(/\s+/)
-
-  // Tailles en % de la largeur de carte (cqi), calculées pour que le texte tienne.
-  let monoSize = 0
-  if (visual.layout === 'stack') {
-    const longest = Math.max(...words.map((w) => w.length))
-    monoSize = Math.min(30, 74 / (longest * 0.52), 82 / (words.length * 0.88))
-  } else if (visual.layout === 'vert') {
-    monoSize = Math.min(34, 84 / (artist.name.length * 0.52))
-  }
-  const nameSize = Math.min(14, 86 / (artist.name.length * 0.48))
+  const visual = { ...visualFor(artist.name), pattern: RARITY_PATTERN[artist.rarity] }
+  const genre = GENRE_INFO[artist.genre]
+  const nameSize = Math.min(13, 88 / (artist.name.length * 0.5))
+  const letters = initials(artist.name)
+  const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
 
   return (
-    <div
-      className={`card r-${artist.rarity} l-${visual.layout}`}
-      style={{ '--c1': stock, '--c2': ink } as CSSProperties}
-    >
+    <div className={`card r-${artist.rarity}`} style={{ '--genre': `var(--${artist.genre})` } as CSSProperties}>
       <div className="card-in">
         <div className="card-top">
           <span>#{pad(number)}</span>
-          <GenreBadge genre={artist.genre} />
+          <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
         </div>
         <div className="card-art">
           <CardVisual visual={visual} />
-          {visual.layout === 'vert' && <div className="card-orb" />}
-          {/* cqw et pas cqi : en écriture verticale, cqi suivrait la hauteur au lieu de la largeur. */}
-          <div className="card-mono" style={{ '--fs': `${monoSize.toFixed(2)}cqw` } as CSSProperties}>
-            {visual.layout === 'giant'
-              ? initials(artist.name)
-              : visual.layout === 'stack'
-                ? words.map((w, i) => (
-                    <span key={i}>
-                      {w}
-                      <br />
-                    </span>
-                  ))
-                : upper}
-          </div>
+          <div className={`card-initials${letters.length > 2 ? ' n3' : ''}`}>{letters}</div>
         </div>
+        <div className="card-perf" />
         <div className="card-name" style={{ '--nfs': `${nameSize.toFixed(2)}cqi` } as CSSProperties}>
           {artist.name}
         </div>
         <div className="card-foot">
-          <RarityBadge rarity={artist.rarity} />
+          <span>{date && `Ajoutée le ${date}`}</span>
+          <span className="card-genre" title={genre.label} aria-label={genre.label}>
+            <GenreIcon genre={artist.genre} />
+          </span>
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@ import type { Visual } from '../lib/visual'
 
 /**
  * Le motif de la carte, dessiné en SVG à partir du visuel calculé sur le nom.
- * Il est tracé à l'encre --c1 sur le fond --c2 de la zone de dessin (voir Card.css).
+ * Il est tracé dans la couleur de la rareté (currentColor) sur le fond sombre de l'image (voir Card.css).
  * La zone fait 100 × 100 unités, recadrée pour remplir la place disponible.
  */
 export function CardVisual({ visual }: { visual: Visual }) {
@@ -73,10 +73,10 @@ function drawPattern({ pattern, angle, originX: ox, originY: oy, scale }: Visual
         <>
           <defs>
             <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse" patternTransform={`rotate(${angle})`}>
-              <rect width={size * 0.45} height={size} fill="currentColor" />
+              <rect width={size * 0.14} height={size} fill="currentColor" />
             </pattern>
           </defs>
-          <rect width="100" height="100" fill={`url(#${id})`} opacity={0.22} />
+          <rect width="100" height="100" fill={`url(#${id})`} opacity={0.3} />
         </>
       )
     }

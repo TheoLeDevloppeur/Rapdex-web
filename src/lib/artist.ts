@@ -6,8 +6,8 @@ export type Artist = {
   /** Identifiant unique : le MBID MusicBrainz de l'artiste. */
   id: string
   name: string
-  /** Rap, chant ou DJ : donne la famille de couleurs de la carte. */
+  /** Rap, chant ou DJ : la pastille ronde de la carte, le billet et le dos de carte de la révélation. */
   genre: Genre
-  /** Donne la bordure, le halo et le reflet de la carte. */
+  /** Donne tout l'habillage de la carte : cadre, pastille, initiales, motif, halo. */
   rarity: Rarity
 }
