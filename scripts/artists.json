@@ -1,23 +1,52 @@
 {
   "21 Savage": {
     "mbid": "37b2cb82-ef79-4d46-a184-a549450aa231",
-    "mbName": "21 Savage"
+    "mbName": "21 Savage",
+    "wikidata": "Q25095399",
+    "wikiFr": "21 Savage",
+    "wikiEn": "21 Savage"
   },
   "50 Cent": {
     "mbid": "8e68819d-71be-4e7d-b41d-f1df81b01d3f",
-    "mbName": "50 Cent"
+    "mbName": "50 Cent",
+    "wikidata": "Q6060",
+    "wikiFr": "50 Cent",
+    "wikiEn": "50 Cent"
   },
   "A$AP Rocky": {
     "mbid": "25b7b584-d952-4662-a8b9-dd8cdfbfeb64",
-    "mbName": "A$AP Rocky"
+    "mbName": "A$AP Rocky",
+    "wikidata": "Q129910",
+    "wikiFr": "ASAP Rocky",
+    "wikiEn": "ASAP Rocky"
+  },
+  "Agoria": {
+    "mbid": "90ba97be-5daf-4365-8704-9a74b780591b",
+    "mbName": "Agoria",
+    "wikidata": "Q395464",
+    "wikiFr": "Agoria",
+    "wikiEn": "Agoria (musician)"
   },
   "Alpha Wann": {
     "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680",
-    "mbName": "Alpha Wann"
+    "mbName": "Alpha Wann",
+    "wikidata": "Q65147968",
+    "wikiFr": "Alpha Wann",
+    "wikiEn": "Alpha Wann"
+  },
+  "Amel Bent": {
+    "mbid": "b40f0299-fa59-41fb-80bb-cbc091c5452f",
+    "mbName": "Amel Bent",
+    "wikidata": "Q266779",
+    "wikiFr": "Amel Bent",
+    "wikiEn": "Amel Bent"
   },
   "Amelie Lens": {
     "mbid": "67db280d-c3e4-49d9-978e-4050f4e209ef",
-    "mbName": "Amelie Lens"
+    "mbName": "Amelie Lens",
+    "wikidata": "Q27902902",
+    "wikiFr": "Amelie Lens",
+    "wikiEn": "Amelie Lens"
   },
   "Angèle": {
     "mbid": "dcd4701d-64ec-443d-bfbf-73fc87c44bd6",
@@ -26,6 +55,13 @@
     "wikiFr": "Angèle (chanteuse)",
     "wikiEn": "Angèle (singer)"
   },
+  "Anyma": {
+    "mbid": "788307a8-ca6a-4775-b9a2-8d27d2af71ce",
+    "mbName": "Anyma",
+    "wikidata": "Q99678050",
+    "wikiFr": null,
+    "wikiEn": "Anyma"
+  },
   "Aya Nakamura": {
     "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01",
     "mbName": "Aya Nakamura",
@@ -33,13 +69,61 @@
     "wikiFr": "Aya Nakamura",
     "wikiEn": "Aya Nakamura"
   },
+  "Ayra Starr": {
+    "mbid": "c4ac4b97-2eac-46f6-85ae-f916c93847e4",
+    "mbName": "Ayra Starr",
+    "wikidata": "Q106462586",
+    "wikiFr": "Ayra Starr",
+    "wikiEn": "Ayra Starr"
+  },
+  "Bad Bunny": {
+    "mbid": "89aa5ecb-59ad-46f5-b3eb-2d424e941f19",
+    "mbName": "Bad Bunny",
+    "wikidata": "Q44333953",
+    "wikiFr": "Bad Bunny",
+    "wikiEn": "Bad Bunny"
+  },
+  "Beyoncé": {
+    "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8",
+    "mbName": "Beyoncé",
+    "wikidata": "Q36153",
+    "wikiFr": "Beyoncé",
+    "wikiEn": "Beyoncé"
+  },
   "Bigflo & Oli": {
     "mbid": "f4824366-d97b-4929-a970-a94845306f4a",
-    "mbName": "Bigflo & Oli"
+    "mbName": "Bigflo & Oli",
+    "wikidata": "Q20666368",
+    "wikiFr": "Bigflo et Oli",
+    "wikiEn": "Bigflo & Oli"
+  },
+  "Billie Eilish": {
+    "mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+    "mbName": "Billie Eilish",
+    "wikidata": "Q29564107",
+    "wikiFr": "Billie Eilish",
+    "wikiEn": "Billie Eilish"
+  },
+  "Black Coffee": {
+    "mbid": "7fa03932-cd68-498f-aa4f-d4a6a2ce6071",
+    "mbName": "Black Coffee",
+    "wikidata": "Q16215736",
+    "wikiFr": null,
+    "wikiEn": "Black Coffee (DJ)"
   },
   "Bob Sinclar": {
     "mbid": "f9ab44f1-7b19-4ecb-830c-403abcf36cd1",
-    "mbName": "Bob Sinclar"
+    "mbName": "Bob Sinclar",
+    "wikidata": "Q223167",
+    "wikiFr": "Bob Sinclar",
+    "wikiEn": "Bob Sinclar"
+  },
+  "Bon Entendeur": {
+    "mbid": "c6217a1f-da06-4760-aeef-3dc7aea999dc",
+    "mbName": "Bon Entendeur",
+    "wikidata": "Q55595843",
+    "wikiFr": "Bon Entendeur",
+    "wikiEn": null
   },
   "Booba": {
     "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62",
@@ -48,24 +132,64 @@
     "wikiFr": "Booba",
     "wikiEn": "Booba"
   },
+  "Boris Brejcha": {
+    "mbid": "ae0d1794-c9d3-4436-94fc-ceff6130da2c",
+    "mbName": "Boris Brejcha",
+    "wikidata": "Q27666713",
+    "wikiFr": "Boris Brejcha",
+    "wikiEn": "Boris Brejcha"
+  },
+  "Bruno Mars": {
+    "mbid": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
+    "mbName": "Bruno Mars",
+    "wikidata": "Q1450",
+    "wikiFr": "Bruno Mars",
+    "wikiEn": "Bruno Mars"
+  },
   "Burna Boy": {
     "mbid": "78a19169-ac75-4868-b504-7e2e073118e0",
-    "mbName": "Burna Boy"
+    "mbName": "Burna Boy",
+    "wikidata": "Q17305712",
+    "wikiFr": "Burna Boy",
+    "wikiEn": "Burna Boy"
   },
   "Caballero & JeanJass": {
     "mbid": "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b",
-    "mbName": "Caballero & JeanJass"
+    "mbName": "Caballero & JeanJass",
+    "wikidata": "Q120979702",
+    "wikiFr": null,
+    "wikiEn": null
+  },
+  "Calvin Harris": {
+    "mbid": "8dd98bdc-80ec-4e93-8509-2f46bafc09a7",
+    "mbName": "Calvin Harris",
+    "wikidata": "Q81637",
+    "wikiFr": "Calvin Harris",
+    "wikiEn": "Calvin Harris"
   },
   "Captaine Roshi": {
     "mbid": null
   },
   "Cardi B": {
     "mbid": "2f3c4d70-0462-40da-bba3-0aec5772c556",
-    "mbName": "Cardi B"
+    "mbName": "Cardi B",
+    "wikidata": "Q29033668",
+    "wikiFr": "Cardi B",
+    "wikiEn": "Cardi B"
+  },
+  "Carl Cox": {
+    "mbid": "8f614665-3418-4ca8-aa6a-737b4636b995",
+    "mbName": "Carl Cox",
+    "wikidata": "Q319719",
+    "wikiFr": "Carl Cox",
+    "wikiEn": "Carl Cox"
   },
   "Central Cee": {
     "mbid": "b0337af1-8d93-4671-b6c9-ba306bf942bf",
-    "mbName": "Central Cee"
+    "mbName": "Central Cee",
+    "wikidata": "Q106078330",
+    "wikiFr": "Central Cee",
+    "wikiEn": "Central Cee"
   },
   "Charlotte de Witte": {
     "mbid": "1de4e373-e597-4087-bf3d-256ec597749e",
@@ -76,15 +200,24 @@
   },
   "Christine and the Queens": {
     "mbid": "9c90ffbf-b137-4dee-bfcc-b8010787840d",
-    "mbName": "Christine and the Queens"
+    "mbName": "Christine and the Queens",
+    "wikidata": "Q15838567",
+    "wikiFr": "Christine and the Queens",
+    "wikiEn": "Rahim Redcar"
   },
   "Clara Luciani": {
     "mbid": "a6386935-e6ee-4aaa-aaa8-70f56b79bc29",
-    "mbName": "Clara Luciani"
+    "mbName": "Clara Luciani",
+    "wikidata": "Q55128479",
+    "wikiFr": "Clara Luciani",
+    "wikiEn": "Clara Luciani"
   },
   "Dadju": {
     "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe",
-    "mbName": "Dadju"
+    "mbName": "Dadju",
+    "wikidata": "Q43251682",
+    "wikiFr": "Dadju",
+    "wikiEn": "Dadju"
   },
   "Damso": {
     "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
@@ -93,25 +226,68 @@
     "wikiFr": "Damso",
     "wikiEn": "Damso"
   },
+  "Daniel Caesar": {
+    "mbid": "b46e298d-d3a5-4695-a03e-63e8c523b23e",
+    "mbName": "Daniel Caesar",
+    "wikidata": "Q29589083",
+    "wikiFr": "Daniel Caesar",
+    "wikiEn": "Daniel Caesar"
+  },
   "Dave": {
     "mbid": "07e748f1-075e-428d-85dc-ce3be434e906",
-    "mbName": "Dave Matthews Band"
+    "mbName": "Dave Matthews Band",
+    "wikidata": "Q832086",
+    "wikiFr": "Dave Matthews Band",
+    "wikiEn": "Dave Matthews Band"
+  },
+  "David Guetta": {
+    "mbid": "302bd7b9-d012-4360-897a-93b00c855680",
+    "mbName": "David Guetta",
+    "wikidata": "Q8298",
+    "wikiFr": "David Guetta",
+    "wikiEn": "David Guetta"
   },
   "Denzel Curry": {
     "mbid": "5f95440d-7737-4a36-9bcf-c05337f7129b",
-    "mbName": "Denzel Curry"
+    "mbName": "Denzel Curry",
+    "wikidata": "Q17517049",
+    "wikiFr": "Denzel Curry",
+    "wikiEn": "Denzel Curry"
   },
   "Diam's": {
     "mbid": "abd74614-27a9-40c5-85e3-0d429f8fb834",
-    "mbName": "Diam’s"
+    "mbName": "Diam’s",
+    "wikidata": "Q242005",
+    "wikiFr": "Diam's",
+    "wikiEn": "Diam's"
   },
   "Dinos": {
     "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979",
-    "mbName": "Dinos"
+    "mbName": "Dinos",
+    "wikidata": "Q55596640",
+    "wikiFr": "Dinos (rappeur)",
+    "wikiEn": "Dinos (rapper)"
+  },
+  "Diplo": {
+    "mbid": "a56bd8f9-8ef8-4d63-89a4-794ed1360dd2",
+    "mbName": "Diplo",
+    "wikidata": "Q533781",
+    "wikiFr": "Diplo (musicien)",
+    "wikiEn": "Diplo"
+  },
+  "Disclosure": {
+    "mbid": "ae65c507-d9a0-4d42-9a6c-2b1f82158b9f",
+    "mbName": "Disclosure",
+    "wikidata": "Q1228440",
+    "wikiFr": "Disclosure",
+    "wikiEn": "Disclosure (band)"
   },
   "Disiz": {
     "mbid": "daba3096-88f2-4322-9b00-10938b0220b8",
-    "mbName": "Disiz"
+    "mbName": "Disiz",
+    "wikidata": "Q1228700",
+    "wikiFr": "Disiz",
+    "wikiEn": "Disiz"
   },
   "DJ Snake": {
     "mbid": "31445b1e-96f3-4c7f-84ec-dd02e647e690",
@@ -122,99 +298,244 @@
   },
   "Doechii": {
     "mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
-    "mbName": "Doechii"
+    "mbName": "Doechii",
+    "wikidata": "Q106629186",
+    "wikiFr": "Doechii",
+    "wikiEn": "Doechii"
+  },
+  "Doja Cat": {
+    "mbid": "5df62a88-cac9-490a-b62c-c7c88f4020f4",
+    "mbName": "Doja Cat",
+    "wikidata": "Q51120673",
+    "wikiFr": "Doja Cat",
+    "wikiEn": "Doja Cat"
   },
   "Drake": {
     "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
-    "mbName": "Drake"
+    "mbName": "Drake",
+    "wikidata": "Q33240",
+    "wikiFr": "Drake (rappeur)",
+    "wikiEn": "Drake (musician)"
+  },
+  "Dua Lipa": {
+    "mbid": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
+    "mbName": "Dua Lipa",
+    "wikidata": "Q21914464",
+    "wikiFr": "Dua Lipa",
+    "wikiEn": "Dua Lipa"
   },
   "Eminem": {
     "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
-    "mbName": "Eminem"
+    "mbName": "Eminem",
+    "wikidata": "Q5608",
+    "wikiFr": "Eminem",
+    "wikiEn": "Eminem"
   },
   "Favé": {
     "mbid": "98f3437b-c45d-4e74-9784-1603f3e9b8c3",
-    "mbName": "Favé"
+    "mbName": "Favé",
+    "wikidata": "Q124625594",
+    "wikiFr": "Favé (rappeur)",
+    "wikiEn": null
   },
   "Folamour": {
     "mbid": "6aa08af3-d00b-4de9-afa0-96aa1decad9e",
-    "mbName": "Folamour"
+    "mbName": "Folamour",
+    "wikidata": null
+  },
+  "Frank Ocean": {
+    "mbid": "e520459c-dff4-491d-a6e4-c97be35e0044",
+    "mbName": "Frank Ocean",
+    "wikidata": "Q357645",
+    "wikiFr": "Frank Ocean",
+    "wikiEn": "Frank Ocean"
+  },
+  "Fred again..": {
+    "mbid": "bca46a0c-25c9-42ca-98c2-e64c8a5e337e",
+    "mbName": "Fred again..",
+    "wikidata": "Q64009886",
+    "wikiFr": "Fred Again",
+    "wikiEn": "Fred Again"
   },
   "Freeze Corleone": {
     "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9",
-    "mbName": "Freeze Corleone"
+    "mbName": "Freeze Corleone",
+    "wikidata": "Q56312402",
+    "wikiFr": "Freeze Corleone",
+    "wikiEn": "Freeze Corleone"
   },
   "Future": {
     "mbid": "48262e82-db9f-4a92-b650-dfef979b73ec",
-    "mbName": "Future"
+    "mbName": "Future",
+    "wikidata": "Q3445057",
+    "wikiFr": "Future (rappeur)",
+    "wikiEn": "Future (rapper)"
   },
   "Gazo": {
     "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb",
-    "mbName": "Gazo"
+    "mbName": "Gazo",
+    "wikidata": "Q107427536",
+    "wikiFr": "Gazo",
+    "wikiEn": "Gazo (rapper)"
   },
   "Georgio": {
     "mbid": "4020ea18-d886-483c-910f-a0e7e039c097",
-    "mbName": "Georgio"
+    "mbName": "Georgio",
+    "wikidata": "Q36695463",
+    "wikiFr": "Georgio",
+    "wikiEn": "Georgio (rapper)"
   },
   "Gesaffelstein": {
     "mbid": "cc3e537d-ff34-423f-8cd6-635a80f4dba7",
-    "mbName": "Gesaffelstein"
+    "mbName": "Gesaffelstein",
+    "wikidata": "Q381562",
+    "wikiFr": "Gesaffelstein",
+    "wikiEn": "Gesaffelstein"
   },
   "Gims": {
     "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011",
-    "mbName": "GIMS"
+    "mbName": "GIMS",
+    "wikidata": "Q3303251",
+    "wikiFr": "Gims",
+    "wikiEn": "Gims"
   },
   "Green Montana": {
     "mbid": "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c",
-    "mbName": "Green Montana"
+    "mbName": "Green Montana",
+    "wikidata": "Q104632488",
+    "wikiFr": "Green Montana",
+    "wikiEn": "Green Montana"
   },
   "Guy2Bezbar": {
     "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1",
-    "mbName": "Guy2Bezbar"
+    "mbName": "Guy2Bezbar",
+    "wikidata": null
+  },
+  "H.E.R.": {
+    "mbid": "93998e01-ff53-4af7-ba2a-5674adcdf21e",
+    "mbName": "H.E.R.",
+    "wikidata": "Q30639849",
+    "wikiFr": "H.E.R.",
+    "wikiEn": "H.E.R."
   },
   "Hamza": {
     "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e",
-    "mbName": "Hamza"
+    "mbName": "Hamza",
+    "wikidata": "Q44746097",
+    "wikiFr": "Hamza (rappeur)",
+    "wikiEn": "Hamza (rapper)"
   },
   "Heuss L'enfoiré": {
     "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b",
-    "mbName": "Heuss L’enfoiré"
+    "mbName": "Heuss L’enfoiré",
+    "wikidata": "Q57240437",
+    "wikiFr": "Heuss l'Enfoiré",
+    "wikiEn": "Heuss l'Enfoiré"
   },
   "IAM": {
     "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05",
-    "mbName": "IAM"
+    "mbName": "IAM",
+    "wikidata": "Q1653033",
+    "wikiFr": "IAM",
+    "wikiEn": "IAM (band)"
+  },
+  "Imen Es": {
+    "mbid": "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0",
+    "mbName": "Imen Es",
+    "wikidata": "Q87349199",
+    "wikiFr": "Imen Es",
+    "wikiEn": "Imen Es"
+  },
+  "Indila": {
+    "mbid": "eee14992-d2ab-4c46-b1e2-51080504ba50",
+    "mbName": "Indila",
+    "wikidata": "Q6024866",
+    "wikiFr": "Indila",
+    "wikiEn": "Indila"
   },
   "J. Cole": {
     "mbid": "875203e1-8e58-4b86-8dcb-7190faf411c5",
-    "mbName": "J. Cole"
+    "mbName": "J. Cole",
+    "wikidata": "Q204018",
+    "wikiFr": "J. Cole",
+    "wikiEn": "J. Cole"
   },
   "Jay-Z": {
     "mbid": "f82bcf78-5b69-4622-a5ef-73800768d9ac",
-    "mbName": "JAŸ-Z"
+    "mbName": "JAŸ-Z",
+    "wikidata": "Q62766",
+    "wikiFr": "Jay-Z",
+    "wikiEn": "Jay-Z"
+  },
+  "Joé Dwèt Filé": {
+    "mbid": "2c907ae4-162f-4b02-b86a-0aa8fec45c49",
+    "mbName": "Joé Dwèt Filé",
+    "wikidata": "Q106686744",
+    "wikiFr": "Joé Dwèt Filé",
+    "wikiEn": "Joé Dwèt Filé"
   },
   "Jok'Air": {
     "mbid": "7f7e87b2-7680-42f5-8ad0-d0af6555212e",
-    "mbName": "Jok’Air"
+    "mbName": "Jok’Air",
+    "wikidata": "Q63148061",
+    "wikiFr": "Jok'Air",
+    "wikiEn": "Jok'Air"
+  },
+  "Joris Delacroix": {
+    "mbid": "f2c454ec-69a2-49a7-a79c-eaabef25ba44",
+    "mbName": "Joris Delacroix",
+    "wikidata": "Q15821667",
+    "wikiFr": "Joris Delacroix",
+    "wikiEn": null
+  },
+  "Jorja Smith": {
+    "mbid": "d62614aa-ef2c-44cd-8a7b-91292755a1d0",
+    "mbName": "Jorja Smith",
+    "wikidata": "Q29452199",
+    "wikiFr": "Jorja Smith",
+    "wikiEn": "Jorja Smith"
   },
   "Josman": {
     "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130",
-    "mbName": "Josman"
+    "mbName": "Josman",
+    "wikidata": "Q86675858",
+    "wikiFr": "Josman",
+    "wikiEn": "Josman"
   },
   "Jul": {
     "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
-    "mbName": "Jul"
+    "mbName": "Jul",
+    "wikidata": "Q16730480",
+    "wikiFr": "Jul (rappeur)",
+    "wikiEn": "Jul (rapper)"
   },
   "Juliette Armanet": {
     "mbid": "bfc041af-595d-4a0d-9026-8bce9aab3e53",
-    "mbName": "Juliette Armanet"
+    "mbName": "Juliette Armanet",
+    "wikidata": "Q29591607",
+    "wikiFr": "Juliette Armanet",
+    "wikiEn": "Juliette Armanet"
+  },
+  "Justice": {
+    "mbid": "860b2707-6153-4e3a-aa57-74d2b42c55b5",
+    "mbName": "Justice",
+    "wikidata": "Q329178",
+    "wikiFr": "Justice (groupe)",
+    "wikiEn": "Justice (band)"
   },
   "Kaaris": {
     "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
-    "mbName": "Kaaris"
+    "mbName": "Kaaris",
+    "wikidata": "Q15635447",
+    "wikiFr": "Kaaris",
+    "wikiEn": "Kaaris"
   },
   "Kalash Criminel": {
     "mbid": "f83c5385-84ae-413c-8057-18d2f4fcac67",
-    "mbName": "Kalash Criminel"
+    "mbName": "Kalash Criminel",
+    "wikidata": "Q48308125",
+    "wikiFr": "Kalash Criminel",
+    "wikiEn": "Kalash Criminel"
   },
   "Kavinsky": {
     "mbid": "eb6de5f6-98f8-4b5a-bfdc-f87fa4936baa",
@@ -222,6 +543,25 @@
     "wikidata": "Q982784",
     "wikiFr": "Kavinsky",
     "wikiEn": "Kavinsky"
+  },
+  "Kaytranada": {
+    "mbid": "e56aee57-d90e-40cf-a70d-beb70f6f3c69",
+    "mbName": "KAYTRANADA",
+    "wikidata": "Q17153342",
+    "wikiFr": "Kaytranada",
+    "wikiEn": "Kaytranada"
+  },
+  "Kehlani": {
+    "mbid": "3260ce89-5eb0-4c6a-89c7-379c0dfc2ab9",
+    "mbName": "Kehlani",
+    "wikidata": "Q20657541",
+    "wikiFr": "Kehlani",
+    "wikiEn": "Kehlani"
+  },
+  "Keinemusik": {
+    "mbid": "14e2fbdb-7b85-452a-a37c-b264a26e8db6",
+    "mbName": "Keinemusik",
+    "wikidata": null
   },
   "Kendrick Lamar": {
     "mbid": "381086ea-f511-4aba-bdf9-71c753dc5077",
@@ -232,19 +572,52 @@
   },
   "Kerchak": {
     "mbid": "8eedc669-1461-4175-bfa5-99e0b49da603",
-    "mbName": "Kerchak"
+    "mbName": "Kerchak",
+    "wikidata": "Q121616975",
+    "wikiFr": "Kerchak",
+    "wikiEn": null
   },
   "Koba LaD": {
     "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1",
-    "mbName": "Koba LaD"
+    "mbName": "Koba LaD",
+    "wikidata": "Q60373974",
+    "wikiFr": "Koba LaD",
+    "wikiEn": "Koba LaD"
+  },
+  "Kungs": {
+    "mbid": "a125cd83-a379-4935-a7ec-beaa778bad70",
+    "mbName": "Kungs",
+    "wikidata": "Q23826199",
+    "wikiFr": "Kungs",
+    "wikiEn": "Kungs"
   },
   "La Fouine": {
     "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73",
-    "mbName": "La Fouine"
+    "mbName": "La Fouine",
+    "wikidata": "Q284995",
+    "wikiFr": "La Fouine",
+    "wikiEn": "La Fouine"
   },
   "Lacrim": {
     "mbid": "10df38da-1292-4881-bd96-c6dfead3934b",
-    "mbName": "Lacrim"
+    "mbName": "Lacrim",
+    "wikidata": "Q14917975",
+    "wikiFr": "Lacrim",
+    "wikiEn": "Lacrim"
+  },
+  "Lana Del Rey": {
+    "mbid": "b7539c32-53e7-4908-bda3-81449c367da6",
+    "mbName": "Lana Del Rey",
+    "wikidata": "Q37150",
+    "wikiFr": "Lana Del Rey",
+    "wikiEn": "Lana Del Rey"
+  },
+  "Laurent Garnier": {
+    "mbid": "ec477866-bfaa-48e0-affd-1c151ef61b7b",
+    "mbName": "Laurent Garnier",
+    "wikidata": "Q919069",
+    "wikiFr": "Laurent Garnier",
+    "wikiEn": "Laurent Garnier"
   },
   "Laylow": {
     "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e",
@@ -255,59 +628,136 @@
   },
   "Lefa": {
     "mbid": "04dd304d-9d27-4d64-85c5-4f9707fb8cac",
-    "mbName": "Lefa"
+    "mbName": "Lefa",
+    "wikidata": "Q3229000",
+    "wikiFr": "Lefa",
+    "wikiEn": "Lefa (rapper)"
   },
   "Leto": {
     "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a",
-    "mbName": "Leto"
+    "mbName": "Leto",
+    "wikidata": "Q104671539",
+    "wikiFr": "Leto (rappeur)",
+    "wikiEn": "Leto (rapper)"
   },
   "Lil Baby": {
     "mbid": "d42a5768-ada1-4fb6-85fd-f61aba6264e0",
-    "mbName": "Lil Baby"
+    "mbName": "Lil Baby",
+    "wikidata": "Q50527563",
+    "wikiFr": "Lil Baby",
+    "wikiEn": "Lil Baby"
   },
   "Lil Uzi Vert": {
     "mbid": "8837b875-3689-4646-b3fd-d8b53815c7a8",
-    "mbName": "Lil Uzi Vert"
+    "mbName": "Lil Uzi Vert",
+    "wikidata": "Q23771950",
+    "wikiFr": "Lil Uzi Vert",
+    "wikiEn": "Lil Uzi Vert"
   },
   "Little Simz": {
     "mbid": "3cdb40fe-a63e-4bb9-b40d-17cda5f50979",
-    "mbName": "Little Simz"
+    "mbName": "Little Simz",
+    "wikidata": "Q6547427",
+    "wikiFr": "Little Simz",
+    "wikiEn": "Little Simz"
   },
   "Lomepal": {
     "mbid": "5386511f-b7bd-4058-9b5e-2c5dc426e1c9",
-    "mbName": "Lomepal"
+    "mbName": "Lomepal",
+    "wikidata": "Q33017850",
+    "wikiFr": "Lomepal",
+    "wikiEn": "Lomepal"
+  },
+  "Louane": {
+    "mbid": "93a128e6-80eb-49b3-ab77-485518a0c45e",
+    "mbName": "Louane",
+    "wikidata": "Q18684181",
+    "wikiFr": "Louane",
+    "wikiEn": "Louane (singer)"
   },
   "Lujipeka": {
     "mbid": "9389423b-8325-49d0-a273-952a561bf5ec",
-    "mbName": "Lujipeka"
+    "mbName": "Lujipeka",
+    "wikidata": "Q99693668",
+    "wikiFr": "Lujipeka",
+    "wikiEn": "Lujipeka"
   },
   "Luv Resval": {
     "mbid": "324bc359-f062-46d9-a31a-9530b0483fe7",
-    "mbName": "Luv Resval"
+    "mbName": "Luv Resval",
+    "wikidata": "Q111747448",
+    "wikiFr": "Luv Resval",
+    "wikiEn": null
+  },
+  "Madeon": {
+    "mbid": "fa1de503-aba7-41fa-a1ed-371b3e87a717",
+    "mbName": "Madeon",
+    "wikidata": "Q1355154",
+    "wikiFr": "Madeon",
+    "wikiEn": "Madeon"
   },
   "Maes": {
     "mbid": "74def643-c770-470d-a0b5-21c0fa60069e",
-    "mbName": "Maes"
+    "mbName": "Maes",
+    "wikidata": "Q60835535",
+    "wikiFr": "Maes (rappeur)",
+    "wikiEn": "Maes (rapper)"
+  },
+  "Martin Garrix": {
+    "mbid": "3e1f2ee4-16be-4406-bf18-6173840cf2b1",
+    "mbName": "Martin Garrix",
+    "wikidata": "Q14544318",
+    "wikiFr": "Martin Garrix",
+    "wikiEn": "Martin Garrix"
+  },
+  "Martin Solveig": {
+    "mbid": "06db73fd-57e2-4a6f-bcd3-699fb7bb7af4",
+    "mbName": "Martin Solveig",
+    "wikidata": "Q359066",
+    "wikiFr": "Martin Solveig",
+    "wikiEn": "Martin Solveig"
   },
   "MC Solaar": {
     "mbid": "bbbd2644-b4cb-4bb5-a442-315310f68a0b",
-    "mbName": "MC Solaar"
+    "mbName": "MC Solaar",
+    "wikidata": "Q918784",
+    "wikiFr": "MC Solaar",
+    "wikiEn": "MC Solaar"
   },
   "Médine": {
     "mbid": "6287622e-28d7-4129-b141-34802042c8f0",
-    "mbName": "Médine"
+    "mbName": "Médine",
+    "wikidata": "Q3332672",
+    "wikiFr": "Médine (rappeur)",
+    "wikiEn": "Médine (rapper)"
   },
   "Megan Thee Stallion": {
     "mbid": "ee27b2d8-648c-4a9d-a68c-e55066959975",
-    "mbName": "Megan Thee Stallion"
+    "mbName": "Megan Thee Stallion",
+    "wikidata": "Q59268408",
+    "wikiFr": "Megan Thee Stallion",
+    "wikiEn": "Megan Thee Stallion"
+  },
+  "Mochakk": {
+    "mbid": "35321b91-98ca-4a78-b34f-cb113722eab9",
+    "mbName": "Mochakk",
+    "wikidata": "Q124125060",
+    "wikiFr": "Mochakk",
+    "wikiEn": "Mochakk"
   },
   "Naps": {
     "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814",
-    "mbName": "Naps"
+    "mbName": "Naps",
+    "wikidata": "Q55008483",
+    "wikiFr": "Naps",
+    "wikiEn": "Naps (rapper)"
   },
   "Nas": {
     "mbid": "cfbc0924-0035-4d6c-8197-f024653af823",
-    "mbName": "Nas"
+    "mbName": "Nas",
+    "wikidata": "Q194220",
+    "wikiFr": "Nas (rappeur)",
+    "wikiEn": "Nas"
   },
   "Nekfeu": {
     "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a",
@@ -318,7 +768,17 @@
   },
   "Nicki Minaj": {
     "mbid": "1036b808-f58c-4a3e-b461-a2c4492ecf1b",
-    "mbName": "Nicki Minaj"
+    "mbName": "Nicki Minaj",
+    "wikidata": "Q162202",
+    "wikiFr": "Nicki Minaj",
+    "wikiEn": "Nicki Minaj"
+  },
+  "Nina Kraviz": {
+    "mbid": "5dd3cf5b-474d-465a-a539-456d7e125ebc",
+    "mbName": "Nina Kraviz",
+    "wikidata": "Q14829032",
+    "wikiFr": "Nina Kraviz",
+    "wikiEn": "Nina Kraviz"
   },
   "Ninho": {
     "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
@@ -329,7 +789,17 @@
   },
   "Niska": {
     "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
-    "mbName": "Niska"
+    "mbName": "Niska",
+    "wikidata": "Q24689203",
+    "wikiFr": "Niska",
+    "wikiEn": "Niska (rapper)"
+  },
+  "Ofenbach": {
+    "mbid": "1d81a1be-1b66-427d-9335-c777a259eadb",
+    "mbName": "Ofenbach",
+    "wikidata": "Q29380907",
+    "wikiFr": "Ofenbach",
+    "wikiEn": "Ofenbach"
   },
   "Orelsan": {
     "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
@@ -340,15 +810,31 @@
   },
   "Oxmo Puccino": {
     "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5",
-    "mbName": "Oxmo Puccino"
+    "mbName": "Oxmo Puccino",
+    "wikidata": "Q165789",
+    "wikiFr": "Oxmo Puccino",
+    "wikiEn": "Oxmo Puccino"
   },
   "Peggy Gou": {
     "mbid": "4c41d78d-9dd5-430d-81ea-286052158293",
-    "mbName": "Peggy Gou"
+    "mbName": "Peggy Gou",
+    "wikidata": "Q64158576",
+    "wikiFr": "Peggy Gou",
+    "wikiEn": "Peggy Gou"
+  },
+  "Petit Biscuit": {
+    "mbid": "30ae6581-15ec-407b-b192-5f7b7ea214b2",
+    "mbName": "Petit Biscuit",
+    "wikidata": "Q25094096",
+    "wikiFr": "Petit Biscuit",
+    "wikiEn": "Petit Biscuit"
   },
   "Playboi Carti": {
     "mbid": "2baf3276-ed6a-4349-8d2e-f4601e7b2167",
-    "mbName": "Playboi Carti"
+    "mbName": "Playboi Carti",
+    "wikidata": "Q27671080",
+    "wikiFr": "Playboi Carti",
+    "wikiEn": "Playboi Carti"
   },
   "PNL": {
     "mbid": "da04991d-8e8a-43be-9892-1e6342a77410",
@@ -357,57 +843,159 @@
     "wikiFr": "PNL (groupe)",
     "wikiEn": "PNL (rap duo)"
   },
+  "Polo & Pan": {
+    "mbid": "1d9ec7ea-0fa4-41d9-917b-723c735ebbfe",
+    "mbName": "Polo & Pan",
+    "wikidata": "Q28495756",
+    "wikiFr": "Polo & Pan",
+    "wikiEn": "Polo & Pan"
+  },
   "Pomme": {
     "mbid": "c75b226d-d643-41dc-a2b7-00c0ff8c8e7b",
-    "mbName": "Pomme"
+    "mbName": "Pomme",
+    "wikidata": "Q42397176",
+    "wikiFr": "Pomme (chanteuse)",
+    "wikiEn": "Pomme (singer)"
+  },
+  "Post Malone": {
+    "mbid": "b1e26560-60e5-4236-bbdb-9aa5a8d5ee19",
+    "mbName": "Post Malone",
+    "wikidata": "Q21621919",
+    "wikiFr": "Post Malone",
+    "wikiEn": "Post Malone"
+  },
+  "Rema": {
+    "mbid": "720c46ba-a0e4-4b58-aee2-3bd70c70901f",
+    "mbName": "Rema",
+    "wikidata": "Q65071082",
+    "wikiFr": "Rema (chanteur)",
+    "wikiEn": "Rema (musician)"
+  },
+  "Rihanna": {
+    "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
+    "mbName": "Rihanna",
+    "wikidata": "Q36844",
+    "wikiFr": "Rihanna",
+    "wikiEn": "Rihanna"
   },
   "Rilès": {
     "mbid": "d5651d1a-6ddd-4650-96fc-0e475d77862d",
-    "mbName": "Rilès"
+    "mbName": "Rilès",
+    "wikidata": "Q45431059",
+    "wikiFr": "Rilès",
+    "wikiEn": "Rilès"
   },
   "Rim'K": {
     "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5",
-    "mbName": "Rim’K"
+    "mbName": "Rim’K",
+    "wikidata": "Q2061856",
+    "wikiFr": "Rim'K",
+    "wikiEn": "Rim'K"
   },
   "Rohff": {
     "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823",
-    "mbName": "Rohff"
+    "mbName": "Rohff",
+    "wikidata": "Q1347550",
+    "wikiFr": "Rohff",
+    "wikiEn": "Rohff"
   },
   "Roméo Elvis": {
     "mbid": "b6e08f19-dca8-4009-aefe-9feb9f1aa1f2",
-    "mbName": "Roméo Elvis"
+    "mbName": "Roméo Elvis",
+    "wikidata": "Q30333843",
+    "wikiFr": "Roméo Elvis",
+    "wikiEn": "Roméo Elvis"
+  },
+  "Ronisia": {
+    "mbid": "7713d35f-a6dd-434e-aeae-73d87a9ec68a",
+    "mbName": "Ronisia",
+    "wikidata": "Q110409384",
+    "wikiFr": "Ronisia",
+    "wikiEn": "Ronisia (singer)"
+  },
+  "Rosalía": {
+    "mbid": "25f3abd9-63b5-471a-bd25-feb9672dfa11",
+    "mbName": "ROSALÍA",
+    "wikidata": "Q28843759",
+    "wikiFr": "Rosalía",
+    "wikiEn": "Rosalía"
   },
   "SCH": {
     "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8",
-    "mbName": "SCH"
+    "mbName": "SCH",
+    "wikidata": "Q24286772",
+    "wikiFr": "SCH (rappeur)",
+    "wikiEn": "SCH (rapper)"
   },
   "SDM": {
     "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77",
-    "mbName": "SDM"
+    "mbName": "SDM",
+    "wikidata": "Q106686959",
+    "wikiFr": "SDM (rappeur)",
+    "wikiEn": "SDM (rapper)"
   },
   "Shay": {
     "mbid": "20b36b99-c141-4ff6-8dfd-c6d2d26bb424",
-    "mbName": "Shay"
+    "mbName": "Shay",
+    "wikidata": "Q47462747",
+    "wikiFr": "Shay",
+    "wikiEn": "Shay (rapper)"
   },
   "Skepta": {
     "mbid": "38474d18-9204-4f60-a137-1fcc6750b869",
-    "mbName": "Skepta"
+    "mbName": "Skepta",
+    "wikidata": "Q164446",
+    "wikiFr": "Skepta",
+    "wikiEn": "Skepta"
+  },
+  "Skrillex": {
+    "mbid": "ae002c5d-aac6-490b-a39a-30aa9e2edf2b",
+    "mbName": "Skrillex",
+    "wikidata": "Q19004",
+    "wikiFr": "Skrillex",
+    "wikiEn": "Skrillex"
+  },
+  "Slimane": {
+    "mbid": "26358518-6dac-4c5c-94d3-de849206097b",
+    "mbName": "Slimane",
+    "wikidata": "Q24275199",
+    "wikiFr": "Slimane (chanteur)",
+    "wikiEn": "Slimane (singer)"
   },
   "Snoop Dogg": {
     "mbid": "f90e8b26-9e52-4669-a5c9-e28529c47894",
-    "mbName": "Snoop Dogg"
+    "mbName": "Snoop Dogg",
+    "wikidata": "Q6096",
+    "wikiFr": "Snoop Dogg",
+    "wikiEn": "Snoop Dogg"
   },
   "Sofiane": {
     "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16",
-    "mbName": "Sofiane"
+    "mbName": "Sofiane",
+    "wikidata": "Q28837265",
+    "wikiFr": "Sofiane Zermani",
+    "wikiEn": "Sofiane (rapper)"
+  },
+  "Solomun": {
+    "mbid": "dff718ca-db66-4ce5-98b3-9585935b3dd1",
+    "mbName": "Solomun",
+    "wikidata": "Q1941178",
+    "wikiFr": "Solomun",
+    "wikiEn": "Solomun (musician)"
   },
   "Soolking": {
     "mbid": "530a9937-4229-4d7e-8457-4853d7d5dd7a",
-    "mbName": "Soolking"
+    "mbName": "Soolking",
+    "wikidata": "Q48964824",
+    "wikiFr": "Soolking",
+    "wikiEn": "Soolking"
   },
   "Stormzy": {
     "mbid": "67fd5116-7a49-4abf-a34f-b08774128a7a",
-    "mbName": "Stormzy"
+    "mbName": "Stormzy",
+    "wikidata": "Q20055659",
+    "wikiFr": "Stormzy",
+    "wikiEn": "Stormzy"
   },
   "Stromae": {
     "mbid": "ab2528d9-719f-4261-8098-21849222a0f2",
@@ -416,17 +1004,47 @@
     "wikiFr": "Stromae",
     "wikiEn": "Stromae"
   },
+  "Summer Walker": {
+    "mbid": "9167f739-da47-4495-9d63-9c13b40114ac",
+    "mbName": "Summer Walker",
+    "wikidata": "Q61959478",
+    "wikiFr": "Summer Walker",
+    "wikiEn": "Summer Walker"
+  },
   "SZA": {
     "mbid": "272989c8-5535-492d-a25c-9f58803e027f",
-    "mbName": "SZA"
+    "mbName": "SZA",
+    "wikidata": "Q16210722",
+    "wikiFr": "SZA",
+    "wikiEn": "SZA"
   },
   "Tayc": {
     "mbid": "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb",
-    "mbName": "Tayc"
+    "mbName": "Tayc",
+    "wikidata": "Q97178211",
+    "wikiFr": "Tayc",
+    "wikiEn": "Tayc"
+  },
+  "Tems": {
+    "mbid": "5b2a8faa-ffee-4706-a1a8-58f109bc8ca2",
+    "mbName": "Tems",
+    "wikidata": "Q72759173",
+    "wikiFr": "Tems",
+    "wikiEn": "Tems"
+  },
+  "The Weeknd": {
+    "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+    "mbName": "The Weeknd",
+    "wikidata": "Q2121062",
+    "wikiFr": "The Weeknd",
+    "wikiEn": "The Weeknd"
   },
   "Theodora": {
     "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46",
-    "mbName": "Theodora"
+    "mbName": "Theodora",
+    "wikidata": "Q131577832",
+    "wikiFr": "Theodora (chanteuse)",
+    "wikiEn": "Theodora (singer)"
   },
   "Tiakola": {
     "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
@@ -435,48 +1053,121 @@
     "wikiFr": "Tiakola",
     "wikiEn": "Tiakola"
   },
+  "Tiësto": {
+    "mbid": "aabb1d9f-be12-45b3-a84d-a1fc3e8181fd",
+    "mbName": "Tiësto",
+    "wikidata": "Q183508",
+    "wikiFr": "Tiësto",
+    "wikiEn": "Tiësto"
+  },
   "Travis Scott": {
     "mbid": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
-    "mbName": "Travis Scott"
+    "mbName": "Travis Scott",
+    "wikidata": "Q13605596",
+    "wikiFr": "Travis Scott",
+    "wikiEn": "Travis Scott"
+  },
+  "Tyla": {
+    "mbid": "2bf761c6-4bcf-4cfc-a388-8fcb2eea8cc8",
+    "mbName": "Tyla",
+    "wikidata": "Q7859885",
+    "wikiFr": null,
+    "wikiEn": "Tyla J. Pallas"
   },
   "Tyler, The Creator": {
     "mbid": "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6",
-    "mbName": "Tyler, The Creator"
+    "mbName": "Tyler, The Creator",
+    "wikidata": "Q167635",
+    "wikiFr": "Tyler, The Creator",
+    "wikiEn": "Tyler, the Creator"
   },
   "Vald": {
     "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859",
-    "mbName": "Vald"
+    "mbName": "Vald",
+    "wikidata": "Q21091667",
+    "wikiFr": "Vald",
+    "wikiEn": "Vald (rapper)"
+  },
+  "Vianney": {
+    "mbid": "6270c326-e810-476a-bc90-8ab0ba5de61d",
+    "mbName": "Vianney",
+    "wikidata": "Q18613182",
+    "wikiFr": "Vianney",
+    "wikiEn": "Vianney (singer)"
+  },
+  "Victoria Monét": {
+    "mbid": "28d83274-26ab-4a6a-b9ff-340f4784e7dd",
+    "mbName": "Victoria Monét",
+    "wikidata": "Q19864989",
+    "wikiFr": "Victoria Monét",
+    "wikiEn": "Victoria Monét"
   },
   "Vladimir Cauchemar": {
     "mbid": "fb5b5da8-61f3-445e-8e2d-f9873b330b13",
-    "mbName": "Vladimir Cauchemar"
+    "mbName": "Vladimir Cauchemar",
+    "wikidata": "Q57259286",
+    "wikiFr": "Vladimir Cauchemar",
+    "wikiEn": "Vladimir Cauchemar"
+  },
+  "Wejdene": {
+    "mbid": "0052c396-de2c-4fca-8bd8-d30f73cc92d7",
+    "mbName": "Wejdene",
+    "wikidata": "Q97013816",
+    "wikiFr": "Wejdene",
+    "wikiEn": "Wejdene"
   },
   "Werenoi": {
     "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
-    "mbName": "WeRenoi"
+    "mbName": "WeRenoi",
+    "wikidata": "Q120111974",
+    "wikiFr": "Werenoi",
+    "wikiEn": "Werenoi"
+  },
+  "Wizkid": {
+    "mbid": "efc5d365-a448-4e2f-9b5f-4a7c84be725c",
+    "mbName": "Wizkid",
+    "wikidata": "Q16233663",
+    "wikiFr": "Wizkid",
+    "wikiEn": "Wizkid"
   },
   "Yamê": {
     "mbid": "9746cc74-449a-433a-90cd-d85a96bd799a",
-    "mbName": "Yamê"
+    "mbName": "Yamê",
+    "wikidata": "Q123574342",
+    "wikiFr": "Yamê",
+    "wikiEn": "Yamê"
   },
   "Youssoupha": {
     "mbid": "6fabf3aa-1822-49f2-b6c7-57560464696f",
-    "mbName": "Youssoupha"
+    "mbName": "Youssoupha",
+    "wikidata": "Q138856",
+    "wikiFr": "Youssoupha",
+    "wikiEn": "Youssoupha"
   },
   "Zaho de Sagazan": {
     "mbid": "87685458-1aef-49b7-945b-03a892d9c482",
-    "mbName": "Zaho de Sagazan"
+    "mbName": "Zaho de Sagazan",
+    "wikidata": "Q117353279",
+    "wikiFr": "Zaho de Sagazan",
+    "wikiEn": "Zaho de Sagazan"
   },
   "Ziak": {
     "mbid": "51e4cbfd-4484-4e15-933c-f89ae74cb962",
-    "mbName": "Ziak"
+    "mbName": "Ziak",
+    "wikidata": "Q120703743",
+    "wikiFr": "Ziak",
+    "wikiEn": "Ziak (rapper)"
   },
   "Zola": {
     "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba",
-    "mbName": "Zola"
+    "mbName": "Zola",
+    "wikidata": null
   },
   "Zuukou Mayzie": {
     "mbid": "ba223e4c-fcb0-4e4f-834b-177ce94f6841",
-    "mbName": "Zuukou Mayzie"
+    "mbName": "Zuukou Mayzie",
+    "wikidata": "Q117883966",
+    "wikiFr": "Zuukou Mayzie",
+    "wikiEn": null
   }
 }
