@@ -6,7 +6,7 @@ import { RarityIcon } from '../components/RarityBadge'
 import { removeCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
-import { RARITY_LABELS } from '../lib/rarity'
+import { knownRarity, RARITY_LABELS } from '../lib/rarity'
 import { useCards } from '../lib/useCards'
 import './Detail.css'
 
@@ -107,6 +107,26 @@ export function Detail() {
             <dd>{longDate(card.lastSeenAt)}</dd>
           </div>
         )}
+        <div>
+          <dt>Rareté</dt>
+          <dd>
+            {card.rarityFrozenAt ? (
+              <>
+                {RARITY_LABELS[card.rarity]}, figée le {longDate(card.rarityFrozenAt)}
+                {knownRarity(card.id) && knownRarity(card.id) !== card.rarity && (
+                  <small className="fact-note">
+                    Obtenue aujourd'hui, elle serait {RARITY_LABELS[knownRarity(card.id)!].toLowerCase()}
+                  </small>
+                )}
+              </>
+            ) : (
+              <>
+                {RARITY_LABELS[card.rarity]}
+                <small className="fact-note">Pas encore calculée : figée au prochain calcul</small>
+              </>
+            )}
+          </dd>
+        </div>
         <div>
           <dt>Numéro</dt>
           <dd>

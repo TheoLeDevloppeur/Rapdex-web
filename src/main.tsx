@@ -12,6 +12,7 @@ import './lib/install'
 import './lib/motion'
 
 import { Layout } from './components/Layout'
+import { freezeRarities } from './lib/db'
 import { loadRarities } from './lib/rarity'
 import { Ajouter } from './pages/Ajouter'
 import { Collection } from './pages/Collection'
@@ -30,8 +31,10 @@ const router = createBrowserRouter([
   },
 ])
 
-// La rareté des artistes vient de public/rarity.json : on le lit avant d'afficher les cartes.
+// La rareté des artistes vient de public/rarity.json : on le lit avant d'afficher les cartes,
+// puis on fige celle des cartes qui n'en avaient pas encore (voir freezeRarities).
 await loadRarities()
+await freezeRarities().catch(() => {})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -32,7 +32,12 @@ export async function loadRarities() {
   }
 }
 
-/** Rareté d'un artiste. Un artiste absent du fichier de rareté est « commune » par défaut. */
+/** Rareté actuelle d'un artiste. Un artiste absent du fichier de rareté est « commune » par défaut. */
 export function rarityOf(id: string): Rarity {
   return rarities[id] ?? 'commune'
+}
+
+/** Rareté calculée pour cet artiste, ou undefined s'il n'est pas (encore) dans le fichier. */
+export function knownRarity(id: string): Rarity | undefined {
+  return rarities[id]
 }

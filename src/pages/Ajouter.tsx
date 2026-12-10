@@ -38,7 +38,8 @@ export function Ajouter() {
       // Une nouvelle carte « atterrira » dans la collection, avec l'étiquette NEW.
       if (result === 'new') setLastAdded(artist.id)
       setReveal({
-        artist: { id: artist.id, name: artist.name, genre, rarity: rarityOf(artist.id) },
+        // Artiste déjà vu : sa carte garde la rareté figée à l'obtention.
+        artist: { id: artist.id, name: artist.name, genre, rarity: before?.rarity ?? rarityOf(artist.id) },
         number: before?.number ?? cards.length + 1,
         result,
         timesSeen: (before?.timesSeen ?? 0) + 1,

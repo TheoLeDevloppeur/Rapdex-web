@@ -17,6 +17,7 @@ export type CollectionCard = StoredCard &
 export function useCards(): CollectionCard[] | undefined {
   return useLiveQuery(async () => {
     const cards = await getCards()
-    return cards.map((card, i) => ({ ...card, rarity: rarityOf(card.id), number: i + 1 }))
+    // Rareté figée à l'obtention ; sinon (pas encore calculée), celle du fichier de rareté.
+    return cards.map((card, i) => ({ ...card, rarity: card.rarity ?? rarityOf(card.id), number: i + 1 }))
   }, [])
 }

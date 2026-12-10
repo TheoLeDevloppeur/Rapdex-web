@@ -102,6 +102,13 @@
   text-align: right;
 }
 
+.fact-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--brume);
+  font: 500 13px/1.35 var(--body);
+}
+
 .facts dd b {
   color: var(--surligneur);
   font: 900 22px/1 var(--display);
