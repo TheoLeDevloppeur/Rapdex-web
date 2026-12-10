@@ -1,4 +1,24 @@
 {
+  "21 Savage": {
+    "mbid": "37b2cb82-ef79-4d46-a184-a549450aa231",
+    "mbName": "21 Savage"
+  },
+  "50 Cent": {
+    "mbid": "8e68819d-71be-4e7d-b41d-f1df81b01d3f",
+    "mbName": "50 Cent"
+  },
+  "A$AP Rocky": {
+    "mbid": "25b7b584-d952-4662-a8b9-dd8cdfbfeb64",
+    "mbName": "A$AP Rocky"
+  },
+  "Alpha Wann": {
+    "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680",
+    "mbName": "Alpha Wann"
+  },
+  "Amelie Lens": {
+    "mbid": "67db280d-c3e4-49d9-978e-4050f4e209ef",
+    "mbName": "Amelie Lens"
+  },
   "Angèle": {
     "mbid": "dcd4701d-64ec-443d-bfbf-73fc87c44bd6",
     "mbName": "Angèle",
@@ -13,12 +33,39 @@
     "wikiFr": "Aya Nakamura",
     "wikiEn": "Aya Nakamura"
   },
+  "Bigflo & Oli": {
+    "mbid": "f4824366-d97b-4929-a970-a94845306f4a",
+    "mbName": "Bigflo & Oli"
+  },
+  "Bob Sinclar": {
+    "mbid": "f9ab44f1-7b19-4ecb-830c-403abcf36cd1",
+    "mbName": "Bob Sinclar"
+  },
   "Booba": {
     "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62",
     "mbName": "Booba",
     "wikidata": "Q642477",
     "wikiFr": "Booba",
     "wikiEn": "Booba"
+  },
+  "Burna Boy": {
+    "mbid": "78a19169-ac75-4868-b504-7e2e073118e0",
+    "mbName": "Burna Boy"
+  },
+  "Caballero & JeanJass": {
+    "mbid": "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b",
+    "mbName": "Caballero & JeanJass"
+  },
+  "Captaine Roshi": {
+    "mbid": null
+  },
+  "Cardi B": {
+    "mbid": "2f3c4d70-0462-40da-bba3-0aec5772c556",
+    "mbName": "Cardi B"
+  },
+  "Central Cee": {
+    "mbid": "b0337af1-8d93-4671-b6c9-ba306bf942bf",
+    "mbName": "Central Cee"
   },
   "Charlotte de Witte": {
     "mbid": "1de4e373-e597-4087-bf3d-256ec597749e",
@@ -27,6 +74,18 @@
     "wikiFr": "Charlotte de Witte",
     "wikiEn": "Charlotte de Witte"
   },
+  "Christine and the Queens": {
+    "mbid": "9c90ffbf-b137-4dee-bfcc-b8010787840d",
+    "mbName": "Christine and the Queens"
+  },
+  "Clara Luciani": {
+    "mbid": "a6386935-e6ee-4aaa-aaa8-70f56b79bc29",
+    "mbName": "Clara Luciani"
+  },
+  "Dadju": {
+    "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe",
+    "mbName": "Dadju"
+  },
   "Damso": {
     "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
     "mbName": "Damso",
@@ -34,12 +93,128 @@
     "wikiFr": "Damso",
     "wikiEn": "Damso"
   },
+  "Dave": {
+    "mbid": "07e748f1-075e-428d-85dc-ce3be434e906",
+    "mbName": "Dave Matthews Band"
+  },
+  "Denzel Curry": {
+    "mbid": "5f95440d-7737-4a36-9bcf-c05337f7129b",
+    "mbName": "Denzel Curry"
+  },
+  "Diam's": {
+    "mbid": "abd74614-27a9-40c5-85e3-0d429f8fb834",
+    "mbName": "Diam’s"
+  },
+  "Dinos": {
+    "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979",
+    "mbName": "Dinos"
+  },
+  "Disiz": {
+    "mbid": "daba3096-88f2-4322-9b00-10938b0220b8",
+    "mbName": "Disiz"
+  },
   "DJ Snake": {
     "mbid": "31445b1e-96f3-4c7f-84ec-dd02e647e690",
     "mbName": "DJ Snake",
     "wikidata": "Q16728588",
     "wikiFr": "DJ Snake",
     "wikiEn": "DJ Snake"
+  },
+  "Doechii": {
+    "mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+    "mbName": "Doechii"
+  },
+  "Drake": {
+    "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+    "mbName": "Drake"
+  },
+  "Eminem": {
+    "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+    "mbName": "Eminem"
+  },
+  "Favé": {
+    "mbid": "98f3437b-c45d-4e74-9784-1603f3e9b8c3",
+    "mbName": "Favé"
+  },
+  "Folamour": {
+    "mbid": "6aa08af3-d00b-4de9-afa0-96aa1decad9e",
+    "mbName": "Folamour"
+  },
+  "Freeze Corleone": {
+    "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9",
+    "mbName": "Freeze Corleone"
+  },
+  "Future": {
+    "mbid": "48262e82-db9f-4a92-b650-dfef979b73ec",
+    "mbName": "Future"
+  },
+  "Gazo": {
+    "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb",
+    "mbName": "Gazo"
+  },
+  "Georgio": {
+    "mbid": "4020ea18-d886-483c-910f-a0e7e039c097",
+    "mbName": "Georgio"
+  },
+  "Gesaffelstein": {
+    "mbid": "cc3e537d-ff34-423f-8cd6-635a80f4dba7",
+    "mbName": "Gesaffelstein"
+  },
+  "Gims": {
+    "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011",
+    "mbName": "GIMS"
+  },
+  "Green Montana": {
+    "mbid": "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c",
+    "mbName": "Green Montana"
+  },
+  "Guy2Bezbar": {
+    "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1",
+    "mbName": "Guy2Bezbar"
+  },
+  "Hamza": {
+    "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e",
+    "mbName": "Hamza"
+  },
+  "Heuss L'enfoiré": {
+    "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b",
+    "mbName": "Heuss L’enfoiré"
+  },
+  "IAM": {
+    "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05",
+    "mbName": "IAM"
+  },
+  "J. Cole": {
+    "mbid": "875203e1-8e58-4b86-8dcb-7190faf411c5",
+    "mbName": "J. Cole"
+  },
+  "Jay-Z": {
+    "mbid": "f82bcf78-5b69-4622-a5ef-73800768d9ac",
+    "mbName": "JAŸ-Z"
+  },
+  "Jok'Air": {
+    "mbid": "7f7e87b2-7680-42f5-8ad0-d0af6555212e",
+    "mbName": "Jok’Air"
+  },
+  "Josman": {
+    "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130",
+    "mbName": "Josman"
+  },
+  "Jul": {
+    "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
+    "mbName": "Jul"
+  },
+  "Juliette Armanet": {
+    "mbid": "bfc041af-595d-4a0d-9026-8bce9aab3e53",
+    "mbName": "Juliette Armanet"
+  },
+  "Kaaris": {
+    "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
+    "mbName": "Kaaris"
+  },
+  "Kalash Criminel": {
+    "mbid": "f83c5385-84ae-413c-8057-18d2f4fcac67",
+    "mbName": "Kalash Criminel"
   },
   "Kavinsky": {
     "mbid": "eb6de5f6-98f8-4b5a-bfdc-f87fa4936baa",
@@ -55,12 +230,84 @@
     "wikiFr": "Kendrick Lamar",
     "wikiEn": "Kendrick Lamar"
   },
+  "Kerchak": {
+    "mbid": "8eedc669-1461-4175-bfa5-99e0b49da603",
+    "mbName": "Kerchak"
+  },
+  "Koba LaD": {
+    "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1",
+    "mbName": "Koba LaD"
+  },
+  "La Fouine": {
+    "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73",
+    "mbName": "La Fouine"
+  },
+  "Lacrim": {
+    "mbid": "10df38da-1292-4881-bd96-c6dfead3934b",
+    "mbName": "Lacrim"
+  },
   "Laylow": {
     "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e",
     "mbName": "Laylow",
     "wikidata": "Q96386530",
     "wikiFr": "Laylow",
     "wikiEn": "Laylow"
+  },
+  "Lefa": {
+    "mbid": "04dd304d-9d27-4d64-85c5-4f9707fb8cac",
+    "mbName": "Lefa"
+  },
+  "Leto": {
+    "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a",
+    "mbName": "Leto"
+  },
+  "Lil Baby": {
+    "mbid": "d42a5768-ada1-4fb6-85fd-f61aba6264e0",
+    "mbName": "Lil Baby"
+  },
+  "Lil Uzi Vert": {
+    "mbid": "8837b875-3689-4646-b3fd-d8b53815c7a8",
+    "mbName": "Lil Uzi Vert"
+  },
+  "Little Simz": {
+    "mbid": "3cdb40fe-a63e-4bb9-b40d-17cda5f50979",
+    "mbName": "Little Simz"
+  },
+  "Lomepal": {
+    "mbid": "5386511f-b7bd-4058-9b5e-2c5dc426e1c9",
+    "mbName": "Lomepal"
+  },
+  "Lujipeka": {
+    "mbid": "9389423b-8325-49d0-a273-952a561bf5ec",
+    "mbName": "Lujipeka"
+  },
+  "Luv Resval": {
+    "mbid": "324bc359-f062-46d9-a31a-9530b0483fe7",
+    "mbName": "Luv Resval"
+  },
+  "Maes": {
+    "mbid": "74def643-c770-470d-a0b5-21c0fa60069e",
+    "mbName": "Maes"
+  },
+  "MC Solaar": {
+    "mbid": "bbbd2644-b4cb-4bb5-a442-315310f68a0b",
+    "mbName": "MC Solaar"
+  },
+  "Médine": {
+    "mbid": "6287622e-28d7-4129-b141-34802042c8f0",
+    "mbName": "Médine"
+  },
+  "Megan Thee Stallion": {
+    "mbid": "ee27b2d8-648c-4a9d-a68c-e55066959975",
+    "mbName": "Megan Thee Stallion"
+  },
+  "Naps": {
+    "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814",
+    "mbName": "Naps"
+  },
+  "Nas": {
+    "mbid": "cfbc0924-0035-4d6c-8197-f024653af823",
+    "mbName": "Nas"
   },
   "Nekfeu": {
     "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a",
@@ -69,12 +316,20 @@
     "wikiFr": "Nekfeu",
     "wikiEn": "Nekfeu"
   },
+  "Nicki Minaj": {
+    "mbid": "1036b808-f58c-4a3e-b461-a2c4492ecf1b",
+    "mbName": "Nicki Minaj"
+  },
   "Ninho": {
     "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
     "mbName": "Ninho",
     "wikidata": "Q41789930",
     "wikiFr": "Ninho",
     "wikiEn": "Ninho"
+  },
+  "Niska": {
+    "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
+    "mbName": "Niska"
   },
   "Orelsan": {
     "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
@@ -83,12 +338,76 @@
     "wikiFr": "Orelsan",
     "wikiEn": "Orelsan"
   },
+  "Oxmo Puccino": {
+    "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5",
+    "mbName": "Oxmo Puccino"
+  },
+  "Peggy Gou": {
+    "mbid": "4c41d78d-9dd5-430d-81ea-286052158293",
+    "mbName": "Peggy Gou"
+  },
+  "Playboi Carti": {
+    "mbid": "2baf3276-ed6a-4349-8d2e-f4601e7b2167",
+    "mbName": "Playboi Carti"
+  },
   "PNL": {
     "mbid": "da04991d-8e8a-43be-9892-1e6342a77410",
     "mbName": "PNL",
     "wikidata": "Q21403486",
     "wikiFr": "PNL (groupe)",
     "wikiEn": "PNL (rap duo)"
+  },
+  "Pomme": {
+    "mbid": "c75b226d-d643-41dc-a2b7-00c0ff8c8e7b",
+    "mbName": "Pomme"
+  },
+  "Rilès": {
+    "mbid": "d5651d1a-6ddd-4650-96fc-0e475d77862d",
+    "mbName": "Rilès"
+  },
+  "Rim'K": {
+    "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5",
+    "mbName": "Rim’K"
+  },
+  "Rohff": {
+    "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823",
+    "mbName": "Rohff"
+  },
+  "Roméo Elvis": {
+    "mbid": "b6e08f19-dca8-4009-aefe-9feb9f1aa1f2",
+    "mbName": "Roméo Elvis"
+  },
+  "SCH": {
+    "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8",
+    "mbName": "SCH"
+  },
+  "SDM": {
+    "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77",
+    "mbName": "SDM"
+  },
+  "Shay": {
+    "mbid": "20b36b99-c141-4ff6-8dfd-c6d2d26bb424",
+    "mbName": "Shay"
+  },
+  "Skepta": {
+    "mbid": "38474d18-9204-4f60-a137-1fcc6750b869",
+    "mbName": "Skepta"
+  },
+  "Snoop Dogg": {
+    "mbid": "f90e8b26-9e52-4669-a5c9-e28529c47894",
+    "mbName": "Snoop Dogg"
+  },
+  "Sofiane": {
+    "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16",
+    "mbName": "Sofiane"
+  },
+  "Soolking": {
+    "mbid": "530a9937-4229-4d7e-8457-4853d7d5dd7a",
+    "mbName": "Soolking"
+  },
+  "Stormzy": {
+    "mbid": "67fd5116-7a49-4abf-a34f-b08774128a7a",
+    "mbName": "Stormzy"
   },
   "Stromae": {
     "mbid": "ab2528d9-719f-4261-8098-21849222a0f2",
@@ -97,11 +416,67 @@
     "wikiFr": "Stromae",
     "wikiEn": "Stromae"
   },
+  "SZA": {
+    "mbid": "272989c8-5535-492d-a25c-9f58803e027f",
+    "mbName": "SZA"
+  },
+  "Tayc": {
+    "mbid": "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb",
+    "mbName": "Tayc"
+  },
+  "Theodora": {
+    "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46",
+    "mbName": "Theodora"
+  },
   "Tiakola": {
     "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
     "mbName": "Tiakola",
     "wikidata": "Q110409381",
     "wikiFr": "Tiakola",
     "wikiEn": "Tiakola"
+  },
+  "Travis Scott": {
+    "mbid": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
+    "mbName": "Travis Scott"
+  },
+  "Tyler, The Creator": {
+    "mbid": "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6",
+    "mbName": "Tyler, The Creator"
+  },
+  "Vald": {
+    "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859",
+    "mbName": "Vald"
+  },
+  "Vladimir Cauchemar": {
+    "mbid": "fb5b5da8-61f3-445e-8e2d-f9873b330b13",
+    "mbName": "Vladimir Cauchemar"
+  },
+  "Werenoi": {
+    "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
+    "mbName": "WeRenoi"
+  },
+  "Yamê": {
+    "mbid": "9746cc74-449a-433a-90cd-d85a96bd799a",
+    "mbName": "Yamê"
+  },
+  "Youssoupha": {
+    "mbid": "6fabf3aa-1822-49f2-b6c7-57560464696f",
+    "mbName": "Youssoupha"
+  },
+  "Zaho de Sagazan": {
+    "mbid": "87685458-1aef-49b7-945b-03a892d9c482",
+    "mbName": "Zaho de Sagazan"
+  },
+  "Ziak": {
+    "mbid": "51e4cbfd-4484-4e15-933c-f89ae74cb962",
+    "mbName": "Ziak"
+  },
+  "Zola": {
+    "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba",
+    "mbName": "Zola"
+  },
+  "Zuukou Mayzie": {
+    "mbid": "ba223e4c-fcb0-4e4f-834b-177ce94f6841",
+    "mbName": "Zuukou Mayzie"
   }
 }
