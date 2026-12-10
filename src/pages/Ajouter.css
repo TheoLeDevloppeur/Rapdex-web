@@ -116,6 +116,24 @@
   color: var(--brume);
 }
 
+/* « Ce n'est pas lui ? Voir les autres résultats » */
+.more-results {
+  justify-self: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-lg);
+  border: 0;
+  background: none;
+  color: var(--brume);
+  font: 500 15px var(--body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.other-results {
+  display: grid;
+  gap: var(--space-sm);
+}
+
 .result-owned {
   font: 600 11px/1.4 var(--mono);
   letter-spacing: 0.06em;

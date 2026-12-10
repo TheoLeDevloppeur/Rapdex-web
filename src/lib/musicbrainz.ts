@@ -27,6 +27,8 @@ export type MbArtist = {
   genre: Genre
   /** Auditeurs Last.fm, s'ils sont connus (sert au tri). */
   listeners?: number
+  /** Homonyme obscur : affiché seulement après « Voir les autres résultats ». */
+  secondary: boolean
 }
 
 export type SearchErrorKind = 'offline' | 'busy' | 'unknown'
@@ -127,6 +129,7 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
     country: a.country,
     genre: guessGenre(a),
     listeners: a.listeners,
+    secondary: a.secondary,
   }))
   cache.set(key, results)
   return results

@@ -54,6 +54,43 @@ export function Ajouter() {
     setQuery('')
   }
 
+  // Homonymes obscurs (voir searchRanking.ts, règle 5) : derrière un bouton, sauf s'ils sont déjà dans la collection.
+  const results = state.status === 'done' ? state.results : []
+  const isOther = (a: MbArtist) => a.secondary && !owned.has(a.id)
+  const main = results.filter((a) => !isOther(a))
+  const others = results.filter(isOther)
+  // Le bouton se referme dès que la recherche change.
+  const [showOthersFor, setShowOthersFor] = useState<string | null>(null)
+  const showOthers = showOthersFor === query
+
+  function renderResult(artist: MbArtist) {
+    const card = owned.get(artist.id)
+    const genre = card?.genre ?? artist.genre
+    // Seulement le pays de l'artiste : FR, US, UK… ou rien (MusicBrainz écrit GB pour le Royaume-Uni)
+    const country = artist.country === 'GB' ? 'UK' : artist.country
+    return (
+      <li key={artist.id}>
+        <button
+          type="button"
+          className="result"
+          onClick={() => add(artist)}
+          disabled={saving}
+          style={{ '--g': `var(--${genre})` } as CSSProperties}
+        >
+          <GenreIcon genre={genre} />
+          <span className="result-text">
+            <span className="t-item">{artist.name}</span>
+            {country && <span className="result-details">{country}</span>}
+            {card && <span className="result-owned">Dans ta collection · vu {card.timesSeen}×</span>}
+          </span>
+          <span className="result-action" aria-hidden="true">
+            {card ? '+1' : '+'}
+          </span>
+        </button>
+      </li>
+    )
+  }
+
   return (
     <section className="screen add">
       <header className="screen-head">
@@ -86,39 +123,25 @@ export function Ajouter() {
       <SearchStatus state={state} query={query} onRetry={retry} />
 
       {state.status === 'done' && state.results.length > 0 && (
-        <ul className="results" aria-label="Résultats : touche un artiste pour ajouter sa carte">
-          {state.results.map((artist) => {
-            const card = owned.get(artist.id)
-            const genre = card?.genre ?? artist.genre
-            // Seulement le pays de l'artiste : FR, US, UK… ou rien (MusicBrainz écrit GB pour le Royaume-Uni)
-            const country = artist.country === 'GB' ? 'UK' : artist.country
-            return (
-              <li key={artist.id}>
-                <button
-                  type="button"
-                  className="result"
-                  onClick={() => add(artist)}
-                  disabled={saving}
-                  style={{ '--g': `var(--${genre})` } as CSSProperties}
-                >
-                  <GenreIcon genre={genre} />
-                  <span className="result-text">
-                    <span className="t-item">{artist.name}</span>
-                    {country && <span className="result-details">{country}</span>}
-                    {card && (
-                      <span className="result-owned">
-                        Dans ta collection · vu {card.timesSeen}×
-                      </span>
-                    )}
-                  </span>
-                  <span className="result-action" aria-hidden="true">
-                    {card ? '+1' : '+'}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+        <>
+          <ul className="results" aria-label="Résultats : touche un artiste pour ajouter sa carte">
+            {main.map((artist) => renderResult(artist))}
+          </ul>
+
+          {others.length > 0 &&
+            (showOthers ? (
+              <section className="other-results" aria-labelledby="other-results-title">
+                <h2 id="other-results-title" className="t-label">
+                  Autres résultats
+                </h2>
+                <ul className="results">{others.map((artist) => renderResult(artist))}</ul>
+              </section>
+            ) : (
+              <button type="button" className="more-results" onClick={() => setShowOthersFor(query)}>
+                Ce n'est pas lui ? Voir les autres résultats ({others.length})
+              </button>
+            ))}
+        </>
       )}
 
       {reveal && <Reveal info={reveal} onAnother={another} />}

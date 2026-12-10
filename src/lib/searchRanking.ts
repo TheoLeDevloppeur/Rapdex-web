@@ -10,6 +10,10 @@
  *    estimation de notoriété (votes sur les mots-clés + infos remplies). Gros bonus si le nom est
  *    exactement celui tapé (accents et majuscules ignorés).
  * 4. On garde les 5 meilleurs.
+ * 5. Homonymes obscurs : si au moins un résultat est « reconnu » (mots-clés MusicBrainz ou au moins
+ *    1 000 auditeurs Last.fm), les résultats non reconnus passent en secondaire, derrière
+ *    « Voir les autres résultats » (« plk » → le rappeur seul ; le designer et le producteur israélien
+ *    attendent derrière le bouton).
  */
 
 export type MbCandidate = {
@@ -66,7 +70,15 @@ function listenersByArtist(artists: MbCandidate[], lastfm: LastfmMatch[]) {
   }
 }
 
-export type RankedArtist<T extends MbCandidate> = T & { listeners?: number }
+export type RankedArtist<T extends MbCandidate> = T & {
+  listeners?: number
+  /** Homonyme obscur : affiché seulement après « Voir les autres résultats ». */
+  secondary: boolean
+}
+
+/** Reconnu : des contributeurs MusicBrainz lui ont mis des mots-clés, ou il a un vrai public sur Last.fm. */
+const isKnown = (a: MbCandidate & { listeners?: number }) =>
+  (a.tags?.length ?? 0) > 0 || (a.listeners ?? 0) >= KNOWN_LISTENERS
 
 /**
  * Nettoie et trie les résultats. `lastfm` vaut null quand Last.fm n'est pas disponible
@@ -80,7 +92,7 @@ export function rankArtists<T extends MbCandidate>(
   const target = fold(query)
   const listenersOf = lastfm ? listenersByArtist(artists, lastfm) : () => undefined
 
-  return artists
+  const sorted = artists
     .map((a) => ({ ...a, listeners: listenersOf(a) }))
     .filter((a) => a.score >= MIN_SCORE && !a.name.startsWith('['))
     .filter((a) => filledCount(a) >= MIN_FILLED || (a.listeners ?? 0) >= KNOWN_LISTENERS)
@@ -93,6 +105,14 @@ export function rankArtists<T extends MbCandidate>(
       return { artist: a, rank }
     })
     .sort((x, y) => y.rank - x.rank)
-    .slice(0, LIMIT)
     .map(({ artist }) => artist)
+
+  // Règle 5 : s'il y a des artistes reconnus, les autres passent derrière le bouton.
+  const anyKnown = sorted.some(isKnown)
+  const main = sorted.filter((a) => !anyKnown || isKnown(a)).slice(0, LIMIT)
+  const others = anyKnown ? sorted.filter((a) => !isKnown(a)).slice(0, LIMIT) : []
+  return [
+    ...main.map((a) => ({ ...a, secondary: false })),
+    ...others.map((a) => ({ ...a, secondary: true })),
+  ]
 }
