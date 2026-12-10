@@ -28,7 +28,7 @@ export default async (request) => {
 
   try {
     const response = await fetch(
-      `https://musicbrainz.org/ws/2/artist?fmt=json&limit=10&query=${encodeURIComponent(query)}`,
+      `https://musicbrainz.org/ws/2/artist?fmt=json&limit=15&query=${encodeURIComponent(query)}`,
       { headers: { 'User-Agent': userAgent, Accept: 'application/json' } },
     )
     const body = await response.text()

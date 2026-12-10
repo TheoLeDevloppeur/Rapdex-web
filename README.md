@@ -15,10 +15,16 @@ Ouvre l'adresse affichée (http://localhost:5173). Pour tester sur ton télépho
 
 Autres commandes : `npm run build` (vérifie les types et construit le site), `npm run lint`, `npm run preview`.
 
+## Clés API
+
+Copie `.env.example` en `.env.local` et remplis `LASTFM_API_KEY` (et `SETLISTFM_API_KEY` pour la rareté).
+`.env.local` n'est jamais envoyé sur GitHub. Sans clé Last.fm, la recherche marche mais sans le tri par popularité.
+
 ## Mise en ligne (Netlify)
 
 Chaque push sur `main` reconstruit l'appli (`netlify.toml`). La recherche passe par un relais Netlify
-(`netlify/functions/musicbrainz.mjs`). Variable Netlify optionnelle : `RAPDEX_CONTACT` (contact demandé par MusicBrainz).
+(`netlify/functions/musicbrainz.mjs`), et la popularité par un relais Last.fm (`netlify/functions/lastfm.mjs`).
+Variables Netlify : `LASTFM_API_KEY` (tri par popularité) et, optionnelle, `RAPDEX_CONTACT` (contact demandé par MusicBrainz).
 
 ## Rareté
 

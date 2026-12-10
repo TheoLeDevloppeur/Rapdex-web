@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+# Clés API : jamais sur GitHub (seul .env.example, vide, est partagé)
+.env
+.env.*
+!.env.example
 .claude/settings.local.json
 
 # Editor directories and files

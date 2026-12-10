@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "icons": "pwa-assets-generator",
-    "rarity": "node scripts/rarity.mjs",
+    "rarity": "node --env-file-if-exists=.env.local scripts/rarity.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

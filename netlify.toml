@@ -16,6 +16,12 @@
   to = "/.netlify/functions/musicbrainz"
   status = 200
 
+# Relais Last.fm : popularité pour trier la recherche (voir netlify/functions/lastfm.mjs)
+[[redirects]]
+  from = "/api/lastfm"
+  to = "/.netlify/functions/lastfm"
+  status = 200
+
 # Appli à une seule page : /carte/xyz, /profil… renvoient index.html
 [[redirects]]
   from = "/*"

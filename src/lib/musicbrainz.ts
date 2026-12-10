@@ -1,4 +1,6 @@
 import type { Genre } from './genre'
+import { searchLastfm } from './lastfm'
+import { rankArtists, type MbCandidate } from './searchRanking'
 
 /**
  * Recherche d'artistes dans MusicBrainz (gratuit, sans clé).
@@ -23,6 +25,8 @@ export type MbArtist = {
   country?: string
   /** Genre deviné à partir de la description et des tags MusicBrainz. */
   genre: Genre
+  /** Auditeurs Last.fm, s'ils sont connus (sert au tri). */
+  listeners?: number
 }
 
 export type SearchErrorKind = 'offline' | 'busy' | 'unknown'
@@ -35,14 +39,7 @@ export class SearchError extends Error {
   }
 }
 
-type RawArtist = {
-  id: string
-  name: string
-  score: number
-  disambiguation?: string
-  country?: string
-  tags?: { name: string; count: number }[]
-}
+type RawArtist = MbCandidate
 
 // ---------- Devinette du genre ----------
 
@@ -113,19 +110,38 @@ const cache = new Map<string, MbArtist[]>()
 /** En ligne (build de production), on passe par le relais ; en développement, directement par MusicBrainz. */
 let useProxy = import.meta.env.PROD
 
-/** Cherche des artistes. Les résultats sont gardés en mémoire pour ne pas refaire la même requête. */
+/**
+ * Cherche des artistes : MusicBrainz (identité) et Last.fm (popularité) en même temps, puis
+ * nettoyage et tri (voir searchRanking.ts). Les résultats sont gardés en mémoire.
+ */
 export async function searchArtists(input: string, signal?: AbortSignal): Promise<MbArtist[]> {
   const key = input.trim().toLowerCase()
   const cached = cache.get(key)
   if (cached) return cached
 
+  const [found, lastfm] = await Promise.all([fetchMusicBrainz(input, signal), searchLastfm(input, signal)])
+  const results = rankArtists(input, found, lastfm).map((a) => ({
+    id: a.id,
+    name: a.name,
+    disambiguation: a.disambiguation || undefined,
+    country: a.country,
+    genre: guessGenre(a),
+    listeners: a.listeners,
+  }))
+  cache.set(key, results)
+  return results
+}
+
+/** La recherche MusicBrainz brute, avec 1 requête par seconde et réessais. */
+async function fetchMusicBrainz(input: string, signal?: AbortSignal): Promise<RawArtist[]> {
   const query = `query=${encodeURIComponent(buildQuery(input))}`
 
   for (let attempt = 0; ; attempt++) {
     await waitForSlot(signal)
     if (!navigator.onLine) throw new SearchError('offline')
 
-    const url = useProxy ? `${PROXY}?${query}` : `${API}?fmt=json&limit=10&${query}`
+    // 15 candidats : assez pour que le tri retrouve le bon artiste, les règles n'en gardent que 5.
+    const url = useProxy ? `${PROXY}?${query}` : `${API}?fmt=json&limit=15&${query}`
     let response: Response
     try {
       response = await fetch(url, { signal, headers: { Accept: 'application/json' } })
@@ -156,17 +172,6 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
     if (!response.ok) throw new SearchError('unknown')
 
     const data = (await response.json()) as { artists?: RawArtist[] }
-    const results = (data.artists ?? [])
-      // Les entrées spéciales comme « [unknown] » ne sont pas de vrais artistes.
-      .filter((a) => a.score >= 40 && !a.name.startsWith('['))
-      .map((a) => ({
-        id: a.id,
-        name: a.name,
-        disambiguation: a.disambiguation || undefined,
-        country: a.country,
-        genre: guessGenre(a),
-      }))
-    cache.set(key, results)
-    return results
+    return data.artists ?? []
   }
 }
