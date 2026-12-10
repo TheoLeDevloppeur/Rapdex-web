@@ -119,12 +119,14 @@ Formule de départ : rareté = demande ÷ offre, soit auditeurs Last.fm ÷ (conc
 
 Mise à jour (décembre 2026) : Last.fm exige désormais l'abonnement Pro (payant) pour les clés API, et Deezer réserve son API aux développeurs qu'il approuve et interdit d'en faire une base de données. La demande se mesure donc avec les **vues Wikipédia sur 12 mois** (pages française + anglaise, statistiques ouvertes de Wikimedia) : rareté = vues Wikipédia ÷ (concerts sur 12 mois + 1). La rareté est **figée** quand on obtient la carte.
 
-- [ ] Créer une clé API setlist.fm (gratuite avec un compte ; usage non commercial) et la mettre dans `.env.local`
+Après le premier calcul (stars américaines toutes légendaires) : seulement la page Wikipédia **française**, et l'offre compte les concerts des **3 dernières années** pondérés 1 / 0,5 / 0,25. Classement validé et appliqué le 10 décembre 2026 : 160 artistes, 4 légendaires (PNL, Stromae, Diam's, Indila), 20 épiques, 40 rares, 96 communes. Limite connue : setlist.fm manque des concerts de rap français, donc un artiste à 0 concert peut paraître plus rare qu'il ne l'est.
+
+- [x] Créer une clé API setlist.fm (gratuite avec un compte ; usage non commercial) et la mettre dans `.env.local`
 - [x] Script Node (`scripts/rarity.mjs`, `npm run rarity`) : pour chaque artiste de la liste, récupérer les vues Wikipédia (via MusicBrainz → Wikidata) et compter les concerts des 12 derniers mois (setlist.fm)
 - [x] Calculer le score, puis le classer par centiles : 60 % commune, 25 % rare, 12 % épique, 3 % légendaire (à ajuster dans `TIERS`)
 - [x] Écrire `rarity.json` : `{ mbid: "legendaire", ... }` (+ `scripts/rarity-report.md` pour vérifier)
 - [x] Le lancer chaque semaine avec GitHub Actions (`.github/workflows/rarity.yml`, le lundi à 4 h)
-- [ ] Vérifier sur 20 rappeurs que tu connais : le résultat doit te paraître crédible
+- [x] Vérifier sur 20 rappeurs que tu connais : le résultat doit te paraître crédible
 
 La liste suivie est `scripts/seed-artists.txt` (au départ les 169 artistes de l'app mobile). Un artiste absent du fichier reçoit « commune » par défaut. Sans serveur ni comptes, le script ne peut pas savoir ce que les potes ajoutent : ajoute leurs artistes à la main dans la liste.
 
