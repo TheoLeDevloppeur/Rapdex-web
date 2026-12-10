@@ -12,7 +12,7 @@ import './lib/install'
 import './lib/motion'
 
 import { Layout } from './components/Layout'
-import { freezeRarities } from './lib/db'
+import { fillMissingPhotos, freezeRarities } from './lib/db'
 import { loadRarities } from './lib/rarity'
 import { Ajouter } from './pages/Ajouter'
 import { Collection } from './pages/Collection'
@@ -41,3 +41,7 @@ createRoot(document.getElementById('root')!).render(
     <RouterProvider router={router} />
   </StrictMode>,
 )
+
+// Photos Wikimedia des cartes qui n'en ont pas encore, en arrière-plan (et dès que le réseau revient).
+void fillMissingPhotos()
+window.addEventListener('online', () => void fillMissingPhotos())

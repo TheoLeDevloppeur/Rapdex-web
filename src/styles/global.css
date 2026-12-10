@@ -117,7 +117,10 @@ button {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-min);
-  font-weight: 700;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 15px var(--body);
   color: var(--surligneur);
 }
 

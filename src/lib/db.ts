@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import type { Genre } from './genre'
+import { findPhoto, type WikiPhoto } from './photo'
 import { knownRarity, type Rarity } from './rarity'
 
 /**
@@ -27,10 +28,16 @@ export type StoredCard = {
   rarity?: Rarity
   /** Quand la rareté a été figée : date et heure ISO. */
   rarityFrozenAt?: string
+  /** Photo Wikimedia (voir lib/photo.ts). null : cherchée, l'artiste n'en a pas. Absente : pas encore cherchée. */
+  photo?: WikiPhoto | null
+  /** Dernière recherche de photo : date et heure ISO (on réessaie tous les 30 jours si l'artiste n'en avait pas). */
+  photoCheckedAt?: string
+  /** Ta photo du concert, en JPEG réduit (data URL). Passe avant la photo Wikimedia. */
+  ownPhoto?: string
 }
 
-/** Ce qu'il faut pour ajouter une carte : l'artiste vu en concert. */
-export type NewCard = Pick<StoredCard, 'id' | 'name' | 'genre'>
+/** Ce qu'il faut pour ajouter une carte : l'artiste vu en concert (et sa photo si on l'a déjà trouvée). */
+export type NewCard = Pick<StoredCard, 'id' | 'name' | 'genre' | 'photo'>
 
 export const db = new Dexie('rapdex') as Dexie & { cards: Table<StoredCard, string> }
 
@@ -55,12 +62,15 @@ export async function addCard(artist: NewCard, now = new Date()): Promise<'new' 
     }
     // Nouvelle carte : on fige sa rareté du moment (si l'artiste en a déjà une).
     const rarity = knownRarity(artist.id)
+    const { photo, ...rest } = artist
     await db.cards.add({
-      ...artist,
+      ...rest,
       unlockedAt: at,
       timesSeen: 1,
       lastSeenAt: at,
       ...(rarity ? { rarity, rarityFrozenAt: at } : {}),
+      // Photo pas trouvée à temps (undefined) : fillMissingPhotos la cherchera plus tard.
+      ...(photo !== undefined ? { photo, photoCheckedAt: at } : {}),
     })
     return 'new'
   })
@@ -80,6 +90,40 @@ export async function freezeRarities(now = new Date()) {
       if (rarity) await db.cards.update(card.id, { rarity, rarityFrozenAt: at })
     }
   })
+}
+
+const MONTH = 30 * 24 * 3600 * 1000
+let filling = false
+
+/**
+ * Cherche la photo Wikimedia des cartes qui n'en ont pas encore : cartes d'avant les photos,
+ * ajoutées sans réseau, ou artiste sans photo il y a plus de 30 jours (Wikidata s'enrichit).
+ * Une carte à la fois, en arrière-plan ; s'arrête à la première erreur (pas de réseau).
+ */
+export async function fillMissingPhotos(now = new Date()) {
+  if (filling || !navigator.onLine) return
+  filling = true
+  try {
+    const cards = await db.cards.toArray()
+    const todo = cards.filter(
+      (c) =>
+        c.photo === undefined ||
+        (c.photo === null && (!c.photoCheckedAt || now.getTime() - Date.parse(c.photoCheckedAt) > MONTH)),
+    )
+    for (const card of todo) {
+      const photo = await findPhoto(card.id)
+      await db.cards.update(card.id, { photo, photoCheckedAt: new Date().toISOString() })
+    }
+  } catch {
+    // Pas de réseau ou Wikimedia indisponible : on réessaiera au prochain lancement.
+  } finally {
+    filling = false
+  }
+}
+
+/** Ta photo du concert (data URL), ou undefined pour la retirer et revenir à la photo Wikimedia. */
+export function setOwnPhoto(id: string, ownPhoto: string | undefined) {
+  return db.cards.update(id, { ownPhoto })
 }
 
 /** Toutes les cartes, dans l'ordre où elles ont été débloquées (la première d'abord). */

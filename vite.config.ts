@@ -39,6 +39,20 @@ export default defineConfig({
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
+        // Photos d'artistes (Wikimedia Commons) : gardées après le premier affichage, pour la collection hors ligne.
+        runtimeCaching: [
+          {
+            // Les miniatures viennent de thumb.wikimedia.org (ou upload.wikimedia.org) ; pas les API.
+            urlPattern: ({ url }) => url.hostname === 'thumb.wikimedia.org' || url.hostname === 'upload.wikimedia.org',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'photos-artistes',
+              expiration: { maxEntries: 500, maxAgeSeconds: 365 * 24 * 3600 },
+              // 0 : image chargée sans CORS (balise <img>), réponse « opaque » qu'on garde quand même.
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

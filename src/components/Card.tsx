@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS, type Rarity } from '../lib/rarity'
@@ -40,7 +40,8 @@ type Props = {
 /**
  * Carte d'artiste au format 5:7, façon billet de concert.
  * - La rareté donne tout l'habillage : cadre, pastille, couleur des initiales, motif, halo (classe r-<rareté>).
- * - Le nom règle le motif (voir lib/visual.ts) : chaque carte est unique.
+ * - L'image : ta photo du concert, sinon la photo Wikimedia de l'artiste (lib/photo.ts),
+ *   sinon un motif réglé par le nom (lib/visual.ts) avec les initiales.
  * - Le genre (rap, chant, DJ) garde son code couleur : la pastille ronde en bas à droite.
  */
 export function Card({ artist, number }: Props) {
@@ -48,6 +49,11 @@ export function Card({ artist, number }: Props) {
   const genre = GENRE_INFO[artist.genre]
   const nameSize = Math.min(13, 88 / (artist.name.length * 0.5))
   const letters = initials(artist.name)
+  // Ta photo du concert d'abord, sinon la photo Wikimedia, sinon motif + initiales.
+  // Photo injoignable (hors ligne, pas encore en cache) : on retombe sur le motif.
+  const photoUrl = artist.ownPhoto ?? artist.photo?.url
+  const [failedUrl, setFailedUrl] = useState<string>()
+  const showPhoto = photoUrl !== undefined && photoUrl !== failedUrl
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
 
   return (
@@ -57,9 +63,23 @@ export function Card({ artist, number }: Props) {
           <span>#{pad(number)}</span>
           <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
         </div>
-        <div className="card-art">
-          <CardVisual visual={visual} />
-          <div className={`card-initials${letters.length > 2 ? ' n3' : ''}`}>{letters}</div>
+        <div className={`card-art${showPhoto ? ' has-photo' : ''}`}>
+          {showPhoto ? (
+            <img
+              className="card-photo"
+              src={photoUrl}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              onError={() => setFailedUrl(photoUrl)}
+            />
+          ) : (
+            <>
+              <CardVisual visual={visual} />
+              <div className={`card-initials${letters.length > 2 ? ' n3' : ''}`}>{letters}</div>
+            </>
+          )}
         </div>
         <div className="card-perf" />
         <div className="card-name" style={{ '--nfs': `${nameSize.toFixed(2)}cqi` } as CSSProperties}>

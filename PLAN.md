@@ -89,6 +89,12 @@ Fini quand : tu cherches un vrai rappeur et sa carte apparaît dans ta collectio
 
 Fini quand : chaque carte a un visuel unique, sans aucune photo.
 
+Ajout (décembre 2026) : les cartes ont maintenant l'habillage de la maquette « Cartes & raretés » (cadre, pastille, initiales et motif selon la rareté, perforation de billet) et une **photo** quand c'est possible :
+- [x] Photo Wikimedia automatique (MBID → Wikidata P434 → photo P18 → Wikimedia Commons), gratuite et sous licence libre : 153 artistes sur 169 de la liste en ont une. Crédit (auteur, licence, lien) affiché sur la fiche, comme l'exigent les licences.
+- [x] Cartes existantes ou ajoutées sans réseau : photo cherchée en arrière-plan au lancement ; artiste sans photo : nouvel essai tous les 30 jours.
+- [x] « Mettre ma photo du concert » sur la fiche : photo du téléphone, réduite (~20-150 Ko) et gardée dans la carte. Elle passe avant la photo Wikimedia.
+- [x] Photos gardées par le service worker pour la collection hors ligne. Sans photo, la carte garde motif et initiales.
+
 ### Étape 6 — Profil et transformation en PWA (semaine 5, ~8 h)
 
 - [x] Profil : total de cartes, répartition par rareté, première et dernière carte (+ concerts, répartition par genre, artiste le plus vu)

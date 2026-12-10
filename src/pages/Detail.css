@@ -70,6 +70,42 @@
   color: var(--g);
 }
 
+/* Photo : crédit Wikimedia (obligatoire) et « ma photo du concert » */
+.photo-block {
+  display: grid;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.photo-credit {
+  margin: 0;
+  color: var(--brume);
+  font: 500 13px/1.4 var(--body);
+  overflow-wrap: anywhere;
+}
+
+.photo-credit a {
+  color: var(--papier);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.photo-error {
+  color: var(--danger);
+}
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 var(--space-lg);
+}
+
+.photo-actions .btn-ghost {
+  padding: 0 18px;
+}
+
 /* Infos de la carte */
 .facts {
   display: grid;

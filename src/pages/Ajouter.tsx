@@ -1,9 +1,10 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { GenreIcon } from '../components/GenreBadge'
 import { Reveal, type RevealInfo } from '../components/Reveal'
-import { addCard } from '../lib/db'
+import { addCard, fillMissingPhotos } from '../lib/db'
 import { setLastAdded } from '../lib/lastAdded'
 import type { MbArtist } from '../lib/musicbrainz'
+import { findPhotoQuickly } from '../lib/photo'
 import { rarityOf } from '../lib/rarity'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
 import { useCards } from '../lib/useCards'
@@ -22,31 +23,44 @@ export function Ajouter() {
   const owned = new Map(cards?.map((c) => [c.id, c]))
 
   const [reveal, setReveal] = useState<RevealInfo | null>(null)
-  const [saving, setSaving] = useState(false)
+  /** L'artiste en cours d'ajout (le temps de trouver sa photo). */
+  const [savingId, setSavingId] = useState<string | null>(null)
+  const saving = savingId !== null
 
   /**
    * Un toucher sur un résultat ajoute la carte.
    * Le genre est deviné automatiquement (voir guessGenre) ; un artiste déjà vu garde le sien.
+   * Nouvelle carte : on cherche d'abord sa photo Wikimedia (4 s au plus) pour que la révélation l'affiche.
    */
   async function add(artist: MbArtist) {
     if (!cards || saving) return
-    setSaving(true)
+    setSavingId(artist.id)
     const before = owned.get(artist.id)
     const genre = before?.genre ?? artist.genre
     try {
-      const result = await addCard({ id: artist.id, name: artist.name, genre })
+      const photo = before ? before.photo : await findPhotoQuickly(artist.id)
+      const result = await addCard({ id: artist.id, name: artist.name, genre, photo })
       // Une nouvelle carte « atterrira » dans la collection, avec l'étiquette NEW.
       if (result === 'new') setLastAdded(artist.id)
+      // Photo pas trouvée à temps : on la cherche en arrière-plan.
+      if (photo === undefined) void fillMissingPhotos()
       setReveal({
-        // Artiste déjà vu : sa carte garde la rareté figée à l'obtention.
-        artist: { id: artist.id, name: artist.name, genre, rarity: before?.rarity ?? rarityOf(artist.id) },
+        // Artiste déjà vu : sa carte garde la rareté figée à l'obtention, et ses photos.
+        artist: {
+          id: artist.id,
+          name: artist.name,
+          genre,
+          rarity: before?.rarity ?? rarityOf(artist.id),
+          photo,
+          ownPhoto: before?.ownPhoto,
+        },
         number: before?.number ?? cards.length + 1,
         result,
         timesSeen: (before?.timesSeen ?? 0) + 1,
         total: result === 'new' ? cards.length + 1 : cards.length,
       })
     } finally {
-      setSaving(false)
+      setSavingId(null)
     }
   }
 
@@ -85,7 +99,7 @@ export function Ajouter() {
             {card && <span className="result-owned">Dans ta collection · vu {card.timesSeen}×</span>}
           </span>
           <span className="result-action" aria-hidden="true">
-            {card ? '+1' : '+'}
+            {savingId === artist.id ? '…' : card ? '+1' : '+'}
           </span>
         </button>
       </li>

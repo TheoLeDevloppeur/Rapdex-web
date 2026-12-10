@@ -1,4 +1,5 @@
 import type { Genre } from './genre'
+import type { WikiPhoto } from './photo'
 import type { Rarity } from './rarity'
 
 /** Ce qu'il faut pour dessiner une carte. */
@@ -10,4 +11,8 @@ export type Artist = {
   genre: Genre
   /** Donne tout l'habillage de la carte : cadre, pastille, initiales, motif, halo. */
   rarity: Rarity
+  /** Photo Wikimedia (null : l'artiste n'en a pas). */
+  photo?: WikiPhoto | null
+  /** Ta photo du concert (data URL), affichée à la place de la photo Wikimedia. */
+  ownPhoto?: string
 }

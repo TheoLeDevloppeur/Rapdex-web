@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
-import { removeCard } from '../lib/db'
+import { removeCard, setOwnPhoto, type StoredCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
+import { shrinkPhoto } from '../lib/photo'
 import { knownRarity, RARITY_LABELS } from '../lib/rarity'
 import { useCards } from '../lib/useCards'
 import './Detail.css'
@@ -90,6 +91,8 @@ export function Detail() {
         </span>
       </div>
 
+      <PhotoBlock card={card} />
+
       <dl className="facts">
         <div>
           <dt>Obtenue le</dt>
@@ -158,6 +161,67 @@ export function Detail() {
         </div>
       </dialog>
     </section>
+  )
+}
+
+/**
+ * Crédit de la photo (les licences libres de Wikimedia demandent de citer l'auteur)
+ * et boutons pour mettre ta propre photo du concert.
+ */
+function PhotoBlock({ card }: { card: StoredCard }) {
+  const input = useRef<HTMLInputElement>(null)
+  const [error, setError] = useState(false)
+
+  async function choose(file: File | undefined) {
+    if (!file) return
+    setError(false)
+    try {
+      await setOwnPhoto(card.id, await shrinkPhoto(file))
+      haptic.success()
+    } catch {
+      setError(true)
+    }
+  }
+
+  let credit: ReactNode = null
+  if (card.ownPhoto) credit = 'Photo : la tienne, prise au concert'
+  else if (card.photo)
+    credit = (
+      <>
+        Photo : {card.photo.author}
+        {card.photo.license && ` · ${card.photo.license}`} ·{' '}
+        <a href={card.photo.page} target="_blank" rel="noreferrer">
+          Wikimedia Commons
+        </a>
+      </>
+    )
+  else if (card.photo === null) credit = "Pas de photo libre de droits de cet artiste : ajoute la tienne !"
+
+  return (
+    <div className="photo-block">
+      {credit && <p className="photo-credit">{credit}</p>}
+      {error && <p className="photo-credit photo-error">Cette image n'a pas pu être lue. Essaie une autre photo.</p>}
+      <input
+        ref={input}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={(e) => {
+          void choose(e.target.files?.[0])
+          e.target.value = ''
+        }}
+      />
+      <div className="photo-actions">
+        <button type="button" className="btn-ghost" onClick={() => input.current?.click()}>
+          {card.ownPhoto ? 'Changer ma photo' : 'Mettre ma photo du concert'}
+        </button>
+        {card.ownPhoto && (
+          <button type="button" className="text-link" onClick={() => void setOwnPhoto(card.id, undefined)}>
+            {card.photo ? 'Revenir à la photo Wikimedia' : 'Retirer ma photo'}
+          </button>
+        )}
+      </div>
+    </div>
   )
 }
 
