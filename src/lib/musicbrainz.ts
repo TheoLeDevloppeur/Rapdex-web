@@ -1,5 +1,4 @@
 import type { Genre } from './genre'
-import { searchLastfm } from './lastfm'
 import { rankArtists, type MbCandidate } from './searchRanking'
 
 /**
@@ -25,8 +24,6 @@ export type MbArtist = {
   country?: string
   /** Genre deviné à partir de la description et des tags MusicBrainz. */
   genre: Genre
-  /** Auditeurs Last.fm, s'ils sont connus (sert au tri). */
-  listeners?: number
   /** Homonyme obscur : affiché seulement après « Voir les autres résultats ». */
   secondary: boolean
 }
@@ -113,22 +110,21 @@ const cache = new Map<string, MbArtist[]>()
 let useProxy = import.meta.env.PROD
 
 /**
- * Cherche des artistes : MusicBrainz (identité) et Last.fm (popularité) en même temps, puis
- * nettoyage et tri (voir searchRanking.ts). Les résultats sont gardés en mémoire.
+ * Cherche des artistes dans MusicBrainz, puis nettoie et trie les résultats (voir searchRanking.ts).
+ * Les résultats sont gardés en mémoire.
  */
 export async function searchArtists(input: string, signal?: AbortSignal): Promise<MbArtist[]> {
   const key = input.trim().toLowerCase()
   const cached = cache.get(key)
   if (cached) return cached
 
-  const [found, lastfm] = await Promise.all([fetchMusicBrainz(input, signal), searchLastfm(input, signal)])
-  const results = rankArtists(input, found, lastfm).map((a) => ({
+  const found = await fetchMusicBrainz(input, signal)
+  const results = rankArtists(input, found).map((a) => ({
     id: a.id,
     name: a.name,
     disambiguation: a.disambiguation || undefined,
     country: a.country,
     genre: guessGenre(a),
-    listeners: a.listeners,
     secondary: a.secondary,
   }))
   cache.set(key, results)

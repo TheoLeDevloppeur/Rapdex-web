@@ -117,8 +117,10 @@ La rareté se calcule une fois par semaine par un petit script, pas par l'appli 
 
 Formule de départ : rareté = demande ÷ offre, soit auditeurs Last.fm ÷ (concerts sur 12 mois + 1).
 
-- [ ] Créer une clé API Last.fm et une clé API setlist.fm (gratuites ; vérifier les conditions d'usage de setlist.fm, prévue pour un usage non commercial)
-- [x] Script Node (`scripts/rarity.mjs`, `npm run rarity`) : pour chaque artiste de la liste, récupérer les auditeurs (Last.fm) et compter les concerts des 12 derniers mois (setlist.fm)
+Mise à jour (décembre 2026) : Last.fm exige désormais l'abonnement Pro (payant) pour les clés API, et Deezer réserve son API aux développeurs qu'il approuve et interdit d'en faire une base de données. La demande se mesure donc avec les **vues Wikipédia sur 12 mois** (pages française + anglaise, statistiques ouvertes de Wikimedia) : rareté = vues Wikipédia ÷ (concerts sur 12 mois + 1). La rareté est **figée** quand on obtient la carte.
+
+- [ ] Créer une clé API setlist.fm (gratuite avec un compte ; usage non commercial) et la mettre dans `.env.local`
+- [x] Script Node (`scripts/rarity.mjs`, `npm run rarity`) : pour chaque artiste de la liste, récupérer les vues Wikipédia (via MusicBrainz → Wikidata) et compter les concerts des 12 derniers mois (setlist.fm)
 - [x] Calculer le score, puis le classer par centiles : 60 % commune, 25 % rare, 12 % épique, 3 % légendaire (à ajuster dans `TIERS`)
 - [x] Écrire `rarity.json` : `{ mbid: "legendaire", ... }` (+ `scripts/rarity-report.md` pour vérifier)
 - [x] Le lancer chaque semaine avec GitHub Actions (`.github/workflows/rarity.yml`, le lundi à 4 h)

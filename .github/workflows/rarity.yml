@@ -2,8 +2,8 @@
 # Le commit déclenche un nouveau déploiement Netlify : l'appli a les nouvelles raretés.
 #
 # À configurer une fois sur GitHub (Settings → Secrets and variables → Actions) :
-#   Secrets   : LASTFM_API_KEY, SETLISTFM_API_KEY
-#   Variable  : RAPDEX_CONTACT (optionnel, contact demandé par MusicBrainz)
+#   Secret    : SETLISTFM_API_KEY
+#   Variable  : RAPDEX_CONTACT (optionnel, contact demandé par MusicBrainz et Wikimedia)
 # Lancement à la main : onglet Actions → « Rareté hebdomadaire » → Run workflow.
 name: Rareté hebdomadaire
 
@@ -29,7 +29,6 @@ jobs:
       - name: Calculer la rareté
         run: node scripts/rarity.mjs
         env:
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
           RAPDEX_CONTACT: ${{ vars.RAPDEX_CONTACT }}
 

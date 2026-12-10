@@ -15,21 +15,20 @@ Ouvre l'adresse affichée (http://localhost:5173). Pour tester sur ton télépho
 
 Autres commandes : `npm run build` (vérifie les types et construit le site), `npm run lint`, `npm run preview`.
 
-## Clés API
+## Clé API
 
-Copie `.env.example` en `.env.local` et remplis `LASTFM_API_KEY` (et `SETLISTFM_API_KEY` pour la rareté).
-`.env.local` n'est jamais envoyé sur GitHub. Sans clé Last.fm, la recherche marche mais sans le tri par popularité.
+L'appli n'a besoin d'aucune clé. Seul le calcul de rareté en demande une : copie `.env.example` en `.env.local`
+et remplis `SETLISTFM_API_KEY`. `.env.local` n'est jamais envoyé sur GitHub.
 
 ## Mise en ligne (Netlify)
 
 Chaque push sur `main` reconstruit l'appli (`netlify.toml`). La recherche passe par un relais Netlify
-(`netlify/functions/musicbrainz.mjs`), et la popularité par un relais Last.fm (`netlify/functions/lastfm.mjs`).
-Variables Netlify : `LASTFM_API_KEY` (tri par popularité) et, optionnelle, `RAPDEX_CONTACT` (contact demandé par MusicBrainz).
+(`netlify/functions/musicbrainz.mjs`). Variable Netlify optionnelle : `RAPDEX_CONTACT` (contact demandé par MusicBrainz).
 
 ## Rareté
 
-`npm run rarity` calcule `public/rarity.json` (auditeurs Last.fm ÷ concerts setlist.fm des 12 derniers mois).
-Il faut les variables `LASTFM_API_KEY` et `SETLISTFM_API_KEY`. Sur GitHub, le calcul tourne chaque lundi
+`npm run rarity` calcule `public/rarity.json` : vues Wikipédia sur 12 mois (pages fr + en) ÷ (concerts setlist.fm
+des 12 derniers mois + 1). Il faut la variable `SETLISTFM_API_KEY`. Sur GitHub, le calcul tourne chaque lundi
 (`.github/workflows/rarity.yml`). La liste des artistes suivis est dans `scripts/seed-artists.txt`.
 
 ## Organisation

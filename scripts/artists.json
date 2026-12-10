@@ -1,62 +1,107 @@
 {
   "Angèle": {
     "mbid": "dcd4701d-64ec-443d-bfbf-73fc87c44bd6",
-    "mbName": "Angèle"
+    "mbName": "Angèle",
+    "wikidata": "Q45192617",
+    "wikiFr": "Angèle (chanteuse)",
+    "wikiEn": "Angèle (singer)"
   },
   "Aya Nakamura": {
     "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01",
-    "mbName": "Aya Nakamura"
+    "mbName": "Aya Nakamura",
+    "wikidata": "Q37793136",
+    "wikiFr": "Aya Nakamura",
+    "wikiEn": "Aya Nakamura"
   },
   "Booba": {
     "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62",
-    "mbName": "Booba"
+    "mbName": "Booba",
+    "wikidata": "Q642477",
+    "wikiFr": "Booba",
+    "wikiEn": "Booba"
   },
   "Charlotte de Witte": {
     "mbid": "1de4e373-e597-4087-bf3d-256ec597749e",
-    "mbName": "Charlotte de Witte"
+    "mbName": "Charlotte de Witte",
+    "wikidata": "Q22668666",
+    "wikiFr": "Charlotte de Witte",
+    "wikiEn": "Charlotte de Witte"
   },
   "Damso": {
     "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
-    "mbName": "Damso"
+    "mbName": "Damso",
+    "wikidata": "Q26255308",
+    "wikiFr": "Damso",
+    "wikiEn": "Damso"
   },
   "DJ Snake": {
     "mbid": "31445b1e-96f3-4c7f-84ec-dd02e647e690",
-    "mbName": "DJ Snake"
+    "mbName": "DJ Snake",
+    "wikidata": "Q16728588",
+    "wikiFr": "DJ Snake",
+    "wikiEn": "DJ Snake"
   },
   "Kavinsky": {
     "mbid": "eb6de5f6-98f8-4b5a-bfdc-f87fa4936baa",
-    "mbName": "Kavinsky"
+    "mbName": "Kavinsky",
+    "wikidata": "Q982784",
+    "wikiFr": "Kavinsky",
+    "wikiEn": "Kavinsky"
   },
   "Kendrick Lamar": {
     "mbid": "381086ea-f511-4aba-bdf9-71c753dc5077",
-    "mbName": "Kendrick Lamar"
+    "mbName": "Kendrick Lamar",
+    "wikidata": "Q130798",
+    "wikiFr": "Kendrick Lamar",
+    "wikiEn": "Kendrick Lamar"
   },
   "Laylow": {
     "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e",
-    "mbName": "Laylow"
+    "mbName": "Laylow",
+    "wikidata": "Q96386530",
+    "wikiFr": "Laylow",
+    "wikiEn": "Laylow"
   },
   "Nekfeu": {
     "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a",
-    "mbName": "Nekfeu"
+    "mbName": "Nekfeu",
+    "wikidata": "Q19897862",
+    "wikiFr": "Nekfeu",
+    "wikiEn": "Nekfeu"
   },
   "Ninho": {
     "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
-    "mbName": "Ninho"
+    "mbName": "Ninho",
+    "wikidata": "Q41789930",
+    "wikiFr": "Ninho",
+    "wikiEn": "Ninho"
   },
   "Orelsan": {
     "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
-    "mbName": "Orelsan"
+    "mbName": "Orelsan",
+    "wikidata": "Q2813374",
+    "wikiFr": "Orelsan",
+    "wikiEn": "Orelsan"
   },
   "PNL": {
     "mbid": "da04991d-8e8a-43be-9892-1e6342a77410",
-    "mbName": "PNL"
+    "mbName": "PNL",
+    "wikidata": "Q21403486",
+    "wikiFr": "PNL (groupe)",
+    "wikiEn": "PNL (rap duo)"
   },
   "Stromae": {
     "mbid": "ab2528d9-719f-4261-8098-21849222a0f2",
-    "mbName": "Stromae"
+    "mbName": "Stromae",
+    "wikidata": "Q313453",
+    "wikiFr": "Stromae",
+    "wikiEn": "Stromae"
   },
   "Tiakola": {
     "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
-    "mbName": "Tiakola"
+    "mbName": "Tiakola",
+    "wikidata": "Q110409381",
+    "wikiFr": "Tiakola",
+    "wikiEn": "Tiakola"
   }
 }
