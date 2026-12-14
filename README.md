@@ -40,8 +40,8 @@ Ta photo du concert reste sur le téléphone (pas envoyée).
 5. Supabase → Authentication → URL Configuration → Redirect URLs : ajouter
    `https://theoledevloppeur.github.io/Rapdex-web/**` et `http://localhost:5173/**`
    (Site URL : `https://theoledevloppeur.github.io/Rapdex-web/`).
-6. URL du projet et clé « anon » (Project Settings → API) :
-   - en local : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans `.env.local` ;
+6. URL du projet et clé « publishable » (Project Settings → API Keys) :
+   - en local : `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` dans `.env.local` ;
    - en ligne : mêmes noms en **variables** du dépôt GitHub (Settings → Secrets and variables → Actions → Variables).
 
 Jamais la clé `service_role` dans le site. À tester sur un vrai iPhone, appli installée : le retour de Discord
