@@ -29,7 +29,8 @@ const router = createBrowserRouter([
       { path: '/profil', element: <Profil /> },
     ],
   },
-])
+  // Sur GitHub Pages, l'appli vit dans /Rapdex-web/ : les adresses /carte/… deviennent /Rapdex-web/carte/…
+], { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' })
 
 // La rareté des artistes vient de public/rarity.json : on le lit avant d'afficher les cartes,
 // puis on fige celle des cartes qui n'en avaient pas encore (voir freezeRarities).

@@ -21,7 +21,8 @@ let rarities: Record<string, Rarity> = {}
  */
 export async function loadRarities() {
   try {
-    const response = await fetch('/rarity.json')
+    // BASE_URL : « / », ou « /Rapdex-web/ » sur GitHub Pages
+    const response = await fetch(`${import.meta.env.BASE_URL}rarity.json`)
     if (!response.ok) return
     const data: unknown = await response.json()
     if (data && typeof data === 'object') {

@@ -1,5 +1,5 @@
 # Calcule la rareté des artistes chaque lundi et met à jour public/rarity.json.
-# Le commit déclenche un nouveau déploiement Netlify : l'appli a les nouvelles raretés.
+# Une fois fini, la publication GitHub Pages (pages.yml) se relance : l'appli a les nouvelles raretés.
 #
 # À configurer une fois sur GitHub (Settings → Secrets and variables → Actions) :
 #   Secret    : SETLISTFM_API_KEY

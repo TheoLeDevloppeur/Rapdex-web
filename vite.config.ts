@@ -4,8 +4,13 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 const nuit = '#15111D'
 
+// Dossier où l'appli est servie : « / » en local et sur Netlify, « /Rapdex-web/ » sur GitHub Pages
+// (theoledevloppeur.github.io/Rapdex-web/, voir .github/workflows/pages.yml qui définit BASE_PATH).
+const base = process.env.BASE_PATH || '/'
+
 // https://vite.dev/config/
 export default defineConfig({
+  base,
   plugins: [
     react(),
     // PWA : manifest (installable) + service worker qui met l'appli en cache (s'ouvre hors ligne).
@@ -19,8 +24,8 @@ export default defineConfig({
         short_name: 'RapDex',
         description: 'Le Pokédex des artistes que tu as vus en concert.',
         lang: 'fr',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         orientation: 'portrait',
         theme_color: nuit,
@@ -36,7 +41,7 @@ export default defineConfig({
         // Tout ce qu'il faut pour ouvrir l'appli sans réseau (polices woff2 comprises).
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,json}'],
         // Les adresses comme /carte/xyz ouvrent l'appli même hors ligne (mais pas le relais /api).
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
         // Photos d'artistes (Wikimedia Commons) : gardées après le premier affichage, pour la collection hors ligne.
