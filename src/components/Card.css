@@ -180,14 +180,110 @@
   height: 5cqi;
 }
 
-/* Photo Spotify (lib/spotify.ts) : recadrée comme les autres ; logo Spotify à côté de la pastille du genre */
-.card-spotify {
-  position: absolute;
-  right: 16cqi;
-  bottom: 5cqi;
-  z-index: 1;
-  width: max(21px, 10cqi);
-  height: max(21px, 10cqi);
+/* ---------- Dos de carte avec ses infos (CardBack.tsx, fiche d'une carte) ---------- */
+.card-back-info .card-in {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--tone) 7%, transparent) 0 1.2cqi,
+      transparent 1.2cqi 3.4cqi
+    ),
+    color-mix(in srgb, var(--tone) var(--card-tint, 0%), var(--asphalte));
+}
+
+.card-back-info .card-rarity {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqi;
+}
+
+.cb-rarity-icon {
+  width: 3.6cqi;
+  height: 3.6cqi;
+}
+
+.cb-name {
+  margin-top: 7cqi;
+  font: 400 11cqi/1 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cb-genre {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqi;
+  margin-top: 2.5cqi;
+  color: var(--genre);
+  font: 600 4.2cqi/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cb-genre svg {
+  width: 4.4cqi;
+  height: 4.4cqi;
+}
+
+.cb-facts {
+  display: grid;
+  margin: 5cqi 0 0;
+  border-top: max(1px, 0.4cqi) solid var(--beton);
+}
+
+.cb-facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3cqi;
+  padding: 2.6cqi 0;
+  border-bottom: max(1px, 0.4cqi) solid var(--beton);
+}
+
+.cb-facts dt {
+  flex: none;
+  color: var(--brume);
+  font: 500 3.6cqi/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cb-facts dd {
+  margin: 0;
+  min-width: 0;
+  font: 400 6cqi/1 var(--display);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.cb-facts small {
+  display: block;
+  margin-top: 1cqi;
+  color: var(--brume);
+  font: 500 3.2cqi/1.2 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.cb-foot {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqi;
+  margin-top: auto;
+  color: var(--brume);
+  font: 500 3.4cqi/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cb-mark {
+  width: 7cqi;
+  height: auto;
+  flex: none;
+  color: var(--tone);
 }
 
 /*

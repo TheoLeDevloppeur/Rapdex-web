@@ -3,7 +3,6 @@ import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS, type Rarity } from '../lib/rarity'
 import { spotifySrcSet, useSpotifyArtist } from '../lib/spotify'
-import { SpotifyIcon } from './SpotifyIcon'
 import { visualFor, type Pattern } from '../lib/visual'
 import { CardVisual } from './CardVisual'
 import { GenreIcon } from './GenreBadge'
@@ -119,7 +118,6 @@ export function Card({ artist, number }: Props) {
           {artist.name}
         </div>
         {date && <div className="card-date">Ajoutée le {date}</div>}
-        {showPhoto && fromSpotify && <SpotifyIcon className="card-spotify" />}
         <span className="card-genre" title={genre.label} aria-label={genre.label}>
           <GenreIcon genre={artist.genre} />
         </span>

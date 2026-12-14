@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Card } from '../components/Card'
+import { CardBack } from '../components/CardBack'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
 import { addCard, getStoredCard, removeCard, setOwnPhoto, undoAdd, type StoredCard } from '../lib/db'
@@ -9,13 +10,10 @@ import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
 import { useSpotifyArtist } from '../lib/spotify'
 import { SpotifyIcon } from '../components/SpotifyIcon'
-import { knownRarity, RARITY_LABELS } from '../lib/rarity'
+import { RARITY_LABELS } from '../lib/rarity'
 import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
 import './Detail.css'
-
-const longDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export function Detail() {
   const { id } = useParams()
@@ -27,6 +25,13 @@ export function Detail() {
   const [removing, setRemoving] = useState<'stamp' | 'fall' | null>(null)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
+
+  // La carte se retourne au toucher : ses infos sont au dos.
+  const [flipped, setFlipped] = useState(false)
+  function flip() {
+    setFlipped((f) => !f)
+    haptic.selection()
+  }
 
   // Pendant le chargement de la base, on n'affiche rien.
   if (!cards) return <section className="screen detail" aria-busy="true" />
@@ -64,7 +69,6 @@ export function Detail() {
     )
   }
 
-  const sameDay = card.unlockedAt.slice(0, 10) === card.lastSeenAt.slice(0, 10)
   const current = card
 
   /** Revu en concert : un concert de plus, sans repasser par la recherche (annulable). */
@@ -104,13 +108,38 @@ export function Detail() {
 
       <div className="detail-card">
         <div className="detail-fall">
-          <Card artist={card} number={card.number} />
+          <div
+            className={`flip-card${flipped ? ' flipped' : ''}`}
+            role="button"
+            tabIndex={0}
+            aria-pressed={flipped}
+            aria-label={flipped ? `Retourner la carte ${card.name} : voir le recto` : `Retourner la carte ${card.name} : voir ses infos`}
+            onClick={flip}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                flip()
+              }
+            }}
+          >
+            <div className="flip-card-in">
+              <div className="flip-face flip-front" aria-hidden={flipped}>
+                <Card artist={card} number={card.number} />
+              </div>
+              <div className="flip-face flip-back" aria-hidden={!flipped}>
+                <CardBack card={card} total={cards.length} />
+              </div>
+            </div>
+          </div>
           {removing && (
             <div className="removed-layer" aria-hidden="true">
               <span className="removed-stamp">Retirée</span>
             </div>
           )}
         </div>
+        <p className="flip-hint" aria-hidden="true">
+          {flipped ? 'Touche la carte pour revoir le recto' : 'Touche la carte pour voir ses infos'}
+        </p>
       </div>
 
       <h1 className="visually-hidden">{card.name}</h1>
@@ -139,51 +168,6 @@ export function Detail() {
       </div>
 
       <PhotoBlock card={card} />
-
-      <dl className="facts">
-        <div>
-          <dt>Obtenue le</dt>
-          <dd>{longDate(card.unlockedAt)}</dd>
-        </div>
-        <div>
-          <dt>Vu en concert</dt>
-          <dd>
-            <b>{card.timesSeen}</b> fois
-          </dd>
-        </div>
-        {!sameDay && (
-          <div>
-            <dt>Dernier concert</dt>
-            <dd>{longDate(card.lastSeenAt)}</dd>
-          </div>
-        )}
-        <div>
-          <dt>Rareté</dt>
-          <dd>
-            {card.rarityFrozenAt ? (
-              <>
-                {RARITY_LABELS[card.rarity]}, figée le {longDate(card.rarityFrozenAt)}
-                {knownRarity(card.id) && knownRarity(card.id) !== card.rarity && (
-                  <small className="fact-note">
-                    Obtenue aujourd'hui, elle serait {RARITY_LABELS[knownRarity(card.id)!].toLowerCase()}
-                  </small>
-                )}
-              </>
-            ) : (
-              <>
-                {RARITY_LABELS[card.rarity]}
-                <small className="fact-note">Pas encore calculée : figée au prochain calcul</small>
-              </>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>Numéro</dt>
-          <dd>
-            #{String(card.number).padStart(4, '0')} sur {cards.length}
-          </dd>
-        </div>
-      </dl>
 
       <button type="button" className="btn-danger" onClick={() => dialog.current?.showModal()}>
         Retirer de ma collection
