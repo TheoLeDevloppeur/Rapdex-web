@@ -29,6 +29,7 @@ export function Profil() {
   const first = cards[0]
   const last = cards[cards.length - 1]
   const mostSeen = [...cards].sort((a, b) => b.timesSeen - a.timesSeen)[0]
+  const best = RARITIES[Math.max(0, ...cards.map((c) => RARITIES.indexOf(c.rarity)))]
 
   return (
     <section className="screen profil">
@@ -51,10 +52,18 @@ export function Profil() {
               <b>{total}</b>
               <span>{total > 1 ? 'cartes' : 'carte'}</span>
             </div>
-            <div className="stat">
-              <b>{concerts}</b>
-              <span>{concerts > 1 ? 'concerts' : 'concert'}</span>
-            </div>
+            {concerts > total ? (
+              <div className="stat">
+                <b>{concerts}</b>
+                <span>concerts</span>
+              </div>
+            ) : (
+              // Autant de concerts que de cartes : le chiffre n'apprendrait rien, on montre ta plus rare.
+              <div className="stat" style={{ '--g': `var(--${best})` } as CSSProperties}>
+                <b className="stat-word">{RARITY_LABELS[best]}</b>
+                <span>Ta carte la plus rare</span>
+              </div>
+            )}
           </div>
 
           <section className="block" aria-labelledby="by-rarity">

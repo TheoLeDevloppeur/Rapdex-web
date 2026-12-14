@@ -1,9 +1,7 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Card, MysteryCard } from '../components/Card'
-import { GenreIcon } from '../components/GenreBadge'
 import { Logo } from '../components/Logo'
-import { RarityIcon } from '../components/RarityBadge'
 import { GENRES, GENRE_INFO, genreWord, type Genre } from '../lib/genre'
 import { getLastAdded, markLanded } from '../lib/lastAdded'
 import { haptic, useReducedMotion } from '../lib/motion'
@@ -16,18 +14,59 @@ const plural = (n: number) => (n > 1 ? 'cartes' : 'carte')
 /** Ordre de la grille, gardé d'une visite à l'autre. */
 type Sort = 'recent' | 'rarity' | 'name'
 const SORT_KEY = 'rapdex-sort'
-const SORTS: { value: Sort; label: string }[] = [
-  { value: 'recent', label: 'Récentes' },
-  { value: 'rarity', label: 'Rareté' },
-  { value: 'name', label: 'A → Z' },
+const SORTS = [
+  { value: 'recent', label: 'Plus récentes d’abord', short: 'Récentes' },
+  { value: 'rarity', label: 'Plus rares d’abord', short: 'Plus rares' },
+  { value: 'name', label: 'Par nom (A → Z)', short: 'A → Z' },
 ]
 const savedSort = (): Sort => {
   const value = localStorage.getItem(SORT_KEY)
   return value === 'rarity' || value === 'name' ? value : 'recent'
 }
 
-/** Couleur d'accent d'un filtre (icône), lue dans tokens.css : --rap, --rare… */
-const accent = (key: string) => ({ '--g': `var(--${key})` }) as CSSProperties
+type PickerOption = { value: string; label: string; short: string; disabled?: boolean }
+
+/**
+ * Menu compact en forme de pastille : le texte court est affiché (« Genre », « Rap »),
+ * un vrai menu déroulant invisible par-dessus s'occupe du toucher, du clavier et du lecteur d'écran.
+ * Un filtre actif passe en clair, avec un point de sa couleur.
+ */
+function Picker(props: {
+  label: string
+  placeholder?: string
+  value: string
+  onChange: (value: string) => void
+  options: PickerOption[]
+  color?: string
+  icon?: boolean
+}) {
+  const { label, placeholder, value, onChange, options, color, icon } = props
+  const current = options.find((o) => o.value === value)
+  const active = placeholder !== undefined && value !== 'all'
+  return (
+    <label className={`picker${active ? ' active' : ''}${icon ? ' sort' : ''}`}>
+      {icon && (
+        <svg className="picker-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" />
+        </svg>
+      )}
+      {color && <span className="picker-dot" style={{ background: color }} aria-hidden="true" />}
+      <span className="picker-text" aria-hidden="true">
+        {current?.short ?? placeholder}
+      </span>
+      <svg className="picker-chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => (
+          <option key={o.value} value={o.value} disabled={o.disabled}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
 
 export function Collection() {
   const cards = useCards()
@@ -85,6 +124,12 @@ export function Collection() {
   if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }))
   const concerts = collection.reduce((sum, c) => sum + c.timesSeen, 0)
   const legendaries = countBy('rarity', 'legendaire')
+  // Seulement ce qui apporte quelque chose : les concerts s'il y en a plus que de cartes
+  // (artistes revus), les légendaires s'il y en a.
+  const highlights = [
+    concerts > total ? `${concerts} concerts` : null,
+    legendaries > 0 ? `${legendaries} ${legendaries > 1 ? 'légendaires' : 'légendaire'}` : null,
+  ].filter((h): h is string => h !== null)
 
   // « Aucune carte rap légendaire pour l'instant. »
   const filterLabel = [
@@ -104,12 +149,7 @@ export function Collection() {
           </b>{' '}
           {plural(shownTotal)}
         </h1>
-        {total > 0 && (
-          <p className="col-stats">
-            {concerts} {concerts > 1 ? 'concerts' : 'concert'} · {legendaries}{' '}
-            {legendaries > 1 ? 'légendaires' : 'légendaire'}
-          </p>
-        )}
+        {highlights.length > 0 && <p className="col-stats">{highlights.join(' · ')}</p>}
       </header>
 
       {total === 0 ? (
@@ -135,71 +175,64 @@ export function Collection() {
         </div>
       ) : (
         <>
-          <div className="filters">
-            <div className="chips" role="group" aria-label="Filtrer par genre">
-              <button
-                type="button"
-                className="chip"
-                aria-pressed={genre === 'all'}
-                onClick={() => setGenre('all')}
-              >
-                Tout<span className="n">{total}</span>
-              </button>
-              {GENRES.map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  className="chip"
-                  aria-pressed={genre === g}
-                  onClick={() => setGenre(g)}
-                  style={accent(g)}
-                >
-                  <GenreIcon genre={g} />
-                  {GENRE_INFO[g].label}
-                  <span className="n">{countBy('genre', g)}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="chips" role="group" aria-label="Filtrer par rareté">
-              <button
-                type="button"
-                className="chip"
-                aria-pressed={rarity === 'all'}
-                onClick={() => setRarity('all')}
-              >
-                Toutes raretés
-              </button>
-              {RARITIES.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  className="chip"
-                  aria-pressed={rarity === r}
-                  onClick={() => setRarity(r)}
-                  style={accent(r)}
-                >
-                  <RarityIcon rarity={r} />
-                  {RARITY_LABELS[r]}
-                  <span className="n">{countBy('rarity', r)}</span>
-                </button>
-              ))}
-            </div>
+          {/* Une seule ligne : genre, rareté, tri. Menus natifs (roue de sélection sur iPhone). */}
+          <div className="filter-bar">
+            <Picker
+              label="Filtrer par genre"
+              placeholder="Genre"
+              value={genre}
+              onChange={(v) => setGenre(v as Genre | 'all')}
+              color={genre === 'all' ? undefined : `var(--${genre})`}
+              options={[
+                { value: 'all', label: 'Tous les genres', short: 'Genre' },
+                ...GENRES.map((g) => ({
+                  value: g,
+                  label: `${GENRE_INFO[g].label} (${countBy('genre', g)})`,
+                  short: GENRE_INFO[g].label,
+                  disabled: countBy('genre', g) === 0 && genre !== g,
+                })),
+              ]}
+            />
+            <Picker
+              label="Filtrer par rareté"
+              placeholder="Rareté"
+              value={rarity}
+              onChange={(v) => setRarity(v as Rarity | 'all')}
+              color={rarity === 'all' ? undefined : `var(--${rarity})`}
+              options={[
+                { value: 'all', label: 'Toutes les raretés', short: 'Rareté' },
+                ...RARITIES.map((r) => ({
+                  value: r,
+                  label: `${RARITY_LABELS[r]} (${countBy('rarity', r)})`,
+                  short: RARITY_LABELS[r],
+                  disabled: countBy('rarity', r) === 0 && rarity !== r,
+                })),
+              ]}
+            />
+            <Picker
+              label="Trier les cartes"
+              value={sort}
+              onChange={(v) => changeSort(v as Sort)}
+              icon
+              options={SORTS}
+            />
           </div>
 
-          <div className="grid-bar">
-            <span>{shown.length !== total ? `${shown.length} sur ${total}` : 'Toutes tes cartes'}</span>
-            <label className="sort">
-              <span className="visually-hidden">Trier les cartes</span>
-              <select value={sort} onChange={(e) => changeSort(e.target.value as Sort)}>
-                {SORTS.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
+          {shown.length !== total && (
+            <p className="filter-result">
+              {shown.length} sur {total}
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => {
+                  setGenre('all')
+                  setRarity('all')
+                }}
+              >
+                Tout afficher
+              </button>
+            </p>
+          )}
 
           <ul className="grid">
             {shown.map((card) => (

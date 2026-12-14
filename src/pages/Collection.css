@@ -39,66 +39,7 @@
   }
 }
 
-/* ---------- Filtres (une ligne genre, une ligne rareté) ---------- */
-.filters {
-  display: grid;
-  gap: var(--space-sm);
-}
-
-.chips {
-  display: flex;
-  gap: var(--space-sm);
-  /* Les filtres défilent jusqu'au bord de l'écran */
-  margin-inline: calc(-1 * var(--space-lg));
-  padding: 2px var(--space-lg) 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  /* Fondu à droite : montre qu'il y a d'autres filtres en faisant glisser */
-  -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
-  mask-image: linear-gradient(to right, #000 82%, transparent);
-}
-
-.chips::-webkit-scrollbar {
-  display: none;
-}
-
-.chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-  padding: 0 var(--space-lg);
-  border: 1.5px solid var(--beton);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  font: 600 15px var(--body);
-  white-space: nowrap;
-}
-
-.chip svg {
-  width: 16px;
-  height: 16px;
-  color: var(--g, var(--papier));
-}
-
-.chip .n {
-  font: 600 12px var(--mono);
-  color: var(--brume);
-}
-
-.chip[aria-pressed='true'] {
-  background: var(--papier);
-  border-color: var(--papier);
-  color: var(--encre);
-}
-
-.chip[aria-pressed='true'] svg,
-.chip[aria-pressed='true'] .n {
-  color: var(--encre);
-}
-
-/* Ligne de fierté sous le compteur : « 15 concerts · 2 légendaires » */
+/* Ligne sous le compteur, seulement si elle apprend quelque chose : « 15 concerts · 2 légendaires » */
 .col-stats {
   margin-top: -4px;
   color: var(--brume);
@@ -107,35 +48,99 @@
   text-transform: uppercase;
 }
 
-/* Nombre de cartes affichées + tri */
-.grid-bar {
+/* ---------- Filtres : une seule ligne de 3 menus (genre, rareté, tri) ---------- */
+.filter-bar {
   display: flex;
-  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.picker {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px 0 14px;
+  border: 1.5px solid var(--beton);
+  border-radius: var(--radius-pill);
+  background: var(--asphalte);
+  font: 600 15px var(--body);
+  cursor: pointer;
+}
+
+/* Le tri, un peu à part : icône de flèches, pas de couleur */
+.picker.sort {
+  flex-grow: 1.15;
+}
+
+.picker-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-icon,
+.picker-chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.picker-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Filtre actif : pastille claire, comme un filtre enfoncé */
+.picker.active {
+  border-color: var(--papier);
+  background: var(--papier);
+  color: var(--encre);
+}
+
+/* Le vrai menu, invisible, couvre toute la pastille */
+.picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px; /* 16 px : Safari ne zoome pas sur le menu */
+  cursor: pointer;
+}
+
+.picker:has(select:focus-visible) {
+  outline: 3px solid var(--volt);
+  outline-offset: 2px;
+}
+
+/* « 2 sur 9 · Tout afficher » quand un filtre est actif */
+.filter-result {
+  display: flex;
   align-items: center;
   gap: var(--space-md);
+  margin-top: -6px;
   color: var(--brume);
   font: 500 13px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.sort select {
-  min-height: 44px;
-  padding: 0 34px 0 14px;
-  border: 1.5px solid var(--beton);
-  border-radius: var(--radius-pill);
-  background: var(--asphalte)
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4F1EA' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>")
-    no-repeat right 12px center / 16px;
-  color: var(--papier);
-  font: 600 15px var(--body);
-  appearance: none;
-  cursor: pointer;
-}
-
-.sort select:focus-visible {
-  outline: 3px solid var(--volt);
-  outline-offset: 2px;
+.filter-result .text-link {
+  min-height: 36px;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* ---------- Grille ---------- */

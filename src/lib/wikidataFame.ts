@@ -28,6 +28,31 @@ export type FamousArtist = {
   ambiguous: boolean
 }
 
+/**
+ * Métiers (P106) et natures (P31) Wikidata qui font d'une fiche un artiste musical.
+ * Sans ce filtre, n'importe quelle célébrité qui a un MBID passait devant (Michael Schumacher pour
+ * « michael », il a enregistré un disque). Liste vérifiée sur les 165 artistes de scripts/artists.json :
+ * tous reconnus. Une fiche sans aucun métier renseigné (SDM) garde le bénéfice du doute.
+ */
+const MUSIC_CODES = new Set([
+  // chanteur, rappeur, musicien, auteur-compositeur, producteur, compositeur, DJ, auteur-compositeur-interprète
+  'Q177220', 'Q2252262', 'Q639669', 'Q753110', 'Q183945', 'Q36834', 'Q130857', 'Q488205',
+  // artiste interprète, parolier, chanteur pop, DJ producteur, pianiste, musicien pop, DJ de club, multi-instrumentiste
+  'Q55960555', 'Q822146', 'Q60723829', 'Q3922505', 'Q486748', 'Q102277154', 'Q10816969', 'Q1327329',
+  // guitariste, batteur, bassiste, vocaliste, musicien de jazz, violoniste, saxophoniste, claviériste
+  'Q855091', 'Q386854', 'Q584301', 'Q2643890', 'Q15981151', 'Q1259917', 'Q12800682', 'Q1075651',
+  // chef d'orchestre, chanteur d'opéra, compositeur de musique de film, musicien électronique
+  'Q806349', 'Q2865819', 'Q1415090', 'Q19826506',
+  // groupe de musique, duo, ensemble musical, groupe de rock, boys band, girls band
+  'Q215380', 'Q9212979', 'Q2088357', 'Q5741069', 'Q216337', 'Q641066',
+])
+
+/** La fiche décrit un artiste musical (voir MUSIC_CODES). */
+export function isMusicArtist(jobs: string[], kinds: string[]) {
+  if (jobs.length === 0 && kinds.every((k) => k === 'Q5')) return true
+  return [...jobs, ...kinds].some((code) => MUSIC_CODES.has(code))
+}
+
 const SEARCH = 'https://www.wikidata.org/w/api.php'
 const SPARQL = 'https://query.wikidata.org/sparql'
 /** Au-delà, on se passe de Wikidata : la recherche ne doit pas attendre. */
@@ -87,27 +112,35 @@ async function fetchFamous(input: string, signal?: AbortSignal): Promise<FamousA
   const qids: string[] = (search.query?.search ?? []).map((r: { title: string }) => r.title).filter((t: string) => /^Q\d+$/.test(t))
   if (qids.length === 0) return []
 
-  // Une ligne par fiche : ses MBID (séparés par des espaces), nom, nombre de pages, pays, description.
+  // Une ligne par fiche : ses MBID (séparés par des espaces), nom, nombre de pages, pays, description,
+  // et ses métiers / natures pour écarter les célébrités qui ne sont pas musiciennes.
   const sparql = `SELECT ?item ?links (GROUP_CONCAT(DISTINCT ?mbid) AS ?mbids) (SAMPLE(?fr) AS ?frLabel)
-      (SAMPLE(?en) AS ?enLabel) (SAMPLE(?desc) AS ?description) (SAMPLE(?cc) AS ?country) WHERE {
+      (SAMPLE(?en) AS ?enLabel) (SAMPLE(?desc) AS ?description) (SAMPLE(?cc) AS ?country)
+      (GROUP_CONCAT(DISTINCT STRAFTER(STR(?job), "entity/")) AS ?jobs)
+      (GROUP_CONCAT(DISTINCT STRAFTER(STR(?kind), "entity/")) AS ?kinds) WHERE {
     VALUES ?item { ${qids.map((q) => `wd:${q}`).join(' ')} }
     ?item wdt:P434 ?mbid; wikibase:sitelinks ?links.
     OPTIONAL { ?item rdfs:label ?fr FILTER(LANG(?fr) = "fr") }
     OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") }
     OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
     OPTIONAL { ?item wdt:P495|wdt:P27 ?place. ?place wdt:P297 ?cc }
+    OPTIONAL { ?item wdt:P106 ?job }
+    OPTIONAL { ?item wdt:P31 ?kind }
   } GROUP BY ?item ?links`
   const data = await getJson(`${SPARQL}?format=json&query=${encodeURIComponent(sparql)}`, {
     headers: { Accept: 'application/sparql-results+json' },
   })
-  type Binding = Partial<Record<'mbids' | 'links' | 'frLabel' | 'enLabel' | 'description' | 'country', { value: string }>>
+  type Binding = Partial<
+    Record<'mbids' | 'links' | 'frLabel' | 'enLabel' | 'description' | 'country' | 'jobs' | 'kinds', { value: string }>
+  >
+  const codes = (b: Binding, key: 'jobs' | 'kinds') => b[key]?.value.split(' ').filter(Boolean) ?? []
   const found: FamousArtist[] = []
   for (const b of (data.results?.bindings ?? []) as Binding[]) {
     const fr = b.frLabel?.value
     const en = b.enLabel?.value
     const name = fr && nameMatches(query, fr) ? fr : en && nameMatches(query, en) ? en : undefined
     const mbids = b.mbids?.value.split(' ').filter(Boolean) ?? []
-    if (!name || mbids.length === 0) continue
+    if (!name || mbids.length === 0 || !isMusicArtist(codes(b, 'jobs'), codes(b, 'kinds'))) continue
     for (const mbid of mbids) {
       found.push({
         mbid,
