@@ -1,45 +1,7 @@
-/* Écran Profil */
+/* Écran Profil : le pass en haut, la collection en chiffres, puis les réglages. */
 
-.profil-empty {
-  display: grid;
-  gap: var(--space-lg);
-}
-
-/* Les deux gros chiffres */
-.stat-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
-}
-
-.stat {
-  display: grid;
-  gap: 2px;
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  background: var(--asphalte);
-}
-
-.stat b {
-  color: var(--volt);
-  font: 400 56px/0.9 var(--display);
-}
-
-/* Mot à la place d'un chiffre (« Rare ») : plus petit pour tenir dans la tuile, couleur de la rareté */
-.stat b.stat-word {
-  align-self: end;
-  color: var(--g);
-  font-size: 36px;
-  line-height: 1.1;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
-
-.stat span {
-  font: 600 11px/1.3 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brume);
+.profil {
+  gap: var(--space-xxl);
 }
 
 .block {
@@ -47,58 +9,345 @@
   gap: var(--space-md);
 }
 
-/* Barres de répartition */
-.bars {
+.panel {
   display: grid;
-  gap: 10px;
-  margin: 0;
+  gap: var(--space-lg);
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
   background: var(--asphalte);
-  list-style: none;
 }
 
-.bar {
+.profil-empty {
   display: grid;
-  grid-template-columns: 118px 1fr 28px;
+  gap: var(--space-lg);
+  margin-top: calc(-1 * var(--space-md));
+}
+
+/* ---------- Le pass (billet du logo : bandeau, encoches, perforation, talon) ---------- */
+.pass {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--beton);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--volt) 16%, transparent), transparent 55%),
+    radial-gradient(color-mix(in srgb, var(--papier) 7%, transparent) 1px, transparent 1.6px) 0 0 / 9px 9px,
+    var(--asphalte);
+  animation: pass-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes pass-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-1.5deg);
+  }
+}
+
+.pass-band {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: var(--space-md);
+  padding: 10px var(--space-lg);
+  background: var(--volt);
+  color: var(--encre);
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.bar-label {
-  display: inline-flex;
+.pass-rank-chip {
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--encre);
+  color: var(--volt);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.pass-id {
+  display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  font: 600 15px var(--body);
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
 }
 
-.bar-label svg {
-  width: 16px;
-  height: 16px;
+.pass-avatar {
   flex: none;
-  color: var(--g);
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--encre);
+  box-shadow:
+    0 0 0 3px var(--volt),
+    0 0 0 7px var(--asphalte);
+  overflow: hidden;
+  transform: rotate(-4deg);
 }
 
-.bar-track {
-  height: 10px;
+.pass-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pass-mark {
+  width: 40px;
+  color: var(--volt);
+}
+
+.pass-who {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pass-name {
+  font: 400 40px/0.95 var(--display);
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pass-since {
+  color: var(--brume);
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Progression vers le rang suivant */
+.pass-progress {
+  display: grid;
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg) var(--space-xl);
+}
+
+.pass-track {
+  height: 8px;
   border-radius: var(--radius-pill);
   background: var(--encre);
   overflow: hidden;
 }
 
-.bar-fill {
+.pass-track span {
   display: block;
   height: 100%;
+  min-width: 8px;
   border-radius: inherit;
-  background: var(--g);
+  background: var(--volt);
+  transition: width 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.bar-count {
-  font: 600 14px var(--mono);
-  text-align: right;
+.pass-progress p {
+  color: var(--brume);
+  font: 500 13px/1.3 var(--body);
 }
 
-/* Première et dernière carte */
+/* Perforation, avec une encoche de chaque côté (rond couleur du fond) */
+.pass-perf {
+  position: relative;
+  margin: 0 24px;
+  border-top: 2px dashed color-mix(in srgb, var(--papier) 22%, transparent);
+}
+
+/* Centre du rond pile sur le bord du pass : une demi-encoche de chaque côté */
+.pass-perf::before,
+.pass-perf::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--beton);
+  border-radius: 50%;
+  background: var(--encre);
+}
+
+.pass-perf::before {
+  left: -40px;
+}
+
+.pass-perf::after {
+  right: -40px;
+}
+
+/* Talon : les trois chiffres clés */
+.pass-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr;
+  margin: 0;
+  padding: var(--space-lg) var(--space-sm) var(--space-lg);
+}
+
+.pass-stats > div {
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  padding: 0 var(--space-sm);
+  min-width: 0;
+}
+
+.pass-stats > div + div {
+  border-left: 1px solid var(--beton);
+}
+
+.pass-stats dt {
+  order: 2;
+  color: var(--brume);
+  font: 600 10px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pass-stats dd {
+  margin: 0;
+  color: var(--volt);
+  font: 400 44px/0.95 var(--display);
+}
+
+.pass-stats dd.pass-best {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--g, var(--brume));
+  /* « LÉGENDAIRE » tient sur une ligne, même sur un petit téléphone */
+  font-size: clamp(15px, 4.8cqi, 22px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pass-best svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Répartitions (barre découpée + légende) ---------- */
+.split-bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+}
+
+.split-bar span {
+  flex-basis: 0;
+  min-width: 6px;
+  border-radius: 4px;
+  transform-origin: left;
+  animation: grow 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.split-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.split-legend li {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: var(--space-sm);
+}
+
+.split-legend svg {
+  width: 16px;
+  height: 16px;
+  color: var(--g);
+}
+
+.split-legend span {
+  font: 600 15px var(--body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.split-legend b {
+  font: 400 24px/1 var(--display);
+  color: var(--g);
+}
+
+.split-legend small {
+  grid-column: 2 / -1;
+  color: var(--brume);
+  font: 500 11px/1.3 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.split-legend li.zero {
+  opacity: 0.4;
+}
+
+/* ---------- Tes plus vus ---------- */
+.podium {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.podium-row {
+  display: grid;
+  grid-template-columns: 22px 48px 1fr auto;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 68px;
+  padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--asphalte);
+  text-decoration: none;
+}
+
+.podium-row:active {
+  background: var(--asphalte-2);
+}
+
+.podium-rank {
+  color: var(--brume);
+  font: 400 24px/1 var(--display);
+  text-align: center;
+}
+
+.podium li:first-child .podium-rank {
+  color: var(--volt);
+}
+
+.podium-name {
+  font: 600 17px/22px var(--body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-count {
+  color: var(--brume);
+  font: 600 13px var(--mono);
+}
+
+.podium-count b {
+  color: var(--volt);
+  font: 400 28px/1 var(--display);
+}
+
+/* ---------- Première et dernière carte ---------- */
 .milestones {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -116,82 +365,74 @@
   color: var(--brume);
 }
 
-.most-seen b {
-  color: var(--papier);
-}
-
-/* Choix Auto / Toujours / Jamais */
-.segmented {
+/* ---------- Réglages ---------- */
+.settings {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--asphalte);
+  gap: var(--space-md);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--beton);
 }
 
-.segment {
+.settings-title {
+  font: 400 30px/1.05 var(--display);
+  text-transform: uppercase;
+}
+
+.setting {
   display: grid;
-  place-items: center;
-  min-height: 44px;
-  border-radius: var(--radius-pill);
-  font: 600 15px var(--body);
-  color: var(--brume);
-  cursor: pointer;
-}
-
-.segment input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.segment:has(input:checked) {
-  background: var(--papier);
-  color: var(--encre);
-}
-
-.segment:has(input:focus-visible) {
-  outline: 3px solid var(--volt);
-  outline-offset: 2px;
-}
-
-/* ---------- Compte Discord ---------- */
-.account-card {
-  display: flex;
-  align-items: center;
   gap: var(--space-md);
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
   background: var(--asphalte);
 }
 
-.account-avatar {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--beton);
-  object-fit: cover;
-}
-
-.account-text {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.account-text b {
-  font: 600 17px/22px var(--body);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.account-text span {
+.setting-title {
+  margin: 0;
   font: 500 12px/16px var(--mono);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brume);
+}
+
+.setting b {
+  color: var(--papier);
+}
+
+/* État de la sauvegarde : point vert Volt si tout va bien */
+.sync-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-sm);
+  font: 600 15px/1.4 var(--body);
+}
+
+.sync-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--volt);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--volt) 20%, transparent);
+}
+
+.sync-line.syncing .sync-dot {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+.sync-line.offline .sync-dot {
+  background: var(--brume);
+  box-shadow: none;
+}
+
+.sync-line.error .sync-dot {
+  background: var(--sirene);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sirene) 20%, transparent);
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
 }
 
 .account-actions {
@@ -239,12 +480,48 @@
   cursor: progress;
 }
 
-.install {
-  padding: var(--space-lg);
-  border: 2px dashed var(--beton);
-  border-radius: var(--radius-lg);
+/* Choix Auto / Toujours / Jamais */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--encre);
 }
 
-.install b {
-  color: var(--papier);
+.segment {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  font: 600 15px var(--body);
+  color: var(--brume);
+  cursor: pointer;
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segment:has(input:checked) {
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.segment:has(input:focus-visible) {
+  outline: 3px solid var(--volt);
+  outline-offset: 2px;
+}
+
+/* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
+.reduce-motion .pass,
+.reduce-motion .split-bar span,
+.reduce-motion .sync-line.syncing .sync-dot {
+  animation: none;
+}
+
+.reduce-motion .pass-track span {
+  transition: none;
 }
