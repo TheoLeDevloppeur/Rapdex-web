@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 124 146">
-  <!-- Favicon : version simplifiée du ticket-carte (sous 64 px : sans perforation ni lignes, d'après la DA) -->
-  <g transform="rotate(-8 50 65)">
-    <path fill="#E4FF3C" d="M14 0H86A14 14 0 0 1 100 14V72A8 8 0 0 0 100 88V116A14 14 0 0 1 86 130H14A14 14 0 0 1 0 116V88A8 8 0 0 0 0 72V14A14 14 0 0 1 14 0Z"/>
-    <path fill="#0B0B0F" fill-rule="evenodd" d="M22 14H38C46 14 50 18 50 26V30C50 35 48 38 44 39L50 58H41L36 41H31V58H22ZM31 21V34H37C40 34 41 32 41 29V26C41 23 40 21 37 21Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Favicon : l'icône de l'app en version simplifiée (sous 64 px : sans perforation ni lignes, d'après la DA) -->
+  <rect width="512" height="512" rx="112" fill="#E4FF3C"/>
+  <g transform="translate(256 256) rotate(-8) scale(2.7) translate(-50 -70)">
+    <path fill="#0B0B0F" d="M17 0H83A17 17 0 0 1 100 17V68A12 12 0 0 0 100 92V123A17 17 0 0 1 83 140H17A17 17 0 0 1 0 123V92A12 12 0 0 0 0 68V17A17 17 0 0 1 17 0Z"/>
+    <path fill="#E4FF3C" fill-rule="evenodd" d="M36 8H53C59.5 8 63 12.5 63 20.5V27C63 31.5 61.5 34 58.5 35C61.5 36 63 39 63 43V65H52V45C52 42.5 51 41 49.5 41H48V65H36ZM48 17V30H50.5C52.2 30 53 29 53 27.5V19.5C53 18 52.2 17 50.5 17Z"/>
   </g>
 </svg>
