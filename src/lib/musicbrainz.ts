@@ -167,7 +167,8 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
  * Associe chaque artiste Spotify au premier résultat du même nom (les homonymes suivants n'ont rien :
  * Spotify classe par écoutes, son « Dave » est le plus écouté, donc le premier du classement).
  * Puis remonte ces artistes dans l'ordre de Spotify : celui qu'on va voir en concert est presque
- * toujours le plus écouté. Un homonyme « obscur » que Spotify connaît repasse dans les résultats principaux.
+ * toujours le plus écouté. Un homonyme « obscur » que Spotify connaît repasse dans les résultats principaux,
+ * et ceux que Spotify ne connaît pas passent derrière le bouton.
  */
 function withSpotify(results: MbArtist[], spotify: SpotifyArtist[]): MbArtist[] {
   const position = new Map<MbArtist, number>()
@@ -179,7 +180,9 @@ function withSpotify(results: MbArtist[], spotify: SpotifyArtist[]): MbArtist[] 
     .filter((r) => position.has(r))
     .sort((a, b) => position.get(a)! - position.get(b)!)
     .map((r) => ({ ...r, secondary: false, spotify: spotify[position.get(r)!] }))
-  const rest = results.filter((r) => !position.has(r))
+  // Les artistes qu'on va voir en concert sont sur Spotify : si Spotify en reconnaît au moins un,
+  // les autres passent derrière « Voir les autres résultats » (toujours là, au cas où).
+  const rest = results.filter((r) => !position.has(r)).map((r) => (linked.length > 0 ? { ...r, secondary: true } : r))
   return [...linked, ...rest]
 }
 
