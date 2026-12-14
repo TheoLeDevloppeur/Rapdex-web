@@ -116,25 +116,111 @@ let useProxy = import.meta.env.PROD
 /** Combien d'artistes connus de Wikipédia, absents des résultats MusicBrainz, on ajoute au plus. */
 const MAX_FAMOUS_EXTRA = 5
 
+// ---------- Recherches déjà faites : gardées 24 h, même app fermée ----------
+
+const STORE_KEY = 'rapdex-recherches'
+const KEEP_MS = 24 * 60 * 60 * 1000
+const MAX_STORED = 60
+
+const cacheKey = (input: string) => input.trim().toLowerCase()
+
+type Stored = Record<string, { at: number; results: MbArtist[] }>
+
+let stored: Stored | null = null
+
+/** Les recherches gardées sur le téléphone, sans celles de plus de 24 h. */
+function storedSearches(now = Date.now()): Stored {
+  if (stored) return stored
+  stored = {}
+  try {
+    const data = JSON.parse(localStorage.getItem(STORE_KEY) ?? '{}') as Stored
+    for (const [key, entry] of Object.entries(data)) {
+      if (now - entry.at < KEEP_MS && Array.isArray(entry.results)) stored[key] = entry
+    }
+  } catch {
+    // Rien de gardé, ou illisible : on repart de zéro.
+  }
+  return stored
+}
+
+function remember(key: string, results: MbArtist[]) {
+  cache.set(key, results)
+  const all = storedSearches()
+  all[key] = { at: Date.now(), results }
+  // Les plus récentes seulement, pour ne pas remplir le téléphone.
+  const kept = Object.entries(all)
+    .sort(([, a], [, b]) => b.at - a.at)
+    .slice(0, MAX_STORED)
+  stored = Object.fromEntries(kept)
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(stored))
+  } catch {
+    // Stockage plein ou interdit (navigation privée) : tant pis, la mémoire suffit.
+  }
+}
+
+/** Résultats déjà connus pour cette recherche (cette session, ou gardés depuis moins de 24 h). */
+export function peekSearch(input: string): MbArtist[] | undefined {
+  const key = cacheKey(input)
+  const inMemory = cache.get(key)
+  if (inMemory) return inMemory
+  const entry = storedSearches()[key]
+  if (!entry || Date.now() - entry.at >= KEEP_MS) return undefined
+  cache.set(key, entry.results)
+  return entry.results
+}
+
 /**
  * Cherche des artistes dans MusicBrainz et, en même temps, les artistes connus de Wikipédia
- * (wikidataFame.ts) ; ajoute ceux que MusicBrainz n'avait pas remontés, puis nettoie et trie
- * le tout (voir searchRanking.ts). Les résultats sont gardés en mémoire.
+ * (wikidataFame.ts) et Spotify ; ajoute ceux que MusicBrainz n'avait pas remontés, puis nettoie et
+ * trie le tout (voir searchRanking.ts).
+ * Wikidata est le plus lent (jusqu'à 1 s) : dès que MusicBrainz et Spotify ont répondu, `onPartial`
+ * reçoit une première liste à afficher, puis la promesse donne la liste affinée par Wikidata.
+ * Les résultats complets sont gardés 24 h (voir peekSearch).
  */
-export async function searchArtists(input: string, signal?: AbortSignal): Promise<MbArtist[]> {
-  const key = input.trim().toLowerCase()
-  const cached = cache.get(key)
-  if (cached) return cached
+export async function searchArtists(
+  input: string,
+  signal?: AbortSignal,
+  onPartial?: (results: MbArtist[]) => void,
+): Promise<MbArtist[]> {
+  const known = peekSearch(input)
+  if (known) return known
 
-  const [found, famousOrNull, spotifyOrNull] = await Promise.all([
+  // Wikidata lent ou injoignable (null) : on fait sans, et on ne garde pas ce résultat incomplet.
+  const famousPromise = findFamousArtists(input, signal)
+  let famousArrived = false
+  famousPromise.then(
+    () => (famousArrived = true),
+    () => {},
+  )
+  const [found, spotifyOrNull] = await Promise.all([
     fetchMusicBrainz(buildQuery(input), signal),
-    // Wikidata lent ou injoignable (null) : on fait sans, et on ne garde pas ce résultat incomplet.
-    findFamousArtists(input, signal),
     // Pareil pour Spotify (relais pas configuré, hors service…).
     searchSpotify(input, signal),
   ])
-  const famous: FamousArtist[] = famousOrNull ?? []
+  if (onPartial && !famousArrived) {
+    onPartial(await combine(input, found, [], spotifyOrNull, false, signal))
+  }
+  const famousOrNull = await famousPromise
+  const results = await combine(input, found, famousOrNull ?? [], spotifyOrNull, true, signal)
+  if (famousOrNull && spotifyOrNull !== null) remember(cacheKey(input), results)
+  return results
+}
 
+/**
+ * Assemble la liste à partir des réponses des sources.
+ * `complete` : faux pour la première liste (sans Wikidata) ; on n'y ajoute pas les artistes que
+ * seul Spotify connaît, car il faut Wikidata pour leur trouver leur vrai identifiant.
+ */
+async function combine(
+  input: string,
+  mbFound: RawArtist[],
+  famous: FamousArtist[],
+  spotifyOrNull: SpotifyArtist[] | null,
+  complete: boolean,
+  signal?: AbortSignal,
+): Promise<MbArtist[]> {
+  const found = [...mbFound]
   // Artistes connus que MusicBrainz n'a pas remontés (« dave » → le rappeur Dave) : on les ajoute
   // avec les infos de Wikidata, les noms exacts d'abord, puis les plus connus. Pas les fiches à
   // plusieurs MBID (Dave Grohl → lui et son projet « Late! ») : on ne saurait pas lequel est le bon.
@@ -173,9 +259,7 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
       secondary: false,
     }))
   const blocked = new Set(withFame.filter((a) => !isArtist(a)).map((a) => fold(a.name)))
-  const results = spotifyOrNull ? await withSpotify(input, ranked, spotifyOrNull, { ghosts, blocked }, signal) : ranked
-  if (famousOrNull && spotifyOrNull !== null) cache.set(key, results)
-  return results
+  return spotifyOrNull ? withSpotify(input, ranked, spotifyOrNull, { ghosts, blocked }, complete, signal) : ranked
 }
 
 /** Au plus combien d'artistes connus seulement de Spotify on ajoute. */
@@ -201,6 +285,7 @@ async function withSpotify(
   results: MbArtist[],
   spotify: SpotifyArtist[],
   mb: { ghosts: MbArtist[]; blocked: Set<string> },
+  complete: boolean,
   signal?: AbortSignal,
 ): Promise<MbArtist[]> {
   const target = fold(input)
@@ -222,7 +307,7 @@ async function withSpotify(
     if (!mb.blocked.has(name)) unmatched.push({ artist: s, index })
   })
   const nothingElse = position.size === 0 && rescued.length === 0 && results.every((r) => r.secondary)
-  const alone = unmatched
+  const alone = (complete ? unmatched : [])
     .filter(({ artist }) => fold(artist.name) === target || (nothingElse && fold(artist.name).startsWith(target)))
     .slice(0, MAX_SPOTIFY_ONLY)
 
@@ -234,7 +319,7 @@ async function withSpotify(
   ]
 
   // Fiches repêchées sans description (BB Trickz) : Wikidata la donne parfois, pour deviner le genre.
-  const vague = rescued.filter((r) => !r.artist.disambiguation && r.artist.spotify)
+  const vague = complete ? rescued.filter((r) => !r.artist.disambiguation && r.artist.spotify) : []
   if (alone.length > 0 || vague.length > 0) {
     const wiki = await findBySpotifyIds(
       [...alone.map((a) => a.artist.id), ...vague.map((v) => v.artist.spotify!.id)],

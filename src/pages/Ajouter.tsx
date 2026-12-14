@@ -7,6 +7,7 @@ import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
 import type { MbArtist } from '../lib/musicbrainz'
 import { findPhotoQuickly } from '../lib/photo'
 import { rarityOf } from '../lib/rarity'
+import { fold } from '../lib/searchRanking'
 import { showToast } from '../lib/toast'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
 import { useCards } from '../lib/useCards'
@@ -106,6 +107,33 @@ export function Ajouter() {
   // Recherche vide : les artistes vus récemment, pour compter un concert de plus en un toucher.
   const recent = cards ? [...cards].sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt)).slice(0, 5) : []
 
+  // Pendant la recherche (ou sans réseau) : tout de suite, les artistes de ta collection qui correspondent.
+  const typed = fold(query.trim())
+  const waiting = state.status === 'loading' || state.status === 'error'
+  const mine =
+    waiting && cards
+      ? cards
+          .filter((c) => fold(c.name).split(/[^a-z0-9]+/).some((word) => word.startsWith(typed)) || fold(c.name).startsWith(typed))
+          .sort((a, b) => b.timesSeen - a.timesSeen)
+          .slice(0, 3)
+      : []
+
+  function renderCard(card: StoredCard) {
+    return renderRow(
+      card,
+      <span className="result-details">
+        Vu {card.timesSeen}× · dernier concert le {shortDate(card.lastSeenAt)}
+      </span>,
+      // Ta photo du concert d'abord, sinon Spotify, sinon la photo Wikimedia.
+      <ArtistAvatar
+        name={card.name}
+        genre={card.genre}
+        lookup={card.ownPhoto ? undefined : { spotifyId: card.spotifyId }}
+        fallback={card.ownPhoto ?? card.photo?.url}
+      />,
+    )
+  }
+
   function renderRow(artist: Addable, details: ReactNode, avatar: ReactNode) {
     const card = owned.get(artist.id)
     const genre = card?.genre ?? artist.genre
@@ -178,9 +206,18 @@ export function Ajouter() {
 
       <SearchStatus state={state} query={query} onRetry={retry} />
 
+      {mine.length > 0 && (
+        <section className="recent" aria-labelledby="mine-title">
+          <h2 id="mine-title" className="t-label">
+            Dans ta collection
+          </h2>
+          <ul className="results">{mine.map(renderCard)}</ul>
+        </section>
+      )}
+
       {state.status === 'loading' && (
         <ul className="results" aria-hidden="true">
-          {[0, 1, 2].map((i) => (
+          {[0, 1, 2].slice(0, mine.length > 0 ? 2 : 3).map((i) => (
             <li key={i} className="result skeleton" />
           ))}
         </ul>
@@ -191,29 +228,17 @@ export function Ajouter() {
           <h2 id="recent-title" className="t-label">
             Revu en concert ? +1 en un toucher
           </h2>
-          <ul className="results">
-            {recent.map((card) =>
-              renderRow(
-                card,
-                <span className="result-details">
-                  Vu {card.timesSeen}× · dernier concert le {shortDate(card.lastSeenAt)}
-                </span>,
-                // Ta photo du concert d'abord, sinon Spotify, sinon la photo Wikimedia.
-                <ArtistAvatar
-                  name={card.name}
-                  genre={card.genre}
-                  lookup={card.ownPhoto ? undefined : { spotifyId: card.spotifyId }}
-                  fallback={card.ownPhoto ?? card.photo?.url}
-                />,
-              ),
-            )}
-          </ul>
+          <ul className="results">{recent.map(renderCard)}</ul>
         </section>
       )}
 
       {state.status === 'done' && state.results.length > 0 && (
         <>
-          <ul className="results" aria-label="Résultats : touche un artiste pour ajouter sa carte">
+          <ul
+            className="results"
+            aria-label="Résultats : touche un artiste pour ajouter sa carte"
+            aria-busy={state.refining}
+          >
             {main.map((artist) => renderResult(artist))}
           </ul>
 
