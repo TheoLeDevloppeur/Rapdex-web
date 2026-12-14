@@ -13,6 +13,8 @@ export type Artist = {
   rarity: Rarity
   /** Photo Wikimedia (null : l'artiste n'en a pas). */
   photo?: WikiPhoto | null
-  /** Ta photo du concert (data URL), affichée à la place de la photo Wikimedia. */
+  /** Ta photo du concert (data URL), affichée à la place de toutes les autres. */
   ownPhoto?: string
+  /** Identifiant Spotify (photo Spotify, voir lib/spotify.ts). */
+  spotifyId?: string
 }

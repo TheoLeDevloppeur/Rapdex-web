@@ -5,9 +5,10 @@
  * serveur la garde, demande un jeton « app seule » à Spotify et ne renvoie que le strict nécessaire
  * pour afficher une photo d'artiste : le lien de sa page Spotify et ses images.
  *
- * GET /artist?name=Werenoi
- *   → { found: true, name, url, images: [{ url, width }] }   (images de la plus grande à la plus petite)
- *   → { found: false }                                        (pas d'artiste Spotify avec exactement ce nom)
+ * GET /search?q=wer      → { artists: [{ id, name, url, images }] }  (10 au plus, les plus écoutés d'abord)
+ * GET /artist?id=…        → { found: true, id, name, url, images } ou { found: false }
+ * GET /artist?name=Jul    → pareil, seulement si un artiste Spotify a exactement ce nom
+ * images : [{ url, width }], de la plus grande à la plus petite.
  *
  * Ne répond qu'au site RapDex (en ligne et en local). Secrets : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET
  * (`npx wrangler secret put …` en ligne, fichier .dev.vars en local).
@@ -55,25 +56,44 @@ const fold = (s) =>
     .replace(/[^\p{L}\p{N}$]+/gu, ' ')
     .trim()
 
-async function findArtist(name, env) {
-  const url = `https://api.spotify.com/v1/search?type=artist&limit=10&market=FR&q=${encodeURIComponent(name)}`
+async function spotifyGet(url, env) {
   let response = await fetch(url, { headers: { Authorization: `Bearer ${await getToken(env)}` } })
   if (response.status === 401) {
     token = null
     response = await fetch(url, { headers: { Authorization: `Bearer ${await getToken(env)}` } })
   }
-  if (!response.ok) throw new Error(`recherche Spotify refusée (${response.status})`)
-  const items = (await response.json()).artists?.items ?? []
+  if (response.status === 404 || response.status === 400) return null
+  if (!response.ok) throw new Error(`Spotify a refusé (${response.status})`)
+  return response.json()
+}
+
+/** Le strict nécessaire d'un artiste Spotify. */
+const slim = (a) => ({
+  id: a.id,
+  name: a.name,
+  url: a.external_urls?.spotify ?? `https://open.spotify.com/artist/${a.id}`,
+  images: (a.images ?? []).map((i) => ({ url: i.url, width: i.width ?? 0 })),
+})
+
+/** Recherche Spotify (10 artistes au plus, classés par Spotify : les plus écoutés d'abord). */
+async function searchArtists(q, env) {
+  const data = await spotifyGet(`https://api.spotify.com/v1/search?type=artist&limit=10&market=FR&q=${encodeURIComponent(q)}`, env)
+  return (data?.artists?.items ?? []).map(slim)
+}
+
+/** Un artiste par son identifiant Spotify (carte ajoutée depuis la recherche). */
+async function artistById(id, env) {
+  if (!/^[A-Za-z0-9]{10,40}$/.test(id)) return { found: false }
+  const data = await spotifyGet(`https://api.spotify.com/v1/artists/${id}`, env)
+  return data?.id ? { found: true, ...slim(data) } : { found: false }
+}
+
+/** Un artiste par son nom exact (anciennes cartes, sans identifiant Spotify). */
+async function artistByName(name, env) {
   // Seulement le même nom : mieux vaut pas de photo qu'une photo de quelqu'un d'autre.
   // Spotify classe par popularité : le premier homonyme est en général celui qu'on va voir en concert.
-  const match = items.find((a) => fold(a.name) === fold(name) && a.images?.length)
-  if (!match) return { found: false }
-  return {
-    found: true,
-    name: match.name,
-    url: match.external_urls?.spotify ?? `https://open.spotify.com/artist/${match.id}`,
-    images: match.images.map((i) => ({ url: i.url, width: i.width ?? 0 })),
-  }
+  const match = (await searchArtists(name, env)).find((a) => fold(a.name) === fold(name) && a.images.length)
+  return match ? { found: true, ...match } : { found: false }
 }
 
 function json(body, status, origin, maxAge = 0) {
@@ -100,16 +120,29 @@ export default {
     }
 
     const url = new URL(request.url)
-    if (request.method !== 'GET' || url.pathname !== '/artist') return json({ error: 'introuvable' }, 404, origin)
+    const id = (url.searchParams.get('id') ?? '').trim()
     const name = (url.searchParams.get('name') ?? '').trim().slice(0, 100)
-    if (!name) return json({ error: 'nom manquant' }, 400, origin)
+    const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100)
+    let key
+    let run
+    if (request.method === 'GET' && url.pathname === '/artist' && id) {
+      key = `id:${id}`
+      run = () => artistById(id, env)
+    } else if (request.method === 'GET' && url.pathname === '/artist' && name) {
+      key = `name:${fold(name)}`
+      run = () => artistByName(name, env)
+    } else if (request.method === 'GET' && url.pathname === '/search' && q) {
+      key = `q:${fold(q)}`
+      run = async () => ({ artists: await searchArtists(q, env) })
+    } else {
+      return json({ error: 'demande inconnue' }, 404, origin)
+    }
 
-    const key = fold(name)
     const saved = memory.get(key)
     if (saved && Date.now() - saved.at < MAX_AGE * 1000) return json(saved.body, 200, origin, MAX_AGE)
 
     try {
-      const body = await findArtist(name, env)
+      const body = await run()
       if (memory.size > 2000) memory.clear()
       memory.set(key, { at: Date.now(), body })
       return json(body, 200, origin, MAX_AGE)

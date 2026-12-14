@@ -1,8 +1,10 @@
 # Relais Spotify de RapDex
 
-Petit serveur gratuit (Cloudflare Workers) qui garde la clé secrète Spotify et renvoie la photo
-d'un artiste à RapDex. L'app ne s'en sert qu'en dernier recours : ni ta photo du concert, ni photo
-Wikimedia. Sans relais, l'app marche comme avant (motif + initiales).
+Petit serveur gratuit (Cloudflare Workers) qui garde la clé secrète Spotify. RapDex s'en sert pour :
+- la recherche : l'ordre de Spotify (les plus écoutés d'abord) et les photos des résultats ;
+- les cartes : la photo Spotify passe en premier (après ta photo du concert), recadrée dans la carte.
+
+Sans relais (ou hors ligne), l'app marche comme avant : photo Wikimedia, sinon motif + initiales.
 
 ## Mettre en ligne (une seule fois)
 
@@ -30,8 +32,10 @@ pour que le site en ligne l'utilise.
 2. `npm run dev` dans `worker\` (relais sur http://127.0.0.1:8787).
 3. Dans `.env.local` à la racine : `VITE_SPOTIFY_PROXY=http://127.0.0.1:8787`, puis `npm run dev` à la racine.
 
-## Règles Spotify suivies
+## Règles Spotify
 
-Image entière (pas de recadrage, rien par-dessus), logo Spotify et lien « Ouvrir sur Spotify »,
-aucune copie gardée sur le téléphone. Le relais ne répond qu'au site RapDex.
-Reste une entorse assumée : Spotify interdit les jeux, et RapDex en est un.
+Suivies : logo Spotify et lien « Ouvrir sur Spotify », aucune copie gardée dans les cartes,
+relais réservé au site RapDex.
+Entorses assumées (choix de Théo) : Spotify interdit les jeux et le recadrage des images,
+RapDex est un jeu de cartes et recadre les photos. Risque : Spotify peut couper la clé ;
+l'app retombe alors sur les photos Wikimedia.

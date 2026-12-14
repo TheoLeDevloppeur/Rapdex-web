@@ -63,8 +63,8 @@ type Props = {
 /**
  * Carte d'artiste au format 2:3, façon billet de concert (DA « Cartes & raretés »).
  * - La rareté donne tout l'habillage : cadre, pastille, couleur des initiales, motif, halo (classe r-<rareté>).
- * - L'image : ta photo du concert, sinon la photo Wikimedia de l'artiste (lib/photo.ts),
- *   sinon la photo Spotify (lib/spotify.ts), sinon un motif réglé par le nom (lib/visual.ts) avec les initiales.
+ * - L'image : ta photo du concert, sinon la photo Spotify (lib/spotify.ts), sinon la photo Wikimedia
+ *   (lib/photo.ts), sinon un motif réglé par le nom (lib/visual.ts) avec les initiales.
  * - Le genre (rap, chant, DJ) garde son code couleur : la pastille ronde en bas à droite.
  */
 export function Card({ artist, number }: Props) {
@@ -72,15 +72,18 @@ export function Card({ artist, number }: Props) {
   const genre = GENRE_INFO[artist.genre]
   const nameSize = Math.min(13, 88 / (artist.name.length * 0.52))
   const letters = initials(artist.name)
-  // Ta photo du concert d'abord, sinon la photo Wikimedia, sinon motif + initiales.
-  // Photo injoignable (hors ligne, pas encore en cache) : on retombe sur le motif.
-  // En dernier recours (ni ta photo ni photo Wikimedia) : la photo Spotify, jamais gardée sur le téléphone.
-  const spotify = useSpotifyArtist(artist.name, !artist.ownPhoto && artist.photo === null)
+  // Ta photo du concert d'abord, puis la photo Spotify, puis la photo Wikimedia, sinon motif + initiales.
+  // La photo Spotify n'est jamais gardée : hors ligne, la carte prend la photo Wikimedia (gardée en cache).
+  // Le temps que Spotify réponde (une fois par visite), la carte montre son motif, puis la photo apparaît en fondu.
+  const spotify = useSpotifyArtist(artist.name, artist.spotifyId, !artist.ownPhoto)
+  const waiting = !artist.ownPhoto && spotify === undefined
   const spotifyUrl = spotify?.images[0]?.url
-  const photoUrl = artist.ownPhoto ?? artist.photo?.url ?? spotifyUrl
+  const [failed, setFailed] = useState<string[]>([])
+  const photoUrl = waiting
+    ? undefined
+    : [artist.ownPhoto, spotifyUrl, artist.photo?.url].find((url) => url !== undefined && !failed.includes(url))
   const fromSpotify = photoUrl !== undefined && photoUrl === spotifyUrl
-  const [failedUrl, setFailedUrl] = useState<string>()
-  const showPhoto = photoUrl !== undefined && photoUrl !== failedUrl
+  const showPhoto = photoUrl !== undefined
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
 
   return (
@@ -90,10 +93,11 @@ export function Card({ artist, number }: Props) {
           <span>#{pad(number)}</span>
           <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
         </div>
-        <div className={`card-art${showPhoto ? ' has-photo' : ''}${showPhoto && fromSpotify ? ' is-spotify' : ''}`}>
+        <div className={`card-art${showPhoto ? ' has-photo' : ''}`}>
           {showPhoto ? (
             <img
-              className={`card-photo${fromSpotify ? ' spotify' : ''}`}
+              key={photoUrl}
+              className="card-photo"
               src={photoUrl}
               srcSet={fromSpotify && spotify ? spotifySrcSet(spotify) : undefined}
               sizes={fromSpotify ? '(max-width: 600px) 45vw, 320px' : undefined}
@@ -101,7 +105,7 @@ export function Card({ artist, number }: Props) {
               loading="lazy"
               decoding="async"
               draggable={false}
-              onError={() => setFailedUrl(photoUrl)}
+              onError={() => setFailed((list) => [...list, photoUrl])}
             />
           ) : (
             <>

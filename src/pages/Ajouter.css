@@ -62,7 +62,7 @@
 .result {
   width: 100%;
   display: grid;
-  grid-template-columns: 24px 1fr auto;
+  grid-template-columns: 48px 1fr auto;
   align-items: center;
   gap: var(--space-md);
   min-height: 64px;
@@ -73,10 +73,49 @@
   text-align: left;
 }
 
-.result > svg {
+/* Vignette ronde (ArtistAvatar) : photo Spotify, sinon icône du genre sur fond sombre */
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--encre);
+  color: var(--g);
+}
+
+.avatar > svg {
   width: 22px;
   height: 22px;
-  color: var(--g);
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+/* Pastille du genre en bas à droite de la photo */
+.avatar-genre {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--asphalte);
+  border-radius: 50%;
+  background: var(--g);
+  color: var(--encre);
+}
+
+.avatar-genre svg {
+  width: 11px;
+  height: 11px;
 }
 
 .result:hover {

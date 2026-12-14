@@ -104,6 +104,20 @@
   object-fit: cover;
   object-position: 50% 20%;
   user-select: none;
+  animation: photo-in 0.35s ease-out;
+}
+
+/* La photo arrive en fondu par-dessus le motif (photo Spotify chargée à l'affichage) */
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-photo {
+    animation: none;
+  }
 }
 
 .card-art.has-photo::after {
@@ -166,24 +180,7 @@
   height: 5cqi;
 }
 
-/*
- * Photo Spotify (lib/spotify.ts) : règles Spotify, image entière, sans recadrage ni dégradé par-dessus,
- * coins arrondis ; le logo Spotify (21 px minimum) à côté de la pastille du genre, hors de l'image.
- */
-.card-art.is-spotify::after {
-  display: none;
-}
-
-.card-photo.spotify {
-  left: 50%;
-  width: auto;
-  max-width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  border-radius: 3.5cqi;
-  transform: translateX(-50%);
-}
-
+/* Photo Spotify (lib/spotify.ts) : recadrée comme les autres ; logo Spotify à côté de la pastille du genre */
 .card-spotify {
   position: absolute;
   right: 16cqi;

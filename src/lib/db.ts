@@ -32,12 +32,14 @@ export type StoredCard = {
   photo?: WikiPhoto | null
   /** Dernière recherche de photo : date et heure ISO (on réessaie tous les 30 jours si l'artiste n'en avait pas). */
   photoCheckedAt?: string
-  /** Ta photo du concert, en JPEG réduit (data URL). Passe avant la photo Wikimedia. */
+  /** Ta photo du concert, en JPEG réduit (data URL). Passe avant toutes les autres photos. */
   ownPhoto?: string
+  /** Identifiant Spotify de l'artiste (carte ajoutée depuis la recherche) : sa photo Spotify, sans erreur d'homonyme. */
+  spotifyId?: string
 }
 
 /** Ce qu'il faut pour ajouter une carte : l'artiste vu en concert (et sa photo si on l'a déjà trouvée). */
-export type NewCard = Pick<StoredCard, 'id' | 'name' | 'genre' | 'photo'>
+export type NewCard = Pick<StoredCard, 'id' | 'name' | 'genre' | 'photo' | 'spotifyId'>
 
 export const db = new Dexie('rapdex') as Dexie & { cards: Table<StoredCard, string> }
 
@@ -57,12 +59,17 @@ export async function addCard(artist: NewCard, now = new Date()): Promise<'new' 
   return db.transaction('rw', db.cards, async () => {
     const existing = await db.cards.get(artist.id)
     if (existing) {
-      await db.cards.update(artist.id, { timesSeen: existing.timesSeen + 1, lastSeenAt: at })
+      await db.cards.update(artist.id, {
+        timesSeen: existing.timesSeen + 1,
+        lastSeenAt: at,
+        // Ancienne carte sans identifiant Spotify : on le garde s'il vient d'être trouvé.
+        ...(!existing.spotifyId && artist.spotifyId ? { spotifyId: artist.spotifyId } : {}),
+      })
       return 'again'
     }
     // Nouvelle carte : on fige sa rareté du moment (si l'artiste en a déjà une).
     const rarity = knownRarity(artist.id)
-    const { photo, ...rest } = artist
+    const { photo, spotifyId, ...rest } = artist
     await db.cards.add({
       ...rest,
       unlockedAt: at,
@@ -71,6 +78,7 @@ export async function addCard(artist: NewCard, now = new Date()): Promise<'new' 
       ...(rarity ? { rarity, rarityFrozenAt: at } : {}),
       // Photo pas trouvée à temps (undefined) : fillMissingPhotos la cherchera plus tard.
       ...(photo !== undefined ? { photo, photoCheckedAt: at } : {}),
+      ...(spotifyId ? { spotifyId } : {}),
     })
     return 'new'
   })

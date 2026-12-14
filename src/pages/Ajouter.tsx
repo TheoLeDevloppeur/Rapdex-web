@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { GenreIcon } from '../components/GenreBadge'
+import { ArtistAvatar } from '../components/ArtistAvatar'
 import { Reveal, type RevealInfo } from '../components/Reveal'
 import { addCard, fillMissingPhotos, getStoredCard, undoAdd, type StoredCard } from '../lib/db'
 import type { Genre } from '../lib/genre'
@@ -19,7 +19,7 @@ const ERROR_TEXT = {
 }
 
 /** Ce qu'il faut pour ajouter une carte : un résultat de recherche ou une carte déjà dans la collection. */
-type Addable = { id: string; name: string; genre: Genre }
+type Addable = { id: string; name: string; genre: Genre; spotifyId?: string }
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 
@@ -46,10 +46,12 @@ export function Ajouter() {
     setSavingId(artist.id)
     const before = owned.get(artist.id)
     const genre = before?.genre ?? artist.genre
+    const spotifyId = before?.spotifyId ?? artist.spotifyId
     try {
       const previous = await getStoredCard(artist.id)
+      // Photo Wikimedia : gardée pour le hors-ligne (la photo Spotify, elle, n'est jamais gardée).
       const photo = before ? before.photo : await findPhotoQuickly(artist.id)
-      const result = await addCard({ id: artist.id, name: artist.name, genre, photo })
+      const result = await addCard({ id: artist.id, name: artist.name, genre, photo, spotifyId })
       // Une nouvelle carte « atterrira » dans la collection, avec l'étiquette NEW.
       if (result === 'new') setLastAdded(artist.id)
       // Photo pas trouvée à temps : on la cherche en arrière-plan.
@@ -64,6 +66,7 @@ export function Ajouter() {
           rarity: before?.rarity ?? rarityOf(artist.id),
           photo,
           ownPhoto: before?.ownPhoto,
+          spotifyId,
         },
         number: before?.number ?? cards.length + 1,
         result,
@@ -103,7 +106,7 @@ export function Ajouter() {
   // Recherche vide : les artistes vus récemment, pour compter un concert de plus en un toucher.
   const recent = cards ? [...cards].sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt)).slice(0, 5) : []
 
-  function renderRow(artist: Addable, details: ReactNode) {
+  function renderRow(artist: Addable, details: ReactNode, avatar: ReactNode) {
     const card = owned.get(artist.id)
     const genre = card?.genre ?? artist.genre
     const busy = savingId === artist.id
@@ -117,7 +120,7 @@ export function Ajouter() {
           aria-busy={busy}
           style={{ '--g': `var(--${genre})` } as CSSProperties}
         >
-          <GenreIcon genre={genre} />
+          {avatar}
           <span className="result-text">
             <span className="t-item">{artist.name}</span>
             {details}
@@ -135,11 +138,12 @@ export function Ajouter() {
     // Seulement le pays de l'artiste : FR, US, UK… ou rien (MusicBrainz écrit GB pour le Royaume-Uni)
     const country = artist.country === 'GB' ? 'UK' : artist.country
     return renderRow(
-      artist,
+      { ...artist, spotifyId: artist.spotify?.id },
       <>
         {country && <span className="result-details">{country}</span>}
         {card && <span className="result-owned">Dans ta collection · vu {card.timesSeen}×</span>}
       </>,
+      <ArtistAvatar name={artist.name} genre={card?.genre ?? artist.genre} spotify={artist.spotify} />,
     )
   }
 
@@ -194,6 +198,13 @@ export function Ajouter() {
                 <span className="result-details">
                   Vu {card.timesSeen}× · dernier concert le {shortDate(card.lastSeenAt)}
                 </span>,
+                // Ta photo du concert d'abord, sinon Spotify, sinon la photo Wikimedia.
+                <ArtistAvatar
+                  name={card.name}
+                  genre={card.genre}
+                  lookup={card.ownPhoto ? undefined : { spotifyId: card.spotifyId }}
+                  fallback={card.ownPhoto ?? card.photo?.url}
+                />,
               ),
             )}
           </ul>

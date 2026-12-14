@@ -218,7 +218,9 @@ export function Detail() {
 function PhotoBlock({ card }: { card: StoredCard }) {
   const input = useRef<HTMLInputElement>(null)
   const [error, setError] = useState(false)
-  const spotify = useSpotifyArtist(card.name, !card.ownPhoto && card.photo === null)
+  // Même photo que la carte : ta photo, sinon Spotify, sinon Wikimedia (voir Card.tsx).
+  const spotify = useSpotifyArtist(card.name, card.spotifyId, !card.ownPhoto)
+  const spotifyPhoto = spotify?.images.length ? spotify : null
 
   async function choose(file: File | undefined) {
     if (!file) return
@@ -233,6 +235,18 @@ function PhotoBlock({ card }: { card: StoredCard }) {
 
   let credit: ReactNode = null
   if (card.ownPhoto) credit = 'Photo : la tienne, prise au concert'
+  else if (spotifyPhoto)
+    // Logo + lien vers l'artiste sur Spotify.
+    credit = (
+      <>
+        Photo : Spotify ·{' '}
+        <a className="spotify-link" href={spotifyPhoto.url} target="_blank" rel="noreferrer">
+          <SpotifyIcon className="spotify-logo" />
+          Ouvrir sur Spotify
+        </a>
+      </>
+    )
+  else if (spotify === undefined) credit = null
   else if (card.photo)
     credit = (
       <>
@@ -243,18 +257,7 @@ function PhotoBlock({ card }: { card: StoredCard }) {
         </a>
       </>
     )
-  else if (card.photo === null && spotify)
-    // Règles Spotify : logo + lien vers l'artiste sur Spotify.
-    credit = (
-      <>
-        Photo : Spotify ·{' '}
-        <a className="spotify-link" href={spotify.url} target="_blank" rel="noreferrer">
-          <SpotifyIcon className="spotify-logo" />
-          Ouvrir sur Spotify
-        </a>
-      </>
-    )
-  else if (card.photo === null) credit = "Pas de photo libre de droits de cet artiste : ajoute la tienne !"
+  else if (card.photo === null) credit = 'Pas encore de photo de cet artiste : ajoute la tienne !'
 
   return (
     <div className="photo-block">
@@ -276,7 +279,7 @@ function PhotoBlock({ card }: { card: StoredCard }) {
         </button>
         {card.ownPhoto && (
           <button type="button" className="text-link" onClick={() => void setOwnPhoto(card.id, undefined)}>
-            {card.photo ? 'Revenir à la photo Wikimedia' : 'Retirer ma photo'}
+            {card.photo || spotifyPhoto ? "Revenir à la photo de l'artiste" : 'Retirer ma photo'}
           </button>
         )}
       </div>

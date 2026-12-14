@@ -1,5 +1,6 @@
 import type { Genre } from './genre'
 import { fold, rankArtists, type MbCandidate } from './searchRanking'
+import { searchSpotify, type SpotifyArtist } from './spotify'
 import { findFamousArtists, type FamousArtist } from './wikidataFame'
 
 /**
@@ -27,6 +28,8 @@ export type MbArtist = {
   genre: Genre
   /** Homonyme obscur : affiché seulement après « Voir les autres résultats ». */
   secondary: boolean
+  /** Le même artiste sur Spotify (photo des résultats et de la carte). */
+  spotify?: SpotifyArtist
 }
 
 export type SearchErrorKind = 'offline' | 'busy' | 'unknown'
@@ -123,10 +126,12 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
   const cached = cache.get(key)
   if (cached) return cached
 
-  const [found, famousOrNull] = await Promise.all([
+  const [found, famousOrNull, spotifyOrNull] = await Promise.all([
     fetchMusicBrainz(buildQuery(input), signal),
     // Wikidata lent ou injoignable (null) : on fait sans, et on ne garde pas ce résultat incomplet.
     findFamousArtists(input, signal),
+    // Pareil pour Spotify (relais pas configuré, hors service…).
+    searchSpotify(input, signal),
   ])
   const famous: FamousArtist[] = famousOrNull ?? []
 
@@ -145,7 +150,7 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
 
   const fame = new Map(famous.map((f) => [f.mbid, f.links]))
   const withFame = found.map((a) => ({ ...a, fame: fame.get(a.id) ?? 0 }))
-  const results = rankArtists(input, withFame).map((a) => ({
+  const ranked: MbArtist[] = rankArtists(input, withFame).map((a) => ({
     id: a.id,
     name: a.name,
     disambiguation: a.disambiguation || undefined,
@@ -153,8 +158,29 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
     genre: guessGenre(a),
     secondary: a.secondary,
   }))
-  if (famousOrNull) cache.set(key, results)
+  const results = spotifyOrNull ? withSpotify(ranked, spotifyOrNull) : ranked
+  if (famousOrNull && spotifyOrNull !== null) cache.set(key, results)
   return results
+}
+
+/**
+ * Associe chaque artiste Spotify au premier résultat du même nom (les homonymes suivants n'ont rien :
+ * Spotify classe par écoutes, son « Dave » est le plus écouté, donc le premier du classement).
+ * Puis remonte ces artistes dans l'ordre de Spotify : celui qu'on va voir en concert est presque
+ * toujours le plus écouté. Un homonyme « obscur » que Spotify connaît repasse dans les résultats principaux.
+ */
+function withSpotify(results: MbArtist[], spotify: SpotifyArtist[]): MbArtist[] {
+  const position = new Map<MbArtist, number>()
+  spotify.forEach((s, index) => {
+    const match = results.find((r) => !position.has(r) && fold(r.name) === fold(s.name))
+    if (match) position.set(match, index)
+  })
+  const linked = results
+    .filter((r) => position.has(r))
+    .sort((a, b) => position.get(a)! - position.get(b)!)
+    .map((r) => ({ ...r, secondary: false, spotify: spotify[position.get(r)!] }))
+  const rest = results.filter((r) => !position.has(r))
+  return [...linked, ...rest]
 }
 
 /** La recherche MusicBrainz brute (requête Lucene), avec 1 requête par seconde et réessais. */

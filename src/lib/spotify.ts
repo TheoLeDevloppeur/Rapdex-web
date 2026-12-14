@@ -1,69 +1,111 @@
 import { useEffect, useState } from 'react'
+import { fold } from './searchRanking'
 
 /**
- * Photo Spotify, en dernier recours : seulement pour les artistes sans ta photo du concert
- * ni photo Wikimedia (souvent les rappeurs récents).
+ * Photos et classement Spotify, via le relais RapDex (dossier worker/, Cloudflare Workers)
+ * qui garde la clé secrète.
  *
- * Passe par le relais RapDex (dossier worker/, Cloudflare Workers) qui garde la clé secrète.
- * Règles Spotify suivies pour limiter le risque :
- * - rien n'est gardé sur le téléphone : l'image est chargée depuis Spotify à chaque fois
- *   (pas de copie dans la carte, pas de cache hors ligne : voir vite.config.ts) ;
- * - l'image est montrée entière (sans recadrage ni dégradé par-dessus), avec le logo Spotify
- *   et un lien vers la page de l'artiste sur Spotify.
+ * - Recherche : Spotify classe les artistes par écoutes ; il sert à mettre le bon en haut et à montrer
+ *   sa photo dans les résultats (voir musicbrainz.ts).
+ * - Cartes : la photo Spotify passe en premier (après ta photo du concert). Elle n'est pas gardée sur
+ *   le téléphone : hors ligne, la carte prend la photo Wikimedia (gardée, elle) ou son motif.
+ * - Logo Spotify et lien « Ouvrir sur Spotify » sur les cartes et les fiches.
  */
 
 export type SpotifyArtist = {
-  /** Page de l'artiste sur Spotify (lien « Ouvrir sur Spotify »). */
+  id: string
+  name: string
+  /** Page de l'artiste sur Spotify. */
   url: string
   /** Images de la plus grande à la plus petite. */
   images: { url: string; width: number }[]
 }
 
 const PROXY: string | undefined = import.meta.env.VITE_SPOTIFY_PROXY || undefined
-const TIMEOUT_MS = 6000
-
-/** Réponses déjà reçues pendant cette visite (pas gardées d'une visite à l'autre). */
-const seen = new Map<string, Promise<SpotifyArtist | null>>()
+const TIMEOUT_MS = 5000
 
 export const spotifyEnabled = PROXY !== undefined
 
-function lookup(name: string): Promise<SpotifyArtist | null> {
-  const key = name.trim().toLowerCase()
-  let pending = seen.get(key)
-  if (!pending) {
-    pending = (async () => {
-      const response = await fetch(`${PROXY}/artist?name=${encodeURIComponent(name.trim())}`, {
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      })
-      if (!response.ok) throw new Error(`relais Spotify : ${response.status}`)
-      const data = await response.json()
-      return data.found ? { url: data.url, images: data.images } : null
-    })()
-    // Erreur (hors ligne, relais en panne) : on oublie, la prochaine carte affichée réessaiera.
-    pending.catch(() => seen.delete(key))
-    seen.set(key, pending)
+async function getJson(path: string, signal?: AbortSignal) {
+  const timeout = AbortSignal.timeout(TIMEOUT_MS)
+  const response = await fetch(`${PROXY}${path}`, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout })
+  if (!response.ok) throw new Error(`relais Spotify : ${response.status}`)
+  return response.json()
+}
+
+// ---------- Mémoire de la visite (rien n'est gardé d'une visite à l'autre) ----------
+
+/** Réponses déjà reçues : par identifiant Spotify (« id:… ») ou par nom (« name:… »). */
+const known = new Map<string, SpotifyArtist | null>()
+const pending = new Map<string, Promise<SpotifyArtist | null>>()
+
+const keyFor = (name: string, spotifyId?: string) => (spotifyId ? `id:${spotifyId}` : `name:${fold(name)}`)
+
+function remember(artist: SpotifyArtist) {
+  known.set(`id:${artist.id}`, artist)
+  if (!known.has(`name:${fold(artist.name)}`)) known.set(`name:${fold(artist.name)}`, artist)
+}
+
+// ---------- Recherche ----------
+
+/** Les artistes Spotify pour ce qui est tapé, les plus écoutés d'abord ; null si le relais ne répond pas. */
+export async function searchSpotify(input: string, signal?: AbortSignal): Promise<SpotifyArtist[] | null> {
+  if (!spotifyEnabled) return null
+  try {
+    const data = await getJson(`/search?q=${encodeURIComponent(input.trim())}`, signal)
+    const artists: SpotifyArtist[] = data.artists ?? []
+    // Les cartes ajoutées depuis ces résultats ont leur photo tout de suite.
+    artists.forEach(remember)
+    return artists
+  } catch (err) {
+    if (signal?.aborted) throw err
+    return null
   }
-  return pending
+}
+
+// ---------- Photo d'une carte ----------
+
+function lookup(name: string, spotifyId?: string): Promise<SpotifyArtist | null> {
+  const key = keyFor(name, spotifyId)
+  let request = pending.get(key)
+  if (!request) {
+    const path = spotifyId ? `/artist?id=${encodeURIComponent(spotifyId)}` : `/artist?name=${encodeURIComponent(name.trim())}`
+    request = getJson(path).then((data) => {
+      const artist: SpotifyArtist | null = data.found ? data : null
+      known.set(key, artist)
+      return artist
+    })
+    // Erreur (hors ligne, relais en panne) : on oublie, la carte réessaiera à son prochain affichage.
+    request.catch(() => pending.delete(key))
+    pending.set(key, request)
+  }
+  return request
 }
 
 /**
- * L'artiste sur Spotify, pour une carte sans autre photo.
- * undefined : pas encore de réponse (ou pas demandé) ; null : rien de sûr sur Spotify.
+ * L'artiste sur Spotify, pour la photo d'une carte.
+ * undefined : réponse en attente ; null : rien sur Spotify, ou relais injoignable (hors ligne).
  */
-export function useSpotifyArtist(name: string, wanted: boolean): SpotifyArtist | null | undefined {
-  const [result, setResult] = useState<{ name: string; artist: SpotifyArtist | null }>()
+export function useSpotifyArtist(name: string, spotifyId: string | undefined, wanted: boolean) {
+  const key = keyFor(name, spotifyId)
+  const [answer, setAnswer] = useState<{ key: string; artist: SpotifyArtist | null }>()
+  const ready = known.has(key)
+
   useEffect(() => {
-    if (!wanted || !spotifyEnabled) return
+    if (!wanted || !spotifyEnabled || ready) return
     let alive = true
-    lookup(name).then(
-      (artist) => alive && setResult({ name, artist }),
-      () => {},
+    lookup(name, spotifyId).then(
+      (artist) => alive && setAnswer({ key, artist }),
+      () => alive && setAnswer({ key, artist: null }),
     )
     return () => {
       alive = false
     }
-  }, [name, wanted])
-  return wanted && result?.name === name ? result.artist : undefined
+  }, [key, name, spotifyId, wanted, ready])
+
+  if (!wanted || !spotifyEnabled) return null
+  if (ready) return known.get(key) ?? null
+  return answer?.key === key ? answer.artist : undefined
 }
 
 /** srcset pour laisser le navigateur choisir la bonne taille (640, 320, 160 px). */
@@ -72,3 +114,9 @@ export const spotifySrcSet = (artist: SpotifyArtist) =>
     .filter((i) => i.width > 0)
     .map((i) => `${i.url} ${i.width}w`)
     .join(', ')
+
+/** La plus petite image d'au moins `min` px de large (vignette des résultats de recherche). */
+export function spotifyThumb(artist: SpotifyArtist, min = 120) {
+  const fitting = artist.images.filter((i) => i.width >= min)
+  return (fitting[fitting.length - 1] ?? artist.images[0])?.url
+}
