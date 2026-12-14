@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie'
 import type { Genre } from './genre'
 import { findPhoto, type WikiPhoto } from './photo'
-import { knownRarity, type Rarity } from './rarity'
+import { knownRarity, rarityFormula, type Rarity } from './rarity'
 
 /**
  * Une carte telle qu'elle est enregistrée sur le téléphone (IndexedDB).
@@ -165,18 +165,49 @@ export function setOwnPhoto(id: string, ownPhoto: string | undefined) {
  */
 export async function freezeRarities(now = new Date()) {
   const at = now.toISOString()
+  // Nouveau calcul de rareté (fans Deezer au lieu des vues Wikipédia) : une seule fois sur ce téléphone,
+  // les cartes déjà figées reprennent la rareté du nouveau calcul. Les autres téléphones la reçoivent
+  // par la synchro (la carte est marquée modifiée).
+  const formula = rarityFormula()
+  const recompute = formula > appliedFormula()
   let any = false
   await db.transaction('rw', db.cards, async () => {
     const cards = await db.cards.toArray()
     for (const card of cards) {
-      const rarity = card.rarity || card.deletedAt ? undefined : knownRarity(card.id)
+      if (card.deletedAt) continue
+      if (recompute && card.rarity) {
+        const rarity = knownRarity(card.id)
+        // Artiste pas (encore) dans le nouveau fichier : la carte suit le fichier jusqu'à ce qu'il y soit.
+        await db.cards.update(card.id, { rarity, rarityFrozenAt: rarity ? at : undefined, ...touched(at) })
+        any = true
+        continue
+      }
+      const rarity = card.rarity ? undefined : knownRarity(card.id)
       if (rarity) {
         await db.cards.update(card.id, { rarity, rarityFrozenAt: at, ...touched(at) })
         any = true
       }
     }
   })
+  if (recompute) setAppliedFormula(formula)
   if (any) changed()
+}
+
+/** Dernière version du calcul de rareté appliquée aux cartes de ce téléphone. */
+const FORMULA_KEY = 'rapdex-rarity-formula'
+function appliedFormula() {
+  try {
+    return Number(localStorage.getItem(FORMULA_KEY)) || 1
+  } catch {
+    return 1
+  }
+}
+function setAppliedFormula(version: number) {
+  try {
+    localStorage.setItem(FORMULA_KEY, String(version))
+  } catch {
+    // Stockage indisponible (navigation privée) : on refigera au prochain lancement, sans dégât.
+  }
 }
 
 const MONTH = 30 * 24 * 3600 * 1000

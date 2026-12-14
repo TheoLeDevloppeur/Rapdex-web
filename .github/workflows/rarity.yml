@@ -44,7 +44,16 @@ jobs:
           git add public/rarity.json scripts/artists.json scripts/rarity-report.md
           if git diff --cached --quiet; then
             echo "Pas de changement."
-          else
-            git commit -m "Rareté : mise à jour"
-            git push
+            exit 0
           fi
+          git commit -m "Rareté : mise à jour"
+          # Le calcul dure plusieurs minutes : entre-temps, main a pu recevoir d'autres commits.
+          # On récupère ces commits et on remet le nôtre par-dessus avant d'envoyer (3 essais).
+          for essai in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Envoi refusé (essai $essai), nouvel essai dans 10 s…"
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "Impossible d'envoyer la mise à jour de la rareté."
+          exit 1

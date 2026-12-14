@@ -7,38 +7,42 @@
  * sa rareté au calcul suivant (le lendemain au plus tard).
  * Chaque artiste est mesuré au plus une fois par semaine (mesures gardées dans artists.json) : le calcul
  * quotidien ne mesure que les nouveaux, puis reclasse tout le monde.
- * Un artiste qu'on ne peut pas mesurer (pas de page Wikipédia française, aucune vue, artiste que seul
- * Spotify connaît) est « commune » : peu de demande. Seule une panne passagère le laisse sans rareté.
+ * Un artiste qu'on ne peut pas mesurer (introuvable sur Deezer, aucun fan, artiste que seul Spotify
+ * connaît) est « commune » : peu de demande. Seule une panne passagère le laisse sans rareté.
  *
  * Rareté = demande ÷ offre
- *   demande = vues de la page Wikipédia française sur 12 mois (le public de RapDex est francophone :
- *             la page anglaise rendait légendaires toutes les stars américaines)
+ *   demande = fans Deezer (public très français, comme celui de RapDex ; les rappeurs émergents y ont
+ *             tous une page, contrairement à Wikipédia, et le chiffre bouge lentement, sans effet buzz)
  *   offre   = concerts des 3 dernières années, les plus récents comptant plus :
  *             × 1 pour les 12 derniers mois, × 0,5 pour l'année d'avant, × 0,25 pour celle d'encore avant
  *             (une pause d'un an ne rend plus un artiste rare d'un coup)
- *   score   = demande ÷ (offre + 1)
- * Puis classement par centiles : 3 % légendaire, 12 % épique, 25 % rare, 60 % commune.
+ *   score   = demande ÷ √(offre + 1)
+ *             (racine carrée : on collectionne les artistes vus en concert, donc ceux qui tournent ;
+ *             diviser par le nombre brut de concerts les rendait presque tous « commune »)
+ * Puis classement par centiles parmi les artistes collectionnés par les joueurs : 5 % légendaire,
+ * 15 % épique, 30 % rare, 50 % commune. Les autres artistes de la liste prennent la rareté du seuil
+ * qu'ils atteignent.
  *
  * Toutes les sources sont gratuites et ouvertes, sauf setlist.fm qui demande une clé (gratuite).
- * - MusicBrainz : nom → MBID, puis lien vers la fiche Wikidata de l'artiste
- * - Wikidata : titres des pages Wikipédia française et anglaise
- * - Wikipédia (API des statistiques de vues de Wikimedia) : la demande
+ * - MusicBrainz : nom → MBID (l'identifiant des cartes et de setlist.fm)
+ * - Deezer : la demande (nombre de fans), sans clé
  * - setlist.fm : l'offre (concerts)
  *
  * Entrées :  scripts/seed-artists.txt   un nom d'artiste par ligne (la liste à suivre) ;
  *                                       « Nom | MBID » pour imposer le bon artiste en cas d'homonyme
- *            scripts/artists.json       cache nom → MBID, Wikidata, pages Wikipédia (rempli automatiquement)
- * Sorties :  public/rarity.json         { "<mbid>": "legendaire", ... } lu par l'appli
+ *            scripts/artists.json       cache nom → MBID, artiste Deezer, mesures (rempli automatiquement)
+ * Sorties :  public/rarity.json         { "<mbid>": "legendaire", ..., "$formule": 2 } lu par l'appli
+ *                                       ($formule : version du calcul, voir FORMULA)
  *            scripts/rarity-report.md   tableau pour vérifier que le classement est crédible
  *
  * Variables d'environnement (lues aussi dans .env.local avec npm run rarity) :
  *   SETLISTFM_API_KEY   clé API setlist.fm (gratuite, usage non commercial : https://www.setlist.fm/settings/api)
- *   RAPDEX_CONTACT      (optionnel) une adresse ou une URL de contact, demandée par MusicBrainz et Wikimedia
+ *   RAPDEX_CONTACT      (optionnel) une adresse ou une URL de contact, demandée par MusicBrainz
  *   VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY
  *                       (optionnel) projet Supabase des comptes : artistes collectionnés par les joueurs
  *
  * Options :
- *   --resolve-only      seulement compléter le cache (MBID, Wikidata, pages Wikipédia) : pas besoin de clé
+ *   --resolve-only      seulement compléter le cache (MBID) : pas besoin de clé
  *   --dry-run           calculer et écrire le rapport, sans toucher public/rarity.json (pour vérifier
  *                       le classement avant qu'il ne se fige dans les cartes)
  *   --limit=N           ne traiter que les N premiers artistes (pour tester)
@@ -52,17 +56,28 @@ const REPORT_FILE = 'scripts/rarity-report.md'
 
 /** Part cumulée des artistes, du meilleur score au moins bon. */
 const TIERS = [
-  { rarity: 'legendaire', upTo: 0.03 },
-  { rarity: 'epique', upTo: 0.15 },
-  { rarity: 'rare', upTo: 0.4 },
+  { rarity: 'legendaire', upTo: 0.1 }, // 10 % : assez pour avoir une vraie chance d'en obtenir une
+  { rarity: 'epique', upTo: 0.25 }, // 15 %
+  { rarity: 'rare', upTo: 0.55 }, // 30 %
   { rarity: 'commune', upTo: 1 },
 ]
+/**
+ * Les centiles se calculent sur les artistes que les joueurs collectionnent vraiment, pas sur la liste
+ * de départ (pleine de stars qui prenaient toutes les places rares). En dessous de ce nombre d'artistes
+ * collectionnés, on classe tout le monde ensemble.
+ */
+const MIN_PLAYER_POOL = 20
 /** Poids des concerts selon leur ancienneté : 12 derniers mois, année d'avant, année encore avant. */
 const YEAR_WEIGHTS = [1, 0.5, 0.25]
 /** Au-delà (20 concerts par page), on arrête de compter (garde le quota setlist.fm de 1 440 requêtes/jour). */
 const MAX_SETLIST_PAGES = 12
-/** Une mesure (vues + concerts) reste valable 6 jours : chaque artiste est remesuré une fois par semaine. */
+/** Une mesure (fans + concerts) reste valable 6 jours : chaque artiste est remesuré une fois par semaine. */
 const MEASURE_MAX_AGE_MS = 6 * 24 * 3600 * 1000
+/**
+ * Version du calcul, écrite dans rarity.json. Quand elle change, l'appli refige une fois la rareté
+ * des cartes déjà obtenues (src/lib/db.ts, freezeRarities). 1 : vues Wikipédia ; 2 : fans Deezer.
+ */
+const FORMULA = 2
 
 const args = process.argv.slice(2)
 const resolveOnly = args.includes('--resolve-only')
@@ -93,7 +108,7 @@ function throttle(gapMs) {
 }
 
 const waitMusicBrainz = throttle(1100) // 1 requête/s
-const waitWikimedia = throttle(1000) // Wikimedia limite les scripts sans contact : 1 requête/s
+const waitDeezer = throttle(150) // Deezer : 50 requêtes par 5 s
 const waitSetlist = throttle(600) // 2 requêtes/s max
 
 /** fetch JSON avec réessais quand le service répond « trop de requêtes » (429/503). 404 → null. */
@@ -143,56 +158,64 @@ async function resolveMbid(name) {
   return best ? { mbid: best.id, mbName: best.name } : { mbid: null }
 }
 
-// ---------- 2. MBID → Wikidata → pages Wikipédia ----------
+// ---------- 2 et 3. Demande : fans Deezer ----------
 
-/** Lien Wikidata de la fiche MusicBrainz (« https://www.wikidata.org/wiki/Q96386530 » → « Q96386530 »). */
-async function resolveWikidata(mbid) {
+/**
+ * Appel à l'API Deezer. Deezer répond 200 même en cas d'erreur, avec { error: { code } } :
+ * code 4 = trop de requêtes (on attend et on réessaie), code 800 = artiste inexistant (null).
+ */
+async function deezer(path) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const data = await getJson(`https://api.deezer.com${path}`, { wait: waitDeezer })
+    if (data?.error?.code === 4) {
+      await sleep(5000 * (attempt + 1))
+      continue
+    }
+    if (data?.error?.code === 800) return null
+    if (data?.error) throw new Error(`Deezer : ${data.error.message ?? data.error.type}`)
+    return data
+  }
+  throw new Error('Deezer refuse toujours après 5 essais')
+}
+
+/** Lien Deezer officiel de la fiche MusicBrainz (« https://www.deezer.com/artist/390 » → 390), ou null. */
+async function deezerIdFromMusicBrainz(mbid) {
   const data = await getJson(`https://musicbrainz.org/ws/2/artist/${mbid}?fmt=json&inc=url-rels`, {
     wait: waitMusicBrainz,
   })
-  const link = data?.relations?.find((r) => r.type === 'wikidata')?.url?.resource
-  return link?.match(/Q\d+$/)?.[0] ?? null
-}
-
-/** Titres des pages Wikipédia française et anglaise, 50 fiches Wikidata par requête. */
-async function resolveWikipediaTitles(qids) {
-  const titles = {}
-  for (let i = 0; i < qids.length; i += 50) {
-    const ids = qids.slice(i, i + 50).join('|')
-    const data = await getJson(
-      `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=sitelinks&sitefilter=frwiki|enwiki&ids=${ids}`,
-      { wait: waitWikimedia },
-    )
-    for (const [qid, entity] of Object.entries(data?.entities ?? {})) {
-      titles[qid] = { fr: entity.sitelinks?.frwiki?.title ?? null, en: entity.sitelinks?.enwiki?.title ?? null }
-    }
+  for (const relation of data?.relations ?? []) {
+    const id = relation.url?.resource?.match(/deezer\.com\/(?:[a-z]{2}\/)?artist\/(\d+)/)?.[1]
+    if (id) return Number(id)
   }
-  return titles
+  return null
 }
 
-// ---------- 3. Demande : vues Wikipédia sur 12 mois ----------
-
-const pad = (n) => String(n).padStart(2, '0')
-
-/** Les 12 derniers mois complets : du 1er du mois il y a 12 mois au dernier jour du mois dernier. */
-function lastTwelveMonths(now = new Date()) {
-  const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)) // dernier jour du mois dernier
-  const start = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - 11, 1))
-  const fmt = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`
-  return { start: fmt(start), end: fmt(end) }
+/**
+ * L'artiste Deezer d'une fiche MusicBrainz :
+ * 1. le lien Deezer de la fiche MusicBrainz, s'il existe : c'est le bon artiste à coup sûr ;
+ * 2. sinon, l'artiste Deezer portant exactement ce nom (le plus suivi s'il y en a plusieurs),
+ *    sauf pour un homonyme d'un artiste déjà suivi (« Zed [8ad166a1] ») : son nom désigne surtout
+ *    l'autre, plus connu ; on le laisse sans demande plutôt que de lui donner les fans d'un autre.
+ */
+async function resolveDeezer(mbid, name, homonym) {
+  const linked = await deezerIdFromMusicBrainz(mbid)
+  if (linked) {
+    const data = await deezer(`/artist/${linked}`)
+    if (data) return { deezerId: data.id, deezerName: data.name, fans: data.nb_fan ?? 0, deezerVia: 'musicbrainz' }
+  }
+  if (homonym) return { deezerId: null }
+  const data = await deezer(`/search/artist?limit=25&q=${encodeURIComponent(name)}`)
+  const target = fold(name)
+  const best = (data?.data ?? [])
+    .filter((a) => fold(a.name) === target)
+    .sort((a, b) => (b.nb_fan ?? 0) - (a.nb_fan ?? 0))[0]
+  return best ? { deezerId: best.id, deezerName: best.name, fans: best.nb_fan ?? 0, deezerVia: 'nom' } : { deezerId: null }
 }
 
-const PERIOD = lastTwelveMonths()
-
-/** Vues humaines (hors robots) d'une page sur les 12 derniers mois ; 0 si la page n'a pas de données. */
-async function pageViews(project, title) {
-  if (!title) return 0
-  const article = encodeURIComponent(title.replace(/ /g, '_'))
-  const data = await getJson(
-    `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/${project}/all-access/user/${article}/monthly/${PERIOD.start}/${PERIOD.end}`,
-    { wait: waitWikimedia },
-  )
-  return (data?.items ?? []).reduce((sum, item) => sum + item.views, 0)
+/** Nombre de fans d'un artiste Deezer déjà connu ; null s'il n'existe plus. */
+async function deezerFans(id) {
+  const data = await deezer(`/artist/${id}`)
+  return data ? (data.nb_fan ?? 0) : null
 }
 
 // ---------- 4. Offre : concerts des 3 dernières années (setlist.fm) ----------
@@ -278,8 +301,9 @@ async function collectedArtists() {
 
 /**
  * @typedef {{
- *   mbid: string|null, mbName?: string, wikidata?: string|null, wikiFr?: string|null, wikiEn?: string|null,
- *   fromPlayers?: boolean, views?: number, concerts?: number[], measuredAt?: string
+ *   mbid: string|null, mbName?: string, fromPlayers?: boolean,
+ *   deezerId?: number|null, deezerName?: string, fans?: number, fansAt?: string,
+ *   concerts?: number[], measuredAt?: string
  * }} CacheEntry
  */
 
@@ -302,7 +326,7 @@ async function main() {
   }
   const saveCache = () => writeFile(CACHE_FILE, JSON.stringify(sortKeys(cache), null, 2) + '\n')
 
-  // 0. MBID imposés dans seed-artists.txt : on remplace l'ancienne association (et ses pages Wikipédia).
+  // 0. MBID imposés dans seed-artists.txt : on remplace l'ancienne association (et ses mesures).
   for (const [name, mbid] of pinned) {
     if (cache[name]?.mbid !== mbid) {
       console.log(`MBID imposé pour ${name} : ${mbid}`)
@@ -317,8 +341,10 @@ async function main() {
   if (limit === Infinity) {
     for (const [key, entry] of Object.entries(cache)) if (entry.fromPlayers) followed.add(key)
   }
-  /** Artistes que seul Spotify connaît (« spotify:… ») : ni MusicBrainz, ni Wikipédia, ni setlist.fm. */
+  /** Artistes que seul Spotify connaît (« spotify:… ») : ni MusicBrainz, ni setlist.fm. */
   const spotifyOnly = new Set()
+  /** Clés (cache) des artistes présents aujourd'hui dans au moins une collection : la base du classement. */
+  const collectedKeys = new Set()
   const collected = limit === Infinity ? await collectedArtists() : []
   if (collected.length) {
     const byMbid = new Map(Object.entries(cache).filter(([, e]) => e.mbid).map(([key, e]) => [e.mbid, key]))
@@ -338,6 +364,7 @@ async function main() {
         fresh++
       }
       followed.add(key)
+      collectedKeys.add(key)
     }
     console.log(`Collections des joueurs : ${collected.length} artistes, dont ${fresh} nouveaux à suivre.`)
   }
@@ -366,35 +393,8 @@ async function main() {
     await saveCache()
   }
 
-  // 2. Lien Wikidata (via MusicBrainz) puis titres des pages Wikipédia
-  const needWikidata = artists.filter((name) => cache[name]?.mbid && cache[name].wikidata === undefined)
-  if (needWikidata.length) console.log(`MusicBrainz : liens Wikidata de ${needWikidata.length} artistes…`)
-  failuresInARow = 0
-  for (const name of needWikidata) {
-    try {
-      cache[name].wikidata = await resolveWikidata(cache[name].mbid)
-      failuresInARow = 0
-      await saveCache()
-    } catch (err) {
-      console.log(`  ! ${name} : ${err.message}`)
-      if (++failuresInARow >= 3) break
-    }
-  }
-  const needTitles = artists.filter((name) => cache[name]?.wikidata && cache[name].wikiFr === undefined)
-  if (needTitles.length) {
-    console.log(`Wikidata : pages Wikipédia de ${needTitles.length} artistes…`)
-    const titles = await resolveWikipediaTitles([...new Set(needTitles.map((n) => cache[n].wikidata))])
-    for (const name of needTitles) {
-      const t = titles[cache[name].wikidata]
-      if (t) Object.assign(cache[name], { wikiFr: t.fr, wikiEn: t.en })
-    }
-    await saveCache()
-  }
-
   const notFound = artists.filter((name) => name in cache && !cache[name].mbid)
-  const pending = artists.filter(
-    (name) => !(name in cache) || (cache[name].mbid && (cache[name].wikidata === undefined || (cache[name].wikidata && cache[name].wikiFr === undefined))),
-  )
+  const pending = artists.filter((name) => !(name in cache))
   if (notFound.length) {
     console.log(`Introuvables sur MusicBrainz (sans rareté) : ${notFound.join(', ')}`)
     console.log('  → précise leur MBID dans seed-artists.txt : « Nom | MBID »')
@@ -402,16 +402,17 @@ async function main() {
   if (pending.length) console.log(`À compléter au prochain calcul : ${pending.join(', ')}`)
   if (resolveOnly) return
 
-  // 3 et 4. Demande (vues Wikipédia en français) et offre (concerts sur 3 ans), au plus une fois par semaine
+  // 2 à 4. Demande (fans Deezer) et offre (concerts sur 3 ans), chacune au plus une fois par semaine
   const now = Date.now()
-  const measurable = artists.filter((name) => cache[name]?.mbid && cache[name].wikiFr)
-  const isFresh = (e) => e.measuredAt && now - Date.parse(e.measuredAt) < MEASURE_MAX_AGE_MS && e.views !== undefined
+  const recent = (date) => date && now - Date.parse(date) < MEASURE_MAX_AGE_MS
+  const measurable = artists.filter((name) => cache[name]?.mbid)
+  const isFresh = (e) => recent(e.fansAt) && e.fans !== undefined && (e.fans === 0 || (recent(e.measuredAt) && e.concerts))
   const todo = measurable.filter((name) => !isFresh(cache[name]))
   console.log(
-    `\nVues Wikipédia (fr) du ${PERIOD.start} au ${PERIOD.end}, concerts des 3 dernières années : ` +
+    `\nFans Deezer et concerts des 3 dernières années : ` +
       `${todo.length} artistes à mesurer, ${measurable.length - todo.length} déjà mesurés cette semaine.`,
   )
-  if (todo.length && !process.env.SETLISTFM_API_KEY) {
+  if (todo.some((name) => !recent(cache[name].measuredAt)) && !process.env.SETLISTFM_API_KEY) {
     throw new Error('Variable SETLISTFM_API_KEY manquante (mets ta clé setlist.fm dans .env.local, voir .env.example).')
   }
   const failed = []
@@ -421,7 +422,7 @@ async function main() {
   ]) {
     if (pass === 2) {
       if (failed.length === 0) break
-      // Wikimedia ou setlist.fm a refusé quelques artistes (trop de requêtes) : on attend et on réessaie.
+      // Deezer ou setlist.fm a refusé quelques artistes (trop de requêtes) : on attend et on réessaie.
       console.log(`\nNouvel essai dans 30 s pour : ${failed.join(', ')}`)
       await sleep(30_000)
     }
@@ -429,12 +430,24 @@ async function main() {
       if (pass === 2) failed.splice(failed.indexOf(name), 1)
       const entry = cache[name]
       try {
-        const views = await pageViews('fr.wikipedia', entry.wikiFr)
-        // Aucune vue : inutile de compter les concerts, l'artiste sera « commune ».
-        const concerts = views === 0 ? [0, 0, 0] : await concertsByYear(entry.mbid)
-        Object.assign(entry, { views, concerts, measuredAt: new Date().toISOString() })
+        // Demande : l'artiste Deezer est cherché une fois (même nom exact), puis on relit ses fans.
+        let fans = entry.deezerId ? await deezerFans(entry.deezerId) : null
+        if (fans === null) {
+          const found = await resolveDeezer(entry.mbid, entry.mbName ?? name, / \[[0-9a-f]{8}\]$/.test(name))
+          Object.assign(entry, found)
+          fans = found.fans ?? 0
+        }
+        Object.assign(entry, { fans, fansAt: new Date().toISOString() })
+        // Offre : concerts recomptés seulement si la dernière mesure a plus d'une semaine.
+        // Aucun fan : inutile de compter les concerts, l'artiste sera « commune ».
+        if (fans > 0 && !(recent(entry.measuredAt) && entry.concerts)) {
+          Object.assign(entry, { concerts: await concertsByYear(entry.mbid), measuredAt: new Date().toISOString() })
+        }
         await saveCache()
-        console.log(`  ${name} : ${views.toLocaleString('fr-FR')} vues, concerts ${concerts.join(' / ')}`)
+        console.log(
+          `  ${name} : ${entry.deezerId ? `${fans.toLocaleString('fr-FR')} fans` : 'introuvable sur Deezer'}` +
+            (fans > 0 ? `, concerts ${entry.concerts.join(' / ')}` : ''),
+        )
       } catch (err) {
         console.log(`  ! ${name} : ${err.message}`)
         if (pass === 1) failed.push(name)
@@ -445,48 +458,65 @@ async function main() {
 
   // Score de chaque artiste mesuré (mesure du jour, ou d'il y a moins d'une semaine, ou la dernière connue)
   const rows = []
-  /** Mesurables sans demande, ou sans page Wikipédia française : « commune ». */
+  /** Mesurés mais sans demande (introuvables sur Deezer, aucun fan) : « commune ». */
   const unscored = []
   for (const name of artists) {
     const entry = cache[name]
-    if (!entry?.mbid) continue
-    const noFrPage = entry.wikidata === null || (entry.wikidata && entry.wikiFr === null)
-    if (noFrPage || entry.views === 0) {
-      unscored.push({ name: entry.fromPlayers ? `${name} ★` : name, mbid: entry.mbid, reason: noFrPage ? 'pas de page Wikipédia française' : 'aucune vue' })
+    if (!entry?.mbid || entry.fans === undefined) continue // jamais mesuré (panne) : pas de rareté cette fois
+    if (entry.fans === 0) {
+      unscored.push({
+        name: collectedKeys.has(name) || entry.fromPlayers ? `${name} ★` : name,
+        mbid: entry.mbid,
+        reason: entry.deezerId ? 'aucun fan sur Deezer' : 'introuvable sur Deezer',
+      })
       continue
     }
-    if (!entry.views || !entry.concerts) continue // jamais mesuré (panne) : pas de rareté cette fois
+    if (!entry.concerts) continue
     const supply = weightedSupply(entry.concerts)
     rows.push({
-      name: entry.fromPlayers ? `${name} ★` : name,
+      name: collectedKeys.has(name) || entry.fromPlayers ? `${name} ★` : name,
       mbid: entry.mbid,
-      views: entry.views,
+      collected: collectedKeys.has(name) || !!entry.fromPlayers,
+      fans: entry.fans,
       concerts: entry.concerts,
       supply,
-      score: entry.views / (supply + 1),
+      score: entry.fans / Math.sqrt(supply + 1),
     })
   }
   if (rows.length === 0) throw new Error('Aucun artiste calculé : rien à écrire.')
 
-  // 5. Classement par centiles (meilleur score = plus rare)
+  // 5. Classement par centiles (meilleur score = plus rare), parmi les artistes collectionnés.
+  // Chaque niveau a un score minimum (celui du dernier artiste collectionné qui y entre) ; les artistes
+  // de la liste qui ne sont dans aucune collection prennent le niveau du seuil qu'ils atteignent.
   rows.sort((a, b) => b.score - a.score)
-  rows.forEach((row, i) => {
-    const share = (i + 1) / rows.length
-    row.rarity = TIERS.find((t) => share <= t.upTo).rarity
+  const playerPool = rows.filter((r) => r.collected)
+  const pool = playerPool.length >= MIN_PLAYER_POOL ? playerPool : rows
+  const minScore = {}
+  pool.forEach((row, i) => {
+    const share = (i + 1) / pool.length
+    const tier = TIERS.find((t) => share <= t.upTo).rarity
+    minScore[tier] = row.score // trié du meilleur au moins bon : le dernier vu est le seuil
   })
+  for (const row of rows) {
+    row.rarity = TIERS.find((t) => t.rarity === 'commune' || (minScore[t.rarity] !== undefined && row.score >= minScore[t.rarity])).rarity
+  }
+  console.log(
+    `Classement sur ${pool === playerPool ? `les ${pool.length} artistes collectionnés` : `les ${pool.length} artistes (pas encore assez de collections)`}.`,
+  )
 
   // 6. Fichiers de sortie
   const rarity = sortKeys({
     ...Object.fromEntries(unscored.map((u) => [u.mbid, 'commune'])),
     ...Object.fromEntries([...spotifyOnly].map((id) => [id, 'commune'])),
     ...Object.fromEntries(rows.map((r) => [r.mbid, r.rarity])),
+    $formule: FORMULA,
   })
   if (!dryRun) await writeFile(OUTPUT_FILE, JSON.stringify(rarity, null, 2) + '\n')
   await writeFile(REPORT_FILE, report(rows, unscored, spotifyOnly.size))
 
   const counts = TIERS.map((t) => `${rows.filter((r) => r.rarity === t.rarity).length} ${t.rarity}`).join(', ')
   console.log(
-    `\n${dryRun ? `Essai (${OUTPUT_FILE} inchangé)` : OUTPUT_FILE} : ${Object.keys(rarity).length} artistes ` +
+    `\n${dryRun ? `Essai (${OUTPUT_FILE} inchangé)` : OUTPUT_FILE} : ${Object.keys(rarity).length - 1} artistes ` +
       `(classés : ${counts} ; « commune » sans mesure possible : ${unscored.length + spotifyOnly.size}).`,
   )
   console.log(`Rapport : ${REPORT_FILE}`)
@@ -502,15 +532,15 @@ function report(rows, unscored, spotifyOnlyCount) {
   const lines = [
     `# Rareté RapDex — ${date}`,
     '',
-    `Score = vues de la page Wikipédia française (du ${PERIOD.start} au ${PERIOD.end}) ÷ (offre + 1).`,
+    'Score = fans Deezer ÷ √(offre + 1).',
     `Offre = concerts des 12 derniers mois × ${YEAR_WEIGHTS[0]} + de l'année d'avant × ${YEAR_WEIGHTS[1]} + de celle d'encore avant × ${YEAR_WEIGHTS[2]}.`,
-    'Du plus rare au plus commun. ★ : artiste ajouté par un joueur (hors seed-artists.txt).',
+    'Du plus rare au plus commun. ★ : artiste collectionné par au moins un joueur (la base du classement).',
     '',
-    '| # | Artiste | Vues Wikipédia (fr) | Concerts (0-12 / 12-24 / 24-36 mois) | Offre | Score | Rareté |',
+    '| # | Artiste | Fans Deezer | Concerts (0-12 / 12-24 / 24-36 mois) | Offre | Score | Rareté |',
     '| --- | --- | ---: | :---: | ---: | ---: | --- |',
     ...rows.map(
       (r, i) =>
-        `| ${i + 1} | ${r.name} | ${fmt(r.views)} | ${r.concerts.join(' / ')} | ${r.supply} | ${fmt(r.score)} | ${r.rarity} |`,
+        `| ${i + 1} | ${r.name} | ${fmt(r.fans)} | ${r.concerts.join(' / ')} | ${r.supply} | ${fmt(r.score)} | ${r.rarity} |`,
     ),
     '',
     `## « Commune » sans mesure possible (${unscored.length + spotifyOnlyCount})`,
