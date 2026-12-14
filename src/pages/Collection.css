@@ -56,13 +56,14 @@
 
 .picker {
   position: relative;
-  flex: 1 1 0;
+  /* Largeur selon le texte : « Récentes » a plus de place que « Genre » */
+  flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-height: 44px;
-  padding: 0 10px 0 14px;
+  padding: 0 8px 0 12px;
   border: 1.5px solid var(--beton);
   border-radius: var(--radius-pill);
   background: var(--asphalte);
@@ -70,13 +71,9 @@
   cursor: pointer;
 }
 
-/* Le tri, un peu à part : icône de flèches, pas de couleur */
-.picker.sort {
-  flex-grow: 1.15;
-}
-
 .picker-text {
-  flex: 1;
+  flex: 0 1 auto;
+  margin-right: auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
