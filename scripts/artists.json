@@ -4,56 +4,118 @@
     "mbName": "21 Savage",
     "wikidata": "Q25095399",
     "wikiFr": "21 Savage",
-    "wikiEn": "21 Savage"
+    "wikiEn": "21 Savage",
+    "views": 25626,
+    "concerts": [
+      2,
+      7,
+      55
+    ],
+    "measuredAt": "2026-12-14T19:33:26.131Z"
   },
   "50 Cent": {
     "mbid": "8e68819d-71be-4e7d-b41d-f1df81b01d3f",
     "mbName": "50 Cent",
     "wikidata": "Q6060",
     "wikiFr": "50 Cent",
-    "wikiEn": "50 Cent"
+    "wikiEn": "50 Cent",
+    "views": 190709,
+    "concerts": [
+      25,
+      37,
+      41
+    ],
+    "measuredAt": "2026-12-14T19:34:15.998Z"
+  },
+  "63OG": {
+    "mbid": "c585b926-bdda-4515-b4c4-8c0d436f72bd",
+    "mbName": "63OG",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "A$AP Rocky": {
     "mbid": "25b7b584-d952-4662-a8b9-dd8cdfbfeb64",
     "mbName": "A$AP Rocky",
     "wikidata": "Q129910",
     "wikiFr": "ASAP Rocky",
-    "wikiEn": "ASAP Rocky"
+    "wikiEn": "ASAP Rocky",
+    "views": 169944,
+    "concerts": [
+      60,
+      6,
+      5
+    ],
+    "measuredAt": "2026-12-14T19:33:21.973Z"
   },
   "Agoria": {
     "mbid": "90ba97be-5daf-4365-8704-9a74b780591b",
     "mbName": "Agoria",
     "wikidata": "Q395464",
     "wikiFr": "Agoria",
-    "wikiEn": "Agoria (musician)"
+    "wikiEn": "Agoria (musician)",
+    "views": 3501,
+    "concerts": [
+      0,
+      0,
+      2
+    ],
+    "measuredAt": "2026-12-14T19:40:40.073Z"
   },
   "Alpha Wann": {
     "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680",
     "mbName": "Alpha Wann",
     "wikidata": "Q65147968",
     "wikiFr": "Alpha Wann",
-    "wikiEn": "Alpha Wann"
+    "wikiEn": "Alpha Wann",
+    "views": 49406,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:29:15.565Z"
   },
   "Amel Bent": {
     "mbid": "b40f0299-fa59-41fb-80bb-cbc091c5452f",
     "mbName": "Amel Bent",
     "wikidata": "Q266779",
     "wikiFr": "Amel Bent",
-    "wikiEn": "Amel Bent"
+    "wikiEn": "Amel Bent",
+    "views": 395741,
+    "concerts": [
+      6,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:36:11.654Z"
   },
   "Amelie Lens": {
     "mbid": "67db280d-c3e4-49d9-978e-4050f4e209ef",
     "mbName": "Amelie Lens",
     "wikidata": "Q27902902",
     "wikiFr": "Amelie Lens",
-    "wikiEn": "Amelie Lens"
+    "wikiEn": "Amelie Lens",
+    "views": 28366,
+    "concerts": [
+      33,
+      56,
+      45
+    ],
+    "measuredAt": "2026-12-14T19:27:42.398Z"
   },
   "Angèle": {
     "mbid": "dcd4701d-64ec-443d-bfbf-73fc87c44bd6",
     "mbName": "Angèle",
     "wikidata": "Q45192617",
     "wikiFr": "Angèle (chanteuse)",
-    "wikiEn": "Angèle (singer)"
+    "wikiEn": "Angèle (singer)",
+    "views": 382404,
+    "concerts": [
+      8,
+      2,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:25:40.849Z"
   },
   "Anyma": {
     "mbid": "788307a8-ca6a-4775-b9a2-8d27d2af71ce",
@@ -62,47 +124,95 @@
     "wikiFr": null,
     "wikiEn": "Anyma"
   },
+  "Anyme023": {
+    "mbid": "cbff1646-1480-46e5-958f-a3ea372ff94a",
+    "mbName": "Anyme023",
+    "fromPlayers": true,
+    "wikidata": null
+  },
   "Aya Nakamura": {
     "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01",
     "mbName": "Aya Nakamura",
     "wikidata": "Q37793136",
     "wikiFr": "Aya Nakamura",
-    "wikiEn": "Aya Nakamura"
+    "wikiEn": "Aya Nakamura",
+    "views": 577356,
+    "concerts": [
+      13,
+      1,
+      3
+    ],
+    "measuredAt": "2026-12-14T19:25:48.904Z"
   },
   "Ayra Starr": {
     "mbid": "c4ac4b97-2eac-46f6-85ae-f916c93847e4",
     "mbName": "Ayra Starr",
     "wikidata": "Q106462586",
     "wikiFr": "Ayra Starr",
-    "wikiEn": "Ayra Starr"
+    "wikiEn": "Ayra Starr",
+    "views": 50018,
+    "concerts": [
+      3,
+      18,
+      29
+    ],
+    "measuredAt": "2026-12-14T19:37:25.298Z"
   },
   "Bad Bunny": {
     "mbid": "89aa5ecb-59ad-46f5-b3eb-2d424e941f19",
     "mbName": "Bad Bunny",
     "wikidata": "Q44333953",
     "wikiFr": "Bad Bunny",
-    "wikiEn": "Bad Bunny"
+    "wikiEn": "Bad Bunny",
+    "views": 755863,
+    "concerts": [
+      53,
+      50,
+      46
+    ],
+    "measuredAt": "2026-12-14T19:38:12.903Z"
   },
   "Beyoncé": {
     "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8",
     "mbName": "Beyoncé",
     "wikidata": "Q36153",
     "wikiFr": "Beyoncé",
-    "wikiEn": "Beyoncé"
+    "wikiEn": "Beyoncé",
+    "views": 252763,
+    "concerts": [
+      0,
+      33,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:36:21.524Z"
   },
   "Bigflo & Oli": {
     "mbid": "f4824366-d97b-4929-a970-a94845306f4a",
     "mbName": "Bigflo & Oli",
     "wikidata": "Q20666368",
     "wikiFr": "Bigflo et Oli",
-    "wikiEn": "Bigflo & Oli"
+    "wikiEn": "Bigflo & Oli",
+    "views": 453315,
+    "concerts": [
+      38,
+      13,
+      22
+    ],
+    "measuredAt": "2026-12-14T19:30:28.514Z"
   },
   "Billie Eilish": {
     "mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
     "mbName": "Billie Eilish",
     "wikidata": "Q29564107",
     "wikiFr": "Billie Eilish",
-    "wikiEn": "Billie Eilish"
+    "wikiEn": "Billie Eilish",
+    "views": 288115,
+    "concerts": [
+      1,
+      78,
+      46
+    ],
+    "measuredAt": "2026-12-14T19:37:32.538Z"
   },
   "Black Coffee": {
     "mbid": "7fa03932-cd68-498f-aa4f-d4a6a2ce6071",
@@ -111,47 +221,104 @@
     "wikiFr": null,
     "wikiEn": "Black Coffee (DJ)"
   },
+  "Black Eyed Peas": {
+    "mbid": "d5be5333-4171-427e-8e12-732087c6b78e",
+    "mbName": "Black Eyed Peas",
+    "fromPlayers": true,
+    "wikidata": "Q134541",
+    "wikiFr": "Black Eyed Peas",
+    "wikiEn": "Black Eyed Peas",
+    "views": 89936,
+    "concerts": [
+      17,
+      21,
+      30
+    ],
+    "measuredAt": "2026-12-14T19:42:05.921Z"
+  },
   "Bob Sinclar": {
     "mbid": "f9ab44f1-7b19-4ecb-830c-403abcf36cd1",
     "mbName": "Bob Sinclar",
     "wikidata": "Q223167",
     "wikiFr": "Bob Sinclar",
-    "wikiEn": "Bob Sinclar"
+    "wikiEn": "Bob Sinclar",
+    "views": 110341,
+    "concerts": [
+      14,
+      10,
+      8
+    ],
+    "measuredAt": "2026-12-14T19:28:19.143Z"
   },
   "Bon Entendeur": {
     "mbid": "c6217a1f-da06-4760-aeef-3dc7aea999dc",
     "mbName": "Bon Entendeur",
     "wikidata": "Q55595843",
     "wikiFr": "Bon Entendeur",
-    "wikiEn": null
+    "wikiEn": null,
+    "views": 24472,
+    "concerts": [
+      2,
+      7,
+      14
+    ],
+    "measuredAt": "2026-12-14T19:41:13.334Z"
   },
   "Booba": {
     "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62",
     "mbName": "Booba",
     "wikidata": "Q642477",
     "wikiFr": "Booba",
-    "wikiEn": "Booba"
+    "wikiEn": "Booba",
+    "views": 275736,
+    "concerts": [
+      1,
+      6,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:26:16.752Z"
   },
   "Boris Brejcha": {
     "mbid": "ae0d1794-c9d3-4436-94fc-ceff6130da2c",
     "mbName": "Boris Brejcha",
     "wikidata": "Q27666713",
     "wikiFr": "Boris Brejcha",
-    "wikiEn": "Boris Brejcha"
+    "wikiEn": "Boris Brejcha",
+    "views": 15624,
+    "concerts": [
+      31,
+      28,
+      34
+    ],
+    "measuredAt": "2026-12-14T19:40:20.659Z"
   },
   "Bruno Mars": {
     "mbid": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
     "mbName": "Bruno Mars",
     "wikidata": "Q1450",
     "wikiFr": "Bruno Mars",
-    "wikiEn": "Bruno Mars"
+    "wikiEn": "Bruno Mars",
+    "views": 375119,
+    "concerts": [
+      84,
+      25,
+      65
+    ],
+    "measuredAt": "2026-12-14T19:38:27.894Z"
   },
   "Burna Boy": {
     "mbid": "78a19169-ac75-4868-b504-7e2e073118e0",
     "mbName": "Burna Boy",
     "wikidata": "Q17305712",
     "wikiFr": "Burna Boy",
-    "wikiEn": "Burna Boy"
+    "wikiEn": "Burna Boy",
+    "views": 87817,
+    "concerts": [
+      17,
+      25,
+      25
+    ],
+    "measuredAt": "2026-12-14T19:27:35.209Z"
   },
   "Caballero & JeanJass": {
     "mbid": "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b",
@@ -165,180 +332,392 @@
     "mbName": "Calvin Harris",
     "wikidata": "Q81637",
     "wikiFr": "Calvin Harris",
-    "wikiEn": "Calvin Harris"
+    "wikiEn": "Calvin Harris",
+    "views": 35239,
+    "concerts": [
+      79,
+      38,
+      41
+    ],
+    "measuredAt": "2026-12-14T19:39:11.486Z"
   },
   "Captaine Roshi": {
     "mbid": "28dd4e98-4b84-4497-ab08-02a54740ccc1",
     "wikidata": "Q111021409",
     "wikiFr": "Roshi (rappeur)",
-    "wikiEn": null
+    "wikiEn": null,
+    "views": 2940,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:32:10.427Z"
   },
   "Cardi B": {
     "mbid": "2f3c4d70-0462-40da-bba3-0aec5772c556",
     "mbName": "Cardi B",
     "wikidata": "Q29033668",
     "wikiFr": "Cardi B",
-    "wikiEn": "Cardi B"
+    "wikiEn": "Cardi B",
+    "views": 135212,
+    "concerts": [
+      50,
+      9,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:33:41.932Z"
   },
   "Carl Cox": {
     "mbid": "8f614665-3418-4ca8-aa6a-737b4636b995",
     "mbName": "Carl Cox",
     "wikidata": "Q319719",
     "wikiFr": "Carl Cox",
-    "wikiEn": "Carl Cox"
+    "wikiEn": "Carl Cox",
+    "views": 19751,
+    "concerts": [
+      57,
+      61,
+      30
+    ],
+    "measuredAt": "2026-12-14T19:40:15.851Z"
   },
   "Central Cee": {
     "mbid": "b0337af1-8d93-4671-b6c9-ba306bf942bf",
     "mbName": "Central Cee",
     "wikidata": "Q106078330",
     "wikiFr": "Central Cee",
-    "wikiEn": "Central Cee"
+    "wikiEn": "Central Cee",
+    "views": 77486,
+    "concerts": [
+      17,
+      54,
+      13
+    ],
+    "measuredAt": "2026-12-14T19:33:46.742Z"
   },
   "Charlotte de Witte": {
     "mbid": "1de4e373-e597-4087-bf3d-256ec597749e",
     "mbName": "Charlotte de Witte",
     "wikidata": "Q22668666",
     "wikiFr": "Charlotte de Witte",
-    "wikiEn": "Charlotte de Witte"
+    "wikiEn": "Charlotte de Witte",
+    "views": 58081,
+    "concerts": [
+      63,
+      66,
+      63
+    ],
+    "measuredAt": "2026-12-14T19:26:12.833Z"
   },
   "Christine and the Queens": {
     "mbid": "9c90ffbf-b137-4dee-bfcc-b8010787840d",
     "mbName": "Christine and the Queens",
     "wikidata": "Q15838567",
     "wikiFr": "Christine and the Queens",
-    "wikiEn": "Rahim Redcar"
+    "wikiEn": "Rahim Redcar",
+    "views": 240431,
+    "concerts": [
+      5,
+      3,
+      7
+    ],
+    "measuredAt": "2026-12-14T19:27:38.329Z"
   },
   "Clara Luciani": {
     "mbid": "a6386935-e6ee-4aaa-aaa8-70f56b79bc29",
     "mbName": "Clara Luciani",
     "wikidata": "Q55128479",
     "wikiFr": "Clara Luciani",
-    "wikiEn": "Clara Luciani"
+    "wikiEn": "Clara Luciani",
+    "views": 203409,
+    "concerts": [
+      11,
+      60,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:27:37.609Z"
   },
   "Dadju": {
     "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe",
     "mbName": "Dadju",
     "wikidata": "Q43251682",
     "wikiFr": "Dadju",
-    "wikiEn": "Dadju"
+    "wikiEn": "Dadju",
+    "views": 167049,
+    "concerts": [
+      0,
+      4,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:35:27.977Z"
   },
   "Damso": {
     "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
     "mbName": "Damso",
     "wikidata": "Q26255308",
     "wikiFr": "Damso",
-    "wikiEn": "Damso"
+    "wikiEn": "Damso",
+    "views": 143364,
+    "concerts": [
+      45,
+      8,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:25:40.198Z"
   },
   "Daniel Caesar": {
     "mbid": "b46e298d-d3a5-4695-a03e-63e8c523b23e",
     "mbName": "Daniel Caesar",
     "wikidata": "Q29589083",
     "wikiFr": "Daniel Caesar",
-    "wikiEn": "Daniel Caesar"
+    "wikiEn": "Daniel Caesar",
+    "views": 14094,
+    "concerts": [
+      49,
+      16,
+      8
+    ],
+    "measuredAt": "2026-12-14T19:36:25.418Z"
   },
   "Dave": {
     "mbid": "f93bac9e-b20a-403e-abc9-06a2fc151df1",
     "wikidata": "Q27909736",
     "wikiFr": "Dave (rappeur)",
-    "wikiEn": "Dave (rapper)"
+    "wikiEn": "Dave (rapper)",
+    "views": 25498,
+    "concerts": [
+      31,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:34:03.683Z"
   },
   "David Guetta": {
     "mbid": "302bd7b9-d012-4360-897a-93b00c855680",
     "mbName": "David Guetta",
     "wikidata": "Q8298",
     "wikiFr": "David Guetta",
-    "wikiEn": "David Guetta"
+    "wikiEn": "David Guetta",
+    "views": 435781,
+    "concerts": [
+      73,
+      71,
+      79
+    ],
+    "measuredAt": "2026-12-14T19:38:44.090Z"
   },
   "Denzel Curry": {
     "mbid": "5f95440d-7737-4a36-9bcf-c05337f7129b",
     "mbName": "Denzel Curry",
     "wikidata": "Q17517049",
     "wikiFr": "Denzel Curry",
-    "wikiEn": "Denzel Curry"
+    "wikiEn": "Denzel Curry",
+    "views": 6815,
+    "concerts": [
+      55,
+      62,
+      38
+    ],
+    "measuredAt": "2026-12-14T19:34:23.170Z"
   },
   "Diam's": {
     "mbid": "abd74614-27a9-40c5-85e3-0d429f8fb834",
     "mbName": "Diam’s",
     "wikidata": "Q242005",
     "wikiFr": "Diam's",
-    "wikiEn": "Diam's"
+    "wikiEn": "Diam's",
+    "views": 236457,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:30:35.112Z"
   },
   "Dinos": {
     "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979",
     "mbName": "Dinos",
     "wikidata": "Q55596640",
     "wikiFr": "Dinos (rappeur)",
-    "wikiEn": "Dinos (rapper)"
+    "wikiEn": "Dinos (rapper)",
+    "views": 21269,
+    "concerts": [
+      1,
+      0,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:29:16.318Z"
   },
   "Diplo": {
     "mbid": "a56bd8f9-8ef8-4d63-89a4-794ed1360dd2",
     "mbName": "Diplo",
     "wikidata": "Q533781",
     "wikiFr": "Diplo (musicien)",
-    "wikiEn": "Diplo"
+    "wikiEn": "Diplo",
+    "views": 28495,
+    "concerts": [
+      95,
+      102,
+      43
+    ],
+    "measuredAt": "2026-12-14T19:39:39.598Z"
   },
   "Disclosure": {
     "mbid": "ae65c507-d9a0-4d42-9a6c-2b1f82158b9f",
     "mbName": "Disclosure",
     "wikidata": "Q1228440",
     "wikiFr": "Disclosure",
-    "wikiEn": "Disclosure (band)"
+    "wikiEn": "Disclosure (band)",
+    "views": 5480,
+    "concerts": [
+      36,
+      31,
+      34
+    ],
+    "measuredAt": "2026-12-14T19:40:30.278Z"
   },
   "Disiz": {
     "mbid": "daba3096-88f2-4322-9b00-10938b0220b8",
     "mbName": "Disiz",
     "wikidata": "Q1228700",
     "wikiFr": "Disiz",
-    "wikiEn": "Disiz"
+    "wikiEn": "Disiz",
+    "views": 298018,
+    "concerts": [
+      24,
+      1,
+      5
+    ],
+    "measuredAt": "2026-12-14T19:31:16.267Z"
   },
   "DJ Snake": {
     "mbid": "31445b1e-96f3-4c7f-84ec-dd02e647e690",
     "mbName": "DJ Snake",
     "wikidata": "Q16728588",
     "wikiFr": "DJ Snake",
-    "wikiEn": "DJ Snake"
+    "wikiEn": "DJ Snake",
+    "views": 101592,
+    "concerts": [
+      46,
+      36,
+      34
+    ],
+    "measuredAt": "2026-12-14T19:25:44.698Z"
+  },
+  "Djadja & Dinaz": {
+    "mbid": "a4ab6bb1-2b7e-4d5f-bad6-dcd6b6daa5d6",
+    "mbName": "Djadja & Dinaz",
+    "fromPlayers": true,
+    "wikidata": "Q24286848",
+    "wikiFr": "Djadja et Dinaz",
+    "wikiEn": "Djadja & Dinaz",
+    "views": 48097,
+    "concerts": [
+      2,
+      0,
+      2
+    ],
+    "measuredAt": "2026-12-14T19:42:02.093Z"
   },
   "Doechii": {
     "mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
     "mbName": "Doechii",
     "wikidata": "Q106629186",
     "wikiFr": "Doechii",
-    "wikiEn": "Doechii"
+    "wikiEn": "Doechii",
+    "views": 21988,
+    "concerts": [
+      7,
+      43,
+      23
+    ],
+    "measuredAt": "2026-12-14T19:35:20.185Z"
   },
   "Doja Cat": {
     "mbid": "5df62a88-cac9-490a-b62c-c7c88f4020f4",
     "mbName": "Doja Cat",
     "wikidata": "Q51120673",
     "wikiFr": "Doja Cat",
-    "wikiEn": "Doja Cat"
+    "wikiEn": "Doja Cat",
+    "views": 64121,
+    "concerts": [
+      55,
+      20,
+      25
+    ],
+    "measuredAt": "2026-12-14T19:38:17.716Z"
   },
   "Drake": {
     "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
     "mbName": "Drake",
     "wikidata": "Q33240",
     "wikiFr": "Drake (rappeur)",
-    "wikiEn": "Drake (musician)"
+    "wikiEn": "Drake (musician)",
+    "views": 148609,
+    "concerts": [
+      1,
+      50,
+      36
+    ],
+    "measuredAt": "2026-12-14T19:32:17.698Z"
   },
   "Dua Lipa": {
     "mbid": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
     "mbName": "Dua Lipa",
     "wikidata": "Q21914464",
     "wikiFr": "Dua Lipa",
-    "wikiEn": "Dua Lipa"
+    "wikiEn": "Dua Lipa",
+    "views": 619234,
+    "concerts": [
+      1,
+      71,
+      38
+    ],
+    "measuredAt": "2026-12-14T19:37:36.107Z"
   },
   "Eminem": {
     "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
     "mbName": "Eminem",
     "wikidata": "Q5608",
     "wikiFr": "Eminem",
-    "wikiEn": "Eminem"
+    "wikiEn": "Eminem",
+    "views": 314582,
+    "concerts": [
+      1,
+      0,
+      8
+    ],
+    "measuredAt": "2026-12-14T19:33:31.543Z"
+  },
+  "EsDeeKid": {
+    "mbid": "3d253cbd-fb66-4752-a8d1-f9b0db75bcea",
+    "mbName": "EsDeeKid",
+    "fromPlayers": true,
+    "wikidata": "Q136490481",
+    "wikiFr": "EsDeeKid",
+    "wikiEn": "EsDeeKid",
+    "views": 12274,
+    "concerts": [
+      59,
+      10,
+      2
+    ],
+    "measuredAt": "2026-12-14T19:41:21.728Z"
   },
   "Favé": {
     "mbid": "98f3437b-c45d-4e74-9784-1603f3e9b8c3",
     "mbName": "Favé",
     "wikidata": "Q124625594",
     "wikiFr": "Favé (rappeur)",
-    "wikiEn": null
+    "wikiEn": null,
+    "views": 32425,
+    "concerts": [
+      1,
+      4,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:32:13.238Z"
   },
   "Folamour": {
     "mbid": "6aa08af3-d00b-4de9-afa0-96aa1decad9e",
@@ -350,63 +729,149 @@
     "mbName": "Frank Ocean",
     "wikidata": "Q357645",
     "wikiFr": "Frank Ocean",
-    "wikiEn": "Frank Ocean"
+    "wikiEn": "Frank Ocean",
+    "views": 47336,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:36:22.666Z"
   },
   "Fred again..": {
     "mbid": "bca46a0c-25c9-42ca-98c2-e64c8a5e337e",
     "mbName": "Fred again..",
     "wikidata": "Q64009886",
     "wikiFr": "Fred Again",
-    "wikiEn": "Fred Again"
+    "wikiEn": "Fred Again",
+    "views": 36923,
+    "concerts": [
+      17,
+      26,
+      61
+    ],
+    "measuredAt": "2026-12-14T19:39:29.414Z"
   },
   "Freeze Corleone": {
     "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9",
     "mbName": "Freeze Corleone",
     "wikidata": "Q56312402",
     "wikiFr": "Freeze Corleone",
-    "wikiEn": "Freeze Corleone"
+    "wikiEn": "Freeze Corleone",
+    "views": 92710,
+    "concerts": [
+      0,
+      2,
+      3
+    ],
+    "measuredAt": "2026-12-14T19:26:25.528Z"
   },
   "Future": {
     "mbid": "48262e82-db9f-4a92-b650-dfef979b73ec",
     "mbName": "Future",
     "wikidata": "Q3445057",
     "wikiFr": "Future (rappeur)",
-    "wikiEn": "Future (rapper)"
+    "wikiEn": "Future (rapper)",
+    "views": 39170,
+    "concerts": [
+      6,
+      6,
+      3
+    ],
+    "measuredAt": "2026-12-14T19:33:22.527Z"
+  },
+  "Future [6fe5bd53]": {
+    "mbid": "6fe5bd53-aac5-4db5-b221-5102bf18a89f",
+    "mbName": "Future",
+    "fromPlayers": true,
+    "wikidata": "Q3755149",
+    "wikiFr": null,
+    "wikiEn": null
   },
   "Gazo": {
     "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb",
     "mbName": "Gazo",
     "wikidata": "Q107427536",
     "wikiFr": "Gazo",
-    "wikiEn": "Gazo (rapper)"
+    "wikiEn": "Gazo (rapper)",
+    "views": 101920,
+    "concerts": [
+      0,
+      12,
+      9
+    ],
+    "measuredAt": "2026-12-14T19:26:19.541Z"
+  },
+  "Genezio": {
+    "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911",
+    "mbName": "Genezio",
+    "fromPlayers": true,
+    "wikidata": "Q126392340",
+    "wikiFr": "Genezio",
+    "wikiEn": null,
+    "views": 19038,
+    "concerts": [
+      2,
+      3,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:41:25.316Z"
   },
   "Georgio": {
     "mbid": "4020ea18-d886-483c-910f-a0e7e039c097",
     "mbName": "Georgio",
     "wikidata": "Q36695463",
     "wikiFr": "Georgio",
-    "wikiEn": "Georgio (rapper)"
+    "wikiEn": "Georgio (rapper)",
+    "views": 39267,
+    "concerts": [
+      33,
+      3,
+      5
+    ],
+    "measuredAt": "2026-12-14T19:31:18.068Z"
   },
   "Gesaffelstein": {
     "mbid": "cc3e537d-ff34-423f-8cd6-635a80f4dba7",
     "mbName": "Gesaffelstein",
     "wikidata": "Q381562",
     "wikiFr": "Gesaffelstein",
-    "wikiEn": "Gesaffelstein"
+    "wikiEn": "Gesaffelstein",
+    "views": 67915,
+    "concerts": [
+      0,
+      14,
+      9
+    ],
+    "measuredAt": "2026-12-14T19:28:16.783Z"
   },
   "Gims": {
     "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011",
     "mbName": "GIMS",
     "wikidata": "Q3303251",
     "wikiFr": "Gims",
-    "wikiEn": "Gims"
+    "wikiEn": "Gims",
+    "views": 762728,
+    "concerts": [
+      63,
+      170,
+      6
+    ],
+    "measuredAt": "2026-12-14T19:35:27.381Z"
   },
   "Green Montana": {
     "mbid": "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c",
     "mbName": "Green Montana",
     "wikidata": "Q104632488",
     "wikiFr": "Green Montana",
-    "wikiEn": "Green Montana"
+    "wikiEn": "Green Montana",
+    "views": 10175,
+    "concerts": [
+      0,
+      1,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:31:11.656Z"
   },
   "Guy2Bezbar": {
     "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1",
@@ -418,147 +883,342 @@
     "mbName": "H.E.R.",
     "wikidata": "Q30639849",
     "wikiFr": "H.E.R.",
-    "wikiEn": "H.E.R."
+    "wikiEn": "H.E.R.",
+    "views": 14116,
+    "concerts": [
+      0,
+      1,
+      2
+    ],
+    "measuredAt": "2026-12-14T19:37:15.635Z"
   },
   "Hamza": {
     "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e",
     "mbName": "Hamza",
     "wikidata": "Q44746097",
     "wikiFr": "Hamza (rappeur)",
-    "wikiEn": "Hamza (rapper)"
+    "wikiEn": "Hamza (rapper)",
+    "views": 64717,
+    "concerts": [
+      2,
+      23,
+      6
+    ],
+    "measuredAt": "2026-12-14T19:27:22.963Z"
   },
   "Heuss L'enfoiré": {
     "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b",
     "mbName": "Heuss L’enfoiré",
     "wikidata": "Q57240437",
     "wikiFr": "Heuss l'Enfoiré",
-    "wikiEn": "Heuss l'Enfoiré"
+    "wikiEn": "Heuss l'Enfoiré",
+    "views": 74498,
+    "concerts": [
+      0,
+      1,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:29:28.991Z"
+  },
+  "Holy Priest": {
+    "mbid": "64cb417c-d902-41c4-a9c0-6bac865738bf",
+    "mbName": "Holy Priest",
+    "fromPlayers": true,
+    "wikidata": "Q135466696",
+    "wikiFr": "Holy Priest",
+    "wikiEn": null,
+    "views": 30467,
+    "concerts": [
+      24,
+      10,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:41:26.686Z"
+  },
+  "Homixide Gang": {
+    "mbid": "6e61b52a-9001-4638-9f10-f684c180a749",
+    "mbName": "Homixide Gang",
+    "fromPlayers": true,
+    "wikidata": null
+  },
+  "Houdi": {
+    "mbid": "08629d18-2a02-4f41-87fe-7129e7dff06e",
+    "mbName": "Houdi",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "IAM": {
     "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05",
     "mbName": "IAM",
     "wikidata": "Q1653033",
     "wikiFr": "IAM",
-    "wikiEn": "IAM (band)"
+    "wikiEn": "IAM (band)",
+    "views": 129821,
+    "concerts": [
+      0,
+      14,
+      31
+    ],
+    "measuredAt": "2026-12-14T19:30:34.519Z"
   },
   "Imen Es": {
     "mbid": "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0",
     "mbName": "Imen Es",
     "wikidata": "Q87349199",
     "wikiFr": "Imen Es",
-    "wikiEn": "Imen Es"
+    "wikiEn": "Imen Es",
+    "views": 48240,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:36:12.614Z"
   },
   "Indila": {
     "mbid": "eee14992-d2ab-4c46-b1e2-51080504ba50",
     "mbName": "Indila",
     "wikidata": "Q6024866",
     "wikiFr": "Indila",
-    "wikiEn": "Indila"
+    "wikiEn": "Indila",
+    "views": 236928,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:35:38.472Z"
+  },
+  "Indochine": {
+    "mbid": "076caf66-1bb1-4486-8f46-910c83441eab",
+    "mbName": "Indochine",
+    "fromPlayers": true,
+    "wikidata": "Q1122583",
+    "wikiFr": "Indochine (groupe)",
+    "wikiEn": "Indochine (band)",
+    "views": 258135,
+    "concerts": [
+      27,
+      93,
+      6
+    ],
+    "measuredAt": "2026-12-14T19:41:19.346Z"
   },
   "J. Cole": {
     "mbid": "875203e1-8e58-4b86-8dcb-7190faf411c5",
     "mbName": "J. Cole",
     "wikidata": "Q204018",
     "wikiFr": "J. Cole",
-    "wikiEn": "J. Cole"
+    "wikiEn": "J. Cole",
+    "views": 25524,
+    "concerts": [
+      73,
+      2,
+      24
+    ],
+    "measuredAt": "2026-12-14T19:32:20.665Z"
   },
   "Jay-Z": {
     "mbid": "f82bcf78-5b69-4622-a5ef-73800768d9ac",
     "mbName": "JAŸ-Z",
     "wikidata": "Q62766",
     "wikiFr": "Jay-Z",
-    "wikiEn": "Jay-Z"
+    "wikiEn": "Jay-Z",
+    "views": 130812,
+    "concerts": [
+      10,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:34:09.797Z"
   },
   "Joé Dwèt Filé": {
     "mbid": "2c907ae4-162f-4b02-b86a-0aa8fec45c49",
     "mbName": "Joé Dwèt Filé",
     "wikidata": "Q106686744",
     "wikiFr": "Joé Dwèt Filé",
-    "wikiEn": "Joé Dwèt Filé"
+    "wikiEn": "Joé Dwèt Filé",
+    "views": 46408,
+    "concerts": [
+      0,
+      1,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:36:14.618Z"
   },
   "Jok'Air": {
     "mbid": "7f7e87b2-7680-42f5-8ad0-d0af6555212e",
     "mbName": "Jok’Air",
     "wikidata": "Q63148061",
     "wikiFr": "Jok'Air",
-    "wikiEn": "Jok'Air"
+    "wikiEn": "Jok'Air",
+    "views": 35227,
+    "concerts": [
+      2,
+      10,
+      3
+    ],
+    "measuredAt": "2026-12-14T19:31:13.681Z"
+  },
+  "Jolagreen23": {
+    "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd",
+    "mbName": "Jolagreen23",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "Joris Delacroix": {
     "mbid": "f2c454ec-69a2-49a7-a79c-eaabef25ba44",
     "mbName": "Joris Delacroix",
     "wikidata": "Q15821667",
     "wikiFr": "Joris Delacroix",
-    "wikiEn": null
+    "wikiEn": null,
+    "views": 2986,
+    "concerts": [
+      1,
+      1,
+      2
+    ],
+    "measuredAt": "2026-12-14T19:41:11.900Z"
   },
   "Jorja Smith": {
     "mbid": "d62614aa-ef2c-44cd-8a7b-91292755a1d0",
     "mbName": "Jorja Smith",
     "wikidata": "Q29452199",
     "wikiFr": "Jorja Smith",
-    "wikiEn": "Jorja Smith"
+    "wikiEn": "Jorja Smith",
+    "views": 57099,
+    "concerts": [
+      37,
+      50,
+      28
+    ],
+    "measuredAt": "2026-12-14T19:37:19.611Z"
   },
   "Josman": {
     "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130",
     "mbName": "Josman",
     "wikidata": "Q86675858",
     "wikiFr": "Josman",
-    "wikiEn": "Josman"
+    "wikiEn": "Josman",
+    "views": 43749,
+    "concerts": [
+      16,
+      0,
+      15
+    ],
+    "measuredAt": "2026-12-14T19:27:21.777Z"
   },
   "Jul": {
     "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
     "mbName": "Jul",
     "wikidata": "Q16730480",
     "wikiFr": "Jul (rappeur)",
-    "wikiEn": "Jul (rapper)"
+    "wikiEn": "Jul (rapper)",
+    "views": 519078,
+    "concerts": [
+      4,
+      4,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:28:19.740Z"
   },
   "Juliette Armanet": {
     "mbid": "bfc041af-595d-4a0d-9026-8bce9aab3e53",
     "mbName": "Juliette Armanet",
     "wikidata": "Q29591607",
     "wikiFr": "Juliette Armanet",
-    "wikiEn": "Juliette Armanet"
+    "wikiEn": "Juliette Armanet",
+    "views": 154045,
+    "concerts": [
+      1,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:35:35.197Z"
   },
   "Justice": {
     "mbid": "860b2707-6153-4e3a-aa57-74d2b42c55b5",
     "mbName": "Justice",
     "wikidata": "Q329178",
     "wikiFr": "Justice (groupe)",
-    "wikiEn": "Justice (band)"
+    "wikiEn": "Justice (band)",
+    "views": 104879,
+    "concerts": [
+      7,
+      65,
+      44
+    ],
+    "measuredAt": "2026-12-14T19:39:06.620Z"
   },
   "Kaaris": {
     "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
     "mbName": "Kaaris",
     "wikidata": "Q15635447",
     "wikiFr": "Kaaris",
-    "wikiEn": "Kaaris"
+    "wikiEn": "Kaaris",
+    "views": 115085,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:28:24.207Z"
   },
   "Kalash Criminel": {
     "mbid": "f83c5385-84ae-413c-8057-18d2f4fcac67",
     "mbName": "Kalash Criminel",
     "wikidata": "Q48308125",
     "wikiFr": "Kalash Criminel",
-    "wikiEn": "Kalash Criminel"
+    "wikiEn": "Kalash Criminel",
+    "views": 49622,
+    "concerts": [
+      1,
+      0,
+      2
+    ],
+    "measuredAt": "2026-12-14T19:29:17.295Z"
   },
   "Kavinsky": {
     "mbid": "eb6de5f6-98f8-4b5a-bfdc-f87fa4936baa",
     "mbName": "Kavinsky",
     "wikidata": "Q982784",
     "wikiFr": "Kavinsky",
-    "wikiEn": "Kavinsky"
+    "wikiEn": "Kavinsky",
+    "views": 652958,
+    "concerts": [
+      1,
+      19,
+      8
+    ],
+    "measuredAt": "2026-12-14T19:25:48.308Z"
   },
   "Kaytranada": {
     "mbid": "e56aee57-d90e-40cf-a70d-beb70f6f3c69",
     "mbName": "KAYTRANADA",
     "wikidata": "Q17153342",
     "wikiFr": "Kaytranada",
-    "wikiEn": "Kaytranada"
+    "wikiEn": "Kaytranada",
+    "views": 13735,
+    "concerts": [
+      18,
+      63,
+      45
+    ],
+    "measuredAt": "2026-12-14T19:40:39.582Z"
   },
   "Kehlani": {
     "mbid": "3260ce89-5eb0-4c6a-89c7-379c0dfc2ab9",
     "mbName": "Kehlani",
     "wikidata": "Q20657541",
     "wikiFr": "Kehlani",
-    "wikiEn": "Kehlani"
+    "wikiEn": "Kehlani",
+    "views": 42328,
+    "concerts": [
+      57,
+      31,
+      38
+    ],
+    "measuredAt": "2026-12-14T19:38:32.112Z"
   },
   "Keinemusik": {
     "mbid": "14e2fbdb-7b85-452a-a37c-b264a26e8db6",
@@ -570,594 +1230,1326 @@
     "mbName": "Kendrick Lamar",
     "wikidata": "Q130798",
     "wikiFr": "Kendrick Lamar",
-    "wikiEn": "Kendrick Lamar"
+    "wikiEn": "Kendrick Lamar",
+    "views": 84126,
+    "concerts": [
+      1,
+      13,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:26:15.262Z"
   },
   "Kerchak": {
     "mbid": "8eedc669-1461-4175-bfa5-99e0b49da603",
     "mbName": "Kerchak",
     "wikidata": "Q121616975",
     "wikiFr": "Kerchak",
-    "wikiEn": null
+    "wikiEn": null,
+    "views": 33691,
+    "concerts": [
+      1,
+      0,
+      3
+    ],
+    "measuredAt": "2026-12-14T19:30:26.114Z"
   },
   "Koba LaD": {
     "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1",
     "mbName": "Koba LaD",
     "wikidata": "Q60373974",
     "wikiFr": "Koba LaD",
-    "wikiEn": "Koba LaD"
+    "wikiEn": "Koba LaD",
+    "views": 211237,
+    "concerts": [
+      0,
+      1,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:29:19.310Z"
   },
   "Kungs": {
     "mbid": "a125cd83-a379-4935-a7ec-beaa778bad70",
     "mbName": "Kungs",
     "wikidata": "Q23826199",
     "wikiFr": "Kungs",
-    "wikiEn": "Kungs"
+    "wikiEn": "Kungs",
+    "views": 22543,
+    "concerts": [
+      6,
+      5,
+      9
+    ],
+    "measuredAt": "2026-12-14T19:40:21.845Z"
+  },
+  "L2B": {
+    "mbid": "71359a06-8384-4f14-80df-833763af18a6",
+    "mbName": "L2B",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "La Fouine": {
     "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73",
     "mbName": "La Fouine",
     "wikidata": "Q284995",
     "wikiFr": "La Fouine",
-    "wikiEn": "La Fouine"
+    "wikiEn": "La Fouine",
+    "views": 127451,
+    "concerts": [
+      5,
+      4,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:31:07.692Z"
+  },
+  "La Mano 1.9": {
+    "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c",
+    "mbName": "La Mano 1.9",
+    "fromPlayers": true,
+    "wikidata": "Q131467162",
+    "wikiFr": "La Mano 1.9",
+    "wikiEn": null,
+    "views": 83738,
+    "concerts": [
+      10,
+      4,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:42:03.087Z"
+  },
+  "La Rvfleuze": {
+    "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
+    "mbName": "La Rvfleuze",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "Lacrim": {
     "mbid": "10df38da-1292-4881-bd96-c6dfead3934b",
     "mbName": "Lacrim",
     "wikidata": "Q14917975",
     "wikiFr": "Lacrim",
-    "wikiEn": "Lacrim"
+    "wikiEn": "Lacrim",
+    "views": 104474,
+    "concerts": [
+      0,
+      3,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:29:27.521Z"
+  },
+  "Lady Gaga": {
+    "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+    "mbName": "Lady Gaga",
+    "fromPlayers": true,
+    "wikidata": "Q19848",
+    "wikiFr": "Lady Gaga",
+    "wikiEn": "Lady Gaga",
+    "views": 436454,
+    "concerts": [
+      32,
+      78,
+      15
+    ],
+    "measuredAt": "2026-12-14T19:41:30.932Z"
   },
   "Lana Del Rey": {
     "mbid": "b7539c32-53e7-4908-bda3-81449c367da6",
     "mbName": "Lana Del Rey",
     "wikidata": "Q37150",
     "wikiFr": "Lana Del Rey",
-    "wikiEn": "Lana Del Rey"
+    "wikiEn": "Lana Del Rey",
+    "views": 149755,
+    "concerts": [
+      1,
+      10,
+      10
+    ],
+    "measuredAt": "2026-12-14T19:38:14.136Z"
   },
   "Laurent Garnier": {
     "mbid": "ec477866-bfaa-48e0-affd-1c151ef61b7b",
     "mbName": "Laurent Garnier",
     "wikidata": "Q919069",
     "wikiFr": "Laurent Garnier",
-    "wikiEn": "Laurent Garnier"
+    "wikiEn": "Laurent Garnier",
+    "views": 35091,
+    "concerts": [
+      0,
+      5,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:40:40.680Z"
   },
   "Laylow": {
     "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e",
     "mbName": "Laylow",
     "wikidata": "Q96386530",
     "wikiFr": "Laylow",
-    "wikiEn": "Laylow"
+    "wikiEn": "Laylow",
+    "views": 25733,
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:26:15.831Z"
   },
   "Lefa": {
     "mbid": "04dd304d-9d27-4d64-85c5-4f9707fb8cac",
     "mbName": "Lefa",
     "wikidata": "Q3229000",
     "wikiFr": "Lefa",
-    "wikiEn": "Lefa (rapper)"
+    "wikiEn": "Lefa (rapper)",
+    "views": 33384,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:31:14.650Z"
   },
   "Leto": {
     "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a",
     "mbName": "Leto",
     "wikidata": "Q104671539",
     "wikiFr": "Leto (rappeur)",
-    "wikiEn": "Leto (rapper)"
+    "wikiEn": "Leto (rapper)",
+    "views": 45658,
+    "concerts": [
+      2,
+      2,
+      2
+    ],
+    "measuredAt": "2026-12-14T19:29:18.423Z"
   },
   "Lil Baby": {
     "mbid": "d42a5768-ada1-4fb6-85fd-f61aba6264e0",
     "mbName": "Lil Baby",
     "wikidata": "Q50527563",
     "wikiFr": "Lil Baby",
-    "wikiEn": "Lil Baby"
+    "wikiEn": "Lil Baby",
+    "views": 12009,
+    "concerts": [
+      5,
+      23,
+      7
+    ],
+    "measuredAt": "2026-12-14T19:33:23.712Z"
   },
   "Lil Uzi Vert": {
     "mbid": "8837b875-3689-4646-b3fd-d8b53815c7a8",
     "mbName": "Lil Uzi Vert",
     "wikidata": "Q23771950",
     "wikiFr": "Lil Uzi Vert",
-    "wikiEn": "Lil Uzi Vert"
+    "wikiEn": "Lil Uzi Vert",
+    "views": 21616,
+    "concerts": [
+      2,
+      0,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:34:09.102Z"
   },
   "Little Simz": {
     "mbid": "3cdb40fe-a63e-4bb9-b40d-17cda5f50979",
     "mbName": "Little Simz",
     "wikidata": "Q6547427",
     "wikiFr": "Little Simz",
-    "wikiEn": "Little Simz"
+    "wikiEn": "Little Simz",
+    "views": 13935,
+    "concerts": [
+      34,
+      42,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:34:08.472Z"
   },
   "Lomepal": {
     "mbid": "5386511f-b7bd-4058-9b5e-2c5dc426e1c9",
     "mbName": "Lomepal",
     "wikidata": "Q33017850",
     "wikiFr": "Lomepal",
-    "wikiEn": "Lomepal"
+    "wikiEn": "Lomepal",
+    "views": 86581,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:28:22.249Z"
   },
   "Louane": {
     "mbid": "93a128e6-80eb-49b3-ab77-485518a0c45e",
     "mbName": "Louane",
     "wikidata": "Q18684181",
     "wikiFr": "Louane",
-    "wikiEn": "Louane (singer)"
+    "wikiEn": "Louane (singer)",
+    "views": 394779,
+    "concerts": [
+      16,
+      15,
+      13
+    ],
+    "measuredAt": "2026-12-14T19:35:37.895Z"
   },
   "Lujipeka": {
     "mbid": "9389423b-8325-49d0-a273-952a561bf5ec",
     "mbName": "Lujipeka",
     "wikidata": "Q99693668",
     "wikiFr": "Lujipeka",
-    "wikiEn": "Lujipeka"
+    "wikiEn": "Lujipeka",
+    "views": 32902,
+    "concerts": [
+      11,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:32:08.305Z"
   },
   "Luv Resval": {
     "mbid": "324bc359-f062-46d9-a31a-9530b0483fe7",
     "mbName": "Luv Resval",
     "wikidata": "Q111747448",
     "wikiFr": "Luv Resval",
-    "wikiEn": null
+    "wikiEn": null,
+    "views": 56826,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:31:10.669Z"
   },
   "Madeon": {
     "mbid": "fa1de503-aba7-41fa-a1ed-371b3e87a717",
     "mbName": "Madeon",
     "wikidata": "Q1355154",
     "wikiFr": "Madeon",
-    "wikiEn": "Madeon"
+    "wikiEn": "Madeon",
+    "views": 8011,
+    "concerts": [
+      50,
+      10,
+      19
+    ],
+    "measuredAt": "2026-12-14T19:39:03.014Z"
   },
   "Maes": {
     "mbid": "74def643-c770-470d-a0b5-21c0fa60069e",
     "mbName": "Maes",
     "wikidata": "Q60835535",
     "wikiFr": "Maes (rappeur)",
-    "wikiEn": "Maes (rapper)"
+    "wikiEn": "Maes (rapper)",
+    "views": 111117,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:31:09.653Z"
   },
   "Martin Garrix": {
     "mbid": "3e1f2ee4-16be-4406-bf18-6173840cf2b1",
     "mbName": "Martin Garrix",
     "wikidata": "Q14544318",
     "wikiFr": "Martin Garrix",
-    "wikiEn": "Martin Garrix"
+    "wikiEn": "Martin Garrix",
+    "views": 40634,
+    "concerts": [
+      105,
+      92,
+      43
+    ],
+    "measuredAt": "2026-12-14T19:39:18.610Z"
   },
   "Martin Solveig": {
     "mbid": "06db73fd-57e2-4a6f-bcd3-699fb7bb7af4",
     "mbName": "Martin Solveig",
     "wikidata": "Q359066",
     "wikiFr": "Martin Solveig",
-    "wikiEn": "Martin Solveig"
+    "wikiEn": "Martin Solveig",
+    "views": 41018,
+    "concerts": [
+      0,
+      1,
+      12
+    ],
+    "measuredAt": "2026-12-14T19:38:44.687Z"
   },
   "MC Solaar": {
     "mbid": "bbbd2644-b4cb-4bb5-a442-315310f68a0b",
     "mbName": "MC Solaar",
     "wikidata": "Q918784",
     "wikiFr": "MC Solaar",
-    "wikiEn": "MC Solaar"
+    "wikiEn": "MC Solaar",
+    "views": 164743,
+    "concerts": [
+      2,
+      23,
+      37
+    ],
+    "measuredAt": "2026-12-14T19:30:32.718Z"
   },
   "Médine": {
     "mbid": "6287622e-28d7-4129-b141-34802042c8f0",
     "mbName": "Médine",
     "wikidata": "Q3332672",
     "wikiFr": "Médine (rappeur)",
-    "wikiEn": "Médine (rapper)"
+    "wikiEn": "Médine (rapper)",
+    "views": 96474,
+    "concerts": [
+      8,
+      21,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:30:30.314Z"
   },
   "Megan Thee Stallion": {
     "mbid": "ee27b2d8-648c-4a9d-a68c-e55066959975",
     "mbName": "Megan Thee Stallion",
     "wikidata": "Q59268408",
     "wikiFr": "Megan Thee Stallion",
-    "wikiEn": "Megan Thee Stallion"
+    "wikiEn": "Megan Thee Stallion",
+    "views": 40344,
+    "concerts": [
+      2,
+      4,
+      40
+    ],
+    "measuredAt": "2026-12-14T19:33:43.745Z"
+  },
+  "menace Santana": {
+    "mbid": "0a8d3e94-ff62-446e-86f5-19d2a5f5dfb1",
+    "mbName": "menace Santana",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "Mochakk": {
     "mbid": "35321b91-98ca-4a78-b34f-cb113722eab9",
     "mbName": "Mochakk",
     "wikidata": "Q124125060",
     "wikiFr": "Mochakk",
-    "wikiEn": "Mochakk"
+    "wikiEn": "Mochakk",
+    "views": 1456,
+    "concerts": [
+      16,
+      21,
+      16
+    ],
+    "measuredAt": "2026-12-14T19:41:15.129Z"
   },
   "Naps": {
     "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814",
     "mbName": "Naps",
     "wikidata": "Q55008483",
     "wikiFr": "Naps",
-    "wikiEn": "Naps (rapper)"
+    "wikiEn": "Naps (rapper)",
+    "views": 107665,
+    "concerts": [
+      0,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:29:28.114Z"
   },
   "Nas": {
     "mbid": "cfbc0924-0035-4d6c-8197-f024653af823",
     "mbName": "Nas",
     "wikidata": "Q194220",
     "wikiFr": "Nas (rappeur)",
-    "wikiEn": "Nas"
+    "wikiEn": "Nas",
+    "views": 53548,
+    "concerts": [
+      9,
+      21,
+      47
+    ],
+    "measuredAt": "2026-12-14T19:34:18.403Z"
+  },
+  "Naza": {
+    "mbid": "465cc0d9-9429-471d-bc35-c3def57a9320",
+    "mbName": "Naza",
+    "fromPlayers": true,
+    "wikidata": "Q50364849",
+    "wikiFr": "Naza (rappeur)",
+    "wikiEn": "Naza (rapper)",
+    "views": 15074,
+    "concerts": [
+      1,
+      3,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:41:22.332Z"
   },
   "Nekfeu": {
     "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a",
     "mbName": "Nekfeu",
     "wikidata": "Q19897862",
     "wikiFr": "Nekfeu",
-    "wikiEn": "Nekfeu"
+    "wikiEn": "Nekfeu",
+    "views": 139449,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:25:49.490Z"
   },
   "Nicki Minaj": {
     "mbid": "1036b808-f58c-4a3e-b461-a2c4492ecf1b",
     "mbName": "Nicki Minaj",
     "wikidata": "Q162202",
     "wikiFr": "Nicki Minaj",
-    "wikiEn": "Nicki Minaj"
+    "wikiEn": "Nicki Minaj",
+    "views": 208961,
+    "concerts": [
+      0,
+      0,
+      81
+    ],
+    "measuredAt": "2026-12-14T19:33:39.537Z"
   },
   "Nina Kraviz": {
     "mbid": "5dd3cf5b-474d-465a-a539-456d7e125ebc",
     "mbName": "Nina Kraviz",
     "wikidata": "Q14829032",
     "wikiFr": "Nina Kraviz",
-    "wikiEn": "Nina Kraviz"
+    "wikiEn": "Nina Kraviz",
+    "views": 8958,
+    "concerts": [
+      8,
+      15,
+      22
+    ],
+    "measuredAt": "2026-12-14T19:40:17.651Z"
   },
   "Ninho": {
     "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
     "mbName": "Ninho",
     "wikidata": "Q41789930",
     "wikiFr": "Ninho",
-    "wikiEn": "Ninho"
+    "wikiEn": "Ninho",
+    "views": 275038,
+    "concerts": [
+      1,
+      9,
+      16
+    ],
+    "measuredAt": "2026-12-14T19:26:18.326Z"
   },
   "Niska": {
     "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
     "mbName": "Niska",
     "wikidata": "Q24689203",
     "wikiFr": "Niska",
-    "wikiEn": "Niska (rapper)"
+    "wikiEn": "Niska (rapper)",
+    "views": 146153,
+    "concerts": [
+      4,
+      7,
+      7
+    ],
+    "measuredAt": "2026-12-14T19:28:21.567Z"
+  },
+  "Nono La Grinta": {
+    "mbid": "ef57061a-5919-4c3c-8905-ceb7615eb874",
+    "mbName": "Nono La Grinta",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "Ofenbach": {
     "mbid": "1d81a1be-1b66-427d-9335-c777a259eadb",
     "mbName": "Ofenbach",
     "wikidata": "Q29380907",
     "wikiFr": "Ofenbach",
-    "wikiEn": "Ofenbach"
+    "wikiEn": "Ofenbach",
+    "views": 55141,
+    "concerts": [
+      14,
+      8,
+      9
+    ],
+    "measuredAt": "2026-12-14T19:40:23.061Z"
   },
   "Orelsan": {
     "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
     "mbName": "Orelsan",
     "wikidata": "Q2813374",
     "wikiFr": "Orelsan",
-    "wikiEn": "Orelsan"
+    "wikiEn": "Orelsan",
+    "views": 382866,
+    "concerts": [
+      71,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:25:47.101Z"
   },
   "Oxmo Puccino": {
     "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5",
     "mbName": "Oxmo Puccino",
     "wikidata": "Q165789",
     "wikiFr": "Oxmo Puccino",
-    "wikiEn": "Oxmo Puccino"
+    "wikiEn": "Oxmo Puccino",
+    "views": 88520,
+    "concerts": [
+      11,
+      10,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:30:36.323Z"
   },
   "Peggy Gou": {
     "mbid": "4c41d78d-9dd5-430d-81ea-286052158293",
     "mbName": "Peggy Gou",
     "wikidata": "Q64158576",
     "wikiFr": "Peggy Gou",
-    "wikiEn": "Peggy Gou"
+    "wikiEn": "Peggy Gou",
+    "views": 15566,
+    "concerts": [
+      29,
+      33,
+      50
+    ],
+    "measuredAt": "2026-12-14T19:28:15.537Z"
   },
   "Petit Biscuit": {
     "mbid": "30ae6581-15ec-407b-b192-5f7b7ea214b2",
     "mbName": "Petit Biscuit",
     "wikidata": "Q25094096",
     "wikiFr": "Petit Biscuit",
-    "wikiEn": "Petit Biscuit"
+    "wikiEn": "Petit Biscuit",
+    "views": 29841,
+    "concerts": [
+      0,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:39:00.221Z"
   },
   "Playboi Carti": {
     "mbid": "2baf3276-ed6a-4349-8d2e-f4601e7b2167",
     "mbName": "Playboi Carti",
     "wikidata": "Q27671080",
     "wikiFr": "Playboi Carti",
-    "wikiEn": "Playboi Carti"
+    "wikiEn": "Playboi Carti",
+    "views": 42969,
+    "concerts": [
+      55,
+      81,
+      8
+    ],
+    "measuredAt": "2026-12-14T19:33:30.916Z"
+  },
+  "PLK": {
+    "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
+    "mbName": "PLK",
+    "fromPlayers": true,
+    "wikidata": "Q65153697",
+    "wikiFr": "PLK (rappeur)",
+    "wikiEn": "PLK (rapper)",
+    "views": 187494,
+    "concerts": [
+      36,
+      1,
+      32
+    ],
+    "measuredAt": "2026-12-14T19:41:24.791Z"
   },
   "PNL": {
     "mbid": "da04991d-8e8a-43be-9892-1e6342a77410",
     "mbName": "PNL",
     "wikidata": "Q21403486",
     "wikiFr": "PNL (groupe)",
-    "wikiEn": "PNL (rap duo)"
+    "wikiEn": "PNL (rap duo)",
+    "views": 191581,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:25:50.397Z"
   },
   "Polo & Pan": {
     "mbid": "1d9ec7ea-0fa4-41d9-917b-723c735ebbfe",
     "mbName": "Polo & Pan",
     "wikidata": "Q28495756",
     "wikiFr": "Polo & Pan",
-    "wikiEn": "Polo & Pan"
+    "wikiEn": "Polo & Pan",
+    "views": 17028,
+    "concerts": [
+      43,
+      60,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:40:26.672Z"
   },
   "Pomme": {
     "mbid": "c75b226d-d643-41dc-a2b7-00c0ff8c8e7b",
     "mbName": "Pomme",
     "wikidata": "Q42397176",
     "wikiFr": "Pomme (chanteuse)",
-    "wikiEn": "Pomme (singer)"
+    "wikiEn": "Pomme (singer)",
+    "views": 219474,
+    "concerts": [
+      11,
+      8,
+      36
+    ],
+    "measuredAt": "2026-12-14T19:35:34.594Z"
   },
   "Post Malone": {
     "mbid": "b1e26560-60e5-4236-bbdb-9aa5a8d5ee19",
     "mbName": "Post Malone",
     "wikidata": "Q21621919",
     "wikiFr": "Post Malone",
-    "wikiEn": "Post Malone"
+    "wikiEn": "Post Malone",
+    "views": 56866,
+    "concerts": [
+      30,
+      68,
+      59
+    ],
+    "measuredAt": "2026-12-14T19:38:22.494Z"
   },
   "Rema": {
     "mbid": "720c46ba-a0e4-4b58-aee2-3bd70c70901f",
     "mbName": "Rema",
     "wikidata": "Q65071082",
     "wikiFr": "Rema (chanteur)",
-    "wikiEn": "Rema (musician)"
+    "wikiEn": "Rema (musician)",
+    "views": 64661,
+    "concerts": [
+      3,
+      4,
+      11
+    ],
+    "measuredAt": "2026-12-14T19:37:22.601Z"
   },
   "Rihanna": {
     "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
     "mbName": "Rihanna",
     "wikidata": "Q36844",
     "wikiFr": "Rihanna",
-    "wikiEn": "Rihanna"
+    "wikiEn": "Rihanna",
+    "views": 480697,
+    "concerts": [
+      1,
+      1,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:36:22.070Z"
   },
   "Rilès": {
     "mbid": "d5651d1a-6ddd-4650-96fc-0e475d77862d",
     "mbName": "Rilès",
     "wikidata": "Q45431059",
     "wikiFr": "Rilès",
-    "wikiEn": "Rilès"
+    "wikiEn": "Rilès",
+    "views": 96250,
+    "concerts": [
+      19,
+      16,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:32:09.849Z"
   },
   "Rim'K": {
     "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5",
     "mbName": "Rim’K",
     "wikidata": "Q2061856",
     "wikiFr": "Rim'K",
-    "wikiEn": "Rim'K"
+    "wikiEn": "Rim'K",
+    "views": 88252,
+    "concerts": [
+      3,
+      3,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:29:20.309Z"
   },
   "Rohff": {
     "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823",
     "mbName": "Rohff",
     "wikidata": "Q1347550",
     "wikiFr": "Rohff",
-    "wikiEn": "Rohff"
+    "wikiEn": "Rohff",
+    "views": 85064,
+    "concerts": [
+      1,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:30:36.913Z"
   },
   "Roméo Elvis": {
     "mbid": "b6e08f19-dca8-4009-aefe-9feb9f1aa1f2",
     "mbName": "Roméo Elvis",
     "wikidata": "Q30333843",
     "wikiFr": "Roméo Elvis",
-    "wikiEn": "Roméo Elvis"
+    "wikiEn": "Roméo Elvis",
+    "views": 116650,
+    "concerts": [
+      1,
+      1,
+      3
+    ],
+    "measuredAt": "2026-12-14T19:32:12.244Z"
   },
   "Ronisia": {
     "mbid": "7713d35f-a6dd-434e-aeae-73d87a9ec68a",
     "mbName": "Ronisia",
     "wikidata": "Q110409384",
     "wikiFr": "Ronisia",
-    "wikiEn": "Ronisia (singer)"
+    "wikiEn": "Ronisia (singer)",
+    "views": 57492,
+    "concerts": [
+      0,
+      5,
+      5
+    ],
+    "measuredAt": "2026-12-14T19:36:15.627Z"
   },
   "Rosalía": {
     "mbid": "25f3abd9-63b5-471a-bd25-feb9672dfa11",
     "mbName": "ROSALÍA",
     "wikidata": "Q28843759",
     "wikiFr": "Rosalía",
-    "wikiEn": "Rosalía"
+    "wikiEn": "Rosalía",
+    "views": 330146,
+    "concerts": [
+      64,
+      4,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:37:38.518Z"
+  },
+  "Sasso": {
+    "mbid": "610946f7-08db-4f4b-b603-c9956cda9a3f",
+    "mbName": "Sasso",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "SCH": {
     "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8",
     "mbName": "SCH",
     "wikidata": "Q24286772",
     "wikiFr": "SCH (rappeur)",
-    "wikiEn": "SCH (rapper)"
+    "wikiEn": "SCH (rapper)",
+    "views": 146682,
+    "concerts": [
+      0,
+      6,
+      17
+    ],
+    "measuredAt": "2026-12-14T19:28:20.951Z"
   },
   "SDM": {
     "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77",
     "mbName": "SDM",
     "wikidata": "Q106686959",
     "wikiFr": "SDM (rappeur)",
-    "wikiEn": "SDM (rapper)"
+    "wikiEn": "SDM (rapper)",
+    "views": 154183,
+    "concerts": [
+      1,
+      24,
+      13
+    ],
+    "measuredAt": "2026-12-14T19:26:20.725Z"
   },
   "Shay": {
     "mbid": "20b36b99-c141-4ff6-8dfd-c6d2d26bb424",
     "mbName": "Shay",
     "wikidata": "Q47462747",
     "wikiFr": "Shay",
-    "wikiEn": "Shay (rapper)"
+    "wikiEn": "Shay (rapper)",
+    "views": 80797,
+    "concerts": [
+      0,
+      1,
+      6
+    ],
+    "measuredAt": "2026-12-14T19:32:11.248Z"
   },
   "Skepta": {
     "mbid": "38474d18-9204-4f60-a137-1fcc6750b869",
     "mbName": "Skepta",
     "wikidata": "Q164446",
     "wikiFr": "Skepta",
-    "wikiEn": "Skepta"
+    "wikiEn": "Skepta",
+    "views": 20170,
+    "concerts": [
+      19,
+      6,
+      20
+    ],
+    "measuredAt": "2026-12-14T19:34:05.478Z"
   },
   "Skrillex": {
     "mbid": "ae002c5d-aac6-490b-a39a-30aa9e2edf2b",
     "mbName": "Skrillex",
     "wikidata": "Q19004",
     "wikiFr": "Skrillex",
-    "wikiEn": "Skrillex"
+    "wikiEn": "Skrillex",
+    "views": 27901,
+    "concerts": [
+      36,
+      21,
+      28
+    ],
+    "measuredAt": "2026-12-14T19:39:32.433Z"
   },
   "Slimane": {
     "mbid": "26358518-6dac-4c5c-94d3-de849206097b",
     "mbName": "Slimane",
     "wikidata": "Q24275199",
     "wikiFr": "Slimane (chanteur)",
-    "wikiEn": "Slimane (singer)"
+    "wikiEn": "Slimane (singer)",
+    "views": 247145,
+    "concerts": [
+      34,
+      10,
+      37
+    ],
+    "measuredAt": "2026-12-14T19:35:41.482Z"
   },
   "Snoop Dogg": {
     "mbid": "f90e8b26-9e52-4669-a5c9-e28529c47894",
     "mbName": "Snoop Dogg",
     "wikidata": "Q6096",
     "wikiFr": "Snoop Dogg",
-    "wikiEn": "Snoop Dogg"
+    "wikiEn": "Snoop Dogg",
+    "views": 158793,
+    "concerts": [
+      24,
+      18,
+      24
+    ],
+    "measuredAt": "2026-12-14T19:34:12.402Z"
+  },
+  "So La Lune": {
+    "mbid": "142b484a-599e-4009-a17d-f6107ab9b860",
+    "mbName": "So La Lune",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "Sofiane": {
     "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16",
     "mbName": "Sofiane",
     "wikidata": "Q28837265",
     "wikiFr": "Sofiane Zermani",
-    "wikiEn": "Sofiane (rapper)"
+    "wikiEn": "Sofiane (rapper)",
+    "views": 121984,
+    "concerts": [
+      0,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:31:08.702Z"
   },
   "Solomun": {
     "mbid": "dff718ca-db66-4ce5-98b3-9585935b3dd1",
     "mbName": "Solomun",
     "wikidata": "Q1941178",
     "wikiFr": "Solomun",
-    "wikiEn": "Solomun (musician)"
+    "wikiEn": "Solomun (musician)",
+    "views": 14117,
+    "concerts": [
+      20,
+      22,
+      14
+    ],
+    "measuredAt": "2026-12-14T19:39:41.505Z"
   },
   "Soolking": {
     "mbid": "530a9937-4229-4d7e-8457-4853d7d5dd7a",
     "mbName": "Soolking",
     "wikidata": "Q48964824",
     "wikiFr": "Soolking",
-    "wikiEn": "Soolking"
+    "wikiEn": "Soolking",
+    "views": 60695,
+    "concerts": [
+      0,
+      17,
+      4
+    ],
+    "measuredAt": "2026-12-14T19:29:26.916Z"
   },
   "Stormzy": {
     "mbid": "67fd5116-7a49-4abf-a34f-b08774128a7a",
     "mbName": "Stormzy",
     "wikidata": "Q20055659",
     "wikiFr": "Stormzy",
-    "wikiEn": "Stormzy"
+    "wikiEn": "Stormzy",
+    "views": 7911,
+    "concerts": [
+      0,
+      3,
+      18
+    ],
+    "measuredAt": "2026-12-14T19:34:02.469Z"
   },
   "Stromae": {
     "mbid": "ab2528d9-719f-4261-8098-21849222a0f2",
     "mbName": "Stromae",
     "wikidata": "Q313453",
     "wikiFr": "Stromae",
-    "wikiEn": "Stromae"
+    "wikiEn": "Stromae",
+    "views": 334036,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:25:51.412Z"
   },
   "Summer Walker": {
     "mbid": "9167f739-da47-4495-9d63-9c13b40114ac",
     "mbName": "Summer Walker",
     "wikidata": "Q61959478",
     "wikiFr": "Summer Walker",
-    "wikiEn": "Summer Walker"
+    "wikiEn": "Summer Walker",
+    "views": 5439,
+    "concerts": [
+      21,
+      29,
+      13
+    ],
+    "measuredAt": "2026-12-14T19:38:34.553Z"
   },
   "SZA": {
     "mbid": "272989c8-5535-492d-a25c-9f58803e027f",
     "mbName": "SZA",
     "wikidata": "Q16210722",
     "wikiFr": "SZA",
-    "wikiEn": "SZA"
+    "wikiEn": "SZA",
+    "views": 29825,
+    "concerts": [
+      2,
+      1,
+      32
+    ],
+    "measuredAt": "2026-12-14T19:27:27.790Z"
   },
   "Tayc": {
     "mbid": "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb",
     "mbName": "Tayc",
     "wikidata": "Q97178211",
     "wikiFr": "Tayc",
-    "wikiEn": "Tayc"
+    "wikiEn": "Tayc",
+    "views": 668972,
+    "concerts": [
+      3,
+      5,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:27:26.558Z"
   },
   "Tems": {
     "mbid": "5b2a8faa-ffee-4706-a1a8-58f109bc8ca2",
     "mbName": "Tems",
     "wikidata": "Q72759173",
     "wikiFr": "Tems",
-    "wikiEn": "Tems"
+    "wikiEn": "Tems",
+    "views": 26613,
+    "concerts": [
+      5,
+      11,
+      46
+    ],
+    "measuredAt": "2026-12-14T19:37:22.002Z"
   },
   "The Weeknd": {
     "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
     "mbName": "The Weeknd",
     "wikidata": "Q2121062",
     "wikiFr": "The Weeknd",
-    "wikiEn": "The Weeknd"
+    "wikiEn": "The Weeknd",
+    "views": 218883,
+    "concerts": [
+      66,
+      49,
+      6
+    ],
+    "measuredAt": "2026-12-14T19:36:20.295Z"
   },
   "Theodora": {
     "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46",
     "mbName": "Theodora",
     "wikidata": "Q131577832",
     "wikiFr": "Theodora (chanteuse)",
-    "wikiEn": "Theodora (singer)"
+    "wikiEn": "Theodora (singer)",
+    "views": 668860,
+    "concerts": [
+      20,
+      19,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:27:25.960Z"
   },
   "Tiakola": {
     "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
     "mbName": "Tiakola",
     "wikidata": "Q110409381",
     "wikiFr": "Tiakola",
-    "wikiEn": "Tiakola"
+    "wikiEn": "Tiakola",
+    "views": 135595,
+    "concerts": [
+      4,
+      38,
+      5
+    ],
+    "measuredAt": "2026-12-14T19:26:14.637Z"
   },
   "Tiësto": {
     "mbid": "aabb1d9f-be12-45b3-a84d-a1fc3e8181fd",
     "mbName": "Tiësto",
     "wikidata": "Q183508",
     "wikiFr": "Tiësto",
-    "wikiEn": "Tiësto"
+    "wikiEn": "Tiësto",
+    "views": 22835,
+    "concerts": [
+      93,
+      105,
+      42
+    ],
+    "measuredAt": "2026-12-14T19:39:25.806Z"
+  },
+  "Timar": {
+    "mbid": "77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7",
+    "mbName": "Timar",
+    "fromPlayers": true,
+    "wikidata": null
+  },
+  "Todiefor": {
+    "mbid": "7c8e4f6b-0c29-4427-aa19-d7795fa13a52",
+    "mbName": "Todiefor",
+    "fromPlayers": true,
+    "wikidata": "Q113281234",
+    "wikiFr": "Todiefor",
+    "wikiEn": null,
+    "views": 8598,
+    "concerts": [
+      5,
+      3,
+      1
+    ],
+    "measuredAt": "2026-12-14T19:42:01.118Z"
   },
   "Travis Scott": {
     "mbid": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
     "mbName": "Travis Scott",
     "wikidata": "Q13605596",
     "wikiFr": "Travis Scott",
-    "wikiEn": "Travis Scott"
+    "wikiEn": "Travis Scott",
+    "views": 155062,
+    "concerts": [
+      7,
+      35,
+      86
+    ],
+    "measuredAt": "2026-12-14T19:26:24.976Z"
   },
   "Tyla": {
     "mbid": "45425c84-9092-4e2c-b732-e1d0280b580a",
     "wikidata": "Q118105408",
     "wikiFr": "Tyla",
-    "wikiEn": "Tyla"
+    "wikiEn": "Tyla",
+    "views": 85866,
+    "concerts": [
+      42,
+      24,
+      20
+    ],
+    "measuredAt": "2026-12-14T19:37:28.291Z"
   },
   "Tyler, The Creator": {
     "mbid": "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6",
     "mbName": "Tyler, The Creator",
     "wikidata": "Q167635",
     "wikiFr": "Tyler, The Creator",
-    "wikiEn": "Tyler, the Creator"
+    "wikiEn": "Tyler, the Creator",
+    "views": 61442,
+    "concerts": [
+      19,
+      103,
+      9
+    ],
+    "measuredAt": "2026-12-14T19:32:24.881Z"
   },
   "Vald": {
     "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859",
     "mbName": "Vald",
     "wikidata": "Q21091667",
     "wikiFr": "Vald",
-    "wikiEn": "Vald (rapper)"
+    "wikiEn": "Vald (rapper)",
+    "views": 98769,
+    "concerts": [
+      0,
+      13,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:28:23.236Z"
+  },
+  "Våld": {
+    "mbid": "9a893d6b-c293-49fe-9e0e-655b829d735e",
+    "mbName": "Våld",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "Vianney": {
     "mbid": "6270c326-e810-476a-bc90-8ab0ba5de61d",
     "mbName": "Vianney",
     "wikidata": "Q18613182",
     "wikiFr": "Vianney",
-    "wikiEn": "Vianney (singer)"
+    "wikiEn": "Vianney (singer)",
+    "views": 355605,
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:35:35.791Z"
   },
   "Victoria Monét": {
     "mbid": "28d83274-26ab-4a6a-b9ff-340f4784e7dd",
     "mbName": "Victoria Monét",
     "wikidata": "Q19864989",
     "wikiFr": "Victoria Monét",
-    "wikiEn": "Victoria Monét"
+    "wikiEn": "Victoria Monét",
+    "views": 11262,
+    "concerts": [
+      44,
+      0,
+      15
+    ],
+    "measuredAt": "2026-12-14T19:38:36.894Z"
   },
   "Vladimir Cauchemar": {
     "mbid": "fb5b5da8-61f3-445e-8e2d-f9873b330b13",
     "mbName": "Vladimir Cauchemar",
     "wikidata": "Q57259286",
     "wikiFr": "Vladimir Cauchemar",
-    "wikiEn": "Vladimir Cauchemar"
+    "wikiEn": "Vladimir Cauchemar",
+    "views": 68346,
+    "concerts": [
+      3,
+      10,
+      12
+    ],
+    "measuredAt": "2026-12-14T19:28:17.937Z"
   },
   "Wejdene": {
     "mbid": "0052c396-de2c-4fca-8bd8-d30f73cc92d7",
     "mbName": "Wejdene",
     "wikidata": "Q97013816",
     "wikiFr": "Wejdene",
-    "wikiEn": "Wejdene"
+    "wikiEn": "Wejdene",
+    "views": 101051,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:36:13.635Z"
   },
   "Werenoi": {
     "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
     "mbName": "WeRenoi",
     "wikidata": "Q120111974",
     "wikiFr": "Werenoi",
-    "wikiEn": "Werenoi"
+    "wikiEn": "Werenoi",
+    "views": 324123,
+    "concerts": [
+      0,
+      2,
+      13
+    ],
+    "measuredAt": "2026-12-14T19:30:20.116Z"
   },
   "Wizkid": {
     "mbid": "efc5d365-a448-4e2f-9b5f-4a7c84be725c",
     "mbName": "Wizkid",
     "wikidata": "Q16233663",
     "wikiFr": "Wizkid",
-    "wikiEn": "Wizkid"
+    "wikiEn": "Wizkid",
+    "views": 26283,
+    "concerts": [
+      2,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:37:23.200Z"
   },
   "Yamê": {
     "mbid": "9746cc74-449a-433a-90cd-d85a96bd799a",
     "mbName": "Yamê",
     "wikidata": "Q123574342",
     "wikiFr": "Yamê",
-    "wikiEn": "Yamê"
+    "wikiEn": "Yamê",
+    "views": 50254,
+    "concerts": [
+      10,
+      6,
+      29
+    ],
+    "measuredAt": "2026-12-14T19:27:24.758Z"
   },
   "Youssoupha": {
     "mbid": "6fabf3aa-1822-49f2-b6c7-57560464696f",
     "mbName": "Youssoupha",
     "wikidata": "Q138856",
     "wikiFr": "Youssoupha",
-    "wikiEn": "Youssoupha"
+    "wikiEn": "Youssoupha",
+    "views": 110075,
+    "concerts": [
+      5,
+      12,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:30:29.130Z"
   },
   "Zaho de Sagazan": {
     "mbid": "87685458-1aef-49b7-945b-03a892d9c482",
     "mbName": "Zaho de Sagazan",
     "wikidata": "Q117353279",
     "wikiFr": "Zaho de Sagazan",
-    "wikiEn": "Zaho de Sagazan"
+    "wikiEn": "Zaho de Sagazan",
+    "views": 197933,
+    "concerts": [
+      1,
+      88,
+      66
+    ],
+    "measuredAt": "2026-12-14T19:35:32.785Z"
+  },
+  "Zed": {
+    "mbid": "1964ed35-f6c9-4e00-ad56-160aefb633ce",
+    "mbName": "Zed",
+    "fromPlayers": true,
+    "wikidata": "Q184247",
+    "wikiFr": null,
+    "wikiEn": "Zed (band)"
+  },
+  "Zed [8ad166a1]": {
+    "mbid": "8ad166a1-b218-4fff-8f54-50315d2437b4",
+    "mbName": "Zed",
+    "fromPlayers": true,
+    "wikidata": null
   },
   "Ziak": {
     "mbid": "51e4cbfd-4484-4e15-933c-f89ae74cb962",
     "mbName": "Ziak",
     "wikidata": "Q120703743",
     "wikiFr": "Ziak",
-    "wikiEn": "Ziak (rapper)"
+    "wikiEn": "Ziak (rapper)",
+    "views": 32475,
+    "concerts": [
+      1,
+      3,
+      5
+    ],
+    "measuredAt": "2026-12-14T19:31:12.673Z"
   },
   "Zola": {
     "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba",
@@ -1169,6 +2561,13 @@
     "mbName": "Zuukou Mayzie",
     "wikidata": "Q117883966",
     "wikiFr": "Zuukou Mayzie",
-    "wikiEn": null
+    "wikiEn": null,
+    "views": 10102,
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-14T19:32:14.236Z"
   }
 }
