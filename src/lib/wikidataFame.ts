@@ -41,11 +41,35 @@ export function nameMatches(query: string, name: string) {
   return fold(name).startsWith(fold(query))
 }
 
-export async function findFamousArtists(input: string, signal?: AbortSignal): Promise<FamousArtist[]> {
+/**
+ * Les artistes connus dont le nom commence par ce qui est tapé.
+ * Wikidata refuse parfois (trop de requêtes depuis la même connexion) : on réessaie une fois.
+ * Renvoie null si Wikidata n'a pas répondu : la recherche se fait alors sans, et n'est pas gardée
+ * en mémoire (la même recherche retentera Wikidata).
+ */
+export async function findFamousArtists(input: string, signal?: AbortSignal): Promise<FamousArtist[] | null> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return await fetchFamous(input, signal)
+    } catch (err) {
+      if (signal?.aborted) throw err
+      console.warn(`Wikidata (essai ${attempt + 1}/2) :`, err)
+      await new Promise((resolve) => setTimeout(resolve, 600))
+    }
+  }
+  return null
+}
+
+async function fetchFamous(input: string, signal?: AbortSignal): Promise<FamousArtist[]> {
   const query = input.trim().replace(/["\\]/g, '')
   if (!query) return []
   const timeout = AbortSignal.timeout(TIMEOUT_MS)
   const both = signal ? AbortSignal.any([signal, timeout]) : timeout
+  const getJson = async (url: string | URL, init?: RequestInit) => {
+    const response = await fetch(url, { ...init, signal: both })
+    if (!response.ok) throw new Error(`${response.status} ${new URL(url).host}`)
+    return response.json()
+  }
 
   const searchUrl = new URL(SEARCH)
   for (const [k, v] of Object.entries({
@@ -58,7 +82,8 @@ export async function findFamousArtists(input: string, signal?: AbortSignal): Pr
     origin: '*',
   }))
     searchUrl.searchParams.set(k, v)
-  const search = await (await fetch(searchUrl, { signal: both })).json()
+  const search = await getJson(searchUrl)
+  if (search.error) throw new Error(`Wikidata : ${search.error.code ?? 'erreur'}`)
   const qids: string[] = (search.query?.search ?? []).map((r: { title: string }) => r.title).filter((t: string) => /^Q\d+$/.test(t))
   if (qids.length === 0) return []
 
@@ -72,11 +97,9 @@ export async function findFamousArtists(input: string, signal?: AbortSignal): Pr
     OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
     OPTIONAL { ?item wdt:P495|wdt:P27 ?place. ?place wdt:P297 ?cc }
   } GROUP BY ?item ?links`
-  const response = await fetch(`${SPARQL}?format=json&query=${encodeURIComponent(sparql)}`, {
-    signal: both,
+  const data = await getJson(`${SPARQL}?format=json&query=${encodeURIComponent(sparql)}`, {
     headers: { Accept: 'application/sparql-results+json' },
   })
-  const data = await response.json()
   type Binding = Partial<Record<'mbids' | 'links' | 'frLabel' | 'enLabel' | 'description' | 'country', { value: string }>>
   const found: FamousArtist[] = []
   for (const b of (data.results?.bindings ?? []) as Binding[]) {

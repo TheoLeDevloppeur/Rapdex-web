@@ -123,11 +123,12 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
   const cached = cache.get(key)
   if (cached) return cached
 
-  const [found, famous] = await Promise.all([
+  const [found, famousOrNull] = await Promise.all([
     fetchMusicBrainz(buildQuery(input), signal),
-    // Wikidata lent ou injoignable : on fait sans.
-    findFamousArtists(input, signal).catch((): FamousArtist[] => []),
+    // Wikidata lent ou injoignable (null) : on fait sans, et on ne garde pas ce résultat incomplet.
+    findFamousArtists(input, signal),
   ])
+  const famous: FamousArtist[] = famousOrNull ?? []
 
   // Artistes connus que MusicBrainz n'a pas remontés (« dave » → le rappeur Dave) : on les ajoute
   // avec les infos de Wikidata, les noms exacts d'abord, puis les plus connus. Pas les fiches à
@@ -152,7 +153,7 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
     genre: guessGenre(a),
     secondary: a.secondary,
   }))
-  cache.set(key, results)
+  if (famousOrNull) cache.set(key, results)
   return results
 }
 
