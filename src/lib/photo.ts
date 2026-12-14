@@ -41,6 +41,8 @@ const textOf = (html = '') => new DOMParser().parseFromString(html, 'text/html')
 
 /** Photo Wikimedia d'un artiste à partir de son MBID ; null s'il n'en a pas. */
 export async function findPhoto(mbid: string, signal?: AbortSignal): Promise<WikiPhoto | null> {
+  // Artiste que seul Spotify connaît (« spotify:… ») : pas de fiche Wikidata, sa photo vient de Spotify.
+  if (mbid.startsWith('spotify:')) return null
   // MBID → fiche Wikidata
   const search = await api(WIKIDATA, { action: 'query', list: 'search', srsearch: `haswbstatement:P434=${mbid}`, srlimit: '1' }, signal)
   const qid: string | undefined = search.query?.search?.[0]?.title

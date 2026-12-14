@@ -1,7 +1,7 @@
 import type { Genre } from './genre'
-import { fold, rankArtists, type MbCandidate } from './searchRanking'
+import { filledCount, fold, isArtist, rankArtists, type MbCandidate } from './searchRanking'
 import { searchSpotify, type SpotifyArtist } from './spotify'
-import { findFamousArtists, type FamousArtist } from './wikidataFame'
+import { findBySpotifyIds, findFamousArtists, type FamousArtist } from './wikidataFame'
 
 /**
  * Recherche d'artistes dans MusicBrainz (gratuit, sans clé).
@@ -17,7 +17,7 @@ const MIN_GAP_MS = 1100
 const RETRY_DELAYS_MS = [1500, 3000]
 
 export type MbArtist = {
-  /** MBID : identifiant unique de l'artiste. */
+  /** MBID : identifiant unique de l'artiste ; « spotify:… » pour un artiste que seul Spotify connaît. */
   id: string
   name: string
   /** Précision pour distinguer les homonymes : « French rapper »… */
@@ -158,33 +158,132 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
     genre: guessGenre(a),
     secondary: a.secondary,
   }))
-  const results = spotifyOrNull ? withSpotify(ranked, spotifyOrNull) : ranked
+  // Fiches MusicBrainz écartées par le tri : les « fantômes » (trop peu d'infos) peuvent être repêchées
+  // si Spotify confirme l'artiste ; les non-artistes (entreprises, logiciels) jamais.
+  const kept = new Set(ranked.map((r) => r.id))
+  const ghosts: MbArtist[] = withFame
+    .filter((a) => !kept.has(a.id) && isArtist(a) && a.score >= 70)
+    .sort((a, b) => filledCount(b) - filledCount(a))
+    .map((a) => ({
+      id: a.id,
+      name: a.name,
+      disambiguation: a.disambiguation || undefined,
+      country: a.country,
+      genre: guessGenre(a),
+      secondary: false,
+    }))
+  const blocked = new Set(withFame.filter((a) => !isArtist(a)).map((a) => fold(a.name)))
+  const results = spotifyOrNull ? await withSpotify(input, ranked, spotifyOrNull, { ghosts, blocked }, signal) : ranked
   if (famousOrNull && spotifyOrNull !== null) cache.set(key, results)
   return results
 }
 
+/** Au plus combien d'artistes connus seulement de Spotify on ajoute. */
+const MAX_SPOTIFY_ONLY = 3
+
 /**
- * Associe chaque artiste Spotify au premier résultat du même nom (les homonymes suivants n'ont rien :
- * Spotify classe par écoutes, son « Dave » est le plus écouté, donc le premier du classement).
- * Puis remonte ces artistes dans l'ordre de Spotify : celui qu'on va voir en concert est presque
- * toujours le plus écouté. Un homonyme « obscur » que Spotify connaît repasse dans les résultats principaux,
- * et ceux que Spotify ne connaît pas passent derrière le bouton.
+ * Mélange les résultats avec ceux de Spotify :
+ * 1. Chaque artiste Spotify va au premier résultat du même nom (les homonymes suivants n'ont rien :
+ *    Spotify classe par écoutes, son « Dave » est le plus écouté, donc le premier du classement).
+ * 2. Fiche MusicBrainz écartée faute d'infos mais confirmée par Spotify (Bedry : « French rapper »,
+ *    sans pays ni mots-clés) : repêchée, avec son vrai MBID et son genre.
+ * 3. Artistes que seul Spotify connaît, sans fiche MusicBrainz du même nom : ajoutés si leur nom est
+ *    exactement celui tapé, ou s'il n'y a aucun autre résultat et que leur nom commence par ce qui est
+ *    tapé (pas « dave » → Dave East, Dave Stewart… qui noieraient les bons résultats). Wikidata,
+ *    interrogé par leur identifiant Spotify, donne parfois leur MBID (rareté), une description (genre)
+ *    et leur pays ; sinon la carte a pour identifiant « spotify:… » et le genre rap (l'artiste inconnu
+ *    typique de RapDex est un rappeur qui monte).
+ * 4. Tout ce que Spotify connaît passe en premier, dans l'ordre de Spotify : celui qu'on va voir en
+ *    concert est presque toujours le plus écouté. Le reste passe derrière « Voir les autres résultats ».
  */
-function withSpotify(results: MbArtist[], spotify: SpotifyArtist[]): MbArtist[] {
+async function withSpotify(
+  input: string,
+  results: MbArtist[],
+  spotify: SpotifyArtist[],
+  mb: { ghosts: MbArtist[]; blocked: Set<string> },
+  signal?: AbortSignal,
+): Promise<MbArtist[]> {
+  const target = fold(input)
   const position = new Map<MbArtist, number>()
+  const rescued: { artist: MbArtist; index: number }[] = []
+  const used = new Set<MbArtist>()
+  const unmatched: { artist: SpotifyArtist; index: number }[] = []
   spotify.forEach((s, index) => {
-    const match = results.find((r) => !position.has(r) && fold(r.name) === fold(s.name))
-    if (match) position.set(match, index)
+    const name = fold(s.name)
+    const match = results.find((r) => !position.has(r) && fold(r.name) === name)
+    if (match) return void position.set(match, index)
+    // Homonyme Spotify d'un résultat déjà associé (deuxième « Dave ») : rien.
+    if (results.some((r) => fold(r.name) === name)) return
+    const ghost = mb.ghosts.find((g) => !used.has(g) && fold(g.name) === name)
+    if (ghost) {
+      used.add(ghost)
+      return void rescued.push({ artist: { ...ghost, spotify: s }, index })
+    }
+    if (!mb.blocked.has(name)) unmatched.push({ artist: s, index })
   })
-  const linked = results
-    .filter((r) => position.has(r))
-    .sort((a, b) => position.get(a)! - position.get(b)!)
-    .map((r) => ({ ...r, secondary: false, spotify: spotify[position.get(r)!] }))
-  // Les artistes qu'on va voir en concert sont sur Spotify : si Spotify en reconnaît au moins un,
-  // les autres passent derrière « Voir les autres résultats » (toujours là, au cas où).
+  const nothingElse = position.size === 0 && rescued.length === 0 && results.every((r) => r.secondary)
+  const alone = unmatched
+    .filter(({ artist }) => fold(artist.name) === target || (nothingElse && fold(artist.name).startsWith(target)))
+    .slice(0, MAX_SPOTIFY_ONLY)
+
+  const linked: { artist: MbArtist; index: number }[] = [
+    ...results
+      .filter((r) => position.has(r))
+      .map((r) => ({ artist: { ...r, secondary: false, spotify: spotify[position.get(r)!] }, index: position.get(r)! })),
+    ...rescued,
+  ]
+
+  // Fiches repêchées sans description (BB Trickz) : Wikidata la donne parfois, pour deviner le genre.
+  const vague = rescued.filter((r) => !r.artist.disambiguation && r.artist.spotify)
+  if (alone.length > 0 || vague.length > 0) {
+    const wiki = await findBySpotifyIds(
+      [...alone.map((a) => a.artist.id), ...vague.map((v) => v.artist.spotify!.id)],
+      signal,
+    )
+    for (const v of vague) {
+      const info = wiki.get(v.artist.spotify!.id)
+      if (!info?.description) continue
+      v.artist = {
+        ...v.artist,
+        disambiguation: info.description,
+        country: v.artist.country ?? info.country,
+        genre: guessGenre({ name: v.artist.name, disambiguation: info.description }),
+      }
+    }
+    for (const { artist, index } of alone) {
+      const info = wiki.get(artist.id)
+      // Wikidata donne un MBID déjà dans les résultats (nom écrit autrement) : on complète ce résultat.
+      const same = info?.mbid ? linked.find((l) => l.artist.id === info.mbid) : undefined
+      if (same) continue
+      const already = info?.mbid ? results.find((r) => r.id === info.mbid) : undefined
+      if (already) {
+        position.set(already, index)
+        linked.push({ artist: { ...already, secondary: false, spotify: artist }, index })
+        continue
+      }
+      linked.push({
+        index,
+        artist: {
+          id: info?.mbid ?? `spotify:${artist.id}`,
+          name: artist.name,
+          disambiguation: info?.description,
+          country: info?.country,
+          genre: info?.description ? guessGenre({ name: artist.name, disambiguation: info.description }) : guessSpotifyOnly(artist.name),
+          secondary: false,
+          spotify: artist,
+        },
+      })
+    }
+  }
+
+  linked.sort((a, b) => a.index - b.index)
+  // Si Spotify reconnaît au moins un artiste, les autres passent derrière « Voir les autres résultats ».
   const rest = results.filter((r) => !position.has(r)).map((r) => (linked.length > 0 ? { ...r, secondary: true } : r))
-  return [...linked, ...rest]
+  return [...linked.map((l) => l.artist), ...rest]
 }
+
+/** Genre d'un artiste que seul Spotify connaît (aucune description) : DJ si son nom le dit, sinon rap. */
+const guessSpotifyOnly = (name: string): Genre => (/^dj\b/i.test(name) ? 'dj' : 'rap')
 
 /** La recherche MusicBrainz brute (requête Lucene), avec 1 requête par seconde et réessais. */
 async function fetchMusicBrainz(lucene: string, signal?: AbortSignal): Promise<RawArtist[]> {

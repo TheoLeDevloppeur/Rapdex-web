@@ -66,6 +66,43 @@ export function nameMatches(query: string, name: string) {
   return fold(name).startsWith(fold(query))
 }
 
+/** Ce que Wikidata sait d'un artiste retrouvé par son identifiant Spotify (propriété P1902). */
+export type SpotifyLinked = { mbid?: string; description?: string; country?: string }
+
+/**
+ * Artistes Spotify absents de MusicBrainz : Wikidata les connaît parfois par leur identifiant Spotify,
+ * avec leur MBID (pour la rareté), une description (pour le genre) et leur pays.
+ * Renvoie une table identifiant Spotify → infos ; vide si Wikidata ne répond pas (on fait sans).
+ */
+export async function findBySpotifyIds(ids: string[], signal?: AbortSignal): Promise<Map<string, SpotifyLinked>> {
+  const found = new Map<string, SpotifyLinked>()
+  const safe = ids.filter((id) => /^[A-Za-z0-9]+$/.test(id))
+  if (safe.length === 0) return found
+  const sparql = `SELECT ?sid (SAMPLE(?mbid) AS ?mb) (SAMPLE(?desc) AS ?description) (SAMPLE(?cc) AS ?country) WHERE {
+    VALUES ?sid { ${safe.map((id) => `"${id}"`).join(' ')} }
+    ?item wdt:P1902 ?sid.
+    OPTIONAL { ?item wdt:P434 ?mbid }
+    OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
+    OPTIONAL { ?item wdt:P495|wdt:P27 ?place. ?place wdt:P297 ?cc }
+  } GROUP BY ?sid`
+  try {
+    const timeout = AbortSignal.timeout(TIMEOUT_MS)
+    const response = await fetch(`${SPARQL}?format=json&query=${encodeURIComponent(sparql)}`, {
+      headers: { Accept: 'application/sparql-results+json' },
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    })
+    if (!response.ok) return found
+    const data = await response.json()
+    type Row = Partial<Record<'sid' | 'mb' | 'description' | 'country', { value: string }>>
+    for (const row of (data.results?.bindings ?? []) as Row[]) {
+      if (row.sid) found.set(row.sid.value, { mbid: row.mb?.value, description: row.description?.value, country: row.country?.value })
+    }
+  } catch (err) {
+    if (signal?.aborted) throw err
+  }
+  return found
+}
+
 /**
  * Les artistes connus dont le nom commence par ce qui est tapé.
  * Wikidata refuse parfois (trop de requêtes depuis la même connexion) : on réessaie une fois.
