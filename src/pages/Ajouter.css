@@ -224,6 +224,13 @@
   gap: var(--space-sm);
 }
 
+/* Ordinateur : recherche et résultats sur une colonne de lecture confortable */
+@media (min-width: 1024px) {
+  .add {
+    max-width: 760px;
+  }
+}
+
 .result-owned {
   font: 600 11px/1.4 var(--mono);
   letter-spacing: 0.06em;

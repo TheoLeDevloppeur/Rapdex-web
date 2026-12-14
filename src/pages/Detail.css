@@ -319,6 +319,53 @@
   transition: opacity 0.48s;
 }
 
+/* ---------- Ordinateur : la carte à gauche, les infos et actions à droite ---------- */
+@media (min-width: 1024px) {
+  .detail {
+    grid-template-columns: 380px minmax(0, 520px);
+    /* La dernière ligne prend la place restante : les infos restent groupées en haut */
+    grid-template-rows: repeat(6, auto) 1fr;
+    justify-content: center;
+    gap: var(--space-lg) 64px;
+  }
+
+  .detail > * {
+    grid-column: 2;
+  }
+
+  .detail > .back-link {
+    grid-column: 1 / -1;
+  }
+
+  .detail > .detail-card {
+    grid-column: 1;
+    grid-row: 2 / -1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .detail-tags {
+    justify-content: start;
+  }
+
+  .photo-block {
+    text-align: left;
+  }
+
+  .photo-actions {
+    justify-content: start;
+  }
+
+  .detail > .btn-danger {
+    justify-self: start;
+    padding: 0 18px;
+  }
+
+  .flip-hint {
+    text-align: center;
+  }
+}
+
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
 .reduce-motion .detail-card {
   animation: none;

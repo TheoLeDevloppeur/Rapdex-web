@@ -515,6 +515,40 @@
   outline-offset: 2px;
 }
 
+/* ---------- Ordinateur : deux colonnes ----------
+ * Le pass à gauche (sur deux lignes), les répartitions à droite, puis plus vus / première carte,
+ * et les réglages sur toute la largeur, en colonnes.
+ */
+@media (min-width: 1024px) {
+  .profil {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xxl) 40px;
+    align-items: start;
+  }
+
+  .profil > .pass {
+    grid-row: span 2;
+  }
+
+  .profil > .settings {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: start;
+  }
+
+  .settings-title {
+    grid-column: 1 / -1;
+  }
+
+  .milestones {
+    max-width: 480px;
+  }
+
+  .podium-row:hover {
+    background: var(--asphalte-2);
+  }
+}
+
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
 .reduce-motion .pass,
 .reduce-motion .split-bar span,
