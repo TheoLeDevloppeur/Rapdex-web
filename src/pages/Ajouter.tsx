@@ -1,11 +1,13 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { GenreIcon } from '../components/GenreBadge'
 import { Reveal, type RevealInfo } from '../components/Reveal'
-import { addCard, fillMissingPhotos } from '../lib/db'
-import { setLastAdded } from '../lib/lastAdded'
+import { addCard, fillMissingPhotos, getStoredCard, undoAdd, type StoredCard } from '../lib/db'
+import type { Genre } from '../lib/genre'
+import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
 import type { MbArtist } from '../lib/musicbrainz'
 import { findPhotoQuickly } from '../lib/photo'
 import { rarityOf } from '../lib/rarity'
+import { showToast } from '../lib/toast'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
 import { useCards } from '../lib/useCards'
 import './Ajouter.css'
@@ -16,6 +18,11 @@ const ERROR_TEXT = {
   unknown: "La recherche n'a pas marché. Réessaie dans un instant.",
 }
 
+/** Ce qu'il faut pour ajouter une carte : un résultat de recherche ou une carte déjà dans la collection. */
+type Addable = { id: string; name: string; genre: Genre }
+
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+
 export function Ajouter() {
   const [query, setQuery] = useState('')
   const { state, retry } = useArtistSearch(query)
@@ -23,6 +30,8 @@ export function Ajouter() {
   const owned = new Map(cards?.map((c) => [c.id, c]))
 
   const [reveal, setReveal] = useState<RevealInfo | null>(null)
+  /** De quoi annuler le dernier ajout : la carte telle qu'elle était avant (rien si elle était nouvelle). */
+  const [undo, setUndo] = useState<{ id: string; previous: StoredCard | undefined } | null>(null)
   /** L'artiste en cours d'ajout (le temps de trouver sa photo). */
   const [savingId, setSavingId] = useState<string | null>(null)
   const saving = savingId !== null
@@ -32,18 +41,20 @@ export function Ajouter() {
    * Le genre est deviné automatiquement (voir guessGenre) ; un artiste déjà vu garde le sien.
    * Nouvelle carte : on cherche d'abord sa photo Wikimedia (4 s au plus) pour que la révélation l'affiche.
    */
-  async function add(artist: MbArtist) {
+  async function add(artist: Addable) {
     if (!cards || saving) return
     setSavingId(artist.id)
     const before = owned.get(artist.id)
     const genre = before?.genre ?? artist.genre
     try {
+      const previous = await getStoredCard(artist.id)
       const photo = before ? before.photo : await findPhotoQuickly(artist.id)
       const result = await addCard({ id: artist.id, name: artist.name, genre, photo })
       // Une nouvelle carte « atterrira » dans la collection, avec l'étiquette NEW.
       if (result === 'new') setLastAdded(artist.id)
       // Photo pas trouvée à temps : on la cherche en arrière-plan.
       if (photo === undefined) void fillMissingPhotos()
+      setUndo({ id: artist.id, previous })
       setReveal({
         // Artiste déjà vu : sa carte garde la rareté figée à l'obtention, et ses photos.
         artist: {
@@ -58,6 +69,7 @@ export function Ajouter() {
         result,
         timesSeen: (before?.timesSeen ?? 0) + 1,
         total: result === 'new' ? cards.length + 1 : cards.length,
+        unlockedAt: before?.unlockedAt,
       })
     } finally {
       setSavingId(null)
@@ -69,6 +81,16 @@ export function Ajouter() {
     setQuery('')
   }
 
+  /** Mauvais artiste touché : on revient à la recherche, avec le même texte pour choisir le bon. */
+  async function cancelAdd() {
+    if (!undo) return
+    await undoAdd(undo.id, undo.previous)
+    clearLastAdded(undo.id)
+    setUndo(null)
+    setReveal(null)
+    showToast(undo.previous ? 'Concert retiré' : 'Ajout annulé, la carte est retirée')
+  }
+
   // Homonymes obscurs (voir searchRanking.ts, règle 5) : derrière un bouton, sauf s'ils sont déjà dans la collection.
   const results = state.status === 'done' ? state.results : []
   const isOther = (a: MbArtist) => a.secondary && !owned.has(a.id)
@@ -78,11 +100,13 @@ export function Ajouter() {
   const [showOthersFor, setShowOthersFor] = useState<string | null>(null)
   const showOthers = showOthersFor === query
 
-  function renderResult(artist: MbArtist) {
+  // Recherche vide : les artistes vus récemment, pour compter un concert de plus en un toucher.
+  const recent = cards ? [...cards].sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt)).slice(0, 5) : []
+
+  function renderRow(artist: Addable, details: ReactNode) {
     const card = owned.get(artist.id)
     const genre = card?.genre ?? artist.genre
-    // Seulement le pays de l'artiste : FR, US, UK… ou rien (MusicBrainz écrit GB pour le Royaume-Uni)
-    const country = artist.country === 'GB' ? 'UK' : artist.country
+    const busy = savingId === artist.id
     return (
       <li key={artist.id}>
         <button
@@ -90,19 +114,32 @@ export function Ajouter() {
           className="result"
           onClick={() => add(artist)}
           disabled={saving}
+          aria-busy={busy}
           style={{ '--g': `var(--${genre})` } as CSSProperties}
         >
           <GenreIcon genre={genre} />
           <span className="result-text">
             <span className="t-item">{artist.name}</span>
-            {country && <span className="result-details">{country}</span>}
-            {card && <span className="result-owned">Dans ta collection · vu {card.timesSeen}×</span>}
+            {details}
           </span>
-          <span className="result-action" aria-hidden="true">
-            {savingId === artist.id ? '…' : card ? '+1' : '+'}
+          <span className={`result-action${card ? ' again' : ''}`} aria-hidden="true">
+            {busy ? <span className="spinner" /> : card ? '+1' : '+'}
           </span>
         </button>
       </li>
+    )
+  }
+
+  function renderResult(artist: MbArtist) {
+    const card = owned.get(artist.id)
+    // Seulement le pays de l'artiste : FR, US, UK… ou rien (MusicBrainz écrit GB pour le Royaume-Uni)
+    const country = artist.country === 'GB' ? 'UK' : artist.country
+    return renderRow(
+      artist,
+      <>
+        {country && <span className="result-details">{country}</span>}
+        {card && <span className="result-owned">Dans ta collection · vu {card.timesSeen}×</span>}
+      </>,
     )
   }
 
@@ -137,6 +174,32 @@ export function Ajouter() {
 
       <SearchStatus state={state} query={query} onRetry={retry} />
 
+      {state.status === 'loading' && (
+        <ul className="results" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="result skeleton" />
+          ))}
+        </ul>
+      )}
+
+      {state.status === 'idle' && recent.length > 0 && (
+        <section className="recent" aria-labelledby="recent-title">
+          <h2 id="recent-title" className="t-label">
+            Revu en concert ? +1 en un toucher
+          </h2>
+          <ul className="results">
+            {recent.map((card) =>
+              renderRow(
+                card,
+                <span className="result-details">
+                  Vu {card.timesSeen}× · dernier concert le {shortDate(card.lastSeenAt)}
+                </span>,
+              ),
+            )}
+          </ul>
+        </section>
+      )}
+
       {state.status === 'done' && state.results.length > 0 && (
         <>
           <ul className="results" aria-label="Résultats : touche un artiste pour ajouter sa carte">
@@ -159,7 +222,7 @@ export function Ajouter() {
         </>
       )}
 
-      {reveal && <Reveal info={reveal} onAnother={another} />}
+      {reveal && <Reveal info={reveal} onAnother={another} onUndo={() => void cancelAdd()} />}
     </section>
   )
 }
@@ -177,7 +240,7 @@ function SearchStatus({
   if (state.status === 'idle') {
     content = <p className="t-body-small">Tape le nom de l'artiste que tu as vu en concert.</p>
   } else if (state.status === 'loading') {
-    content = <p className="t-body-small">Recherche…</p>
+    content = <p className="visually-hidden">Recherche…</p>
   } else if (state.status === 'done' && state.results.length === 0) {
     content = (
       <p className="t-body-small">

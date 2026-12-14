@@ -76,6 +76,18 @@ export async function addCard(artist: NewCard, now = new Date()): Promise<'new' 
   })
 }
 
+/** La carte telle qu'elle est enregistrée (avant un ajout, pour pouvoir l'annuler). */
+export const getStoredCard = (id: string) => db.cards.get(id)
+
+/**
+ * Annule un ajout fait par erreur : la carte disparaît (nouvelle carte)
+ * ou retrouve son état d'avant (concert en trop sur un artiste déjà vu).
+ */
+export async function undoAdd(id: string, previous: StoredCard | undefined) {
+  if (previous) await db.cards.put(previous)
+  else await db.cards.delete(id)
+}
+
 /**
  * Fige la rareté des cartes qui n'en ont pas encore, dès que l'artiste apparaît dans le fichier
  * de rareté (cartes obtenues avant le premier calcul, ou artiste ajouté à la liste plus tard).

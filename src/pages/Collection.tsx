@@ -13,6 +13,19 @@ import './Collection.css'
 
 const plural = (n: number) => (n > 1 ? 'cartes' : 'carte')
 
+/** Ordre de la grille, gardé d'une visite à l'autre. */
+type Sort = 'recent' | 'rarity' | 'name'
+const SORT_KEY = 'rapdex-sort'
+const SORTS: { value: Sort; label: string }[] = [
+  { value: 'recent', label: 'Récentes' },
+  { value: 'rarity', label: 'Rareté' },
+  { value: 'name', label: 'A → Z' },
+]
+const savedSort = (): Sort => {
+  const value = localStorage.getItem(SORT_KEY)
+  return value === 'rarity' || value === 'name' ? value : 'recent'
+}
+
 /** Couleur d'accent d'un filtre (icône), lue dans tokens.css : --rap, --rare… */
 const accent = (key: string) => ({ '--g': `var(--${key})` }) as CSSProperties
 
@@ -20,6 +33,11 @@ export function Collection() {
   const cards = useCards()
   const [genre, setGenre] = useState<Genre | 'all'>('all')
   const [rarity, setRarity] = useState<Rarity | 'all'>('all')
+  const [sort, setSort] = useState<Sort>(savedSort)
+  function changeSort(value: Sort) {
+    setSort(value)
+    localStorage.setItem(SORT_KEY, value)
+  }
   const reduced = useReducedMotion()
 
   // Arrivée de la nouvelle carte (comme l'app Expo) : elle tombe dans la grille, le compteur
@@ -62,6 +80,11 @@ export function Collection() {
   const shown = collection.filter(
     (a) => (genre === 'all' || a.genre === genre) && (rarity === 'all' || a.rarity === rarity),
   )
+  // Tri : les plus récentes d'abord (ordre de base), les plus rares d'abord, ou par nom.
+  if (sort === 'rarity') shown.sort((a, b) => RARITIES.indexOf(b.rarity) - RARITIES.indexOf(a.rarity))
+  if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }))
+  const concerts = collection.reduce((sum, c) => sum + c.timesSeen, 0)
+  const legendaries = countBy('rarity', 'legendaire')
 
   // « Aucune carte rap légendaire pour l'instant. »
   const filterLabel = [
@@ -81,6 +104,12 @@ export function Collection() {
           </b>{' '}
           {plural(shownTotal)}
         </h1>
+        {total > 0 && (
+          <p className="col-stats">
+            {concerts} {concerts > 1 ? 'concerts' : 'concert'} · {legendaries}{' '}
+            {legendaries > 1 ? 'légendaires' : 'légendaire'}
+          </p>
+        )}
       </header>
 
       {total === 0 ? (
@@ -156,6 +185,20 @@ export function Collection() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="grid-bar">
+            <span>{shown.length !== total ? `${shown.length} sur ${total}` : 'Toutes tes cartes'}</span>
+            <label className="sort">
+              <span className="visually-hidden">Trier les cartes</span>
+              <select value={sort} onChange={(e) => changeSort(e.target.value as Sort)}>
+                {SORTS.map((s) => (
+                  <option key={s.value} value={s.value}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
 
           <ul className="grid">

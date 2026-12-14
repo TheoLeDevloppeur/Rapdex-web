@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router'
 import { NavBar } from './NavBar'
+import { ToastHost } from './Toast'
 
 export function Layout() {
   return (
@@ -7,6 +8,7 @@ export function Layout() {
       <main>
         <Outlet />
       </main>
+      <ToastHost />
       <NavBar />
     </div>
   )

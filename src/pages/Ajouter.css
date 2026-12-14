@@ -105,6 +105,57 @@
   font: 800 18px/1 var(--body);
 }
 
+/* « +1 » : artiste déjà dans la collection, bouton en contour pour le distinguer d'une nouvelle carte */
+.result-action.again {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--volt);
+  color: var(--volt);
+  font-size: 16px;
+}
+
+/* Petit rond qui tourne pendant l'ajout (le temps de trouver la photo) */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin-it 0.7s linear infinite;
+}
+
+@keyframes spin-it {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Résultats fantômes pendant la recherche */
+.result.skeleton {
+  border: 0;
+  background: linear-gradient(90deg, var(--asphalte) 30%, var(--asphalte-2) 50%, var(--asphalte) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.reduce-motion .result.skeleton,
+.reduce-motion .spinner {
+  animation-duration: 2.4s;
+}
+
+/* Artistes vus récemment (recherche vide) */
+.recent {
+  display: grid;
+  gap: var(--space-md);
+}
+
 .result-text {
   display: grid;
   gap: 2px;

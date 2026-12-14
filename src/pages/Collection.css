@@ -53,6 +53,9 @@
   padding: 2px var(--space-lg) 4px;
   overflow-x: auto;
   scrollbar-width: none;
+  /* Fondu à droite : montre qu'il y a d'autres filtres en faisant glisser */
+  -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+  mask-image: linear-gradient(to right, #000 82%, transparent);
 }
 
 .chips::-webkit-scrollbar {
@@ -93,6 +96,46 @@
 .chip[aria-pressed='true'] svg,
 .chip[aria-pressed='true'] .n {
   color: var(--encre);
+}
+
+/* Ligne de fierté sous le compteur : « 15 concerts · 2 légendaires » */
+.col-stats {
+  margin-top: -4px;
+  color: var(--brume);
+  font: 500 13px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Nombre de cartes affichées + tri */
+.grid-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--brume);
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sort select {
+  min-height: 44px;
+  padding: 0 34px 0 14px;
+  border: 1.5px solid var(--beton);
+  border-radius: var(--radius-pill);
+  background: var(--asphalte)
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4F1EA' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>")
+    no-repeat right 12px center / 16px;
+  color: var(--papier);
+  font: 600 15px var(--body);
+  appearance: none;
+  cursor: pointer;
+}
+
+.sort select:focus-visible {
+  outline: 3px solid var(--volt);
+  outline-offset: 2px;
 }
 
 /* ---------- Grille ---------- */

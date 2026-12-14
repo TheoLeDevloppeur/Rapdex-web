@@ -325,6 +325,17 @@
   text-underline-offset: 3px;
 }
 
+/* Annuler un ajout fait par erreur : discret, sous les autres actions */
+.rv-undo {
+  min-height: 44px;
+  margin-top: -6px;
+  border: 0;
+  background: none;
+  color: var(--brume);
+  font: 500 13px var(--mono);
+  letter-spacing: 0.04em;
+}
+
 .rv-skip {
   position: absolute;
   left: 0;

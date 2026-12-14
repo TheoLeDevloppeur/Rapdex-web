@@ -23,6 +23,11 @@ export function setLastAdded(id: string) {
   localStorage.setItem(KEY, JSON.stringify({ id, landed: false } satisfies LastAdded))
 }
 
+/** Ajout annulé : plus d'étiquette « NEW » ni d'animation d'arrivée pour cette carte. */
+export function clearLastAdded(id: string) {
+  if (getLastAdded()?.id === id) localStorage.removeItem(KEY)
+}
+
 export function markLanded() {
   const last = getLastAdded()
   if (last && !last.landed) localStorage.setItem(KEY, JSON.stringify({ ...last, landed: true }))

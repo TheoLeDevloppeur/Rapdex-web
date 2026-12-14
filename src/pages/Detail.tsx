@@ -3,11 +3,12 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
-import { removeCard, setOwnPhoto, type StoredCard } from '../lib/db'
+import { addCard, getStoredCard, removeCard, setOwnPhoto, undoAdd, type StoredCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
 import { knownRarity, RARITY_LABELS } from '../lib/rarity'
+import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
 import './Detail.css'
 
@@ -62,6 +63,38 @@ export function Detail() {
   }
 
   const sameDay = card.unlockedAt.slice(0, 10) === card.lastSeenAt.slice(0, 10)
+  const current = card
+
+  /** Revu en concert : un concert de plus, sans repasser par la recherche (annulable). */
+  async function seenAgain() {
+    const previous = await getStoredCard(current.id)
+    await addCard({ id: current.id, name: current.name, genre: current.genre, photo: current.photo })
+    haptic.success()
+    showToast(`Concert ajouté · vu ${current.timesSeen + 1}×`, {
+      label: 'Annuler',
+      run: () => void undoAdd(current.id, previous),
+    })
+  }
+
+  /** Partage la carte (menu de partage du téléphone, sinon texte copié). */
+  async function share() {
+    const url = location.origin + import.meta.env.BASE_URL
+    const text = `J'ai la carte ${current.name} (${RARITY_LABELS[current.rarity].toLowerCase()}) dans mon RapDex. Va les voir. Garde la carte.`
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'RapDex', text, url })
+      } catch {
+        // Partage fermé sans choisir : rien à faire.
+      }
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`)
+      showToast('Texte copié : colle-le où tu veux')
+    } catch {
+      showToast("Le partage n'est pas possible sur ce navigateur")
+    }
+  }
 
   return (
     <section className={`screen detail${removing ? ` removing ${removing}` : ''}`} inert={removing !== null}>
@@ -89,6 +122,18 @@ export function Detail() {
           <RarityIcon rarity={card.rarity} />
           {RARITY_LABELS[card.rarity]}
         </span>
+      </div>
+
+      <div className="detail-actions">
+        <button type="button" className="btn-primary" onClick={() => void seenAgain()}>
+          J'y étais encore · +1
+        </button>
+        <button type="button" className="btn-ghost btn-share" onClick={() => void share()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+          </svg>
+          Partager
+        </button>
       </div>
 
       <PhotoBlock card={card} />

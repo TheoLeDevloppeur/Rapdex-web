@@ -15,6 +15,8 @@ export type RevealInfo = {
   timesSeen: number
   /** Nombre de cartes dans la collection après l'ajout. */
   total: number
+  /** Date d'obtention d'une carte déjà dans la collection (sinon : aujourd'hui). */
+  unlockedAt?: string
 }
 
 /**
@@ -29,7 +31,14 @@ const T = { ticket: 60, tear: 760, card: 1080, flip: 1420, stamp: 2050 } as cons
 const dateLabel = () =>
   new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
 
-export function Reveal({ info, onAnother }: { info: RevealInfo; onAnother: () => void }) {
+type RevealProps = {
+  info: RevealInfo
+  onAnother: () => void
+  /** Ajout fait par erreur (mauvais artiste, doublon) : on revient en arrière. */
+  onUndo: () => void
+}
+
+export function Reveal({ info, onAnother, onUndo }: RevealProps) {
   const navigate = useNavigate()
   const [reduced] = useState(prefersReducedMotion)
   const [stage, setStage] = useState(reduced ? 5 : 0)
@@ -39,8 +48,8 @@ export function Reveal({ info, onAnother }: { info: RevealInfo; onAnother: () =>
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
   const primary = useRef<HTMLButtonElement>(null)
   const { artist } = info
-  // La carte révélée porte la date du jour (« Ajoutée le … »), calculée une seule fois.
-  const [unlockedAt] = useState(() => new Date().toISOString())
+  // Nouvelle carte : la date du jour (« Ajoutée le … ») ; artiste déjà vu : sa date d'obtention.
+  const [unlockedAt] = useState(() => info.unlockedAt ?? new Date().toISOString())
 
   useEffect(() => {
     if (reduced) return
@@ -151,6 +160,9 @@ export function Reveal({ info, onAnother }: { info: RevealInfo; onAnother: () =>
         </button>
         <button type="button" className="rv-another" onClick={onAnother}>
           Ajouter un autre artiste
+        </button>
+        <button type="button" className="rv-undo" onClick={onUndo}>
+          {isNew ? 'Pas le bon artiste ? Annuler' : 'Concert en trop ? Annuler'}
         </button>
       </div>
 
