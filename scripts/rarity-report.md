@@ -108,61 +108,65 @@ Du plus rare au plus commun.
 | 100 | Bruno Mars | 375 119 | 83 / 25 / 65 | 111.75 | 3 327 | commune |
 | 101 | Travis Scott | 155 062 | 7 / 37 / 86 | 47 | 3 230 | commune |
 | 102 | Zaho de Sagazan | 197 933 | 2 / 89 / 66 | 63 | 3 093 | commune |
-| 103 | Damso | 143 364 | 45 / 8 / 0 | 49 | 2 867 | commune |
-| 104 | Megan Thee Stallion | 40 344 | 2 / 4 / 40 | 14 | 2 690 | commune |
-| 105 | A$AP Rocky | 169 944 | 58 / 7 / 4 | 62.5 | 2 676 | commune |
-| 106 | Lujipeka | 32 902 | 11 / 1 / 0 | 11.5 | 2 632 | commune |
-| 107 | Ofenbach | 55 141 | 14 / 8 / 9 | 20.25 | 2 595 | commune |
-| 108 | SZA | 29 825 | 2 / 2 / 31 | 10.75 | 2 538 | commune |
-| 109 | Ayra Starr | 50 018 | 3 / 18 / 29 | 19.25 | 2 470 | commune |
-| 110 | Burna Boy | 87 817 | 16 / 25 / 26 | 35 | 2 439 | commune |
-| 111 | Yamê | 50 254 | 10 / 5 / 29 | 19.75 | 2 422 | commune |
-| 112 | Bon Entendeur | 24 472 | 2 / 8 / 13 | 9.25 | 2 388 | commune |
-| 113 | The Weeknd | 218 883 | 65 / 49 / 6 | 91 | 2 379 | commune |
-| 114 | Cardi B | 135 212 | 51 / 9 / 3 | 56.25 | 2 362 | commune |
-| 115 | Agoria | 3 501 | 0 / 0 / 2 | 0.5 | 2 334 | commune |
-| 116 | Josman | 43 749 | 16 / 0 / 15 | 19.75 | 2 108 | commune |
-| 117 | Justice | 104 879 | 7 / 67 / 42 | 51 | 2 017 | commune |
-| 118 | Kungs | 22 543 | 6 / 5 / 9 | 10.75 | 1 919 | commune |
-| 119 | Nas | 53 548 | 10 / 20 / 47 | 31.75 | 1 635 | commune |
-| 120 | Central Cee | 77 486 | 17 / 54 / 13 | 47.25 | 1 606 | commune |
-| 121 | DJ Snake | 101 592 | 47 / 36 / 34 | 73.5 | 1 364 | commune |
-| 122 | 21 Savage | 25 626 | 2 / 7 / 55 | 19.25 | 1 265 | commune |
-| 123 | Tems | 26 613 | 5 / 13 / 44 | 22.5 | 1 132 | commune |
-| 124 | Stormzy | 7 911 | 0 / 3 / 18 | 6 | 1 130 | commune |
-| 125 | Georgio | 39 267 | 34 / 2 / 5 | 36.25 | 1 054 | commune |
-| 126 | Joris Delacroix | 2 986 | 1 / 1 / 2 | 2 | 995 | commune |
-| 127 | Doja Cat | 64 121 | 56 / 19 / 27 | 72.25 | 875 | commune |
-| 128 | Fred again.. | 36 923 | 15 / 25 / 61 | 42.75 | 844 | commune |
-| 129 | Tyler, The Creator | 61 442 | 19 / 103 / 9 | 72.75 | 833 | commune |
-| 130 | Jorja Smith | 57 099 | 37 / 50 / 28 | 69 | 816 | commune |
-| 131 | Skepta | 20 170 | 19 / 5 / 20 | 26.5 | 733 | commune |
-| 132 | Post Malone | 56 866 | 31 / 68 / 58 | 79.5 | 706 | commune |
-| 133 | Lil Baby | 12 009 | 5 / 24 / 6 | 18.5 | 616 | commune |
-| 134 | Doechii | 21 988 | 10 / 41 / 24 | 36.5 | 586 | commune |
-| 135 | Charlotte de Witte | 58 081 | 62 / 66 / 63 | 110.75 | 520 | commune |
-| 136 | Kehlani | 42 328 | 57 / 31 / 38 | 82 | 510 | commune |
-| 137 | Skrillex | 27 901 | 37 / 20 / 28 | 54 | 507 | commune |
-| 138 | Playboi Carti | 42 969 | 55 / 81 / 8 | 97.5 | 436 | commune |
-| 139 | Nina Kraviz | 8 958 | 8 / 17 / 20 | 21.5 | 398 | commune |
-| 140 | Solomun | 14 117 | 20 / 23 / 13 | 34.75 | 395 | commune |
-| 141 | Amelie Lens | 28 366 | 35 / 56 / 43 | 73.75 | 379 | commune |
-| 142 | Calvin Harris | 35 239 | 80 / 37 / 41 | 108.75 | 321 | commune |
-| 143 | J. Cole | 25 524 | 72 / 2 / 24 | 79 | 319 | commune |
-| 144 | Boris Brejcha | 15 624 | 31 / 29 / 33 | 53.75 | 285 | commune |
-| 145 | Peggy Gou | 15 566 | 29 / 33 / 51 | 58.25 | 263 | commune |
-| 146 | Martin Garrix | 40 634 | 104 / 93 / 43 | 161.25 | 250 | commune |
-| 147 | Little Simz | 13 935 | 34 / 42 / 4 | 56 | 244 | commune |
-| 148 | Victoria Monét | 11 262 | 42 / 0 / 15 | 45.75 | 241 | commune |
-| 149 | Daniel Caesar | 14 094 | 49 / 16 / 9 | 59.25 | 234 | commune |
-| 150 | Polo & Pan | 17 028 | 43 / 60 / 4 | 74 | 227 | commune |
-| 151 | Kaytranada | 13 735 | 19 / 62 / 45 | 61.25 | 221 | commune |
-| 152 | Carl Cox | 19 751 | 57 / 61 / 30 | 95 | 206 | commune |
-| 153 | Diplo | 28 495 | 97 / 101 / 41 | 157.75 | 179 | commune |
-| 154 | Tiësto | 22 835 | 90 / 107 / 41 | 153.75 | 148 | commune |
-| 155 | Summer Walker | 5 439 | 21 / 29 / 13 | 38.75 | 137 | commune |
-| 156 | Madeon | 8 011 | 50 / 10 / 19 | 59.75 | 132 | commune |
-| 157 | Disclosure | 5 480 | 35 / 31 / 34 | 59 | 91 | commune |
-| 158 | Denzel Curry | 6 815 | 55 / 62 / 38 | 95.5 | 71 | commune |
-| 159 | Dave | 4 929 | 45 / 37 / 66 | 80 | 61 | commune |
-| 160 | Mochakk | 1 456 | 16 / 20 / 16 | 30 | 47 | commune |
+| 103 | Captaine Roshi | 2 940 | 0 / 0 / 0 | 0 | 2 940 | commune |
+| 104 | Damso | 143 364 | 45 / 8 / 0 | 49 | 2 867 | commune |
+| 105 | Megan Thee Stallion | 40 344 | 2 / 4 / 40 | 14 | 2 690 | commune |
+| 106 | A$AP Rocky | 169 944 | 58 / 7 / 4 | 62.5 | 2 676 | commune |
+| 107 | Lujipeka | 32 902 | 11 / 1 / 0 | 11.5 | 2 632 | commune |
+| 108 | Ofenbach | 55 141 | 14 / 8 / 9 | 20.25 | 2 595 | commune |
+| 109 | SZA | 29 825 | 2 / 2 / 31 | 10.75 | 2 538 | commune |
+| 110 | Ayra Starr | 50 018 | 3 / 18 / 29 | 19.25 | 2 470 | commune |
+| 111 | Burna Boy | 87 817 | 16 / 25 / 26 | 35 | 2 439 | commune |
+| 112 | Yamê | 50 254 | 10 / 5 / 29 | 19.75 | 2 422 | commune |
+| 113 | Bon Entendeur | 24 472 | 2 / 8 / 13 | 9.25 | 2 388 | commune |
+| 114 | The Weeknd | 218 883 | 65 / 49 / 6 | 91 | 2 379 | commune |
+| 115 | Cardi B | 135 212 | 51 / 9 / 3 | 56.25 | 2 362 | commune |
+| 116 | Agoria | 3 501 | 0 / 0 / 2 | 0.5 | 2 334 | commune |
+| 117 | Josman | 43 749 | 16 / 0 / 15 | 19.75 | 2 108 | commune |
+| 118 | Justice | 104 879 | 7 / 67 / 42 | 51 | 2 017 | commune |
+| 119 | Kungs | 22 543 | 6 / 5 / 9 | 10.75 | 1 919 | commune |
+| 120 | Nas | 53 548 | 10 / 20 / 47 | 31.75 | 1 635 | commune |
+| 121 | Central Cee | 77 486 | 17 / 54 / 13 | 47.25 | 1 606 | commune |
+| 122 | Tyla | 85 866 | 42 / 24 / 20 | 59 | 1 431 | commune |
+| 123 | DJ Snake | 101 592 | 47 / 36 / 34 | 73.5 | 1 364 | commune |
+| 124 | 21 Savage | 25 626 | 2 / 7 / 55 | 19.25 | 1 265 | commune |
+| 125 | Tems | 26 613 | 5 / 13 / 44 | 22.5 | 1 132 | commune |
+| 126 | Stormzy | 7 911 | 0 / 3 / 18 | 6 | 1 130 | commune |
+| 127 | Georgio | 39 267 | 34 / 2 / 5 | 36.25 | 1 054 | commune |
+| 128 | Joris Delacroix | 2 986 | 1 / 1 / 2 | 2 | 995 | commune |
+| 129 | Doja Cat | 64 121 | 56 / 19 / 27 | 72.25 | 875 | commune |
+| 130 | Fred again.. | 36 923 | 15 / 25 / 61 | 42.75 | 844 | commune |
+| 131 | Tyler, The Creator | 61 442 | 19 / 103 / 9 | 72.75 | 833 | commune |
+| 132 | Jorja Smith | 57 099 | 37 / 50 / 28 | 69 | 816 | commune |
+| 133 | Dave | 25 498 | 31 / 0 / 0 | 31 | 797 | commune |
+| 134 | Skepta | 20 170 | 19 / 5 / 20 | 26.5 | 733 | commune |
+| 135 | Post Malone | 56 866 | 31 / 68 / 58 | 79.5 | 706 | commune |
+| 136 | Lil Baby | 12 009 | 5 / 24 / 6 | 18.5 | 616 | commune |
+| 137 | Doechii | 21 988 | 10 / 41 / 24 | 36.5 | 586 | commune |
+| 138 | Charlotte de Witte | 58 081 | 62 / 66 / 63 | 110.75 | 520 | commune |
+| 139 | Kehlani | 42 328 | 57 / 31 / 38 | 82 | 510 | commune |
+| 140 | Skrillex | 27 901 | 37 / 20 / 28 | 54 | 507 | commune |
+| 141 | Playboi Carti | 42 969 | 55 / 81 / 8 | 97.5 | 436 | commune |
+| 142 | Nina Kraviz | 8 958 | 8 / 17 / 20 | 21.5 | 398 | commune |
+| 143 | Solomun | 14 117 | 20 / 23 / 13 | 34.75 | 395 | commune |
+| 144 | Amelie Lens | 28 366 | 35 / 56 / 43 | 73.75 | 379 | commune |
+| 145 | Calvin Harris | 35 239 | 80 / 37 / 41 | 108.75 | 321 | commune |
+| 146 | J. Cole | 25 524 | 72 / 2 / 24 | 79 | 319 | commune |
+| 147 | Boris Brejcha | 15 624 | 31 / 29 / 33 | 53.75 | 285 | commune |
+| 148 | Peggy Gou | 15 566 | 29 / 33 / 51 | 58.25 | 263 | commune |
+| 149 | Martin Garrix | 40 634 | 104 / 93 / 43 | 161.25 | 250 | commune |
+| 150 | Little Simz | 13 935 | 34 / 42 / 4 | 56 | 244 | commune |
+| 151 | Victoria Monét | 11 262 | 42 / 0 / 15 | 45.75 | 241 | commune |
+| 152 | Daniel Caesar | 14 094 | 49 / 16 / 9 | 59.25 | 234 | commune |
+| 153 | Polo & Pan | 17 028 | 43 / 60 / 4 | 74 | 227 | commune |
+| 154 | Kaytranada | 13 735 | 19 / 62 / 45 | 61.25 | 221 | commune |
+| 155 | Carl Cox | 19 751 | 57 / 61 / 30 | 95 | 206 | commune |
+| 156 | Diplo | 28 495 | 97 / 101 / 41 | 157.75 | 179 | commune |
+| 157 | Tiësto | 22 835 | 90 / 107 / 41 | 153.75 | 148 | commune |
+| 158 | Summer Walker | 5 439 | 21 / 29 / 13 | 38.75 | 137 | commune |
+| 159 | Madeon | 8 011 | 50 / 10 / 19 | 59.75 | 132 | commune |
+| 160 | Disclosure | 5 480 | 35 / 31 / 34 | 59 | 91 | commune |
+| 161 | Denzel Curry | 6 815 | 55 / 62 / 38 | 95.5 | 71 | commune |
+| 162 | Mochakk | 1 456 | 16 / 20 / 16 | 30 | 47 | commune |
+
+Correction du 2026-12-14 : Dave, Tyla, Captaine Roshi étaient associés au mauvais artiste (homonymes). Recalculés et placés selon les seuils ci-dessus, sans changer les autres.

@@ -1,6 +1,9 @@
 # Liste des artistes dont le script de rareté calcule la rareté (un nom par ligne).
 # Ajoute ici les artistes que tes potes ajoutent dans l'appli. Les lignes qui commencent par # sont ignorées.
 # Départ : les 169 artistes de l'app mobile RapDex.
+# Homonymes : pour imposer le bon artiste, ajoute son identifiant MusicBrainz (MBID) après une barre :
+#   Dave | f93bac9e-b20a-403e-abc9-06a2fc151df1
+# Le MBID se trouve dans l'adresse de sa page sur musicbrainz.org (ou dans l'appli : /carte/<MBID>).
 Damso
 Angèle
 DJ Snake
@@ -75,7 +78,7 @@ Disiz
 Georgio
 Lujipeka
 Rilès
-Captaine Roshi
+Captaine Roshi | 28dd4e98-4b84-4497-ab08-02a54740ccc1
 Shay
 Roméo Elvis
 Caballero & JeanJass
@@ -95,7 +98,7 @@ Cardi B
 Megan Thee Stallion
 Central Cee
 Stormzy
-Dave
+Dave | f93bac9e-b20a-403e-abc9-06a2fc151df1
 Skepta
 Little Simz
 Lil Uzi Vert
@@ -130,7 +133,7 @@ Tems
 Rema
 Wizkid
 Ayra Starr
-Tyla
+Tyla | 45425c84-9092-4e2c-b732-e1d0280b580a
 Billie Eilish
 Dua Lipa
 Rosalía

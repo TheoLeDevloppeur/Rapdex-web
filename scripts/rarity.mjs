@@ -17,7 +17,8 @@
  * - Wikipédia (API des statistiques de vues de Wikimedia) : la demande
  * - setlist.fm : l'offre (concerts)
  *
- * Entrées :  scripts/seed-artists.txt   un nom d'artiste par ligne (la liste à suivre)
+ * Entrées :  scripts/seed-artists.txt   un nom d'artiste par ligne (la liste à suivre) ;
+ *                                       « Nom | MBID » pour imposer le bon artiste en cas d'homonyme
  *            scripts/artists.json       cache nom → MBID, Wikidata, pages Wikipédia (rempli automatiquement)
  * Sorties :  public/rarity.json         { "<mbid>": "legendaire", ... } lu par l'appli
  *            scripts/rarity-report.md   tableau pour vérifier que le classement est crédible
@@ -102,13 +103,32 @@ async function getJson(url, { wait, headers = {} }) {
 
 // ---------- 1. Nom → MBID (MusicBrainz) ----------
 
+/** « Angèle » → « angele », « Fred again.. » → « fredagain » : pour comparer des noms. */
+const fold = (s) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+
+/**
+ * Le premier résultat n'est pas toujours le bon (« Dave » donnait Dave Matthews Band, « Tyla » un
+ * rockeur anglais). On garde seulement les artistes dont le nom (ou un alias) est exactement celui
+ * cherché, et parmi eux le plus connu (le plus de votes sur ses styles). Aucun nom exact : null,
+ * et il faut préciser le MBID dans seed-artists.txt (« Nom | MBID »).
+ */
 async function resolveMbid(name) {
   const query = encodeURIComponent(`artist:"${name.replace(/"/g, '')}"`)
-  const data = await getJson(`https://musicbrainz.org/ws/2/artist?fmt=json&limit=3&query=${query}`, {
+  const data = await getJson(`https://musicbrainz.org/ws/2/artist?fmt=json&limit=15&query=${query}`, {
     wait: waitMusicBrainz,
   })
-  const best = data?.artists?.[0]
-  return best && best.score >= 90 ? { mbid: best.id, mbName: best.name } : { mbid: null }
+  const target = fold(name)
+  const votes = (a) => (a.tags ?? []).reduce((sum, t) => sum + (t.count ?? 0), 0)
+  const exact = (data?.artists ?? []).filter(
+    (a) => fold(a.name) === target || (a.aliases ?? []).some((al) => fold(al.name) === target),
+  )
+  const best = exact.sort((a, b) => votes(b) - votes(a))[0]
+  return best ? { mbid: best.id, mbName: best.name } : { mbid: null }
 }
 
 // ---------- 2. MBID → Wikidata → pages Wikipédia ----------
@@ -216,11 +236,15 @@ const weightedSupply = (counts) => counts.reduce((sum, n, i) => sum + n * YEAR_W
 // ---------- Programme principal ----------
 
 async function main() {
-  const seed = (await readText(SEED_FILE))
+  // Une ligne = « Nom » ou « Nom | MBID » (MBID imposé pour les homonymes).
+  const lines = (await readText(SEED_FILE))
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => l && !l.startsWith('#'))
     .slice(0, limit)
+    .map((l) => l.split('|').map((part) => part.trim()))
+  const seed = lines.map(([name]) => name)
+  const pinned = new Map(lines.filter(([, mbid]) => mbid).map(([name, mbid]) => [name, mbid]))
 
   /** @type {Record<string, {mbid: string|null, mbName?: string, wikidata?: string|null, wikiFr?: string|null, wikiEn?: string|null}>} */
   let cache = {}
@@ -230,6 +254,15 @@ async function main() {
     // Premier lancement : pas encore de cache.
   }
   const saveCache = () => writeFile(CACHE_FILE, JSON.stringify(sortKeys(cache), null, 2) + '\n')
+
+  // 0. MBID imposés dans seed-artists.txt : on remplace l'ancienne association (et ses pages Wikipédia).
+  for (const [name, mbid] of pinned) {
+    if (cache[name]?.mbid !== mbid) {
+      console.log(`MBID imposé pour ${name} : ${mbid}`)
+      cache[name] = { mbid }
+    }
+  }
+  if (pinned.size) await saveCache()
 
   // 1. MBID des nouveaux artistes
   const missing = seed.filter((name) => !(name in cache))
@@ -281,7 +314,10 @@ async function main() {
   const notFound = seed.filter((name) => name in cache && !cache[name].mbid)
   const noWiki = seed.filter((name) => cache[name]?.mbid && cache[name].wikidata !== undefined && !cache[name].wikiFr && !cache[name].wikiEn)
   const pending = seed.filter((name) => !(name in cache) || (cache[name].mbid && cache[name].wikidata === undefined))
-  if (notFound.length) console.log(`Introuvables sur MusicBrainz (donc « commune ») : ${notFound.join(', ')}`)
+  if (notFound.length) {
+    console.log(`Introuvables sur MusicBrainz (donc « commune ») : ${notFound.join(', ')}`)
+    console.log('  → précise leur MBID dans seed-artists.txt : « Nom | MBID »')
+  }
   if (noWiki.length) console.log(`Sans page Wikipédia (donc « commune ») : ${noWiki.join(', ')}`)
   if (pending.length) console.log(`À compléter au prochain calcul : ${pending.length} artistes`)
   if (resolveOnly) return

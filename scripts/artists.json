@@ -168,7 +168,10 @@
     "wikiEn": "Calvin Harris"
   },
   "Captaine Roshi": {
-    "mbid": null
+    "mbid": "28dd4e98-4b84-4497-ab08-02a54740ccc1",
+    "wikidata": "Q111021409",
+    "wikiFr": "Roshi (rappeur)",
+    "wikiEn": null
   },
   "Cardi B": {
     "mbid": "2f3c4d70-0462-40da-bba3-0aec5772c556",
@@ -234,11 +237,10 @@
     "wikiEn": "Daniel Caesar"
   },
   "Dave": {
-    "mbid": "07e748f1-075e-428d-85dc-ce3be434e906",
-    "mbName": "Dave Matthews Band",
-    "wikidata": "Q832086",
-    "wikiFr": "Dave Matthews Band",
-    "wikiEn": "Dave Matthews Band"
+    "mbid": "f93bac9e-b20a-403e-abc9-06a2fc151df1",
+    "wikidata": "Q27909736",
+    "wikiFr": "Dave (rappeur)",
+    "wikiEn": "Dave (rapper)"
   },
   "David Guetta": {
     "mbid": "302bd7b9-d012-4360-897a-93b00c855680",
@@ -1068,11 +1070,10 @@
     "wikiEn": "Travis Scott"
   },
   "Tyla": {
-    "mbid": "2bf761c6-4bcf-4cfc-a388-8fcb2eea8cc8",
-    "mbName": "Tyla",
-    "wikidata": "Q7859885",
-    "wikiFr": null,
-    "wikiEn": "Tyla J. Pallas"
+    "mbid": "45425c84-9092-4e2c-b732-e1d0280b580a",
+    "wikidata": "Q118105408",
+    "wikiFr": "Tyla",
+    "wikiEn": "Tyla"
   },
   "Tyler, The Creator": {
     "mbid": "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6",
