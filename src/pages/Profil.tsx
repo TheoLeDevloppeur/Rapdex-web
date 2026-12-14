@@ -1,5 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
+import { deleteAccount, signInWithDiscord, signOut, useAuth } from '../lib/auth'
+import { showToast } from '../lib/toast'
+import { forgetSync, syncNow, useSyncStatus } from '../lib/sync'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
@@ -116,6 +119,7 @@ export function Profil() {
         </>
       )}
 
+      <AccountBlock />
       <AnimationsBlock />
       <InstallBlock />
     </section>
@@ -146,6 +150,124 @@ function Milestone({ title, card }: { title: string; card: CollectionCard }) {
       <Card artist={card} number={card.number} />
       <span className="milestone-date">{longDate(card.unlockedAt)}</span>
     </Link>
+  )
+}
+
+const time = (ms: number) => new Date(ms).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+
+/** Compte Discord : sauvegarde et synchro de la collection (rien si les comptes sont désactivés). */
+function AccountBlock() {
+  const auth = useAuth()
+  const sync = useSyncStatus()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [deleteError, setDeleteError] = useState(false)
+
+  if (auth.status === 'off' || auth.status === 'loading') return null
+
+  if (auth.status === 'signed-out') {
+    return (
+      <section className="block account" aria-labelledby="account-title">
+        <h2 id="account-title" className="t-label">
+          Compte
+        </h2>
+        <p className="t-body-small">
+          Connecte-toi pour sauvegarder ta collection et la retrouver sur tous tes appareils. Sans compte, elle reste
+          sur ce téléphone.
+        </p>
+        {auth.error && <p className="t-body-small account-error">La connexion n'a pas marché : {auth.error}</p>}
+        <button
+          type="button"
+          className="btn-discord"
+          disabled={busy}
+          onClick={() => {
+            setBusy(true)
+            void signInWithDiscord().finally(() => setBusy(false))
+          }}
+        >
+          Se connecter avec Discord
+        </button>
+      </section>
+    )
+  }
+
+  const { account } = auth
+  let syncText: string
+  if (sync.state === 'syncing') syncText = 'Synchro en cours…'
+  else if (sync.state === 'offline') syncText = 'Hors ligne : la synchro reprendra au retour du réseau.'
+  else if (sync.state === 'error') syncText = "La dernière synchro n'a pas marché."
+  else syncText = sync.lastAt ? `Collection sauvegardée à ${time(sync.lastAt)}.` : 'Collection sauvegardée.'
+
+  async function confirmDelete() {
+    setBusy(true)
+    setDeleteError(false)
+    try {
+      await deleteAccount()
+      forgetSync(account.id)
+      dialog.current?.close()
+      showToast('Compte supprimé. Tes cartes restent sur ce téléphone.')
+    } catch {
+      setDeleteError(true)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="block account" aria-labelledby="account-title">
+      <h2 id="account-title" className="t-label">
+        Compte
+      </h2>
+      <div className="account-card">
+        {account.avatarUrl ? (
+          <img className="account-avatar" src={account.avatarUrl} alt="" />
+        ) : (
+          <span className="account-avatar" aria-hidden="true" />
+        )}
+        <div className="account-text">
+          <b>{account.name}</b>
+          <span>Connecté avec Discord</span>
+        </div>
+      </div>
+      <p className="t-body-small" aria-live="polite">
+        {syncText}
+        {sync.state === 'error' && (
+          <>
+            {' '}
+            <button type="button" className="text-link" onClick={() => void syncNow()}>
+              Réessayer
+            </button>
+          </>
+        )}
+      </p>
+      <div className="account-actions">
+        <button type="button" className="btn-ghost" onClick={() => void signOut()}>
+          Se déconnecter
+        </button>
+        <button type="button" className="text-link danger" onClick={() => dialog.current?.showModal()}>
+          Supprimer mon compte
+        </button>
+      </div>
+
+      <dialog ref={dialog} className="confirm" aria-labelledby="delete-title">
+        <h2 id="delete-title" className="t-heading">
+          Supprimer ton compte ?
+        </h2>
+        <p className="t-body-small">
+          La sauvegarde de ta collection est effacée du serveur, pour de bon. Les cartes restent sur ce téléphone, mais
+          tes autres appareils ne seront plus synchronisés.
+        </p>
+        {deleteError && <p className="t-body-small account-error">La suppression n'a pas marché. Réessaie une fois connecté.</p>}
+        <div className="confirm-actions">
+          <button type="button" className="btn-ghost" onClick={() => dialog.current?.close()} autoFocus>
+            Garder
+          </button>
+          <button type="button" className="btn-danger solid" disabled={busy} onClick={() => void confirmDelete()}>
+            Supprimer
+          </button>
+        </div>
+      </dialog>
+    </section>
   )
 }
 

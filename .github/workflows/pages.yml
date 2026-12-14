@@ -45,6 +45,10 @@ jobs:
           BASE_PATH: /Rapdex-web/
           # Relais Spotify (dossier worker/) : photos d'artistes en dernier recours. Adresse publique, pas un secret.
           VITE_SPOTIFY_PROXY: https://rapdex-spotify.theo-rapdex.workers.dev
+          # Comptes Discord (Supabase) : variables du dépôt (Settings → Secrets and variables → Actions → Variables).
+          # Vides : l'appli est publiée sans comptes.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
 
       # GitHub Pages n'a pas de redirection : une adresse comme /Rapdex-web/carte/xyz renvoie 404.html.
       # 404.html = l'appli elle-même, qui affiche alors la bonne page.

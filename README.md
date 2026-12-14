@@ -25,6 +25,28 @@ et remplis `SETLISTFM_API_KEY`. `.env.local` n'est jamais envoyé sur GitHub.
 Chaque push sur `main` reconstruit l'appli (`netlify.toml`). La recherche passe par un relais Netlify
 (`netlify/functions/musicbrainz.mjs`). Variable Netlify optionnelle : `RAPDEX_CONTACT` (contact demandé par MusicBrainz).
 
+## Comptes (Discord, optionnel)
+
+Connexion avec Discord uniquement, via Supabase. Le compte sauvegarde la collection et la synchronise entre
+appareils (`src/lib/auth.ts`, `src/lib/sync.ts`). Sans configuration, l'appli marche sans compte.
+Ta photo du concert reste sur le téléphone (pas envoyée).
+
+À faire une fois :
+1. Créer un projet sur [supabase.com](https://supabase.com) (région Europe).
+2. SQL Editor → coller `supabase/schema.sql` → Run (table `cards`, règles d'accès, suppression de compte).
+3. Sur le [Discord Developer Portal](https://discord.com/developers/applications) : New Application → OAuth2 →
+   Redirects : `https://<projet>.supabase.co/auth/v1/callback`. Copier Client ID et Client Secret.
+4. Supabase → Authentication → Sign In / Providers → Discord : activer, coller Client ID et Client Secret.
+5. Supabase → Authentication → URL Configuration → Redirect URLs : ajouter
+   `https://theoledevloppeur.github.io/Rapdex-web/**` et `http://localhost:5173/**`
+   (Site URL : `https://theoledevloppeur.github.io/Rapdex-web/`).
+6. URL du projet et clé « anon » (Project Settings → API) :
+   - en local : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans `.env.local` ;
+   - en ligne : mêmes noms en **variables** du dépôt GitHub (Settings → Secrets and variables → Actions → Variables).
+
+Jamais la clé `service_role` dans le site. À tester sur un vrai iPhone, appli installée : le retour de Discord
+vers l'appli est le point fragile.
+
 ## Rareté
 
 `npm run rarity` calcule `public/rarity.json` : vues Wikipédia sur 12 mois (pages fr + en) ÷ (concerts setlist.fm

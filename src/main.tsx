@@ -12,6 +12,8 @@ import './lib/install'
 import './lib/motion'
 
 import { Layout } from './components/Layout'
+import { startAuth } from './lib/auth'
+import { startSync } from './lib/sync'
 import { fillMissingPhotos, freezeRarities } from './lib/db'
 import { loadRarities } from './lib/rarity'
 import { Ajouter } from './pages/Ajouter'
@@ -46,3 +48,7 @@ createRoot(document.getElementById('root')!).render(
 // Photos Wikimedia des cartes qui n'en ont pas encore, en arrière-plan (et dès que le réseau revient).
 void fillMissingPhotos()
 window.addEventListener('online', () => void fillMissingPhotos())
+
+// Compte Discord (optionnel) et synchro de la collection. Rien ne se passe si les comptes sont désactivés.
+startSync()
+void startAuth()
