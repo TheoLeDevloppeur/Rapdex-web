@@ -6,7 +6,7 @@ import { rarityOf } from './rarity'
 /** Une carte de la collection, prête à afficher. */
 export type CollectionCard = StoredCard &
   Artist & {
-    /** Numéro de la carte dans la collection : #001 pour la première débloquée. */
+    /** Numéro de la carte dans la collection : #0001 pour la première débloquée. */
     number: number
   }
 

@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-const nuit = '#15111D'
+const encre = '#0B0B0F' // fond de l'app (DA)
 
 // Dossier où l'appli est servie : « / » en local et sur Netlify, « /Rapdex-web/ » sur GitHub Pages
 // (theoledevloppeur.github.io/Rapdex-web/, voir .github/workflows/pages.yml qui définit BASE_PATH).
@@ -22,14 +22,14 @@ export default defineConfig({
       manifest: {
         name: 'RapDex',
         short_name: 'RapDex',
-        description: 'Le Pokédex des artistes que tu as vus en concert.',
+        description: 'Va les voir. Garde la carte. Le Dex des artistes que tu as vus en vrai.',
         lang: 'fr',
         start_url: base,
         scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: nuit,
-        background_color: nuit,
+        theme_color: encre,
+        background_color: encre,
         icons: [
           { src: 'icons/pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' },

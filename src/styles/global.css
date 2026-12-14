@@ -7,16 +7,14 @@
 html,
 body {
   margin: 0;
-  background: var(--nuit);
+  background: var(--encre);
   color: var(--papier);
 }
 
 body {
-  font: 500 16px/1.5 var(--body);
+  font: 400 16px/1.5 var(--body);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  /* Grain léger, comme sur la maquette */
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
 h1,
@@ -37,7 +35,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--surligneur);
+  outline: 3px solid var(--volt);
   outline-offset: 3px;
 }
 
@@ -66,7 +64,7 @@ button {
   gap: var(--space-md);
   justify-items: start;
   padding: var(--space-xl);
-  border: 2px dashed var(--trait);
+  border: 2px dashed var(--beton);
   border-radius: var(--radius-lg);
   color: var(--brume);
 }
@@ -82,11 +80,11 @@ button {
   padding: 0 18px;
   border: 0;
   border-radius: 16px;
-  background: var(--surligneur);
+  background: var(--volt);
   color: var(--encre);
   font: 800 17px/1.2 var(--body);
   text-decoration: none;
-  box-shadow: 0 4px 0 var(--surligneur-ombre);
+  box-shadow: 0 4px 0 var(--volt-ombre);
   transition:
     transform 0.1s,
     box-shadow 0.1s;
@@ -94,11 +92,11 @@ button {
 
 .btn-primary:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--surligneur-ombre);
+  box-shadow: 0 1px 0 var(--volt-ombre);
 }
 
 .btn-primary:disabled {
-  background: var(--coulisse-2);
+  background: var(--asphalte-2);
   color: var(--brume);
   box-shadow: none;
   cursor: default;
@@ -107,7 +105,7 @@ button {
 /* Bouton secondaire, contour seul */
 .btn-ghost {
   min-height: var(--touch-min);
-  border: 1.5px solid var(--trait);
+  border: 1.5px solid var(--beton);
   border-radius: 16px;
   background: transparent;
   font: 700 16px var(--body);
@@ -121,7 +119,7 @@ button {
   border: 0;
   background: none;
   font: 700 15px var(--body);
-  color: var(--surligneur);
+  color: var(--volt);
 }
 
 /* ---------- Barre de navigation ---------- */
@@ -129,9 +127,9 @@ button {
   position: fixed;
   inset: auto 0 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--nuit) 88%, transparent);
+  background: color-mix(in srgb, var(--encre) 88%, transparent);
   backdrop-filter: blur(12px);
-  border-top: 1px solid var(--trait);
+  border-top: 1px solid var(--beton);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -169,7 +167,7 @@ button {
 }
 
 .nav-link.active svg {
-  color: var(--surligneur);
+  color: var(--volt);
 }
 
 /* Le bouton « Ajouter » est l'action principale : rond jaune au centre */
@@ -180,9 +178,9 @@ button {
   display: grid;
   place-items: center;
   border-radius: var(--radius-pill);
-  background: var(--surligneur);
+  background: var(--volt);
   color: var(--encre);
-  box-shadow: 0 4px 0 var(--surligneur-ombre);
+  box-shadow: 0 4px 0 var(--volt-ombre);
 }
 
 .nav-add svg {
@@ -193,6 +191,27 @@ button {
 .nav-add.active {
   outline: 3px solid var(--papier);
   outline-offset: 3px;
+}
+
+/* ---------- Logo (components/Logo.tsx) ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font: 400 24px/1 var(--display);
+  letter-spacing: 0.01em;
+}
+
+.ticket-mark {
+  width: 1.25em;
+  height: auto;
+  flex: none;
+  color: var(--volt);
+}
+
+/* « DEX » en Volt seulement sur fond encre (règle de la DA) */
+.logo-word span {
+  color: var(--volt);
 }
 
 .visually-hidden {

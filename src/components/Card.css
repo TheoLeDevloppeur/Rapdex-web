@@ -1,29 +1,28 @@
 /*
- * Carte d'artiste façon billet de concert (maquette « Cartes & raretés »).
+ * Carte d'artiste, d'après la DA (« Cartes & raretés ») : un billet au format carte à jouer (2:3).
+ * Anatomie : numéro, rareté, visuel, perforation, nom, date. Les encoches rappellent le billet du logo.
  * Toutes les tailles sont en cqi (% de la largeur de la carte) : la carte garde ses proportions à toutes les tailles.
- * La carte fait 100 × 140 cqi. La perforation est à 96,5 cqi du haut, avec une encoche de chaque côté.
- * --tone : couleur de la rareté (cadre, pastille, initiales, motif) ; --tint : teinte du fond de l'image.
+ * La carte fait 100 × 150 cqi. La perforation est à 102,5 cqi du haut, avec une encoche de chaque côté.
+ * --tone : couleur de la rareté (cadre, pastille, initiales, motif).
  */
 .card {
   container-type: inline-size;
   position: relative;
   width: 100%;
-  aspect-ratio: 5 / 7;
-  /* Le halo suit la forme découpée de la carte (encoches comprises). */
-  filter: var(--glow, none);
+  aspect-ratio: 2 / 3;
 }
 
 .card-in {
-  --perf: 96.5cqi;
-  --notch: 3.6cqi;
+  --perf: 102.5cqi;
+  --notch: 3.4cqi;
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 5cqi;
+  padding: 6cqi;
   border: max(1.5px, 0.9cqi) solid var(--tone);
   border-radius: 5cqi;
-  background: #1a1621;
+  background: color-mix(in srgb, var(--tone) var(--card-tint, 0%), var(--asphalte));
   color: var(--papier);
   overflow: hidden;
   /* Encoches du billet, à gauche et à droite de la perforation */
@@ -37,52 +36,37 @@
   mask-composite: intersect;
 }
 
-/* Reflet (holographique pour les légendaires, voir plus bas) */
-.card-in::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0.07),
-    rgba(255, 255, 255, 0) 30%,
-    rgba(255, 255, 255, 0) 75%,
-    rgba(255, 255, 255, 0.03)
-  );
-}
-
 .card-top {
   position: relative;
   z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 7.5cqi;
-  font: 600 5.6cqi/1 var(--mono);
+  height: 8cqi;
+  font: 500 5.2cqi/1 var(--mono);
   letter-spacing: 0.02em;
 }
 
 /* Pastille de rareté (en haut à droite) */
 .card-rarity {
-  padding: 1.5cqi 3cqi;
+  padding: 1.4cqi 3cqi;
   border-radius: 99px;
   background: var(--tone);
   color: var(--encre);
-  font-size: 4.4cqi;
-  letter-spacing: 0.08em;
+  font-size: 4.2cqi;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-/* Image : motif dérivé du nom + initiales */
+/* Visuel : photo, ou motif dérivé du nom + initiales, sur fond encre */
 .card-art {
   position: relative;
-  height: 76cqi;
-  margin-top: 3cqi;
+  height: 79cqi;
+  margin-top: 5cqi;
   flex-shrink: 0;
-  border-radius: 3cqi;
-  background: color-mix(in srgb, var(--tone) var(--tint, 0%), #0f0c14);
+  border-radius: 3.5cqi;
+  background: var(--encre);
   overflow: hidden;
 }
 
@@ -101,11 +85,14 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  padding-top: 4cqi;
   color: var(--tone);
-  font: 900 50cqi/1 var(--display);
-  letter-spacing: -0.01em;
+  font: 400 52cqi/1 var(--display);
   text-transform: uppercase;
+}
+
+/* Nom court gardé en entier (PNL, SCH, JUL) */
+.card-initials.n3 {
+  font-size: 40cqi;
 }
 
 /* Photo de l'artiste : cadrée sur le haut (là où est le visage), fondu dans la couleur de la rareté en bas */
@@ -125,53 +112,46 @@
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  background: linear-gradient(to top, color-mix(in srgb, var(--tone) 32%, transparent), transparent 38%);
-  box-shadow: inset 0 0 0 max(1px, 0.4cqi) color-mix(in srgb, var(--tone) 45%, transparent);
+  background: linear-gradient(to top, color-mix(in srgb, var(--tone) 28%, transparent), transparent 38%);
   pointer-events: none;
-}
-
-/* Nom court gardé en entier (PNL, SCH, JUL) */
-.card-initials.n3 {
-  font-size: 42cqi;
 }
 
 /* Perforation du billet, entre les deux encoches */
 .card-perf {
   position: absolute;
   top: var(--perf);
-  left: calc(var(--notch) + 1.5cqi);
-  right: calc(var(--notch) + 1.5cqi);
-  border-top: max(1px, 0.5cqi) dashed color-mix(in srgb, var(--tone) 35%, transparent);
+  left: calc(var(--notch) + 2cqi);
+  right: calc(var(--notch) + 2cqi);
+  border-top: max(1px, 0.5cqi) dashed var(--beton);
 }
 
 .card-name {
   position: relative;
   z-index: 1;
-  margin-top: 10cqi;
-  font: 900 var(--nfs, 13cqi) / 0.95 var(--display);
-  letter-spacing: 0.01em;
+  margin-top: 9cqi;
+  font: 400 var(--nfs, 13cqi) / 1.05 var(--display);
+  letter-spacing: 0.005em;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.card-foot {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
+.card-date {
+  margin-top: 2.5cqi;
   color: var(--brume);
-  font: 400 4.1cqi/1 var(--mono);
+  font: 400 4cqi/1 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* Pastille du genre : garde le code couleur rap / chant / DJ */
+/* Pastille du genre (en bas à droite) : garde le code couleur rap / chant / DJ */
 .card-genre {
+  position: absolute;
+  right: 6cqi;
+  bottom: 6cqi;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 8cqi;
@@ -187,9 +167,9 @@
 }
 
 /*
- * ---------- Styles par rareté ----------
+ * ---------- Styles par rareté (DA : la couleur du cadre suit la rareté) ----------
  * Commune : gris, rayures. Rare : bleu, sillons de vinyle.
- * Épique : violet, quadrillage, halo. Légendaire : or, rayons, halo et reflet holographique.
+ * Épique : violet, quadrillage. Légendaire : or, rayons, fond teinté et reflet qui passe.
  */
 .r-commune {
   --tone: var(--commune);
@@ -197,29 +177,29 @@
 
 .r-rare {
   --tone: var(--rare);
-  --tint: 5%;
 }
 
 .r-epique {
   --tone: var(--epique);
-  --tint: 7%;
-  --glow: drop-shadow(0 0 8px color-mix(in srgb, var(--epique) 45%, transparent));
 }
 
 .r-legendaire {
   --tone: var(--legendaire);
-  --tint: 8%;
-  --glow: drop-shadow(0 0 12px color-mix(in srgb, var(--legendaire) 45%, transparent));
+  --card-tint: 9%;
 }
 
+/* Reflet doré qui passe lentement sur les légendaires */
 .r-legendaire .card-in::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
   background: linear-gradient(
     115deg,
-    rgba(255, 255, 255, 0) 15%,
-    rgba(255, 255, 255, 0.3) calc(var(--mx) - 9%),
-    rgba(255, 130, 210, 0.22) var(--mx),
-    rgba(140, 200, 255, 0.16) calc(var(--mx) + 9%),
-    rgba(255, 255, 255, 0) 85%
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 236, 180, 0.16) var(--mx),
+    rgba(255, 255, 255, 0) 80%
   );
   mix-blend-mode: overlay;
   --mx: 30%;

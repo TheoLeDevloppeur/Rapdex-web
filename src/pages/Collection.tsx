@@ -1,7 +1,8 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
-import { Card } from '../components/Card'
+import { Card, MysteryCard } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
+import { Logo } from '../components/Logo'
 import { RarityIcon } from '../components/RarityBadge'
 import { GENRES, GENRE_INFO, genreWord, type Genre } from '../lib/genre'
 import { getLastAdded, markLanded } from '../lib/lastAdded'
@@ -73,12 +74,7 @@ export function Collection() {
   return (
     <section className="screen collection">
       <header className="col-head">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            R
-          </span>
-          RapDex
-        </div>
+        <Logo />
         <h1 className="counter">
           <b key={shownTotal} className={bumped && !reduced ? 'bump' : undefined}>
             {shownTotal}
@@ -89,11 +85,21 @@ export function Collection() {
 
       {total === 0 ? (
         <div className="empty">
-          <div className="ghost-card" aria-hidden="true">
-            ?
-          </div>
-          <h2>Aucune carte, va voir un concert !</h2>
-          <p>Puis ajoute la carte de l'artiste que tu as vu sur scène.</p>
+          <MysteryCard />
+          <h2>
+            Ta première carte <span>t'attend.</span>
+          </h2>
+          <ol className="steps">
+            <li>
+              <b>01</b> Va au concert
+            </li>
+            <li>
+              <b>02</b> Ajoute l'artiste
+            </li>
+            <li>
+              <b>03</b> Garde la carte
+            </li>
+          </ol>
           <Link to="/ajouter" className="btn-primary">
             Ajouter une carte
           </Link>

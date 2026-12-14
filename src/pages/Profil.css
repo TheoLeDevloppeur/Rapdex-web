@@ -17,12 +17,12 @@
   gap: 2px;
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
-  background: var(--coulisse);
+  background: var(--asphalte);
 }
 
 .stat b {
-  color: var(--surligneur);
-  font: 900 56px/0.9 var(--display);
+  color: var(--volt);
+  font: 400 56px/0.9 var(--display);
 }
 
 .stat span {
@@ -44,7 +44,7 @@
   margin: 0;
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
-  background: var(--coulisse);
+  background: var(--asphalte);
   list-style: none;
 }
 
@@ -72,7 +72,7 @@
 .bar-track {
   height: 10px;
   border-radius: var(--radius-pill);
-  background: var(--nuit);
+  background: var(--encre);
   overflow: hidden;
 }
 
@@ -116,7 +116,7 @@
   grid-template-columns: repeat(3, 1fr);
   padding: 4px;
   border-radius: var(--radius-pill);
-  background: var(--coulisse);
+  background: var(--asphalte);
 }
 
 .segment {
@@ -141,13 +141,13 @@
 }
 
 .segment:has(input:focus-visible) {
-  outline: 3px solid var(--surligneur);
+  outline: 3px solid var(--volt);
   outline-offset: 2px;
 }
 
 .install {
   padding: var(--space-lg);
-  border: 2px dashed var(--trait);
+  border: 2px dashed var(--beton);
   border-radius: var(--radius-lg);
 }
 

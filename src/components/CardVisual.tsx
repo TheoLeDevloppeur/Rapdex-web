@@ -97,12 +97,12 @@ function drawPattern({ pattern, angle, originX: ox, originY: oy, scale }: Visual
 
     // Quadrillage légèrement penché
     case 'grid': {
-      const size = 10 + scale * 8
+      const size = 6 + scale * 4
       return (
         <>
           <defs>
             <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse" patternTransform={`rotate(${angle / 6})`}>
-              <path d={`M${size} 0H0V${size}`} fill="none" stroke="currentColor" strokeWidth={0.9} />
+              <path d={`M${size} 0H0V${size}`} fill="none" stroke="currentColor" strokeWidth={0.6} />
             </pattern>
           </defs>
           <rect x="-20" y="-20" width="140" height="140" fill={`url(#${id})`} opacity={0.3} />

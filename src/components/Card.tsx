@@ -15,7 +15,7 @@ function initials(name: string) {
   return letters.toUpperCase()
 }
 
-const pad = (n: number) => String(n).padStart(3, '0')
+const pad = (n: number) => String(n).padStart(4, '0')
 
 /** « 2026-02-02T… » → « 02.02.2026 » */
 const shortDate = (iso: string) => {
@@ -31,14 +31,35 @@ const RARITY_PATTERN: Record<Rarity, Pattern> = {
   legendaire: 'rays',
 }
 
+/** Carte « Artiste mystère » de la DA : la prochaine carte, encore à débloquer en concert (écran vide). */
+export function MysteryCard({ number = 1 }: { number?: number }) {
+  return (
+    <div className="card r-legendaire mystery" aria-hidden="true">
+      <div className="card-in">
+        <div className="card-top">
+          <span>#{pad(number)}</span>
+          <span className="card-rarity">???</span>
+        </div>
+        <div className="card-art">
+          <CardVisual visual={{ ...visualFor('RapDex'), pattern: 'rays' }} />
+          <div className="card-initials">?</div>
+        </div>
+        <div className="card-perf" />
+        <div className="card-name">Artiste mystère</div>
+        <div className="card-date">À débloquer en concert</div>
+      </div>
+    </div>
+  )
+}
+
 type Props = {
   artist: Artist & { unlockedAt?: string }
-  /** Numéro affiché en haut à gauche (#001). */
+  /** Numéro affiché en haut à gauche (#0001). */
   number: number
 }
 
 /**
- * Carte d'artiste au format 5:7, façon billet de concert.
+ * Carte d'artiste au format 2:3, façon billet de concert (DA « Cartes & raretés »).
  * - La rareté donne tout l'habillage : cadre, pastille, couleur des initiales, motif, halo (classe r-<rareté>).
  * - L'image : ta photo du concert, sinon la photo Wikimedia de l'artiste (lib/photo.ts),
  *   sinon un motif réglé par le nom (lib/visual.ts) avec les initiales.
@@ -47,7 +68,7 @@ type Props = {
 export function Card({ artist, number }: Props) {
   const visual = { ...visualFor(artist.name), pattern: RARITY_PATTERN[artist.rarity] }
   const genre = GENRE_INFO[artist.genre]
-  const nameSize = Math.min(13, 88 / (artist.name.length * 0.5))
+  const nameSize = Math.min(13, 88 / (artist.name.length * 0.52))
   const letters = initials(artist.name)
   // Ta photo du concert d'abord, sinon la photo Wikimedia, sinon motif + initiales.
   // Photo injoignable (hors ligne, pas encore en cache) : on retombe sur le motif.
@@ -85,12 +106,10 @@ export function Card({ artist, number }: Props) {
         <div className="card-name" style={{ '--nfs': `${nameSize.toFixed(2)}cqi` } as CSSProperties}>
           {artist.name}
         </div>
-        <div className="card-foot">
-          <span>{date && `Ajoutée le ${date}`}</span>
-          <span className="card-genre" title={genre.label} aria-label={genre.label}>
-            <GenreIcon genre={artist.genre} />
-          </span>
-        </div>
+        {date && <div className="card-date">Ajoutée le {date}</div>}
+        <span className="card-genre" title={genre.label} aria-label={genre.label}>
+          <GenreIcon genre={artist.genre} />
+        </span>
       </div>
     </div>
   )

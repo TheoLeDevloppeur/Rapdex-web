@@ -18,7 +18,7 @@
 }
 
 .back-link:hover {
-  background: var(--coulisse);
+  background: var(--asphalte);
 }
 
 .back-link svg {
@@ -59,7 +59,7 @@
   gap: var(--space-sm);
   min-height: 36px;
   padding: 0 14px;
-  border: 1.5px solid var(--trait);
+  border: 1.5px solid var(--beton);
   border-radius: var(--radius-pill);
   font: 600 15px var(--body);
 }
@@ -91,7 +91,7 @@
 }
 
 .photo-error {
-  color: var(--danger);
+  color: var(--sirene);
 }
 
 .photo-actions {
@@ -111,7 +111,7 @@
   display: grid;
   margin: 0;
   border-radius: var(--radius-lg);
-  background: var(--coulisse);
+  background: var(--asphalte);
   overflow: hidden;
 }
 
@@ -124,7 +124,7 @@
 }
 
 .facts > div + div {
-  border-top: 1px solid var(--trait);
+  border-top: 1px solid var(--beton);
 }
 
 .facts dt {
@@ -146,23 +146,23 @@
 }
 
 .facts dd b {
-  color: var(--surligneur);
-  font: 900 22px/1 var(--display);
+  color: var(--volt);
+  font: 400 22px/1 var(--display);
 }
 
 /* Bouton « Retirer » : discret, en rouge */
 .btn-danger {
   min-height: var(--touch-min);
-  border: 1.5px solid color-mix(in srgb, var(--danger) 55%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--sirene) 55%, transparent);
   border-radius: 16px;
   background: transparent;
-  color: var(--danger);
+  color: var(--sirene);
   font: 700 16px var(--body);
 }
 
 .btn-danger.solid {
-  border-color: var(--danger);
-  background: var(--danger);
+  border-color: var(--sirene);
+  background: var(--sirene);
   color: var(--encre);
 }
 
@@ -170,9 +170,9 @@
 .confirm {
   width: min(400px, calc(100vw - 32px));
   padding: var(--space-xl);
-  border: 1px solid var(--trait);
+  border: 1px solid var(--beton);
   border-radius: var(--radius-lg);
-  background: var(--coulisse);
+  background: var(--asphalte);
   color: var(--papier);
 }
 
@@ -182,7 +182,7 @@
 }
 
 .confirm::backdrop {
-  background: rgba(14, 11, 20, 0.75);
+  background: rgba(11, 11, 15, 0.75);
 }
 
 .confirm-actions {
@@ -213,11 +213,11 @@
 
 .removed-stamp {
   padding: 6px 18px;
-  border: 4px solid var(--danger);
+  border: 4px solid var(--sirene);
   border-radius: 10px;
-  background: rgba(21, 17, 29, 0.82);
-  color: var(--danger);
-  font: 900 44px/46px var(--display);
+  background: rgba(11, 11, 15, 0.82);
+  color: var(--sirene);
+  font: 400 44px/46px var(--display);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   animation: stamp-hit 0.24s cubic-bezier(0.3, 1.5, 0.5, 1) both;

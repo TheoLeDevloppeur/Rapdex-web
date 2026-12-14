@@ -133,7 +133,7 @@ export function Detail() {
         <div>
           <dt>Numéro</dt>
           <dd>
-            #{String(card.number).padStart(3, '0')} sur {cards.length}
+            #{String(card.number).padStart(4, '0')} sur {cards.length}
           </dd>
         </div>
       </dl>

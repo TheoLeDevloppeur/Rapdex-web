@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 124 146">
+  <!-- Favicon : version simplifiée du ticket-carte (sous 64 px : sans perforation ni lignes, d'après la DA) -->
+  <g transform="rotate(-8 50 65)">
+    <path fill="#E4FF3C" d="M14 0H86A14 14 0 0 1 100 14V72A8 8 0 0 0 100 88V116A14 14 0 0 1 86 130H14A14 14 0 0 1 0 116V88A8 8 0 0 0 0 72V14A14 14 0 0 1 14 0Z"/>
+    <path fill="#0B0B0F" fill-rule="evenodd" d="M22 14H38C46 14 50 18 50 26V30C50 35 48 38 44 39L50 58H41L36 41H31V58H22ZM31 21V34H37C40 34 41 32 41 29V26C41 23 40 21 37 21Z"/>
+  </g>
+</svg>

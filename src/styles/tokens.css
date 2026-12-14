@@ -1,35 +1,35 @@
 /*
- * Système de design RapDex, repris de RapDex/src/theme/theme.ts et de design/maquette-v1.html.
- * L'interface est sombre (la salle avant le show), la couleur vient des cartes.
+ * Système de design RapDex, d'après « RapDex — Direction artistique v1.0 » (décembre 2026).
+ * Répartition des couleurs : encre 70 %, Volt 10 %, raretés 20 %.
+ * Ton : direct, fier, un peu chambreur. On tutoie, on parle comme dans la fosse.
  */
 :root {
-  /* Couleurs */
-  --nuit: #15111d; /* fond de l'app */
-  --coulisse: #211b2c; /* surfaces, champs */
-  --coulisse-2: #2c2439;
-  --trait: #433857; /* bordures, pointillés */
-  --papier: #f3eee6; /* texte principal (15,9:1 sur nuit) */
-  --brume: #b3a9c2; /* texte secondaire (8,2:1 sur nuit) */
-  --surligneur: #ffd23f; /* action principale (12,9:1 avec encre) */
-  --surligneur-ombre: #b38a12;
-  --encre: #15111d; /* texte posé sur un fond clair */
-  --danger: #ff6b6b;
+  /* Couleurs de la marque */
+  --encre: #0b0b0f; /* fond principal, et texte posé sur Volt ou Papier */
+  --asphalte: #17171e; /* surfaces : cartes, panneaux, tiroirs */
+  --asphalte-2: #202029; /* surface appuyée (pas dans la DA : entre Asphalte et Béton) */
+  --beton: #2a2a33; /* bordures, séparateurs, états inactifs */
+  --papier: #f4f1ea; /* texte sur fond sombre, fond des tickets (18:1 sur encre) */
+  --brume: #a3a3ae; /* texte secondaire (7,9:1 sur encre) */
+  --volt: #e4ff3c; /* accent : actions principales, « DEX », nouveautés (17:1 avec encre) */
+  --volt-ombre: #a3b826; /* épaisseur sous les boutons Volt */
+  --sirene: #ff4d2e; /* alertes, live, suppression (5,9:1 sur encre) */
 
-  /* Couleurs de genre */
+  /* Couleurs de genre (gardées en plus de la rareté : pastille ronde sur la carte) */
   --rap: #ff6b2c;
   --chant: #c59bff;
   --dj: #2ee6c8;
 
-  /* Couleurs de rareté (toujours doublées d'une icône et d'un libellé) */
-  --commune: #b3a9c2;
-  --rare: #5aa9ff;
-  --epique: #c59bff;
-  --legendaire: #ffd23f;
+  /* Couleurs de rareté (toujours doublées d'un libellé) */
+  --commune: #9a9aa6; /* artiste qui tourne beaucoup */
+  --rare: #3fa2ff; /* artiste qui tourne peu */
+  --epique: #a66bff; /* dates rares, salles pleines */
+  --legendaire: #ffc23d; /* difficile à voir, tout le monde le veut */
 
-  /* Polices */
-  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
-  --body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'Martian Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  /* Polices : toujours en capitales pour Anton */
+  --display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --body: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   /* Espacements (base 4) */
   --space-xs: 4px;
@@ -55,32 +55,32 @@
   color-scheme: dark;
 }
 
-/* Styles de texte */
+/* Styles de texte (échelle de la DA : titre Anton 40–64, corps Inter Tight 16–18, label Mono 12–14) */
 .t-counter {
-  font: 900 64px/58px var(--display);
+  font: 400 64px/0.95 var(--display);
   text-transform: uppercase;
 }
 .t-title {
-  font: 900 42px/40px var(--display);
+  font: 400 44px/1 var(--display);
   text-transform: uppercase;
 }
 .t-heading {
-  font: 900 34px/34px var(--display);
+  font: 400 30px/1.05 var(--display);
   text-transform: uppercase;
 }
 .t-item {
-  font: 700 17px/22px var(--body);
+  font: 600 17px/22px var(--body);
 }
 .t-body {
-  font: 500 16px/24px var(--body);
+  font: 400 16px/24px var(--body);
 }
 .t-body-small {
-  font: 500 15px/22px var(--body);
+  font: 400 15px/22px var(--body);
   color: var(--brume);
 }
 .t-label {
-  font: 600 11px/14px var(--mono);
-  letter-spacing: 0.14em;
+  font: 500 12px/16px var(--mono);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brume);
 }

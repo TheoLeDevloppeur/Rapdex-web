@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import type { Artist } from '../lib/artist'
-import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
-import { visualFor } from '../lib/visual'
 import { Card } from './Card'
+import { Logo } from './Logo'
 import './Reveal.css'
 
 export type RevealInfo = {
@@ -77,8 +76,8 @@ export function Reveal({ info, onAnother }: { info: RevealInfo; onAnother: () =>
     setStage(5)
   }
 
-  // Couleurs de la carte : le billet, le dos et les rayons prennent son encre (comme sur Expo).
-  const { stock, ink } = GENRE_INFO[artist.genre].inks[visualFor(artist.name).ink]
+  // DA : encre 70 %, Volt 10 %, raretés 20 %. Le billet et les rayons prennent la couleur de la rareté.
+  const tone = `var(--${artist.rarity})`
 
   // Classes cumulées : à l'étape 3, la scène a st1 st2 st3 (voir Reveal.css).
   const stageClasses = Array.from({ length: stage }, (_, i) => `st${i + 1}`).join(' ')
@@ -89,7 +88,7 @@ export function Reveal({ info, onAnother }: { info: RevealInfo; onAnother: () =>
       role="dialog"
       aria-modal="true"
       aria-labelledby="reveal-title"
-      style={{ '--g': stock, '--back': ink } as CSSProperties}
+      style={{ '--g': tone } as CSSProperties}
       onClick={skip}
     >
       <div className="rv-stage" aria-hidden="true">
@@ -112,12 +111,8 @@ export function Reveal({ info, onAnother }: { info: RevealInfo; onAnother: () =>
             <div className="face back">
               <div className="card-back">
                 <div className="back-pat" />
-                <div className="back-mark">
-                  Rap
-                  <br />
-                  Dex
-                </div>
-                <div className="back-sub">Carte artiste · Vu en live</div>
+                <Logo className="back-logo" />
+                <div className="back-sub">Va les voir. Garde la carte.</div>
               </div>
             </div>
             <div className="face front">
