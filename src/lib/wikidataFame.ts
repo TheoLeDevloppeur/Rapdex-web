@@ -1,0 +1,100 @@
+import { fold } from './searchRanking'
+
+/**
+ * Notoriété des artistes d'après Wikidata (gratuit, sans clé).
+ *
+ * MusicBrainz ne connaît pas la popularité : sur « dave », il y a des centaines d'artistes qui
+ * s'appellent exactement « Dave », et le rappeur anglais n'arrivait pas dans ses 15 premiers résultats.
+ * Wikidata, lui, classe sa recherche par importance, et chaque fiche d'artiste donne son MBID et le
+ * nombre de Wikipédia (langues) qui ont une page sur lui : une bonne mesure de notoriété.
+ *
+ * 1. Recherche plein texte des fiches qui ont un MBID (haswbstatement:P434).
+ * 2. Pour ces fiches : MBID, nom, nombre de pages Wikipédia, pays et description (une requête SPARQL).
+ *    De quoi afficher un artiste que MusicBrainz n'a pas remonté, sans redemander à MusicBrainz.
+ * On ne garde que les fiches dont le nom commence par ce qui est tapé.
+ * La recherche ne trouve que des mots entiers : « kendrick lam » ne donne rien ici, MusicBrainz s'en charge.
+ */
+
+export type FamousArtist = {
+  mbid: string
+  name: string
+  /** Nombre de Wikipédia (langues) qui ont une page sur l'artiste. */
+  links: number
+  /** Code pays (FR, GB…) : pays d'origine, sinon nationalité. */
+  country?: string
+  /** Description en anglais (« British rapper ») : sert à deviner le genre. */
+  description?: string
+  /** La fiche Wikidata a plusieurs MBID (artiste + un de ses projets) : on ne sait pas lequel est le bon. */
+  ambiguous: boolean
+}
+
+const SEARCH = 'https://www.wikidata.org/w/api.php'
+const SPARQL = 'https://query.wikidata.org/sparql'
+/** Au-delà, on se passe de Wikidata : la recherche ne doit pas attendre. */
+const TIMEOUT_MS = 4000
+
+/**
+ * Le nom commence par ce qui est tapé : « dave » ↔ « Dave Matthews Band », « angele » ↔ « Angèle ».
+ * Pas « Sam & Dave », ni « Franz Schubert » pour « sch » : ils prendraient la place des bons résultats.
+ */
+export function nameMatches(query: string, name: string) {
+  return fold(name).startsWith(fold(query))
+}
+
+export async function findFamousArtists(input: string, signal?: AbortSignal): Promise<FamousArtist[]> {
+  const query = input.trim().replace(/["\\]/g, '')
+  if (!query) return []
+  const timeout = AbortSignal.timeout(TIMEOUT_MS)
+  const both = signal ? AbortSignal.any([signal, timeout]) : timeout
+
+  const searchUrl = new URL(SEARCH)
+  for (const [k, v] of Object.entries({
+    action: 'query',
+    list: 'search',
+    srsearch: `${query} haswbstatement:P434`,
+    srlimit: '20',
+    srprop: '',
+    format: 'json',
+    origin: '*',
+  }))
+    searchUrl.searchParams.set(k, v)
+  const search = await (await fetch(searchUrl, { signal: both })).json()
+  const qids: string[] = (search.query?.search ?? []).map((r: { title: string }) => r.title).filter((t: string) => /^Q\d+$/.test(t))
+  if (qids.length === 0) return []
+
+  // Une ligne par fiche : ses MBID (séparés par des espaces), nom, nombre de pages, pays, description.
+  const sparql = `SELECT ?item ?links (GROUP_CONCAT(DISTINCT ?mbid) AS ?mbids) (SAMPLE(?fr) AS ?frLabel)
+      (SAMPLE(?en) AS ?enLabel) (SAMPLE(?desc) AS ?description) (SAMPLE(?cc) AS ?country) WHERE {
+    VALUES ?item { ${qids.map((q) => `wd:${q}`).join(' ')} }
+    ?item wdt:P434 ?mbid; wikibase:sitelinks ?links.
+    OPTIONAL { ?item rdfs:label ?fr FILTER(LANG(?fr) = "fr") }
+    OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") }
+    OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
+    OPTIONAL { ?item wdt:P495|wdt:P27 ?place. ?place wdt:P297 ?cc }
+  } GROUP BY ?item ?links`
+  const response = await fetch(`${SPARQL}?format=json&query=${encodeURIComponent(sparql)}`, {
+    signal: both,
+    headers: { Accept: 'application/sparql-results+json' },
+  })
+  const data = await response.json()
+  type Binding = Partial<Record<'mbids' | 'links' | 'frLabel' | 'enLabel' | 'description' | 'country', { value: string }>>
+  const found: FamousArtist[] = []
+  for (const b of (data.results?.bindings ?? []) as Binding[]) {
+    const fr = b.frLabel?.value
+    const en = b.enLabel?.value
+    const name = fr && nameMatches(query, fr) ? fr : en && nameMatches(query, en) ? en : undefined
+    const mbids = b.mbids?.value.split(' ').filter(Boolean) ?? []
+    if (!name || mbids.length === 0) continue
+    for (const mbid of mbids) {
+      found.push({
+        mbid,
+        name,
+        links: Number(b.links?.value ?? 0),
+        country: b.country?.value,
+        description: b.description?.value,
+        ambiguous: mbids.length > 1,
+      })
+    }
+  }
+  return found
+}

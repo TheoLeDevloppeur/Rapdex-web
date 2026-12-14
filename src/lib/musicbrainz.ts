@@ -1,5 +1,6 @@
 import type { Genre } from './genre'
-import { rankArtists, type MbCandidate } from './searchRanking'
+import { fold, rankArtists, type MbCandidate } from './searchRanking'
+import { findFamousArtists, type FamousArtist } from './wikidataFame'
 
 /**
  * Recherche d'artistes dans MusicBrainz (gratuit, sans clé).
@@ -109,17 +110,41 @@ const cache = new Map<string, MbArtist[]>()
 /** En ligne (build de production), on passe par le relais ; en développement, directement par MusicBrainz. */
 let useProxy = import.meta.env.PROD
 
+/** Combien d'artistes connus de Wikipédia, absents des résultats MusicBrainz, on ajoute au plus. */
+const MAX_FAMOUS_EXTRA = 5
+
 /**
- * Cherche des artistes dans MusicBrainz, puis nettoie et trie les résultats (voir searchRanking.ts).
- * Les résultats sont gardés en mémoire.
+ * Cherche des artistes dans MusicBrainz et, en même temps, les artistes connus de Wikipédia
+ * (wikidataFame.ts) ; ajoute ceux que MusicBrainz n'avait pas remontés, puis nettoie et trie
+ * le tout (voir searchRanking.ts). Les résultats sont gardés en mémoire.
  */
 export async function searchArtists(input: string, signal?: AbortSignal): Promise<MbArtist[]> {
   const key = input.trim().toLowerCase()
   const cached = cache.get(key)
   if (cached) return cached
 
-  const found = await fetchMusicBrainz(input, signal)
-  const results = rankArtists(input, found).map((a) => ({
+  const [found, famous] = await Promise.all([
+    fetchMusicBrainz(buildQuery(input), signal),
+    // Wikidata lent ou injoignable : on fait sans.
+    findFamousArtists(input, signal).catch((): FamousArtist[] => []),
+  ])
+
+  // Artistes connus que MusicBrainz n'a pas remontés (« dave » → le rappeur Dave) : on les ajoute
+  // avec les infos de Wikidata, les noms exacts d'abord, puis les plus connus. Pas les fiches à
+  // plusieurs MBID (Dave Grohl → lui et son projet « Late! ») : on ne saurait pas lequel est le bon.
+  const have = new Set(found.map((a) => a.id))
+  const target = fold(input)
+  const missing = famous
+    .filter((f) => !have.has(f.mbid) && !f.ambiguous)
+    .sort((a, b) => Number(fold(b.name) === target) - Number(fold(a.name) === target) || b.links - a.links)
+    .slice(0, MAX_FAMOUS_EXTRA)
+  for (const f of missing) {
+    found.push({ id: f.mbid, name: f.name, score: 100, country: f.country, disambiguation: f.description })
+  }
+
+  const fame = new Map(famous.map((f) => [f.mbid, f.links]))
+  const withFame = found.map((a) => ({ ...a, fame: fame.get(a.id) ?? 0 }))
+  const results = rankArtists(input, withFame).map((a) => ({
     id: a.id,
     name: a.name,
     disambiguation: a.disambiguation || undefined,
@@ -131,9 +156,9 @@ export async function searchArtists(input: string, signal?: AbortSignal): Promis
   return results
 }
 
-/** La recherche MusicBrainz brute, avec 1 requête par seconde et réessais. */
-async function fetchMusicBrainz(input: string, signal?: AbortSignal): Promise<RawArtist[]> {
-  const query = `query=${encodeURIComponent(buildQuery(input))}`
+/** La recherche MusicBrainz brute (requête Lucene), avec 1 requête par seconde et réessais. */
+async function fetchMusicBrainz(lucene: string, signal?: AbortSignal): Promise<RawArtist[]> {
+  const query = `query=${encodeURIComponent(lucene)}`
 
   for (let attempt = 0; ; attempt++) {
     await waitForSlot(signal)
