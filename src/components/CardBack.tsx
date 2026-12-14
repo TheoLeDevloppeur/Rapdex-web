@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { GENRE_INFO } from '../lib/genre'
-import { knownRarity, RARITY_LABELS } from '../lib/rarity'
+import { RARITY_LABELS } from '../lib/rarity'
 import type { CollectionCard } from '../lib/useCards'
 import { GenreIcon } from './GenreBadge'
 import { TicketMark } from './Logo'
@@ -20,20 +20,11 @@ const shortDate = (iso: string) => {
  */
 export function CardBack({ card, total }: { card: CollectionCard; total: number }) {
   const sameDay = card.unlockedAt.slice(0, 10) === card.lastSeenAt.slice(0, 10)
-  const today = knownRarity(card.id)
   const facts: { label: string; value: string; note?: string }[] = [
     { label: 'Obtenue le', value: shortDate(card.unlockedAt) },
     { label: 'Vu en concert', value: `${card.timesSeen}×` },
     ...(sameDay ? [] : [{ label: 'Dernier concert', value: shortDate(card.lastSeenAt) }]),
-    {
-      label: 'Rareté',
-      value: RARITY_LABELS[card.rarity],
-      note: !card.rarityFrozenAt
-        ? 'En calcul : figée sous 24 h (compte connecté)'
-        : today && today !== card.rarity
-          ? `Figée le ${shortDate(card.rarityFrozenAt)} · aujourd'hui ${RARITY_LABELS[today].toLowerCase()}`
-          : `Figée le ${shortDate(card.rarityFrozenAt)}`,
-    },
+    { label: 'Rareté', value: RARITY_LABELS[card.rarity] },
     { label: 'Numéro', value: `#${pad(card.number)} sur ${total}` },
   ]
 
