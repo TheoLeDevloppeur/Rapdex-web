@@ -66,6 +66,21 @@ drop trigger if exists cards_before_write on public.cards;
 create trigger cards_before_write before insert or update on public.cards
   for each row execute function public.cards_before_write();
 
+-- Artistes collectionnés par les joueurs (sans dire qui les a), pour le calcul de rareté
+-- (scripts/rarity.mjs) : un artiste ajouté par un joueur reçoit sa rareté au calcul suivant.
+-- Seulement l'identifiant et le nom : aucune donnée sur les joueurs.
+create or replace function public.collected_artists()
+returns table (artist_id text, name text)
+language sql stable security definer set search_path = '' as $$
+  select distinct on (c.artist_id) c.artist_id, c.name
+  from public.cards c
+  where c.deleted_at is null
+  order by c.artist_id, c.updated_at desc;
+$$;
+
+revoke all on function public.collected_artists() from public;
+grant execute on function public.collected_artists() to anon, authenticated;
+
 -- Supprimer son compte (bouton du Profil) : le compte et toutes ses cartes disparaissent.
 create or replace function public.delete_my_account() returns void
 language plpgsql security definer set search_path = '' as $$

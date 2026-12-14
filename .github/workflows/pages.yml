@@ -1,5 +1,5 @@
 # Publie RapDex sur GitHub Pages : https://theoledevloppeur.github.io/Rapdex-web/
-# À chaque envoi sur main, après chaque calcul de rareté hebdomadaire, ou à la main (onglet Actions).
+# À chaque envoi sur main, après chaque calcul de rareté (quotidien), ou à la main (onglet Actions).
 #
 # À régler une fois sur GitHub : Settings → Pages → Build and deployment → Source : « GitHub Actions ».
 name: Publication GitHub Pages
@@ -10,7 +10,7 @@ on:
   # Le commit du calcul de rareté (fait par GitHub Actions) ne relance pas les autres workflows :
   # on republie quand ce calcul est fini.
   workflow_run:
-    workflows: ['Rareté hebdomadaire']
+    workflows: ['Rareté']
     types: [completed]
   workflow_dispatch:
 

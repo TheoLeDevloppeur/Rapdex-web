@@ -1,6 +1,14 @@
 #!/usr/bin/env node
 /**
- * Script de rareté RapDex — à lancer une fois par semaine (GitHub Actions : .github/workflows/rarity.yml).
+ * Script de rareté RapDex — lancé chaque jour (GitHub Actions : .github/workflows/rarity.yml).
+ *
+ * Artistes suivis : la liste scripts/seed-artists.txt + tous les artistes que les joueurs ont dans leur
+ * collection (comptes Supabase, fonction collected_artists). Un artiste ajouté par un joueur reçoit donc
+ * sa rareté au calcul suivant (le lendemain au plus tard).
+ * Chaque artiste est mesuré au plus une fois par semaine (mesures gardées dans artists.json) : le calcul
+ * quotidien ne mesure que les nouveaux, puis reclasse tout le monde.
+ * Un artiste qu'on ne peut pas mesurer (pas de page Wikipédia française, aucune vue, artiste que seul
+ * Spotify connaît) est « commune » : peu de demande. Seule une panne passagère le laisse sans rareté.
  *
  * Rareté = demande ÷ offre
  *   demande = vues de la page Wikipédia française sur 12 mois (le public de RapDex est francophone :
@@ -26,6 +34,8 @@
  * Variables d'environnement (lues aussi dans .env.local avec npm run rarity) :
  *   SETLISTFM_API_KEY   clé API setlist.fm (gratuite, usage non commercial : https://www.setlist.fm/settings/api)
  *   RAPDEX_CONTACT      (optionnel) une adresse ou une URL de contact, demandée par MusicBrainz et Wikimedia
+ *   VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY
+ *                       (optionnel) projet Supabase des comptes : artistes collectionnés par les joueurs
  *
  * Options :
  *   --resolve-only      seulement compléter le cache (MBID, Wikidata, pages Wikipédia) : pas besoin de clé
@@ -51,6 +61,8 @@ const TIERS = [
 const YEAR_WEIGHTS = [1, 0.5, 0.25]
 /** Au-delà (20 concerts par page), on arrête de compter (garde le quota setlist.fm de 1 440 requêtes/jour). */
 const MAX_SETLIST_PAGES = 12
+/** Une mesure (vues + concerts) reste valable 6 jours : chaque artiste est remesuré une fois par semaine. */
+const MEASURE_MAX_AGE_MS = 6 * 24 * 3600 * 1000
 
 const args = process.argv.slice(2)
 const resolveOnly = args.includes('--resolve-only')
@@ -233,7 +245,43 @@ async function concertsByYear(mbid) {
 /** Offre pondérée : les concerts récents comptent plus (voir YEAR_WEIGHTS). */
 const weightedSupply = (counts) => counts.reduce((sum, n, i) => sum + n * YEAR_WEIGHTS[i], 0)
 
+// ---------- 5. Artistes collectionnés par les joueurs (Supabase) ----------
+
+/**
+ * Les artistes présents dans les collections des joueurs : [{ artist_id, name }].
+ * Fonction collected_artists de supabase/schema.sql (ni joueurs ni nombres, juste les artistes).
+ * Renvoie [] si Supabase n'est pas configuré ou ne répond pas : le calcul se fait alors sans eux.
+ */
+async function collectedArtists() {
+  const url = process.env.VITE_SUPABASE_URL?.trim()
+  const key = (process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY)?.trim()
+  if (!url || !key) {
+    console.log('Supabase non configuré : seulement les artistes de seed-artists.txt.')
+    return []
+  }
+  try {
+    const response = await fetch(`${url}/rest/v1/rpc/collected_artists`, {
+      method: 'POST',
+      headers: { apikey: key, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: '{}',
+    })
+    if (!response.ok) throw new Error(`${response.status} ${await response.text()}`)
+    const rows = await response.json()
+    return Array.isArray(rows) ? rows.filter((r) => typeof r.artist_id === 'string' && typeof r.name === 'string') : []
+  } catch (err) {
+    console.log(`  ! Supabase : ${err.message} (calcul sans les artistes des joueurs)`)
+    return []
+  }
+}
+
 // ---------- Programme principal ----------
+
+/**
+ * @typedef {{
+ *   mbid: string|null, mbName?: string, wikidata?: string|null, wikiFr?: string|null, wikiEn?: string|null,
+ *   fromPlayers?: boolean, views?: number, concerts?: number[], measuredAt?: string
+ * }} CacheEntry
+ */
 
 async function main() {
   // Une ligne = « Nom » ou « Nom | MBID » (MBID imposé pour les homonymes).
@@ -243,10 +291,9 @@ async function main() {
     .filter((l) => l && !l.startsWith('#'))
     .slice(0, limit)
     .map((l) => l.split('|').map((part) => part.trim()))
-  const seed = lines.map(([name]) => name)
   const pinned = new Map(lines.filter(([, mbid]) => mbid).map(([name, mbid]) => [name, mbid]))
 
-  /** @type {Record<string, {mbid: string|null, mbName?: string, wikidata?: string|null, wikiFr?: string|null, wikiEn?: string|null}>} */
+  /** @type {Record<string, CacheEntry>} */
   let cache = {}
   try {
     cache = JSON.parse(await readText(CACHE_FILE))
@@ -262,10 +309,43 @@ async function main() {
       cache[name] = { mbid }
     }
   }
-  if (pinned.size) await saveCache()
 
-  // 1. MBID des nouveaux artistes
-  const missing = seed.filter((name) => !(name in cache))
+  // Les artistes suivis : la liste, ceux des joueurs déjà vus (gardés même si la carte a été retirée,
+  // pour que leur rareté ne disparaisse pas), et ceux des joueurs arrivés depuis le dernier calcul.
+  const seed = lines.map(([name]) => name)
+  const followed = new Set(seed)
+  if (limit === Infinity) {
+    for (const [key, entry] of Object.entries(cache)) if (entry.fromPlayers) followed.add(key)
+  }
+  /** Artistes que seul Spotify connaît (« spotify:… ») : ni MusicBrainz, ni Wikipédia, ni setlist.fm. */
+  const spotifyOnly = new Set()
+  const collected = limit === Infinity ? await collectedArtists() : []
+  if (collected.length) {
+    const byMbid = new Map(Object.entries(cache).filter(([, e]) => e.mbid).map(([key, e]) => [e.mbid, key]))
+    let fresh = 0
+    for (const { artist_id: id, name } of collected) {
+      if (id.startsWith('spotify:')) {
+        spotifyOnly.add(id)
+        continue
+      }
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) continue
+      let key = byMbid.get(id)
+      if (!key) {
+        // Même nom qu'un autre artiste suivi (homonyme) : on ajoute le début du MBID au nom.
+        key = cache[name] ? `${name} [${id.slice(0, 8)}]` : name
+        cache[key] = { mbid: id, mbName: name, fromPlayers: true }
+        byMbid.set(id, key)
+        fresh++
+      }
+      followed.add(key)
+    }
+    console.log(`Collections des joueurs : ${collected.length} artistes, dont ${fresh} nouveaux à suivre.`)
+  }
+  const artists = [...followed]
+  await saveCache()
+
+  // 1. MBID des nouveaux artistes de la liste
+  const missing = artists.filter((name) => !(name in cache))
   if (missing.length) console.log(`MusicBrainz : recherche de ${missing.length} MBID…`)
   let failuresInARow = 0
   for (const name of missing) {
@@ -287,7 +367,7 @@ async function main() {
   }
 
   // 2. Lien Wikidata (via MusicBrainz) puis titres des pages Wikipédia
-  const needWikidata = seed.filter((name) => cache[name]?.mbid && cache[name].wikidata === undefined)
+  const needWikidata = artists.filter((name) => cache[name]?.mbid && cache[name].wikidata === undefined)
   if (needWikidata.length) console.log(`MusicBrainz : liens Wikidata de ${needWikidata.length} artistes…`)
   failuresInARow = 0
   for (const name of needWikidata) {
@@ -300,7 +380,7 @@ async function main() {
       if (++failuresInARow >= 3) break
     }
   }
-  const needTitles = seed.filter((name) => cache[name]?.wikidata && cache[name].wikiFr === undefined)
+  const needTitles = artists.filter((name) => cache[name]?.wikidata && cache[name].wikiFr === undefined)
   if (needTitles.length) {
     console.log(`Wikidata : pages Wikipédia de ${needTitles.length} artistes…`)
     const titles = await resolveWikipediaTitles([...new Set(needTitles.map((n) => cache[n].wikidata))])
@@ -311,28 +391,30 @@ async function main() {
     await saveCache()
   }
 
-  const notFound = seed.filter((name) => name in cache && !cache[name].mbid)
-  const noWiki = seed.filter((name) => cache[name]?.mbid && cache[name].wikidata !== undefined && !cache[name].wikiFr && !cache[name].wikiEn)
-  const pending = seed.filter((name) => !(name in cache) || (cache[name].mbid && cache[name].wikidata === undefined))
+  const notFound = artists.filter((name) => name in cache && !cache[name].mbid)
+  const pending = artists.filter(
+    (name) => !(name in cache) || (cache[name].mbid && (cache[name].wikidata === undefined || (cache[name].wikidata && cache[name].wikiFr === undefined))),
+  )
   if (notFound.length) {
-    console.log(`Introuvables sur MusicBrainz (donc « commune ») : ${notFound.join(', ')}`)
+    console.log(`Introuvables sur MusicBrainz (sans rareté) : ${notFound.join(', ')}`)
     console.log('  → précise leur MBID dans seed-artists.txt : « Nom | MBID »')
   }
-  if (noWiki.length) console.log(`Sans page Wikipédia (donc « commune ») : ${noWiki.join(', ')}`)
-  if (pending.length) console.log(`À compléter au prochain calcul : ${pending.length} artistes`)
+  if (pending.length) console.log(`À compléter au prochain calcul : ${pending.join(', ')}`)
   if (resolveOnly) return
 
-  if (!process.env.SETLISTFM_API_KEY) {
+  // 3 et 4. Demande (vues Wikipédia en français) et offre (concerts sur 3 ans), au plus une fois par semaine
+  const now = Date.now()
+  const measurable = artists.filter((name) => cache[name]?.mbid && cache[name].wikiFr)
+  const isFresh = (e) => e.measuredAt && now - Date.parse(e.measuredAt) < MEASURE_MAX_AGE_MS && e.views !== undefined
+  const todo = measurable.filter((name) => !isFresh(cache[name]))
+  console.log(
+    `\nVues Wikipédia (fr) du ${PERIOD.start} au ${PERIOD.end}, concerts des 3 dernières années : ` +
+      `${todo.length} artistes à mesurer, ${measurable.length - todo.length} déjà mesurés cette semaine.`,
+  )
+  if (todo.length && !process.env.SETLISTFM_API_KEY) {
     throw new Error('Variable SETLISTFM_API_KEY manquante (mets ta clé setlist.fm dans .env.local, voir .env.example).')
   }
-
-  // 3 et 4. Demande (vues Wikipédia en français) et offre (concerts sur 3 ans) pour chaque artiste
-  console.log(`\nVues Wikipédia (fr) du ${PERIOD.start} au ${PERIOD.end}, concerts des 3 dernières années :`)
-  const noFrPage = seed.filter((name) => cache[name]?.wikiEn && !cache[name].wikiFr)
-  if (noFrPage.length) console.log(`Sans page Wikipédia française (donc « commune ») : ${noFrPage.join(', ')}`)
-  const rows = []
   const failed = []
-  const todo = seed.filter((name) => cache[name]?.mbid && cache[name].wikiFr)
   for (const [pass, names] of [
     [1, todo],
     [2, failed],
@@ -348,24 +430,42 @@ async function main() {
       const entry = cache[name]
       try {
         const views = await pageViews('fr.wikipedia', entry.wikiFr)
-        if (views === 0) {
-          console.log(`  ? ${name} : aucune vue Wikipédia, ignoré`)
-          continue
-        }
-        const concerts = await concertsByYear(entry.mbid)
-        const supply = weightedSupply(concerts)
-        const score = views / (supply + 1)
-        rows.push({ name, mbid: entry.mbid, views, concerts, supply, score })
-        console.log(
-          `  ${name} : ${views.toLocaleString('fr-FR')} vues, concerts ${concerts.join(' / ')} → offre ${supply} → ${Math.round(score).toLocaleString('fr-FR')}`,
-        )
+        // Aucune vue : inutile de compter les concerts, l'artiste sera « commune ».
+        const concerts = views === 0 ? [0, 0, 0] : await concertsByYear(entry.mbid)
+        Object.assign(entry, { views, concerts, measuredAt: new Date().toISOString() })
+        await saveCache()
+        console.log(`  ${name} : ${views.toLocaleString('fr-FR')} vues, concerts ${concerts.join(' / ')}`)
       } catch (err) {
         console.log(`  ! ${name} : ${err.message}`)
         if (pass === 1) failed.push(name)
       }
     }
   }
-  if (failed.length) console.log(`Toujours refusés (« commune » cette semaine) : ${failed.join(', ')}`)
+  if (failed.length) console.log(`Pas mesurés cette fois (ancienne mesure gardée s'il y en a une) : ${failed.join(', ')}`)
+
+  // Score de chaque artiste mesuré (mesure du jour, ou d'il y a moins d'une semaine, ou la dernière connue)
+  const rows = []
+  /** Mesurables sans demande, ou sans page Wikipédia française : « commune ». */
+  const unscored = []
+  for (const name of artists) {
+    const entry = cache[name]
+    if (!entry?.mbid) continue
+    const noFrPage = entry.wikidata === null || (entry.wikidata && entry.wikiFr === null)
+    if (noFrPage || entry.views === 0) {
+      unscored.push({ name: entry.fromPlayers ? `${name} ★` : name, mbid: entry.mbid, reason: noFrPage ? 'pas de page Wikipédia française' : 'aucune vue' })
+      continue
+    }
+    if (!entry.views || !entry.concerts) continue // jamais mesuré (panne) : pas de rareté cette fois
+    const supply = weightedSupply(entry.concerts)
+    rows.push({
+      name: entry.fromPlayers ? `${name} ★` : name,
+      mbid: entry.mbid,
+      views: entry.views,
+      concerts: entry.concerts,
+      supply,
+      score: entry.views / (supply + 1),
+    })
+  }
   if (rows.length === 0) throw new Error('Aucun artiste calculé : rien à écrire.')
 
   // 5. Classement par centiles (meilleur score = plus rare)
@@ -376,12 +476,19 @@ async function main() {
   })
 
   // 6. Fichiers de sortie
-  const rarity = sortKeys(Object.fromEntries(rows.map((r) => [r.mbid, r.rarity])))
+  const rarity = sortKeys({
+    ...Object.fromEntries(unscored.map((u) => [u.mbid, 'commune'])),
+    ...Object.fromEntries([...spotifyOnly].map((id) => [id, 'commune'])),
+    ...Object.fromEntries(rows.map((r) => [r.mbid, r.rarity])),
+  })
   if (!dryRun) await writeFile(OUTPUT_FILE, JSON.stringify(rarity, null, 2) + '\n')
-  await writeFile(REPORT_FILE, report(rows))
+  await writeFile(REPORT_FILE, report(rows, unscored, spotifyOnly.size))
 
   const counts = TIERS.map((t) => `${rows.filter((r) => r.rarity === t.rarity).length} ${t.rarity}`).join(', ')
-  console.log(`\n${dryRun ? `Essai (${OUTPUT_FILE} inchangé)` : OUTPUT_FILE} : ${rows.length} artistes (${counts}).`)
+  console.log(
+    `\n${dryRun ? `Essai (${OUTPUT_FILE} inchangé)` : OUTPUT_FILE} : ${Object.keys(rarity).length} artistes ` +
+      `(classés : ${counts} ; « commune » sans mesure possible : ${unscored.length + spotifyOnly.size}).`,
+  )
   console.log(`Rapport : ${REPORT_FILE}`)
 }
 
@@ -389,7 +496,7 @@ function sortKeys(object) {
   return Object.fromEntries(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)))
 }
 
-function report(rows) {
+function report(rows, unscored, spotifyOnlyCount) {
   const date = new Date().toISOString().slice(0, 10)
   const fmt = (n) => Math.round(n).toLocaleString('fr-FR')
   const lines = [
@@ -397,7 +504,7 @@ function report(rows) {
     '',
     `Score = vues de la page Wikipédia française (du ${PERIOD.start} au ${PERIOD.end}) ÷ (offre + 1).`,
     `Offre = concerts des 12 derniers mois × ${YEAR_WEIGHTS[0]} + de l'année d'avant × ${YEAR_WEIGHTS[1]} + de celle d'encore avant × ${YEAR_WEIGHTS[2]}.`,
-    'Du plus rare au plus commun.',
+    'Du plus rare au plus commun. ★ : artiste ajouté par un joueur (hors seed-artists.txt).',
     '',
     '| # | Artiste | Vues Wikipédia (fr) | Concerts (0-12 / 12-24 / 24-36 mois) | Offre | Score | Rareté |',
     '| --- | --- | ---: | :---: | ---: | ---: | --- |',
@@ -405,6 +512,11 @@ function report(rows) {
       (r, i) =>
         `| ${i + 1} | ${r.name} | ${fmt(r.views)} | ${r.concerts.join(' / ')} | ${r.supply} | ${fmt(r.score)} | ${r.rarity} |`,
     ),
+    '',
+    `## « Commune » sans mesure possible (${unscored.length + spotifyOnlyCount})`,
+    '',
+    ...unscored.map((u) => `- ${u.name} : ${u.reason}`),
+    ...(spotifyOnlyCount ? [`- ${spotifyOnlyCount} artiste(s) connu(s) seulement de Spotify`] : []),
     '',
   ]
   return lines.join('\n')

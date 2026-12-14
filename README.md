@@ -49,9 +49,14 @@ vers l'appli est le point fragile.
 
 ## Rareté
 
-`npm run rarity` calcule `public/rarity.json` : vues Wikipédia sur 12 mois (pages fr + en) ÷ (concerts setlist.fm
-des 12 derniers mois + 1). Il faut la variable `SETLISTFM_API_KEY`. Sur GitHub, le calcul tourne chaque lundi
-(`.github/workflows/rarity.yml`). La liste des artistes suivis est dans `scripts/seed-artists.txt`.
+`npm run rarity` calcule `public/rarity.json` : vues de la page Wikipédia française sur 12 mois ÷ (concerts
+setlist.fm des 3 dernières années, pondérés 1 / 0,5 / 0,25, + 1), puis classement par centiles.
+Il faut la variable `SETLISTFM_API_KEY`. Sur GitHub, le calcul tourne chaque jour (`.github/workflows/rarity.yml`).
+
+Artistes suivis : `scripts/seed-artists.txt` + tous ceux que les joueurs connectés ont dans leur collection
+(fonction Supabase `collected_artists`). Un artiste ajouté reçoit sa rareté le lendemain au plus tard.
+Chaque artiste n'est remesuré qu'une fois par semaine (mesures gardées dans `scripts/artists.json`).
+Sans page Wikipédia française, sans vues, ou connu seulement de Spotify : « commune ».
 
 ## Organisation
 

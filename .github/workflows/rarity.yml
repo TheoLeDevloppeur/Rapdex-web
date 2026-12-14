@@ -1,15 +1,18 @@
-# Calcule la rareté des artistes chaque lundi et met à jour public/rarity.json.
+# Calcule la rareté des artistes chaque jour et met à jour public/rarity.json.
+# Artistes suivis : scripts/seed-artists.txt + ceux que les joueurs ont dans leur collection (Supabase).
+# Chaque artiste n'est remesuré qu'une fois par semaine ; le calcul du jour mesure surtout les nouveaux.
 # Une fois fini, la publication GitHub Pages (pages.yml) se relance : l'appli a les nouvelles raretés.
 #
 # À configurer une fois sur GitHub (Settings → Secrets and variables → Actions) :
 #   Secret    : SETLISTFM_API_KEY
-#   Variable  : RAPDEX_CONTACT (optionnel, contact demandé par MusicBrainz et Wikimedia)
-# Lancement à la main : onglet Actions → « Rareté hebdomadaire » → Run workflow.
-name: Rareté hebdomadaire
+#   Variables : VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY (déjà là pour le site)
+#               RAPDEX_CONTACT (optionnel, contact demandé par MusicBrainz et Wikimedia)
+# Lancement à la main : onglet Actions → « Rareté » → Run workflow.
+name: Rareté
 
 on:
   schedule:
-    - cron: '0 4 * * 1' # lundi 4 h (UTC)
+    - cron: '0 4 * * *' # chaque jour à 4 h (UTC)
   workflow_dispatch:
 
 permissions:
@@ -31,6 +34,8 @@ jobs:
         env:
           SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
           RAPDEX_CONTACT: ${{ vars.RAPDEX_CONTACT }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: Enregistrer les fichiers mis à jour
         run: |
@@ -40,6 +45,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Pas de changement."
           else
-            git commit -m "Rareté : mise à jour hebdomadaire"
+            git commit -m "Rareté : mise à jour"
             git push
           fi

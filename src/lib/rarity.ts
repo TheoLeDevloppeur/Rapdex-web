@@ -12,7 +12,7 @@ export const RARITY_LABELS: Record<Rarity, string> = {
 
 const isRarity = (value: unknown): value is Rarity => RARITIES.includes(value as Rarity)
 
-/** Table MBID → rareté, lue dans public/rarity.json (produit chaque semaine par scripts/rarity.mjs). */
+/** Table MBID → rareté, lue dans public/rarity.json (produit chaque jour par scripts/rarity.mjs). */
 let rarities: Record<string, Rarity> = {}
 
 /**

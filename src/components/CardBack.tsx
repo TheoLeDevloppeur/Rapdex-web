@@ -29,7 +29,7 @@ export function CardBack({ card, total }: { card: CollectionCard; total: number 
       label: 'Rareté',
       value: RARITY_LABELS[card.rarity],
       note: !card.rarityFrozenAt
-        ? 'Figée au prochain calcul'
+        ? 'En calcul : figée sous 24 h (compte connecté)'
         : today && today !== card.rarity
           ? `Figée le ${shortDate(card.rarityFrozenAt)} · aujourd'hui ${RARITY_LABELS[today].toLowerCase()}`
           : `Figée le ${shortDate(card.rarityFrozenAt)}`,
