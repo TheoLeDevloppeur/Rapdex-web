@@ -43,6 +43,8 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /Rapdex-web/
+          # Relais Spotify (dossier worker/) : photos d'artistes en dernier recours. Adresse publique, pas un secret.
+          VITE_SPOTIFY_PROXY: https://rapdex-spotify.theo-rapdex.workers.dev
 
       # GitHub Pages n'a pas de redirection : une adresse comme /Rapdex-web/carte/xyz renvoie 404.html.
       # 404.html = l'appli elle-même, qui affiche alors la bonne page.
