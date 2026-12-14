@@ -115,6 +115,22 @@
   text-underline-offset: 2px;
 }
 
+/* Lien vers l'artiste sur Spotify, avec le logo (21 px minimum, règles Spotify) */
+.photo-credit .spotify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  vertical-align: middle;
+  font-weight: 700;
+}
+
+.spotify-logo {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+
 .photo-error {
   color: var(--sirene);
 }

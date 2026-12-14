@@ -167,6 +167,33 @@
 }
 
 /*
+ * Photo Spotify (lib/spotify.ts) : règles Spotify, image entière, sans recadrage ni dégradé par-dessus,
+ * coins arrondis ; le logo Spotify (21 px minimum) à côté de la pastille du genre, hors de l'image.
+ */
+.card-art.is-spotify::after {
+  display: none;
+}
+
+.card-photo.spotify {
+  left: 50%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 3.5cqi;
+  transform: translateX(-50%);
+}
+
+.card-spotify {
+  position: absolute;
+  right: 16cqi;
+  bottom: 5cqi;
+  z-index: 1;
+  width: max(21px, 10cqi);
+  height: max(21px, 10cqi);
+}
+
+/*
  * ---------- Styles par rareté (DA : la couleur du cadre suit la rareté) ----------
  * Commune : gris, rayures. Rare : bleu, sillons de vinyle.
  * Épique : violet, quadrillage. Légendaire : or, rayons, fond teinté et reflet qui passe.

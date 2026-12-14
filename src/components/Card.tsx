@@ -2,6 +2,8 @@ import { useState, type CSSProperties } from 'react'
 import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { spotifySrcSet, useSpotifyArtist } from '../lib/spotify'
+import { SpotifyIcon } from './SpotifyIcon'
 import { visualFor, type Pattern } from '../lib/visual'
 import { CardVisual } from './CardVisual'
 import { GenreIcon } from './GenreBadge'
@@ -62,7 +64,7 @@ type Props = {
  * Carte d'artiste au format 2:3, façon billet de concert (DA « Cartes & raretés »).
  * - La rareté donne tout l'habillage : cadre, pastille, couleur des initiales, motif, halo (classe r-<rareté>).
  * - L'image : ta photo du concert, sinon la photo Wikimedia de l'artiste (lib/photo.ts),
- *   sinon un motif réglé par le nom (lib/visual.ts) avec les initiales.
+ *   sinon la photo Spotify (lib/spotify.ts), sinon un motif réglé par le nom (lib/visual.ts) avec les initiales.
  * - Le genre (rap, chant, DJ) garde son code couleur : la pastille ronde en bas à droite.
  */
 export function Card({ artist, number }: Props) {
@@ -72,7 +74,11 @@ export function Card({ artist, number }: Props) {
   const letters = initials(artist.name)
   // Ta photo du concert d'abord, sinon la photo Wikimedia, sinon motif + initiales.
   // Photo injoignable (hors ligne, pas encore en cache) : on retombe sur le motif.
-  const photoUrl = artist.ownPhoto ?? artist.photo?.url
+  // En dernier recours (ni ta photo ni photo Wikimedia) : la photo Spotify, jamais gardée sur le téléphone.
+  const spotify = useSpotifyArtist(artist.name, !artist.ownPhoto && artist.photo === null)
+  const spotifyUrl = spotify?.images[0]?.url
+  const photoUrl = artist.ownPhoto ?? artist.photo?.url ?? spotifyUrl
+  const fromSpotify = photoUrl !== undefined && photoUrl === spotifyUrl
   const [failedUrl, setFailedUrl] = useState<string>()
   const showPhoto = photoUrl !== undefined && photoUrl !== failedUrl
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
@@ -84,11 +90,13 @@ export function Card({ artist, number }: Props) {
           <span>#{pad(number)}</span>
           <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
         </div>
-        <div className={`card-art${showPhoto ? ' has-photo' : ''}`}>
+        <div className={`card-art${showPhoto ? ' has-photo' : ''}${showPhoto && fromSpotify ? ' is-spotify' : ''}`}>
           {showPhoto ? (
             <img
-              className="card-photo"
+              className={`card-photo${fromSpotify ? ' spotify' : ''}`}
               src={photoUrl}
+              srcSet={fromSpotify && spotify ? spotifySrcSet(spotify) : undefined}
+              sizes={fromSpotify ? '(max-width: 600px) 45vw, 320px' : undefined}
               alt=""
               loading="lazy"
               decoding="async"
@@ -107,6 +115,7 @@ export function Card({ artist, number }: Props) {
           {artist.name}
         </div>
         {date && <div className="card-date">Ajoutée le {date}</div>}
+        {showPhoto && fromSpotify && <SpotifyIcon className="card-spotify" />}
         <span className="card-genre" title={genre.label} aria-label={genre.label}>
           <GenreIcon genre={artist.genre} />
         </span>

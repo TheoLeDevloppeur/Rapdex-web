@@ -15,6 +15,9 @@ dist-ssr
 .env
 .env.*
 !.env.example
+# Relais Spotify : clés pour l'essai en local, fichiers de wrangler
+.dev.vars
+.wrangler
 .claude/settings.local.json
 
 # Editor directories and files

@@ -7,6 +7,8 @@ import { addCard, getStoredCard, removeCard, setOwnPhoto, undoAdd, type StoredCa
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
+import { useSpotifyArtist } from '../lib/spotify'
+import { SpotifyIcon } from '../components/SpotifyIcon'
 import { knownRarity, RARITY_LABELS } from '../lib/rarity'
 import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
@@ -216,6 +218,7 @@ export function Detail() {
 function PhotoBlock({ card }: { card: StoredCard }) {
   const input = useRef<HTMLInputElement>(null)
   const [error, setError] = useState(false)
+  const spotify = useSpotifyArtist(card.name, !card.ownPhoto && card.photo === null)
 
   async function choose(file: File | undefined) {
     if (!file) return
@@ -237,6 +240,17 @@ function PhotoBlock({ card }: { card: StoredCard }) {
         {card.photo.license && ` · ${card.photo.license}`} ·{' '}
         <a href={card.photo.page} target="_blank" rel="noreferrer">
           Wikimedia Commons
+        </a>
+      </>
+    )
+  else if (card.photo === null && spotify)
+    // Règles Spotify : logo + lien vers l'artiste sur Spotify.
+    credit = (
+      <>
+        Photo : Spotify ·{' '}
+        <a className="spotify-link" href={spotify.url} target="_blank" rel="noreferrer">
+          <SpotifyIcon className="spotify-logo" />
+          Ouvrir sur Spotify
         </a>
       </>
     )

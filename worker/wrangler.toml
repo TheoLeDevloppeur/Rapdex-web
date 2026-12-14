@@ -1,0 +1,8 @@
+# Relais Spotify de RapDex (voir src/index.js et README.md).
+name = "rapdex-spotify"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Pas de statistiques d'usage envoyées à Cloudflare par wrangler.
+send_metrics = false
