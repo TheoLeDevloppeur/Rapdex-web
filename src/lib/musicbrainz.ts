@@ -259,7 +259,12 @@ async function combine(
       secondary: false,
     }))
   const blocked = new Set(withFame.filter((a) => !isArtist(a)).map((a) => fold(a.name)))
-  return spotifyOrNull ? withSpotify(input, ranked, spotifyOrNull, { ghosts, blocked }, complete, signal) : ranked
+  if (spotifyOrNull) return withSpotify(input, ranked, spotifyOrNull, { ghosts, blocked }, complete, signal)
+  // Spotify ne répond pas (en pause, hors service) : une fiche maigre au nom exact de ce qui est tapé
+  // revient quand même (« bedry » → Bedry, « French rapper »), sinon l'artiste serait introuvable.
+  const exact = ghosts.find((g) => fold(g.name) === target)
+  if (exact && !ranked.some((r) => !r.secondary && fold(r.name) === target)) return [exact, ...ranked]
+  return ranked
 }
 
 /** Au plus combien d'artistes connus seulement de Spotify on ajoute. */
