@@ -200,6 +200,20 @@ button {
   outline-offset: 3px;
 }
 
+/* Sur mobile : pas de logo dans la barre, et « Ajouter une carte » lu seulement par les lecteurs d'écran */
+.nav-brand {
+  display: none;
+}
+
+.nav-add-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- Message après une action (components/Toast.tsx) ---------- */
 .toast-host {
   position: fixed;
@@ -282,4 +296,120 @@ button {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ---------- Ordinateur (1024 px et plus) ----------
+ * Tout ce qui suit ne s'applique qu'aux grands écrans : l'appli mobile ne change pas.
+ * La barre du bas devient une barre latérale à gauche, et le contenu prend la largeur de l'écran.
+ */
+@media (min-width: 1024px) {
+  :root {
+    --sidebar: 248px;
+  }
+
+  .app {
+    max-width: none;
+    padding-left: var(--sidebar);
+  }
+
+  .screen {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: var(--space-xxl) 48px 64px;
+  }
+
+  /* Barre latérale */
+  .nav {
+    inset: 0 auto 0 0;
+    width: var(--sidebar);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxl);
+    padding: var(--space-xxl) var(--space-lg);
+    border-top: 0;
+    border-right: 1px solid var(--beton);
+  }
+
+  .nav-brand {
+    display: block;
+    padding: 0 var(--space-md);
+    text-decoration: none;
+  }
+
+  .nav-brand .logo {
+    font-size: 30px;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+    max-width: none;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* « Ajouter une carte » en haut de la liste : c'est l'action principale */
+  .nav-list li:nth-child(2) {
+    order: -1;
+    margin-bottom: var(--space-md);
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+  }
+
+  .nav-link:hover {
+    background: var(--asphalte);
+    color: var(--papier);
+  }
+
+  .nav-link.active {
+    background: var(--asphalte);
+  }
+
+  .nav-add {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: var(--touch-primary);
+    border-radius: 16px;
+    text-decoration: none;
+    font: 800 16px/1.2 var(--body);
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+  }
+
+  .nav-add:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--volt-ombre);
+  }
+
+  .nav-add svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-add-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  /* Messages : en bas, centrés sur le contenu (pas sous la barre latérale) */
+  .toast-host {
+    left: var(--sidebar);
+    bottom: var(--space-xl);
+  }
 }

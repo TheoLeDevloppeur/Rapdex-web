@@ -301,6 +301,40 @@
   margin-top: var(--space-md);
 }
 
+/* ---------- Ordinateur : grille large, filtres moins étirés ---------- */
+@media (min-width: 1024px) {
+  .collection {
+    gap: var(--space-xl);
+  }
+
+  /* Le logo est déjà en haut de la barre latérale */
+  .col-head > .logo {
+    display: none;
+  }
+
+  .counter {
+    font-size: 80px;
+  }
+
+  .filter-bar {
+    max-width: 560px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: var(--space-xl) var(--space-lg);
+  }
+
+  .empty {
+    padding-top: var(--space-xxl);
+  }
+
+  .empty .btn-primary {
+    width: auto;
+    min-width: 320px;
+  }
+}
+
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
 .reduce-motion .card-link {
   transition: none;

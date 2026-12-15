@@ -1,0 +1,38 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+
+/**
+ * Connexion à Supabase (comptes Discord et sauvegarde des cartes, voir auth.ts et sync.ts).
+ *
+ * L'adresse du projet et sa clé publique (« anon » ou « publishable ») sont faites pour être dans le
+ * site : la sécurité vient des règles de la base (supabase/schema.sql), pas du secret de la clé.
+ * Ne jamais mettre ici la clé « service_role ».
+ *
+ * Sans ces deux variables, les comptes sont désactivés et l'appli marche comme avant, sans compte.
+ * La librairie n'est chargée que si les comptes sont activés.
+ */
+const URL: string | undefined = import.meta.env.VITE_SUPABASE_URL || undefined
+/** Clé publique : « publishable » (sb_publishable_…, récente) ou « anon » (ancienne) ; les deux noms marchent. */
+const KEY: string | undefined =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY || undefined
+
+export const accountsEnabled = URL !== undefined && KEY !== undefined
+
+let client: Promise<SupabaseClient> | null = null
+
+/** Le client Supabase (créé au premier appel), ou null si les comptes sont désactivés. */
+export function getSupabase(): Promise<SupabaseClient> | null {
+  if (!accountsEnabled) return null
+  client ??= import('@supabase/supabase-js').then(({ createClient }) =>
+    createClient(URL!, KEY!, {
+      auth: {
+        // PKCE : Discord renvoie un code (?code=…) que le client échange contre la session.
+        flowType: 'pkce',
+        detectSessionInUrl: true,
+        persistSession: true,
+        autoRefreshToken: true,
+        storageKey: 'rapdex-session',
+      },
+    }),
+  )
+  return client
+}

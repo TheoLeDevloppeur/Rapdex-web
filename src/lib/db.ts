@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie'
 import type { Genre } from './genre'
 import { findPhoto, type WikiPhoto } from './photo'
-import { knownRarity, type Rarity } from './rarity'
+import { knownRarity, rarityFormula, type Rarity } from './rarity'
 
 /**
  * Une carte telle qu'elle est enregistrée sur le téléphone (IndexedDB).
@@ -10,6 +10,9 @@ import { knownRarity, type Rarity } from './rarity'
  * de la semaine suivante ne la change plus. Si l'artiste n'a pas encore de rareté calculée au moment
  * de l'ajout, la carte suit le fichier de rareté jusqu'à ce qu'il en ait une, puis la fige
  * (voir freezeRarities).
+ *
+ * Le téléphone reste la référence, avec ou sans compte. Connecté (compte Discord), les cartes
+ * modifiées (dirty = 1) partent sur le serveur et celles des autres téléphones arrivent (voir sync.ts).
  */
 export type StoredCard = {
   /** Identifiant unique de l'artiste (MBID MusicBrainz à partir de l'étape 4). */
@@ -32,10 +35,16 @@ export type StoredCard = {
   photo?: WikiPhoto | null
   /** Dernière recherche de photo : date et heure ISO (on réessaie tous les 30 jours si l'artiste n'en avait pas). */
   photoCheckedAt?: string
-  /** Ta photo du concert, en JPEG réduit (data URL). Passe avant toutes les autres photos. */
+  /** Ta photo du concert, en JPEG réduit (data URL). Passe avant toutes les autres photos. Reste sur ce téléphone. */
   ownPhoto?: string
   /** Identifiant Spotify de l'artiste (carte ajoutée depuis la recherche) : sa photo Spotify, sans erreur d'homonyme. */
   spotifyId?: string
+  /** Dernière modification de la carte : date et heure ISO (départage deux téléphones). */
+  updatedAt: string
+  /** Carte retirée : date et heure ISO. On garde la trace pour que le retrait arrive sur les autres téléphones. */
+  deletedAt?: string
+  /** 1 : modifiée depuis le dernier envoi au serveur (nombre et pas booléen : IndexedDB n'indexe pas les booléens). */
+  dirty: 0 | 1
 }
 
 /** Ce qu'il faut pour ajouter une carte : l'artiste vu en concert (et sa photo si on l'a déjà trouvée). */
@@ -44,10 +53,44 @@ export type NewCard = Pick<StoredCard, 'id' | 'name' | 'genre' | 'photo' | 'spot
 export const db = new Dexie('rapdex') as Dexie & { cards: Table<StoredCard, string> }
 
 // Version 1 du schéma : clé primaire id, index sur les dates pour trier.
-// Pour changer le schéma plus tard, ajouter une db.version(2) en dessous, ne jamais modifier celle-ci.
+// Pour changer le schéma, ajouter une version en dessous, ne jamais modifier les précédentes.
 db.version(1).stores({
   cards: 'id, unlockedAt, lastSeenAt',
 })
+
+// Version 2 (comptes) : date de modification, retrait gardé en trace, carte à envoyer au serveur.
+db.version(2)
+  .stores({
+    cards: 'id, unlockedAt, lastSeenAt, dirty',
+  })
+  .upgrade((tx) =>
+    tx
+      .table('cards')
+      .toCollection()
+      .modify((card: StoredCard) => {
+        card.updatedAt = card.lastSeenAt
+        card.dirty = 1
+      }),
+  )
+
+// ---------- Prévenir la synchro qu'une carte a changé ----------
+
+const changeListeners = new Set<() => void>()
+
+/** Appelé après chaque modification faite sur ce téléphone (sync.ts s'y abonne). */
+export function onLocalChange(listener: () => void) {
+  changeListeners.add(listener)
+  return () => changeListeners.delete(listener)
+}
+
+const changed = () => changeListeners.forEach((l) => l())
+
+/** Ce qu'on ajoute à toute modification faite sur ce téléphone : à envoyer au serveur. */
+const touched = (at = new Date().toISOString()) => ({ updatedAt: at, dirty: 1 as const })
+
+const isLive = (card: StoredCard | undefined): card is StoredCard => !!card && !card.deletedAt
+
+// ---------- Ajouter, annuler, retirer ----------
 
 /**
  * Ajoute la carte d'un artiste vu en concert.
@@ -56,21 +99,22 @@ db.version(1).stores({
  */
 export async function addCard(artist: NewCard, now = new Date()): Promise<'new' | 'again'> {
   const at = now.toISOString()
-  return db.transaction('rw', db.cards, async () => {
+  const result = await db.transaction('rw', db.cards, async () => {
     const existing = await db.cards.get(artist.id)
-    if (existing) {
+    if (isLive(existing)) {
       await db.cards.update(artist.id, {
         timesSeen: existing.timesSeen + 1,
         lastSeenAt: at,
         // Ancienne carte sans identifiant Spotify : on le garde s'il vient d'être trouvé.
         ...(!existing.spotifyId && artist.spotifyId ? { spotifyId: artist.spotifyId } : {}),
+        ...touched(at),
       })
-      return 'again'
+      return 'again' as const
     }
-    // Nouvelle carte : on fige sa rareté du moment (si l'artiste en a déjà une).
+    // Nouvelle carte (ou carte retirée autrefois, qui repart de zéro) : on fige sa rareté du moment.
     const rarity = knownRarity(artist.id)
     const { photo, spotifyId, ...rest } = artist
-    await db.cards.add({
+    await db.cards.put({
       ...rest,
       unlockedAt: at,
       timesSeen: 1,
@@ -79,12 +123,15 @@ export async function addCard(artist: NewCard, now = new Date()): Promise<'new' 
       // Photo pas trouvée à temps (undefined) : fillMissingPhotos la cherchera plus tard.
       ...(photo !== undefined ? { photo, photoCheckedAt: at } : {}),
       ...(spotifyId ? { spotifyId } : {}),
+      ...touched(at),
     })
-    return 'new'
+    return 'new' as const
   })
+  changed()
+  return result
 }
 
-/** La carte telle qu'elle est enregistrée (avant un ajout, pour pouvoir l'annuler). */
+/** La carte telle qu'elle est enregistrée (avant un ajout, pour pouvoir l'annuler). Peut être une carte retirée. */
 export const getStoredCard = (id: string) => db.cards.get(id)
 
 /**
@@ -92,9 +139,24 @@ export const getStoredCard = (id: string) => db.cards.get(id)
  * ou retrouve son état d'avant (concert en trop sur un artiste déjà vu).
  */
 export async function undoAdd(id: string, previous: StoredCard | undefined) {
-  if (previous) await db.cards.put(previous)
-  else await db.cards.delete(id)
+  if (previous) await db.cards.put({ ...previous, ...touched() })
+  else await db.cards.update(id, { deletedAt: new Date().toISOString(), ...touched() })
+  changed()
 }
+
+/** Retire une carte de la collection (gardée en trace pour les autres téléphones). */
+export async function removeCard(id: string): Promise<void> {
+  const at = new Date().toISOString()
+  await db.cards.update(id, { deletedAt: at, ...touched(at) })
+  changed()
+}
+
+/** Ta photo du concert (data URL), ou undefined pour la retirer. Elle reste sur ce téléphone : pas d'envoi. */
+export function setOwnPhoto(id: string, ownPhoto: string | undefined) {
+  return db.cards.update(id, { ownPhoto })
+}
+
+// ---------- Tâches de fond ----------
 
 /**
  * Fige la rareté des cartes qui n'en ont pas encore, dès que l'artiste apparaît dans le fichier
@@ -103,13 +165,49 @@ export async function undoAdd(id: string, previous: StoredCard | undefined) {
  */
 export async function freezeRarities(now = new Date()) {
   const at = now.toISOString()
+  // Nouveau calcul de rareté (fans Deezer au lieu des vues Wikipédia) : une seule fois sur ce téléphone,
+  // les cartes déjà figées reprennent la rareté du nouveau calcul. Les autres téléphones la reçoivent
+  // par la synchro (la carte est marquée modifiée).
+  const formula = rarityFormula()
+  const recompute = formula > appliedFormula()
+  let any = false
   await db.transaction('rw', db.cards, async () => {
     const cards = await db.cards.toArray()
     for (const card of cards) {
+      if (card.deletedAt) continue
+      if (recompute && card.rarity) {
+        const rarity = knownRarity(card.id)
+        // Artiste pas (encore) dans le nouveau fichier : la carte suit le fichier jusqu'à ce qu'il y soit.
+        await db.cards.update(card.id, { rarity, rarityFrozenAt: rarity ? at : undefined, ...touched(at) })
+        any = true
+        continue
+      }
       const rarity = card.rarity ? undefined : knownRarity(card.id)
-      if (rarity) await db.cards.update(card.id, { rarity, rarityFrozenAt: at })
+      if (rarity) {
+        await db.cards.update(card.id, { rarity, rarityFrozenAt: at, ...touched(at) })
+        any = true
+      }
     }
   })
+  if (recompute) setAppliedFormula(formula)
+  if (any) changed()
+}
+
+/** Dernière version du calcul de rareté appliquée aux cartes de ce téléphone. */
+const FORMULA_KEY = 'rapdex-rarity-formula'
+function appliedFormula() {
+  try {
+    return Number(localStorage.getItem(FORMULA_KEY)) || 1
+  } catch {
+    return 1
+  }
+}
+function setAppliedFormula(version: number) {
+  try {
+    localStorage.setItem(FORMULA_KEY, String(version))
+  } catch {
+    // Stockage indisponible (navigation privée) : on refigera au prochain lancement, sans dégât.
+  }
 }
 
 const MONTH = 30 * 24 * 3600 * 1000
@@ -127,12 +225,16 @@ export async function fillMissingPhotos(now = new Date()) {
     const cards = await db.cards.toArray()
     const todo = cards.filter(
       (c) =>
-        c.photo === undefined ||
-        (c.photo === null && (!c.photoCheckedAt || now.getTime() - Date.parse(c.photoCheckedAt) > MONTH)),
+        !c.deletedAt &&
+        (c.photo === undefined ||
+          (c.photo === null && (!c.photoCheckedAt || now.getTime() - Date.parse(c.photoCheckedAt) > MONTH))),
     )
     for (const card of todo) {
       const photo = await findPhoto(card.id)
-      await db.cards.update(card.id, { photo, photoCheckedAt: new Date().toISOString() })
+      const at = new Date().toISOString()
+      // Une photo trouvée part aussi sur le serveur ; « toujours pas de photo » reste sur ce téléphone.
+      await db.cards.update(card.id, { photo, photoCheckedAt: at, ...(photo ? touched(at) : {}) })
+      if (photo) changed()
     }
   } catch {
     // Pas de réseau ou Wikimedia indisponible : on réessaiera au prochain lancement.
@@ -141,20 +243,14 @@ export async function fillMissingPhotos(now = new Date()) {
   }
 }
 
-/** Ta photo du concert (data URL), ou undefined pour la retirer et revenir à la photo Wikimedia. */
-export function setOwnPhoto(id: string, ownPhoto: string | undefined) {
-  return db.cards.update(id, { ownPhoto })
+// ---------- Lecture ----------
+
+/** Toutes les cartes de la collection, dans l'ordre où elles ont été débloquées (la première d'abord). */
+export async function getCards(): Promise<StoredCard[]> {
+  return (await db.cards.orderBy('unlockedAt').toArray()).filter(isLive)
 }
 
-/** Toutes les cartes, dans l'ordre où elles ont été débloquées (la première d'abord). */
-export function getCards(): Promise<StoredCard[]> {
-  return db.cards.orderBy('unlockedAt').toArray()
-}
-
-export function getCard(id: string): Promise<StoredCard | undefined> {
-  return db.cards.get(id)
-}
-
-export function removeCard(id: string): Promise<void> {
-  return db.cards.delete(id)
+export async function getCard(id: string): Promise<StoredCard | undefined> {
+  const card = await db.cards.get(id)
+  return isLive(card) ? card : undefined
 }

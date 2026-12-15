@@ -147,48 +147,57 @@
   padding: 0 18px;
 }
 
-/* Infos de la carte */
-.facts {
-  display: grid;
-  margin: 0;
-  border-radius: var(--radius-lg);
-  background: var(--asphalte);
-  overflow: hidden;
-}
-
-.facts > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-lg);
-  padding: 14px var(--space-lg);
-}
-
-.facts > div + div {
-  border-top: 1px solid var(--beton);
-}
-
-.facts dt {
-  color: var(--brume);
-  font: 500 15px var(--body);
-}
-
-.facts dd {
-  margin: 0;
-  font: 600 15px var(--body);
-  text-align: right;
-}
-
-.fact-note {
+/* ---------- La carte se retourne au toucher : infos au dos (CardBack.tsx) ---------- */
+.flip-card {
   display: block;
-  margin-top: 2px;
-  color: var(--brume);
-  font: 500 13px/1.35 var(--body);
+  border-radius: 13px;
+  perspective: 1200px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.facts dd b {
-  color: var(--volt);
-  font: 800 17px/1 var(--body);
+.flip-card:focus-visible {
+  outline-offset: 6px;
+}
+
+.flip-card-in {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+.flip-card.flipped .flip-card-in {
+  transform: rotateY(180deg);
+}
+
+/* Petit mouvement au toucher, pour sentir que la carte réagit */
+.flip-card:active .flip-card-in {
+  scale: 0.98;
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-hint {
+  margin-top: var(--space-md);
+  color: var(--brume);
+  font: 500 11px/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.reduce-motion .flip-card-in {
+  transition: none;
 }
 
 /* Bouton « Retirer » : discret, en rouge */
@@ -302,10 +311,59 @@
 }
 
 .removing.fall .detail-tags,
-.removing.fall .facts,
+.removing.fall .flip-hint,
+.removing.fall .detail-actions,
+.removing.fall .photo-block,
 .removing.fall .btn-danger {
   opacity: 0;
   transition: opacity 0.48s;
+}
+
+/* ---------- Ordinateur : la carte à gauche, les infos et actions à droite ---------- */
+@media (min-width: 1024px) {
+  .detail {
+    grid-template-columns: 380px minmax(0, 520px);
+    /* La dernière ligne prend la place restante : les infos restent groupées en haut */
+    grid-template-rows: repeat(6, auto) 1fr;
+    justify-content: center;
+    gap: var(--space-lg) 64px;
+  }
+
+  .detail > * {
+    grid-column: 2;
+  }
+
+  .detail > .back-link {
+    grid-column: 1 / -1;
+  }
+
+  .detail > .detail-card {
+    grid-column: 1;
+    grid-row: 2 / -1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .detail-tags {
+    justify-content: start;
+  }
+
+  .photo-block {
+    text-align: left;
+  }
+
+  .photo-actions {
+    justify-content: start;
+  }
+
+  .detail > .btn-danger {
+    justify-self: start;
+    padding: 0 18px;
+  }
+
+  .flip-hint {
+    text-align: center;
+  }
 }
 
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */

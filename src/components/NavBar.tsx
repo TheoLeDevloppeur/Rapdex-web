@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router'
+import { Logo } from './Logo'
 
 const svgProps = {
   viewBox: '0 0 24 24',
@@ -43,6 +44,10 @@ const linkClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'nav-link
 export function NavBar() {
   return (
     <nav className="nav" aria-label="Navigation principale">
+      {/* Logo : affiché seulement sur ordinateur, en haut de la barre latérale */}
+      <NavLink to="/" className="nav-brand" aria-hidden="true" tabIndex={-1}>
+        <Logo />
+      </NavLink>
       <ul className="nav-list">
         <li>
           <NavLink to="/" end className={linkClass}>
@@ -56,7 +61,8 @@ export function NavBar() {
             className={({ isActive }) => (isActive ? 'nav-add active' : 'nav-add')}
           >
             <IconPlus />
-            <span className="visually-hidden">Ajouter une carte</span>
+            {/* Caché sur mobile (bouton rond), écrit en toutes lettres sur ordinateur */}
+            <span className="nav-add-label">Ajouter une carte</span>
           </NavLink>
         </li>
         <li>

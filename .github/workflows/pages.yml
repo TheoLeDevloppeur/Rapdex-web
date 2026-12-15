@@ -1,5 +1,5 @@
 # Publie RapDex sur GitHub Pages : https://theoledevloppeur.github.io/Rapdex-web/
-# À chaque envoi sur main, après chaque calcul de rareté hebdomadaire, ou à la main (onglet Actions).
+# À chaque envoi sur main, après chaque calcul de rareté (quotidien), ou à la main (onglet Actions).
 #
 # À régler une fois sur GitHub : Settings → Pages → Build and deployment → Source : « GitHub Actions ».
 name: Publication GitHub Pages
@@ -10,7 +10,7 @@ on:
   # Le commit du calcul de rareté (fait par GitHub Actions) ne relance pas les autres workflows :
   # on republie quand ce calcul est fini.
   workflow_run:
-    workflows: ['Rareté hebdomadaire']
+    workflows: ['Rareté']
     types: [completed]
   workflow_dispatch:
 
@@ -45,6 +45,10 @@ jobs:
           BASE_PATH: /Rapdex-web/
           # Relais Spotify (dossier worker/) : photos d'artistes en dernier recours. Adresse publique, pas un secret.
           VITE_SPOTIFY_PROXY: https://rapdex-spotify.theo-rapdex.workers.dev
+          # Comptes Discord (Supabase) : variables du dépôt (Settings → Secrets and variables → Actions → Variables).
+          # Vides : l'appli est publiée sans comptes.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       # GitHub Pages n'a pas de redirection : une adresse comme /Rapdex-web/carte/xyz renvoie 404.html.
       # 404.html = l'appli elle-même, qui affiche alors la bonne page.

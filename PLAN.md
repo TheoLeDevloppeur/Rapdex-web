@@ -129,9 +129,10 @@ Après le premier calcul (stars américaines toutes légendaires) : seulement la
 
 - [x] Créer une clé API setlist.fm (gratuite avec un compte ; usage non commercial) et la mettre dans `.env.local`
 - [x] Script Node (`scripts/rarity.mjs`, `npm run rarity`) : pour chaque artiste de la liste, récupérer les vues Wikipédia (via MusicBrainz → Wikidata) et compter les concerts des 12 derniers mois (setlist.fm)
-- [x] Calculer le score, puis le classer par centiles : 60 % commune, 25 % rare, 12 % épique, 3 % légendaire (à ajuster dans `TIERS`)
+- [x] Calculer le score, puis le classer par centiles : 45 % commune, 30 % rare, 15 % épique, 10 % légendaire (à ajuster dans `TIERS`)
 - [x] Écrire `rarity.json` : `{ mbid: "legendaire", ... }` (+ `scripts/rarity-report.md` pour vérifier)
 - [x] Le lancer chaque semaine avec GitHub Actions (`.github/workflows/rarity.yml`, le lundi à 4 h)
+- [x] (décembre 2026, avec les comptes) Calcul chaque jour, sur la liste + tous les artistes des collections des joueurs ; chaque artiste remesuré une fois par semaine ; sans page Wikipédia française → « commune »
 - [x] Vérifier sur 20 rappeurs que tu connais : le résultat doit te paraître crédible
 
 La liste suivie est `scripts/seed-artists.txt` (au départ les 169 artistes de l'app mobile). Un artiste absent du fichier reçoit « commune » par défaut. Sans serveur ni comptes, le script ne peut pas savoir ce que les potes ajoutent : ajoute leurs artistes à la main dans la liste.
