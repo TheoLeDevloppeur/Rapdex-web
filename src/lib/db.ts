@@ -156,6 +156,16 @@ export function setOwnPhoto(id: string, ownPhoto: string | undefined) {
   return db.cards.update(id, { ownPhoto })
 }
 
+/**
+ * Ancienne carte sans identifiant Spotify dont on vient de trouver l'artiste par son nom :
+ * on garde l'identifiant, pour ne plus refaire de recherche Spotify (Spotify limite les appels).
+ * Pas marquée « à envoyer » : un simple raccourci, pas une modification de la carte.
+ */
+export async function linkSpotifyId(name: string, spotifyId: string) {
+  const same = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+  await db.cards.filter((c) => !c.spotifyId && same(c.name) === same(name)).modify({ spotifyId })
+}
+
 // ---------- Tâches de fond ----------
 
 /**

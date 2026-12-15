@@ -15,7 +15,7 @@ export type SearchState =
  * Recherche « pendant la frappe » : on attend 300 ms sans nouvelle touche avant de chercher,
  * et on annule la recherche précédente si le texte change.
  * Une recherche déjà faite (moins de 24 h) s'affiche tout de suite, sans attendre ni réseau.
- * Sinon, une première liste s'affiche dès que MusicBrainz et Spotify ont répondu, puis elle s'affine.
+ * Sinon, une première liste s'affiche dès que MusicBrainz a répondu, puis Wikidata et Spotify l'affinent.
  * `retry` relance la même recherche (après une erreur).
  */
 export function useArtistSearch(query: string): { state: SearchState; retry: () => void } {

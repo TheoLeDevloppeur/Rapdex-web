@@ -113,6 +113,9 @@ const cache = new Map<string, MbArtist[]>()
 /** En ligne (build de production), on passe par le relais ; en développement, directement par MusicBrainz. */
 let useProxy = import.meta.env.PROD
 
+/** Attente en plus avant d'appeler Spotify (voir searchArtists). */
+const SPOTIFY_DELAY_MS = 500
+
 /** Combien d'artistes connus de Wikipédia, absents des résultats MusicBrainz, on ajoute au plus. */
 const MAX_FAMOUS_EXTRA = 5
 
@@ -174,8 +177,10 @@ export function peekSearch(input: string): MbArtist[] | undefined {
  * Cherche des artistes dans MusicBrainz et, en même temps, les artistes connus de Wikipédia
  * (wikidataFame.ts) et Spotify ; ajoute ceux que MusicBrainz n'avait pas remontés, puis nettoie et
  * trie le tout (voir searchRanking.ts).
- * Wikidata est le plus lent (jusqu'à 1 s) : dès que MusicBrainz et Spotify ont répondu, `onPartial`
- * reçoit une première liste à afficher, puis la promesse donne la liste affinée par Wikidata.
+ * Dès que MusicBrainz a répondu, `onPartial` reçoit une première liste à afficher ; la promesse donne
+ * ensuite la liste affinée par Wikidata (le plus lent) et Spotify.
+ * Spotify limite le nombre d'appels : on ne l'appelle qu'une fois la frappe vraiment arrêtée
+ * (SPOTIFY_DELAY_MS de plus que l'attente de useArtistSearch, soit 0,8 s après la dernière touche).
  * Les résultats complets sont gardés 24 h (voir peekSearch).
  */
 export async function searchArtists(
@@ -188,20 +193,26 @@ export async function searchArtists(
 
   // Wikidata lent ou injoignable (null) : on fait sans, et on ne garde pas ce résultat incomplet.
   const famousPromise = findFamousArtists(input, signal)
+  // Pareil pour Spotify (relais pas configuré, en pause, hors service…). Si une touche arrive
+  // pendant l'attente, la recherche est annulée avant d'avoir appelé Spotify.
+  const spotifyPromise = sleep(SPOTIFY_DELAY_MS, signal).then(() => searchSpotify(input, signal))
   let famousArrived = false
+  let spotifyArrived = false
   famousPromise.then(
     () => (famousArrived = true),
     () => {},
   )
-  const [found, spotifyOrNull] = await Promise.all([
-    fetchMusicBrainz(buildQuery(input), signal),
-    // Pareil pour Spotify (relais pas configuré, hors service…).
-    searchSpotify(input, signal),
-  ])
-  if (onPartial && !famousArrived) {
-    onPartial(await combine(input, found, [], spotifyOrNull, false, signal))
+  spotifyPromise.then(
+    () => (spotifyArrived = true),
+    () => {},
+  )
+  const found = await fetchMusicBrainz(buildQuery(input), signal)
+  if (onPartial && !(famousArrived && spotifyArrived)) {
+    const famousSoFar = famousArrived ? ((await famousPromise) ?? []) : []
+    const spotifySoFar = spotifyArrived ? await spotifyPromise : null
+    onPartial(await combine(input, found, famousSoFar, spotifySoFar, false, signal))
   }
-  const famousOrNull = await famousPromise
+  const [famousOrNull, spotifyOrNull] = await Promise.all([famousPromise, spotifyPromise])
   const results = await combine(input, found, famousOrNull ?? [], spotifyOrNull, true, signal)
   if (famousOrNull && spotifyOrNull !== null) remember(cacheKey(input), results)
   return results

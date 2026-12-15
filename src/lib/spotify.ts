@@ -113,6 +113,7 @@ function lookup(name: string, spotifyId?: string): Promise<SpotifyArtist | null>
     request = getJson(path, spotifyId ? 'artist' : 'search').then((data) => {
       const artist: SpotifyArtist | null = data.found ? data : null
       known.set(key, artist)
+      if (artist) known.set(`id:${artist.id}`, artist)
       return artist
     })
     // Erreur (hors ligne, relais en panne) : on oublie, la carte réessaiera à son prochain affichage.
@@ -143,9 +144,19 @@ export function useSpotifyArtist(name: string, spotifyId: string | undefined, wa
     }
   }, [key, name, spotifyId, wanted, ready])
 
-  if (!wanted || !spotifyEnabled) return null
-  if (ready) return known.get(key) ?? null
-  return answer?.key === key ? answer.artist : undefined
+  let result: SpotifyArtist | null | undefined
+  if (!wanted || !spotifyEnabled) result = null
+  else if (ready) result = known.get(key) ?? null
+  else result = answer?.key === key ? answer.artist : undefined
+
+  // Trouvé par son nom (ancienne carte) : la carte garde l'identifiant. La prochaine fois, ce sera
+  // une fiche par identifiant, pas une recherche (que Spotify limite davantage).
+  const foundId = !spotifyId ? result?.id : undefined
+  useEffect(() => {
+    if (foundId) void import('./db').then((db) => db.linkSpotifyId(name, foundId)).catch(() => {})
+  }, [name, foundId])
+
+  return result
 }
 
 /** srcset pour laisser le navigateur choisir la bonne taille (640, 320, 160 px). */
