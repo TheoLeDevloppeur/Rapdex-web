@@ -26,9 +26,47 @@ const TIMEOUT_MS = 5000
 
 export const spotifyEnabled = PROXY !== undefined
 
-async function getJson(path: string, signal?: AbortSignal) {
+// ---------- Pause quand Spotify limite les appels ----------
+
+/**
+ * Spotify limite les appels de l'app (parfois pendant des heures). Le relais répond alors 429 avec
+ * le temps d'attente : on n'appelle plus le relais pendant ce temps (même app fermée), et l'app fait
+ * sans Spotify (classement habituel, photos Wikimedia). Deux pauses : la recherche (aussi utilisée
+ * pour retrouver une carte par son nom) et la fiche d'un artiste par son identifiant.
+ */
+type Kind = 'search' | 'artist'
+const PAUSE_KEY = 'rapdex-spotify-pause'
+/** Relais en panne (502, sans temps d'attente) : on laisse souffler une minute. */
+const PAUSE_ON_ERROR_S = 60
+
+function readPauses(): Partial<Record<Kind, number>> {
+  try {
+    return JSON.parse(localStorage.getItem(PAUSE_KEY) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+
+const paused = (kind: Kind) => (readPauses()[kind] ?? 0) > Date.now()
+
+function pause(kind: Kind, seconds: number) {
+  try {
+    localStorage.setItem(PAUSE_KEY, JSON.stringify({ ...readPauses(), [kind]: Date.now() + seconds * 1000 }))
+  } catch {
+    // Stockage interdit : tant pis, on réessaiera.
+  }
+}
+
+async function getJson(path: string, kind: Kind, signal?: AbortSignal) {
+  if (paused(kind)) throw new Error('Spotify en pause')
   const timeout = AbortSignal.timeout(TIMEOUT_MS)
   const response = await fetch(`${PROXY}${path}`, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout })
+  if (response.status === 429) {
+    const data = await response.json().catch(() => ({}))
+    pause(kind, Number(data.retryAfter) || PAUSE_ON_ERROR_S)
+  } else if (response.status === 502) {
+    pause(kind, PAUSE_ON_ERROR_S)
+  }
   if (!response.ok) throw new Error(`relais Spotify : ${response.status}`)
   return response.json()
 }
@@ -51,8 +89,10 @@ function remember(artist: SpotifyArtist) {
 /** Les artistes Spotify pour ce qui est tapé, les plus écoutés d'abord ; null si le relais ne répond pas. */
 export async function searchSpotify(input: string, signal?: AbortSignal): Promise<SpotifyArtist[] | null> {
   if (!spotifyEnabled) return null
+  // 2 lettres : trop vague pour Spotify, on économise un appel (Spotify limite leur nombre).
+  if (input.trim().length < 3) return []
   try {
-    const data = await getJson(`/search?q=${encodeURIComponent(input.trim())}`, signal)
+    const data = await getJson(`/search?q=${encodeURIComponent(input.trim())}`, 'search', signal)
     const artists: SpotifyArtist[] = data.artists ?? []
     // Les cartes ajoutées depuis ces résultats ont leur photo tout de suite.
     artists.forEach(remember)
@@ -70,7 +110,7 @@ function lookup(name: string, spotifyId?: string): Promise<SpotifyArtist | null>
   let request = pending.get(key)
   if (!request) {
     const path = spotifyId ? `/artist?id=${encodeURIComponent(spotifyId)}` : `/artist?name=${encodeURIComponent(name.trim())}`
-    request = getJson(path).then((data) => {
+    request = getJson(path, spotifyId ? 'artist' : 'search').then((data) => {
       const artist: SpotifyArtist | null = data.found ? data : null
       known.set(key, artist)
       return artist

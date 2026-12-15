@@ -56,11 +56,25 @@ const fold = (s) =>
     .replace(/[^\p{L}\p{N}$]+/gu, ' ')
     .trim()
 
-async function spotifyGet(url, env) {
+/**
+ * Spotify limite le nombre d'appels (429 « QUOTA_EXCEEDED », parfois pendant des heures).
+ * Pendant ce temps, on ne l'appelle plus du tout : insister prolonge la punition.
+ * Deux compteurs : la recherche (aussi utilisée pour /artist?name) et la fiche d'un artiste.
+ */
+const pausedUntil = { search: 0, artist: 0 }
+
+class QuotaError extends Error {}
+
+async function spotifyGet(url, env, kind) {
   let response = await fetch(url, { headers: { Authorization: `Bearer ${await getToken(env)}` } })
   if (response.status === 401) {
     token = null
     response = await fetch(url, { headers: { Authorization: `Bearer ${await getToken(env)}` } })
+  }
+  if (response.status === 429) {
+    const seconds = Number(response.headers.get('Retry-After')) || 60
+    pausedUntil[kind] = Date.now() + seconds * 1000
+    throw new QuotaError(`Spotify limite les appels (${kind}, ${seconds} s)`)
   }
   if (response.status === 404 || response.status === 400) return null
   if (!response.ok) throw new Error(`Spotify a refusé (${response.status})`)
@@ -77,14 +91,18 @@ const slim = (a) => ({
 
 /** Recherche Spotify (10 artistes au plus, classés par Spotify : les plus écoutés d'abord). */
 async function searchArtists(q, env) {
-  const data = await spotifyGet(`https://api.spotify.com/v1/search?type=artist&limit=10&market=FR&q=${encodeURIComponent(q)}`, env)
+  const data = await spotifyGet(
+    `https://api.spotify.com/v1/search?type=artist&limit=10&market=FR&q=${encodeURIComponent(q)}`,
+    env,
+    'search',
+  )
   return (data?.artists?.items ?? []).map(slim)
 }
 
 /** Un artiste par son identifiant Spotify (carte ajoutée depuis la recherche). */
 async function artistById(id, env) {
   if (!/^[A-Za-z0-9]{10,40}$/.test(id)) return { found: false }
-  const data = await spotifyGet(`https://api.spotify.com/v1/artists/${id}`, env)
+  const data = await spotifyGet(`https://api.spotify.com/v1/artists/${id}`, env, 'artist')
   return data?.id ? { found: true, ...slim(data) } : { found: false }
 }
 
@@ -125,14 +143,18 @@ export default {
     const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100)
     let key
     let run
+    let kind
     if (request.method === 'GET' && url.pathname === '/artist' && id) {
       key = `id:${id}`
+      kind = 'artist'
       run = () => artistById(id, env)
     } else if (request.method === 'GET' && url.pathname === '/artist' && name) {
       key = `name:${fold(name)}`
+      kind = 'search'
       run = () => artistByName(name, env)
     } else if (request.method === 'GET' && url.pathname === '/search' && q) {
       key = `q:${fold(q)}`
+      kind = 'search'
       run = async () => ({ artists: await searchArtists(q, env) })
     } else {
       return json({ error: 'demande inconnue' }, 404, origin)
@@ -141,6 +163,10 @@ export default {
     const saved = memory.get(key)
     if (saved && Date.now() - saved.at < MAX_AGE * 1000) return json(saved.body, 200, origin, MAX_AGE)
 
+    // Spotify nous a demandé d'attendre : on répond tout de suite, sans l'appeler.
+    const wait = Math.ceil((pausedUntil[kind] - Date.now()) / 1000)
+    if (wait > 0) return json({ error: 'quota', retryAfter: wait }, 429, origin)
+
     try {
       const body = await run()
       if (memory.size > 2000) memory.clear()
@@ -148,6 +174,9 @@ export default {
       return json(body, 200, origin, MAX_AGE)
     } catch (err) {
       console.error(err)
+      if (err instanceof QuotaError) {
+        return json({ error: 'quota', retryAfter: Math.ceil((pausedUntil[kind] - Date.now()) / 1000) }, 429, origin)
+      }
       return json({ error: 'Spotify ne répond pas' }, 502, origin)
     }
   },
