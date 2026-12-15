@@ -132,7 +132,7 @@ create table if not exists public.friendships (
 
 create index if not exists friendships_user_b on public.friendships (user_b);
 
--- Codes essayés (contre ceux qui essaieraient tous les codes) : 20 essais ratés par heure au plus.
+-- Codes essayés (contre ceux qui essaieraient tous les codes) : 15 codes faux par quart d'heure au plus.
 create table if not exists public.friend_attempts (
   user_id uuid        not null references auth.users (id) on delete cascade,
   at      timestamptz not null default now()
@@ -244,13 +244,22 @@ declare
   clean text := upper(regexp_replace(coalesce(code, ''), '[^A-Za-z0-9]', '', 'g'));
   other public.profiles;
   friend jsonb;
+  tries integer;
 begin
   if uid is null then
     raise exception 'Pas connecté';
   end if;
-  delete from public.friend_attempts a where a.user_id = uid and a.at < now() - interval '1 hour';
-  if (select count(*) from public.friend_attempts a where a.user_id = uid and a.at > now() - interval '1 hour') >= 20 then
-    return jsonb_build_object('status', 'too-many');
+  -- Codes faux : 15 par quart d'heure au plus (des milliards de codes possibles : impossible de tomber
+  -- sur celui de quelqu'un au hasard), puis attendre que le plus ancien ait 15 minutes.
+  delete from public.friend_attempts a where a.user_id = uid and a.at < now() - interval '15 minutes';
+  select count(*) into tries from public.friend_attempts a where a.user_id = uid;
+  if tries >= 15 then
+    return jsonb_build_object(
+      'status', 'too-many',
+      'wait_minutes', greatest(1, ceil(extract(epoch from (
+        (select min(a.at) from public.friend_attempts a where a.user_id = uid) + interval '15 minutes' - now()
+      )) / 60))
+    );
   end if;
   if length(clean) = 9 and left(clean, 3) = 'RDX' then
     clean := substr(clean, 4);
@@ -259,7 +268,7 @@ begin
   where (length(clean) = 6 and p.friend_code = clean) or (length(clean) = 24 and p.invite_token = clean);
   if other.user_id is null then
     insert into public.friend_attempts (user_id) values (uid);
-    return jsonb_build_object('status', 'unknown');
+    return jsonb_build_object('status', 'unknown', 'tries_left', 15 - tries - 1);
   end if;
   if other.user_id = uid then
     return jsonb_build_object('status', 'self');

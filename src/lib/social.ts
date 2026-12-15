@@ -185,25 +185,28 @@ document.addEventListener('visibilitychange', () => {
 type Named = { id: string; name: string }
 export type AddResult =
   | { status: 'sent' | 'pending' | 'accepted' | 'already'; friend: Named }
-  | { status: 'self' | 'unknown' | 'too-many' | 'full' | 'error' }
+  | { status: 'unknown'; triesLeft?: number }
+  | { status: 'too-many'; waitMinutes?: number }
+  | { status: 'self' | 'full' | 'error' }
 
 /**
- * Demander en ami le joueur de ce code ami ou de ce lien d'invitation.
- * S'il t'avait déjà demandé en ami, vous devenez amis tout de suite (« accepted »).
+ * Demander en ami le joueur de ce code ami ou de ce lien d'invitation (le lien entier collé dans la
+ * case marche aussi). S'il t'avait déjà demandé en ami, vous devenez amis tout de suite (« accepted »).
  */
-export async function addFriend(code: string): Promise<AddResult> {
+export async function addFriend(input: string): Promise<AddResult> {
+  const code = /[?&]invite=([A-Z0-9]+)/i.exec(input)?.[1] ?? input
   try {
     const supabase = await client()
     const { data, error } = await supabase.rpc('add_friend', { code })
     if (error) throw error
-    const result = data as { status: string; friend?: Named }
+    const result = data as { status: string; friend?: Named; tries_left?: number; wait_minutes?: number }
     if (['sent', 'pending', 'accepted', 'already'].includes(result.status) && result.friend) {
       void refreshSocial()
       return { status: result.status as 'sent', friend: result.friend }
     }
-    if (['self', 'unknown', 'too-many', 'full'].includes(result.status)) {
-      return { status: result.status as 'self' }
-    }
+    if (result.status === 'unknown') return { status: 'unknown', triesLeft: result.tries_left }
+    if (result.status === 'too-many') return { status: 'too-many', waitMinutes: result.wait_minutes }
+    if (result.status === 'self' || result.status === 'full') return { status: result.status }
     return { status: 'error' }
   } catch {
     return { status: 'error' }

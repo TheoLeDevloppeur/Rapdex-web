@@ -45,10 +45,12 @@ export function FriendAvatar({ name, url, size = 44 }: { name: string; url?: str
   )
 }
 
+const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`
+
 const ADD_MESSAGES: Record<Exclude<AddResult['status'], 'sent' | 'pending' | 'accepted' | 'already'>, string> = {
   self: "C'est ton propre code.",
   unknown: 'Aucun joueur avec ce code. Vérifie les lettres.',
-  'too-many': "Trop d'essais. Réessaie dans une heure.",
+  'too-many': "Trop de codes faux d'affilée. Réessaie dans quelques minutes.",
   full: "Tu as atteint le nombre maximum d'amis ou de demandes en attente.",
   error: "Ça n'a pas marché. Vérifie ta connexion et réessaie.",
 }
@@ -64,12 +66,20 @@ function addMessage(result: AddResult): string {
       return `Vous êtes amis, ${result.friend.name} et toi.`
     case 'already':
       return `${result.friend.name} est déjà dans tes amis.`
+    case 'unknown':
+      // Prévenir avant le blocage
+      if (result.triesLeft === 0) return `${ADD_MESSAGES.unknown} C'était ton dernier essai : pause de 15 minutes.`
+      return result.triesLeft !== undefined && result.triesLeft <= 5
+        ? `${ADD_MESSAGES.unknown} Encore ${plural(result.triesLeft, 'essai', 'essais')} avant une pause de 15 minutes.`
+        : ADD_MESSAGES.unknown
+    case 'too-many':
+      return result.waitMinutes
+        ? `Trop de codes faux d'affilée. Réessaie dans ${plural(result.waitMinutes, 'minute', 'minutes')}.`
+        : ADD_MESSAGES['too-many']
     default:
       return ADD_MESSAGES[result.status]
   }
 }
-
-const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`
 
 type Tab = 'fil' | 'classement' | 'amis'
 
@@ -556,7 +566,7 @@ function AddFriend({ codes }: { codes?: MyCodes }) {
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}
-            maxLength={40}
+            maxLength={200}
             aria-describedby={message ? 'add-message' : undefined}
           />
           <button type="submit" className="btn-ghost" disabled={busy || !code.trim()}>
