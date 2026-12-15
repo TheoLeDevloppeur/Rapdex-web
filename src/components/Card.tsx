@@ -55,6 +55,30 @@ export function MysteryCard({ number = 1 }: { number?: number }) {
   )
 }
 
+/**
+ * Carte de l'Index que tu n'as pas encore : grisée, nom caché (« ??? »), seule la rareté se lit.
+ * Le motif dépend de l'identifiant de l'artiste, pour que toutes les cartes cachées ne se ressemblent pas.
+ */
+export function LockedCard({ id, rarity }: { id: string; rarity: Rarity }) {
+  return (
+    <div className={`card r-${rarity} locked`} style={{ '--pill': `var(--${rarity})` } as CSSProperties}>
+      <div className="card-in">
+        <div className="card-top">
+          <span>#????</span>
+          <span className="card-rarity">{RARITY_LABELS[rarity]}</span>
+        </div>
+        <div className="card-art">
+          <CardVisual visual={{ ...visualFor(id), pattern: RARITY_PATTERN[rarity] }} />
+          <div className="card-initials">?</div>
+        </div>
+        <div className="card-perf" />
+        <div className="card-name">???</div>
+        <div className="card-date">À trouver en concert</div>
+      </div>
+    </div>
+  )
+}
+
 type Props = {
   artist: Artist & { unlockedAt?: string }
   /** Numéro affiché en haut à gauche (#0001). */

@@ -31,7 +31,7 @@ type PickerOption = { value: string; label: string; short: string; disabled?: bo
  * un vrai menu déroulant invisible par-dessus s'occupe du toucher, du clavier et du lecteur d'écran.
  * Un filtre actif passe en clair, avec un point de sa couleur.
  */
-function Picker(props: {
+export function Picker(props: {
   label: string
   placeholder?: string
   value: string

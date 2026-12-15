@@ -22,6 +22,16 @@ function IconCollection() {
   )
 }
 
+/** Index : un livre ouvert (toutes les cartes du jeu) */
+function IconIndex() {
+  return (
+    <svg {...svgProps}>
+      <path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z" />
+      <path d="M12 6.5v14" />
+    </svg>
+  )
+}
+
 function IconPlus() {
   return (
     <svg {...svgProps} strokeWidth={2.75}>
@@ -56,6 +66,12 @@ export function NavBar() {
           </NavLink>
         </li>
         <li>
+          <NavLink to="/index" className={linkClass}>
+            <IconIndex />
+            Index
+          </NavLink>
+        </li>
+        <li className="nav-add-item">
           <NavLink
             to="/ajouter"
             className={({ isActive }) => (isActive ? 'nav-add active' : 'nav-add')}
@@ -65,7 +81,7 @@ export function NavBar() {
             <span className="nav-add-label">Ajouter une carte</span>
           </NavLink>
         </li>
-        <li>
+        <li className="nav-last">
           <NavLink to="/profil" className={linkClass}>
             <IconProfil />
             Profil

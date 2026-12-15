@@ -465,6 +465,42 @@
   animation: holo 6s ease-in-out infinite alternate;
 }
 
+/*
+ * Carte pas encore obtenue (Index) : tout est gris et éteint, sauf la pastille de rareté.
+ * .card.locked l'emporte sur les habillages de rareté (ivoire, halo…).
+ */
+.card.locked .card-in {
+  border-color: var(--beton);
+  background: var(--asphalte);
+  box-shadow: none;
+  color: var(--brume);
+}
+
+.card.locked .card-in::after {
+  display: none;
+}
+
+.card.locked .card-art {
+  box-shadow: none;
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.card.locked .card-rarity {
+  background: var(--pill);
+  box-shadow: none;
+  color: var(--encre);
+}
+
+.card.locked .card-name {
+  color: var(--brume);
+  font-size: 13cqi;
+}
+
+.card.locked .card-date {
+  color: var(--brume);
+}
+
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
 .reduce-motion .r-legendaire .card-in::after,
 .reduce-motion .r-icone .card-in::after,

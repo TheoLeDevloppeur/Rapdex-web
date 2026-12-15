@@ -62,6 +62,11 @@ export function rarityOf(id: string): Rarity {
   return rarities[id] ?? 'commune'
 }
 
+/** Tous les artistes du fichier de rareté (MBID) : les cartes de l'Index. */
+export function trackedArtists(): string[] {
+  return Object.keys(rarities)
+}
+
 /** Version du calcul qui a produit le fichier de rareté chargé. */
 export const rarityFormula = () => formula
 

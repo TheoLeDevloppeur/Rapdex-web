@@ -19,6 +19,7 @@ import { loadRarities } from './lib/rarity'
 import { Ajouter } from './pages/Ajouter'
 import { Collection } from './pages/Collection'
 import { Detail } from './pages/Detail'
+import { Index } from './pages/Index'
 import { Profil } from './pages/Profil'
 
 const router = createBrowserRouter([
@@ -28,6 +29,7 @@ const router = createBrowserRouter([
       { path: '/', element: <Collection /> },
       { path: '/ajouter', element: <Ajouter /> },
       { path: '/carte/:id', element: <Detail /> },
+      { path: '/index', element: <Index /> },
       { path: '/profil', element: <Profil /> },
     ],
   },

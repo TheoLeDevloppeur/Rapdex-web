@@ -140,9 +140,14 @@ button {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/*
+ * Mobile : Collection, Index | bouton Ajouter au centre | Profil.
+ * Cinq colonnes pour garder le bouton rond au milieu : Profil occupe les deux de droite.
+ */
 .nav-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-xs);
   align-items: center;
   max-width: 480px;
   height: var(--nav-height);
@@ -158,9 +163,10 @@ button {
   min-height: var(--touch-min);
   align-content: center;
   text-decoration: none;
-  font: 600 12px/14px var(--mono);
-  letter-spacing: 0.08em;
+  font: 600 11px/14px var(--mono);
+  letter-spacing: 0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--brume);
 }
 
@@ -175,6 +181,10 @@ button {
 
 .nav-link.active svg {
   color: var(--volt);
+}
+
+.nav-last {
+  grid-column: 4 / 6;
 }
 
 /* Le bouton « Ajouter » est l'action principale : rond jaune au centre */
@@ -352,7 +362,7 @@ button {
   }
 
   /* « Ajouter une carte » en haut de la liste : c'est l'action principale */
-  .nav-list li:nth-child(2) {
+  .nav-list .nav-add-item {
     order: -1;
     margin-bottom: var(--space-md);
   }

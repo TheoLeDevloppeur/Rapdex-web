@@ -1,0 +1,24 @@
+/* Index : barre de progression sous le compteur (cartes trouvées sur toutes les cartes du jeu) */
+.index-progress {
+  height: 6px;
+  margin-top: var(--space-sm);
+  border-radius: 99px;
+  background: var(--beton);
+  overflow: hidden;
+}
+
+.index-progress span {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: inherit;
+  background: var(--volt);
+}
+
+/* Beaucoup de cartes : le navigateur ne dessine que celles proches de l'écran */
+.index .grid > li {
+  content-visibility: auto;
+  /* Hauteur estimée d'une carte pas encore dessinée ; la largeur, elle, vient de la grille */
+  contain-intrinsic-inline-size: 0;
+  contain-intrinsic-block-size: auto 260px;
+}
