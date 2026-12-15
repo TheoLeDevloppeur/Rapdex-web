@@ -140,10 +140,7 @@ button {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/*
- * Mobile : Collection, Index | bouton Ajouter au centre | Profil.
- * Cinq colonnes pour garder le bouton rond au milieu : Profil occupe les deux de droite.
- */
+/* Mobile : Collection, Index | bouton Ajouter au centre | Amis, Profil */
 .nav-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr);
@@ -181,10 +178,6 @@ button {
 
 .nav-link.active svg {
   color: var(--volt);
-}
-
-.nav-last {
-  grid-column: 4 / 6;
 }
 
 /* Le bouton « Ajouter » est l'action principale : rond jaune au centre */

@@ -93,14 +93,14 @@ export async function startAuth() {
   }
 }
 
-/** Part sur Discord pour se connecter ; on revient ensuite sur le Profil. */
-export async function signInWithDiscord() {
+/** Part sur Discord pour se connecter ; on revient ensuite sur le Profil (ou l'onglet Amis). */
+export async function signInWithDiscord(back: 'profil' | 'amis' = 'profil') {
   const supabase = getSupabase()
   if (!supabase) return
   const client = await supabase
   const { error } = await client.auth.signInWithOAuth({
     provider: 'discord',
-    options: { redirectTo: `${location.origin}${import.meta.env.BASE_URL}profil` },
+    options: { redirectTo: `${location.origin}${import.meta.env.BASE_URL}${back}` },
   })
   if (error) set({ status: 'signed-out', error: error.message })
 }

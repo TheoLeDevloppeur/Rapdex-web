@@ -16,11 +16,17 @@ import { startAuth } from './lib/auth'
 import { startSync } from './lib/sync'
 import { checkDeaths, fillMissingPhotos, freezeRarities } from './lib/db'
 import { loadRarities } from './lib/rarity'
+import { captureInvite } from './lib/social'
 import { Ajouter } from './pages/Ajouter'
+import { Ami } from './pages/Ami'
+import { Amis } from './pages/Amis'
 import { Collection } from './pages/Collection'
 import { Detail } from './pages/Detail'
 import { Index } from './pages/Index'
 import { Profil } from './pages/Profil'
+
+// Lien d'invitation d'un ami (« ?invite=… ») : gardé, et l'appli s'ouvre sur l'onglet Amis.
+captureInvite()
 
 const router = createBrowserRouter([
   {
@@ -30,6 +36,8 @@ const router = createBrowserRouter([
       { path: '/ajouter', element: <Ajouter /> },
       { path: '/carte/:id', element: <Detail /> },
       { path: '/index', element: <Index /> },
+      { path: '/amis', element: <Amis /> },
+      { path: '/amis/:id', element: <Ami /> },
       { path: '/profil', element: <Profil /> },
     ],
   },

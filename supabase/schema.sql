@@ -99,3 +99,201 @@ $$;
 
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- =====================================================================================================
+-- Amis (décembre 2026) : profils, code ami, lien d'invitation, collection des amis.
+--
+-- Personne ne lit ces tables directement : tout passe par les fonctions plus bas, qui vérifient qui
+-- appelle (auth.uid()). Un joueur ne voit que ses amis, et seulement leurs cartes (jamais leurs notes).
+-- Le code ami et le lien d'invitation valent accord : celui qui les partage accepte de devenir ami.
+-- =====================================================================================================
+
+-- Pseudo et avatar Discord (recopiés à chaque ouverture de l'onglet Amis), code ami et jeton d'invitation.
+create table if not exists public.profiles (
+  user_id      uuid        primary key references auth.users (id) on delete cascade,
+  name         text        not null check (char_length(name) between 1 and 100),
+  avatar_url   text        check (char_length(avatar_url) <= 500),
+  -- Code ami à dire de vive voix : 6 caractères sans 0/O/1/I/L (affiché « RDX-XXXXXX »)
+  friend_code  text        not null unique check (friend_code ~ '^[A-Z2-9]{6}$'),
+  -- Jeton du lien d'invitation : long, impossible à deviner
+  invite_token text        not null unique check (invite_token ~ '^[A-Z2-9]{24}$'),
+  created_at   timestamptz not null default now()
+);
+
+-- Une amitié = une ligne, les deux joueurs rangés dans l'ordre (user_a < user_b).
+create table if not exists public.friendships (
+  user_a     uuid        not null references auth.users (id) on delete cascade,
+  user_b     uuid        not null references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (user_a, user_b),
+  check (user_a < user_b)
+);
+
+create index if not exists friendships_user_b on public.friendships (user_b);
+
+-- Codes essayés (contre ceux qui essaieraient tous les codes) : 20 essais ratés par heure au plus.
+create table if not exists public.friend_attempts (
+  user_id uuid        not null references auth.users (id) on delete cascade,
+  at      timestamptz not null default now()
+);
+
+create index if not exists friend_attempts_user_at on public.friend_attempts (user_id, at);
+
+revoke all on public.profiles, public.friendships, public.friend_attempts from anon, authenticated;
+alter table public.profiles enable row level security;
+alter table public.friendships enable row level security;
+alter table public.friend_attempts enable row level security;
+
+-- Code au hasard (générateur sûr : gen_random_uuid), dans l'alphabet sans caractères ambigus.
+create or replace function public.new_code(len integer) returns text
+language plpgsql volatile set search_path = '' as $$
+declare
+  alphabet constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  bytes bytea := decode(md5(gen_random_uuid()::text) || md5(gen_random_uuid()::text), 'hex');
+  result text := '';
+begin
+  for i in 0 .. len - 1 loop
+    result := result || substr(alphabet, 1 + (get_byte(bytes, i) % length(alphabet)), 1);
+  end loop;
+  return result;
+end;
+$$;
+
+revoke all on function public.new_code(integer) from public, anon, authenticated;
+
+-- Mes amis (identifiants), pour les fonctions plus bas.
+create or replace function public.my_friend_ids() returns setof uuid
+language sql stable security definer set search_path = '' as $$
+  select case when f.user_a = (select auth.uid()) then f.user_b else f.user_a end
+  from public.friendships f
+  where f.user_a = (select auth.uid()) or f.user_b = (select auth.uid());
+$$;
+
+revoke all on function public.my_friend_ids() from public, anon, authenticated;
+
+-- Mon profil : créé au premier appel, pseudo et avatar Discord mis à jour à chaque appel.
+create or replace function public.my_profile()
+returns table (friend_code text, invite_token text)
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  meta jsonb;
+begin
+  if uid is null then
+    raise exception 'Pas connecté';
+  end if;
+  select u.raw_user_meta_data into meta from auth.users u where u.id = uid;
+  insert into public.profiles as p (user_id, name, avatar_url, friend_code, invite_token)
+  values (
+    uid,
+    left(coalesce(
+      nullif(meta -> 'custom_claims' ->> 'global_name', ''),
+      nullif(meta ->> 'full_name', ''),
+      nullif(meta ->> 'name', ''),
+      nullif(meta ->> 'user_name', ''),
+      'Joueur'
+    ), 100),
+    left(coalesce(meta ->> 'avatar_url', meta ->> 'picture'), 500),
+    public.new_code(6),
+    public.new_code(24)
+  )
+  on conflict (user_id) do update set name = excluded.name, avatar_url = excluded.avatar_url;
+  return query select p.friend_code, p.invite_token from public.profiles p where p.user_id = uid;
+end;
+$$;
+
+-- Nouveau code ami et nouveau lien (l'ancien code a trop circulé) : les anciens ne marchent plus.
+create or replace function public.reset_my_codes()
+returns table (friend_code text, invite_token text)
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Pas connecté';
+  end if;
+  update public.profiles p
+  set friend_code = public.new_code(6), invite_token = public.new_code(24)
+  where p.user_id = auth.uid();
+  return query select p.friend_code, p.invite_token from public.profiles p where p.user_id = auth.uid();
+end;
+$$;
+
+-- Devenir ami avec le joueur de ce code ami (« RDX-4K9P2Z », tirets et casse ignorés) ou de ce jeton
+-- d'invitation. Réponse : { "status": "ok" | "already" | "self" | "unknown" | "too-many" | "full",
+-- "friend": { "id", "name", "avatar_url" } }.
+create or replace function public.add_friend(code text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  clean text := upper(regexp_replace(coalesce(code, ''), '[^A-Za-z0-9]', '', 'g'));
+  other public.profiles;
+  inserted integer;
+begin
+  if uid is null then
+    raise exception 'Pas connecté';
+  end if;
+  delete from public.friend_attempts a where a.user_id = uid and a.at < now() - interval '1 hour';
+  if (select count(*) from public.friend_attempts a where a.user_id = uid and a.at > now() - interval '1 hour') >= 20 then
+    return jsonb_build_object('status', 'too-many');
+  end if;
+  if length(clean) = 9 and left(clean, 3) = 'RDX' then
+    clean := substr(clean, 4);
+  end if;
+  select * into other from public.profiles p
+  where (length(clean) = 6 and p.friend_code = clean) or (length(clean) = 24 and p.invite_token = clean);
+  if other.user_id is null then
+    insert into public.friend_attempts (user_id) values (uid);
+    return jsonb_build_object('status', 'unknown');
+  end if;
+  if other.user_id = uid then
+    return jsonb_build_object('status', 'self');
+  end if;
+  if (select count(*) from public.my_friend_ids()) >= 500 then
+    return jsonb_build_object('status', 'full');
+  end if;
+  insert into public.friendships (user_a, user_b)
+  values (least(uid, other.user_id), greatest(uid, other.user_id))
+  on conflict do nothing;
+  get diagnostics inserted = row_count;
+  return jsonb_build_object(
+    'status', case when inserted = 1 then 'ok' else 'already' end,
+    'friend', jsonb_build_object('id', other.user_id, 'name', other.name, 'avatar_url', other.avatar_url)
+  );
+end;
+$$;
+
+-- Ne plus être ami : chacun perd l'accès à la collection de l'autre.
+create or replace function public.remove_friend(friend uuid) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.friendships f
+  where (f.user_a, f.user_b) = (least((select auth.uid()), friend), greatest((select auth.uid()), friend));
+$$;
+
+-- Mes amis : pseudo, avatar, depuis quand.
+create or replace function public.my_friends()
+returns table (user_id uuid, name text, avatar_url text, since timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select p.user_id, p.name, p.avatar_url, f.created_at
+  from public.friendships f
+  join public.profiles p
+    on p.user_id = case when f.user_a = (select auth.uid()) then f.user_b else f.user_a end
+  where f.user_a = (select auth.uid()) or f.user_b = (select auth.uid())
+  order by p.name;
+$$;
+
+-- Les cartes de tous mes amis (sans leurs notes) : leur collection, le fil d'activité et le classement.
+create or replace function public.friends_cards()
+returns table (
+  user_id uuid, artist_id text, name text, genre text, unlocked_at timestamptz, times_seen integer,
+  last_seen_at timestamptz, rarity text, photo jsonb, spotify_id text
+)
+language sql stable security definer set search_path = '' as $$
+  select c.user_id, c.artist_id, c.name, c.genre, c.unlocked_at, c.times_seen,
+         c.last_seen_at, c.rarity, c.photo, c.spotify_id
+  from public.cards c
+  where c.deleted_at is null and c.user_id in (select public.my_friend_ids());
+$$;
+
+revoke all on function public.my_profile(), public.reset_my_codes(), public.add_friend(text),
+  public.remove_friend(uuid), public.my_friends(), public.friends_cards() from public, anon;
+grant execute on function public.my_profile(), public.reset_my_codes(), public.add_friend(text),
+  public.remove_friend(uuid), public.my_friends(), public.friends_cards() to authenticated;

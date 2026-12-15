@@ -40,6 +40,17 @@ function IconPlus() {
   )
 }
 
+/** Amis : deux personnes */
+function IconAmis() {
+  return (
+    <svg {...svgProps}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+      <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.8 3.5 2.8 3.5 5.6" />
+    </svg>
+  )
+}
+
 function IconProfil() {
   return (
     <svg {...svgProps}>
@@ -81,7 +92,13 @@ export function NavBar() {
             <span className="nav-add-label">Ajouter une carte</span>
           </NavLink>
         </li>
-        <li className="nav-last">
+        <li>
+          <NavLink to="/amis" className={linkClass}>
+            <IconAmis />
+            Amis
+          </NavLink>
+        </li>
+        <li>
           <NavLink to="/profil" className={linkClass}>
             <IconProfil />
             Profil

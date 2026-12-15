@@ -1,0 +1,455 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
+import { Logo } from '../components/Logo'
+import { RarityIcon } from '../components/RarityBadge'
+import { signInWithDiscord, useAuth } from '../lib/auth'
+import { RARITY_LABELS } from '../lib/rarity'
+import {
+  addFriend,
+  ago,
+  clearInvite,
+  feedOf,
+  formatCode,
+  inviteLink,
+  pendingInvite,
+  refreshSocial,
+  resetCodes,
+  scoreOf,
+  useSocial,
+  type AddResult,
+  type Friend,
+  type FriendCard,
+  type MyCodes,
+  type Score,
+} from '../lib/social'
+import { showToast } from '../lib/toast'
+import { useCards } from '../lib/useCards'
+import './Amis.css'
+import './Profil.css'
+
+/** Photo Discord ronde, sinon l'initiale du pseudo. */
+export function FriendAvatar({ name, url, size = 44 }: { name: string; url?: string; size?: number }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <span className="friend-avatar" style={{ width: size, height: size, fontSize: size * 0.42 }} aria-hidden="true">
+      {url && !failed ? (
+        <img src={url} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      ) : (
+        name.trim().charAt(0).toUpperCase() || '?'
+      )}
+    </span>
+  )
+}
+
+const ADD_MESSAGES: Record<Exclude<AddResult['status'], 'ok' | 'already'>, string> = {
+  self: "C'est ton propre code.",
+  unknown: 'Aucun joueur avec ce code. Vérifie les lettres.',
+  'too-many': "Trop d'essais. Réessaie dans une heure.",
+  full: "Tu as atteint le nombre maximum d'amis.",
+  error: "Ça n'a pas marché. Vérifie ta connexion et réessaie.",
+}
+
+const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`
+
+type Tab = 'fil' | 'classement' | 'amis'
+
+/**
+ * Onglet Amis : fil d'activité, classement entre amis, liste d'amis et ajout d'un ami
+ * (code ami ou lien d'invitation). Demande un compte Discord.
+ */
+export function Amis() {
+  const auth = useAuth()
+  const social = useSocial()
+  const [tab, setTab] = useState<Tab | null>(null)
+
+  // À chaque visite : nouvelles cartes des amis, nouveaux amis.
+  useEffect(() => {
+    void refreshSocial()
+  }, [auth.status])
+
+  // Invitation reçue par lien : acceptée dès que le compte est prêt.
+  const ready = social.status === 'ready' && !social.offline
+  useEffect(() => {
+    const token = pendingInvite()
+    if (!ready || !token) return
+    clearInvite()
+    void addFriend(token).then((result) => {
+      if (result.status === 'ok') showToast(`Vous êtes amis, ${result.friend.name} et toi.`)
+      else if (result.status === 'already') showToast(`${result.friend.name} est déjà dans tes amis.`)
+      else showToast(result.status === 'unknown' ? "Ce lien d'invitation ne marche plus." : ADD_MESSAGES[result.status])
+    })
+  }, [ready])
+
+  return (
+    <section className="screen amis" aria-busy={social.status === 'loading'}>
+      <header className="col-head">
+        <Logo />
+        <h1 className="counter">Amis</h1>
+        {social.status === 'ready' && social.friends.length > 0 && (
+          <p className="col-stats">{plural(social.friends.length, 'ami', 'amis')}</p>
+        )}
+      </header>
+
+      {auth.status === 'off' && <p className="t-body">Les amis ne sont pas disponibles sur cette version de RapDex.</p>}
+
+      {auth.status === 'signed-out' && <SignedOut />}
+
+      {social.status === 'error' && (
+        <div className="setting">
+          <p className="t-body-small">Impossible de charger tes amis. Vérifie ta connexion.</p>
+          <button type="button" className="btn-ghost" onClick={() => void refreshSocial()}>
+            Réessayer
+          </button>
+        </div>
+      )}
+
+      {social.status === 'ready' && auth.status === 'signed-in' && (
+        <>
+          {social.offline && <p className="amis-offline">Hors ligne : tes amis tels qu'à ta dernière visite.</p>}
+          {social.friends.length === 0 ? (
+            <>
+              <div className="amis-empty">
+                <h2>
+                  Tes amis, <span>leurs cartes.</span>
+                </h2>
+                <p className="t-body-small">
+                  Ajoute tes amis pour voir leurs cartes, vos concerts en commun, et qui a la plus belle collection.
+                </p>
+              </div>
+              <AddFriend codes={social.codes} />
+            </>
+          ) : (
+            <Tabs
+              tab={tab ?? 'fil'}
+              setTab={setTab}
+              friends={social.friends}
+              cards={social.cards}
+              codes={social.codes}
+              me={auth.account}
+            />
+          )}
+        </>
+      )}
+    </section>
+  )
+}
+
+function SignedOut() {
+  const [busy, setBusy] = useState(false)
+  const invited = pendingInvite() !== null
+  return (
+    <div className="setting">
+      <h3 className="setting-title">{invited ? 'Invitation reçue' : 'Joue avec tes amis'}</h3>
+      <p className="t-body-small">
+        {invited
+          ? "Tu as reçu un lien d'invitation. Connecte-toi avec Discord pour l'accepter et voir sa collection."
+          : 'Connecte-toi avec Discord pour ajouter tes amis, voir leurs cartes, vos concerts en commun et le classement.'}
+      </p>
+      <button
+        type="button"
+        className="btn-discord"
+        disabled={busy}
+        onClick={() => {
+          setBusy(true)
+          void signInWithDiscord('amis').finally(() => setBusy(false))
+        }}
+      >
+        Se connecter avec Discord
+      </button>
+    </div>
+  )
+}
+
+function Tabs(props: {
+  tab: Tab
+  setTab: (tab: Tab) => void
+  friends: Friend[]
+  cards: FriendCard[]
+  codes?: MyCodes
+  me: { id: string; name: string; avatarUrl?: string }
+}) {
+  const { tab, setTab } = props
+  const choices: { value: Tab; label: string }[] = [
+    { value: 'fil', label: 'Fil' },
+    { value: 'classement', label: 'Classement' },
+    { value: 'amis', label: 'Amis' },
+  ]
+  return (
+    <>
+      <div className="segmented" role="radiogroup" aria-label="Affichage">
+        {choices.map(({ value, label }) => (
+          <label key={value} className="segment">
+            <input type="radio" name="amis-tab" value={value} checked={tab === value} onChange={() => setTab(value)} />
+            {label}
+          </label>
+        ))}
+      </div>
+      {tab === 'fil' && <Feed friends={props.friends} cards={props.cards} />}
+      {tab === 'classement' && <Ranking friends={props.friends} cards={props.cards} me={props.me} />}
+      {tab === 'amis' && (
+        <>
+          <FriendList friends={props.friends} cards={props.cards} />
+          <AddFriend codes={props.codes} />
+        </>
+      )}
+    </>
+  )
+}
+
+// ---------- Fil d'activité ----------
+
+function Feed({ friends, cards }: { friends: Friend[]; cards: FriendCard[] }) {
+  const items = feedOf(friends, cards)
+  if (items.length === 0) {
+    return <p className="amis-none">Rien de neuf chez tes amis ces deux derniers mois.</p>
+  }
+  return (
+    <ol className="feed">
+      {items.map(({ key, friend, card, kind, at }) => (
+        <li key={key}>
+          <Link to={`/amis/${friend.id}`} className="feed-item">
+            <FriendAvatar name={friend.name} url={friend.avatarUrl} />
+            <span className="feed-text">
+              <span>
+                <b>{friend.name}</b> {kind === 'new' ? 'a débloqué' : `a revu (${card.timesSeen}ᵉ fois)`}{' '}
+                <b>{card.name}</b>
+              </span>
+              <span className="feed-meta">
+                <span className="feed-rarity" style={{ color: `var(--${card.rarity})` }}>
+                  <RarityIcon rarity={card.rarity} />
+                  {RARITY_LABELS[card.rarity]}
+                </span>
+                · {ago(at)}
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+// ---------- Classement ----------
+
+type Metric = 'cards' | 'concerts' | 'points'
+const METRICS: { value: Metric; label: string; unit: (n: number) => string }[] = [
+  { value: 'cards', label: 'Cartes', unit: (n) => (n > 1 ? 'cartes' : 'carte') },
+  { value: 'concerts', label: 'Concerts', unit: (n) => (n > 1 ? 'concerts' : 'concert') },
+  { value: 'points', label: 'Points', unit: (n) => (n > 1 ? 'pts' : 'pt') },
+]
+
+function Ranking({
+  friends,
+  cards,
+  me,
+}: {
+  friends: Friend[]
+  cards: FriendCard[]
+  me: { id: string; name: string; avatarUrl?: string }
+}) {
+  const mine = useCards()
+  const [metric, setMetric] = useState<Metric>('cards')
+  const rows: { id: string; name: string; avatarUrl?: string; score: Score; isMe?: boolean }[] = [
+    { id: me.id, name: me.name, avatarUrl: me.avatarUrl, score: scoreOf(mine ?? []), isMe: true },
+    ...friends.map((f) => ({ ...f, score: scoreOf(cards.filter((c) => c.ownerId === f.id)) })),
+  ]
+  rows.sort((a, b) => b.score[metric] - a.score[metric] || b.score.points - a.score.points)
+  const unit = METRICS.find((m) => m.value === metric)!.unit
+
+  return (
+    <>
+      <div className="segmented" role="radiogroup" aria-label="Classer par">
+        {METRICS.map(({ value, label }) => (
+          <label key={value} className="segment">
+            <input type="radio" name="metric" value={value} checked={metric === value} onChange={() => setMetric(value)} />
+            {label}
+          </label>
+        ))}
+      </div>
+      {metric === 'points' && (
+        <p className="amis-hint">Commune 1 pt · Rare 2 · Épique 4 · Légendaire 8 · Icône et Éternel 12</p>
+      )}
+      <ol className="ranking">
+        {rows.map((row, i) => {
+          const content = (
+            <>
+              <span className={`rank${i < 3 ? ` top top-${i + 1}` : ''}`}>{i + 1}</span>
+              <FriendAvatar name={row.name} url={row.avatarUrl} size={40} />
+              <span className="ranking-name">
+                {row.isMe ? 'Toi' : row.name}
+                {row.score.best && (
+                  <small style={{ color: `var(--${row.score.best})` }}>
+                    <RarityIcon rarity={row.score.best} />
+                    {RARITY_LABELS[row.score.best]}
+                  </small>
+                )}
+              </span>
+              <span className="ranking-value">
+                <b>{row.score[metric]}</b> {unit(row.score[metric])}
+              </span>
+            </>
+          )
+          return (
+            <li key={row.id} className={row.isMe ? 'me' : undefined}>
+              {row.isMe ? (
+                <div className="ranking-row">{content}</div>
+              ) : (
+                <Link to={`/amis/${row.id}`} className="ranking-row">
+                  {content}
+                </Link>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </>
+  )
+}
+
+// ---------- Liste d'amis ----------
+
+function FriendList({ friends, cards }: { friends: Friend[]; cards: FriendCard[] }) {
+  const mine = useCards()
+  const mineIds = new Set((mine ?? []).map((c) => c.id))
+  return (
+    <ul className="friend-list">
+      {friends.map((friend) => {
+        const theirs = cards.filter((c) => c.ownerId === friend.id)
+        const common = theirs.filter((c) => mineIds.has(c.id)).length
+        return (
+          <li key={friend.id}>
+            <Link to={`/amis/${friend.id}`} className="friend-row">
+              <FriendAvatar name={friend.name} url={friend.avatarUrl} />
+              <span className="friend-text">
+                <b>{friend.name}</b>
+                <small>
+                  {plural(theirs.length, 'carte', 'cartes')} · {common} en commun
+                </small>
+              </span>
+              <svg className="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+// ---------- Ajouter un ami ----------
+
+function AddFriend({ codes }: { codes?: MyCodes }) {
+  const [code, setCode] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState<string | null>(null)
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    if (!code.trim() || busy) return
+    setBusy(true)
+    setMessage(null)
+    const result = await addFriend(code)
+    setBusy(false)
+    if (result.status === 'ok') {
+      setCode('')
+      showToast(`Vous êtes amis, ${result.friend.name} et toi.`)
+    } else if (result.status === 'already') {
+      setCode('')
+      setMessage(`${result.friend.name} est déjà dans tes amis.`)
+    } else setMessage(ADD_MESSAGES[result.status])
+  }
+
+  async function share() {
+    if (!codes) return
+    const url = inviteLink(codes.inviteToken)
+    const text = `Ajoute-moi en ami sur RapDex (code ${formatCode(codes.friendCode)}).`
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'RapDex', text, url })
+        return
+      } catch (error) {
+        if ((error as Error).name === 'AbortError') return
+      }
+    }
+    await navigator.clipboard.writeText(url).then(
+      () => showToast("Lien d'invitation copié."),
+      () => showToast("Impossible de copier le lien."),
+    )
+  }
+
+  async function reset() {
+    try {
+      await resetCodes()
+      showToast('Nouveau code et nouveau lien. Les anciens ne marchent plus.')
+    } catch {
+      showToast("Ça n'a pas marché. Réessaie.")
+    }
+  }
+
+  return (
+    <div className="setting add-friend">
+      <h3 className="setting-title">Ton code ami</h3>
+      {codes ? (
+        <>
+          <button
+            type="button"
+            className="friend-code"
+            onClick={() =>
+              void navigator.clipboard.writeText(formatCode(codes.friendCode)).then(
+                () => showToast('Code copié.'),
+                () => {},
+              )
+            }
+            aria-label={`Ton code ami : ${formatCode(codes.friendCode).split('').join(' ')}. Toucher pour copier.`}
+          >
+            {formatCode(codes.friendCode)}
+            <small>Toucher pour copier</small>
+          </button>
+          <button type="button" className="btn-primary" onClick={() => void share()}>
+            Partager mon lien d'invitation
+          </button>
+        </>
+      ) : (
+        <p className="t-body-small">Ton code arrive dès que tu es en ligne.</p>
+      )}
+
+      <form className="add-form" onSubmit={(e) => void submit(e)}>
+        <label htmlFor="friend-code-input" className="setting-title">
+          Ajouter un ami
+        </label>
+        <div className="add-row">
+          <input
+            id="friend-code-input"
+            className="field"
+            value={code}
+            onChange={(e) => {
+              setCode(e.target.value.toUpperCase())
+              setMessage(null)
+            }}
+            placeholder="RDX-XXXXXX"
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            maxLength={40}
+            aria-describedby={message ? 'add-message' : undefined}
+          />
+          <button type="submit" className="btn-ghost" disabled={busy || !code.trim()}>
+            {busy ? '…' : 'Ajouter'}
+          </button>
+        </div>
+        {message && (
+          <p id="add-message" className="add-message" role="alert">
+            {message}
+          </p>
+        )}
+      </form>
+
+      {codes && (
+        <button type="button" className="text-link" onClick={() => void reset()}>
+          Changer mon code et mon lien
+        </button>
+      )}
+    </div>
+  )
+}

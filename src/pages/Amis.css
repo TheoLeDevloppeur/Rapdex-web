@@ -1,0 +1,330 @@
+/* Onglet Amis et profil d'un ami */
+
+/* Ordinateur : des listes, pas besoin de toute la largeur */
+.amis {
+  max-width: 680px;
+}
+
+/* Avatar Discord rond, sinon l'initiale */
+.friend-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--beton);
+  color: var(--papier);
+  font-family: var(--display);
+  overflow: hidden;
+}
+
+.friend-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.amis-offline {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--asphalte);
+  color: var(--brume);
+  font: 500 13px/1.4 var(--mono);
+}
+
+.amis-empty {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.amis-empty h2 {
+  font: 400 40px/1 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.amis-empty h2 span {
+  color: var(--volt);
+}
+
+.amis-none,
+.amis-hint {
+  color: var(--brume);
+  font: 500 14px/1.5 var(--body);
+  text-align: center;
+}
+
+.amis-hint {
+  margin-top: calc(var(--space-sm) * -1);
+  font: 500 12px/1.5 var(--mono);
+}
+
+/* ---------- Fil d'activité ---------- */
+.feed,
+.ranking,
+.friend-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-item,
+.ranking-row,
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 64px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--asphalte);
+  color: var(--papier);
+  text-decoration: none;
+}
+
+a.feed-item:active,
+a.ranking-row:active,
+a.friend-row:active {
+  background: var(--asphalte-2);
+}
+
+.feed-text {
+  display: grid;
+  gap: 2px;
+  font: 500 15px/1.35 var(--body);
+}
+
+.feed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--brume);
+  font: 500 12px/1.4 var(--mono);
+}
+
+.feed-rarity {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.feed-rarity svg,
+.ranking-name small svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- Classement ---------- */
+.ranking li.me .ranking-row {
+  box-shadow: inset 0 0 0 2px var(--volt);
+}
+
+.rank {
+  width: 26px;
+  flex: none;
+  color: var(--brume);
+  font: 400 24px/1 var(--display);
+  text-align: center;
+}
+
+.rank.top-1 {
+  color: var(--legendaire);
+}
+
+.rank.top-2 {
+  color: #d6d9e0;
+}
+
+.rank.top-3 {
+  color: #d8955a;
+}
+
+.ranking-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font: 700 16px/1.3 var(--body);
+  overflow-wrap: anywhere;
+}
+
+.ranking-name small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ranking-value {
+  flex: none;
+  color: var(--brume);
+  font: 500 13px/1 var(--mono);
+  text-align: right;
+}
+
+.ranking-value b {
+  display: block;
+  color: var(--papier);
+  font: 400 26px/1 var(--display);
+}
+
+/* ---------- Liste d'amis ---------- */
+.friend-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font: 700 16px/1.3 var(--body);
+}
+
+.friend-text small {
+  color: var(--brume);
+  font: 500 13px/1.4 var(--mono);
+}
+
+.chevron {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: var(--brume);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Ajouter un ami ---------- */
+.friend-code {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  width: 100%;
+  padding: var(--space-md);
+  border: 2px dashed var(--beton);
+  border-radius: var(--radius-md);
+  background: var(--encre);
+  color: var(--volt);
+  font: 400 40px/1 var(--display);
+  letter-spacing: 0.06em;
+}
+
+.friend-code small {
+  color: var(--brume);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.add-form {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.add-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+}
+
+.add-row .field {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-md);
+  border: 2px solid var(--beton);
+  border-radius: var(--radius-md);
+  background: var(--encre);
+  color: var(--papier);
+  font: 600 17px var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.add-row .field:focus {
+  border-color: var(--volt);
+  outline: none;
+}
+
+.add-row .btn-ghost {
+  padding: 0 18px;
+}
+
+.add-message {
+  color: var(--sirene);
+  font: 500 14px/1.4 var(--body);
+}
+
+.add-friend > .text-link {
+  justify-self: start;
+}
+
+/* ---------- Profil d'un ami ---------- */
+.ami-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.ami-head h1 {
+  font: 400 40px/1 var(--display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ami-head p {
+  color: var(--brume);
+  font: 500 13px/1.4 var(--mono);
+}
+
+.ami-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.ami-stats div {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--asphalte);
+}
+
+.ami-stats b {
+  font: 400 30px/1 var(--display);
+}
+
+.ami-stats span {
+  color: var(--brume);
+  font: 500 11px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ami-stats .best {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 400 20px/1 var(--display);
+  text-transform: uppercase;
+}
+
+.ami-stats .best svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ami-common {
+  font: 600 16px/1.4 var(--body);
+}
+
+.ami-common b {
+  color: var(--volt);
+}
+
+.ami-remove {
+  justify-self: center;
+}
