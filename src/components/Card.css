@@ -339,20 +339,61 @@
 }
 
 /*
- * Icône : au-dessus de légendaire. Cadre irisé (dégradé qui tourne autour de la carte), motif en
- * trame, fond teinté et reflet arc-en-ciel qui passe.
+ * Icône : au-dessus de légendaire, façon carte « Icon » des jeux de foot : la seule carte claire de la
+ * collection. Fond ivoire nacré, double filet doré, textes encre, pastille or. Elle ne bouge pas :
+ * juste un reflet de lumière qui passe lentement, comme sur les légendaires.
  */
 .r-icone {
   --tone: var(--icone);
-  --card-tint: 10%;
+  --or: #b8913f; /* or foncé : cadre et filets */
+  --or-texte: #6b5326; /* texte secondaire sur l'ivoire (6,6:1) */
 }
 
 .r-icone .card-in {
-  border-color: transparent;
+  border-color: var(--or);
+  color: var(--encre);
   background:
-    linear-gradient(color-mix(in srgb, var(--tone) var(--card-tint), var(--asphalte)) 0 0) padding-box,
-    conic-gradient(from var(--spin), #ff7ad9, #ffc23d, #7ef0c8, #6fb7ff, #b48bff, #ff7ad9) border-box;
-  animation: spin 6s linear infinite;
+    /* fines diagonales dorées, comme un papier gaufré */
+    repeating-linear-gradient(
+      -45deg,
+      rgb(184 145 63 / 0.07) 0 0.6cqi,
+      transparent 0.6cqi 2.4cqi
+    ),
+    radial-gradient(130% 90% at 50% 0%, #fffdf6 0%, #f3e7c9 55%, #dcc08a 100%);
+  /* second filet doré, à l'intérieur du cadre */
+  box-shadow: inset 0 0 0 1.4cqi #fffaf0, inset 0 0 0 1.9cqi var(--or);
+}
+
+/* Le visuel reste sombre (photo ou motif doré), avec un filet or */
+.r-icone .card-art {
+  box-shadow: 0 0 0 max(1px, 0.5cqi) var(--or);
+}
+
+.r-icone .card-rarity {
+  background: linear-gradient(180deg, #f6dc8f, #c99a3e);
+  color: var(--encre);
+}
+
+.r-icone .card-date,
+.r-icone .cb-facts dt,
+.r-icone .cb-facts small,
+.r-icone .cb-foot {
+  color: var(--or-texte);
+}
+
+.r-icone .card-perf,
+.r-icone .cb-facts,
+.r-icone .cb-facts > div {
+  border-color: rgb(107 83 38 / 0.3);
+}
+
+/* Genre lisible sur l'ivoire : texte encre, icône dans sa pastille de couleur */
+.r-icone .cb-genre {
+  color: var(--encre);
+}
+
+.r-icone .cb-mark {
+  color: var(--or);
 }
 
 .r-icone .card-in::after {
@@ -363,32 +404,13 @@
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    rgba(255, 255, 255, 0) 15%,
-    rgba(255, 122, 217, 0.14) calc(var(--mx) - 12%),
-    rgba(255, 236, 180, 0.18) var(--mx),
-    rgba(126, 240, 200, 0.14) calc(var(--mx) + 12%),
-    rgba(255, 255, 255, 0) 85%
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.45) var(--mx),
+    rgba(255, 255, 255, 0) 80%
   );
-  mix-blend-mode: overlay;
+  mix-blend-mode: soft-light;
   --mx: 30%;
-  animation: holo 3.5s ease-in-out infinite alternate;
-}
-
-/* Pastille « Icône » irisée elle aussi */
-.r-icone .card-rarity {
-  background: linear-gradient(100deg, #ff7ad9, #ffc23d 55%, #7ef0c8);
-}
-
-@property --spin {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes spin {
-  to {
-    --spin: 360deg;
-  }
+  animation: holo 5s ease-in-out infinite alternate;
 }
 
 /*
@@ -417,7 +439,6 @@
 
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
 .reduce-motion .r-legendaire .card-in::after,
-.reduce-motion .r-icone .card-in::after,
-.reduce-motion .r-icone .card-in {
+.reduce-motion .r-icone .card-in::after {
   animation: none;
 }
