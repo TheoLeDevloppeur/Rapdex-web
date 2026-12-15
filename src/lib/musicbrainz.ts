@@ -1,6 +1,14 @@
 import { checkArtists, endedTooLongAgo } from './eligibility'
 import type { Genre } from './genre'
-import { filledCount, fold, isArtist, rankArtists, type MbCandidate } from './searchRanking'
+import {
+  describedAsNotMusic,
+  filledCount,
+  fold,
+  isArtist,
+  nameMatchesQuery,
+  rankArtists,
+  type MbCandidate,
+} from './searchRanking'
 import { searchSpotify, type SpotifyArtist } from './spotify'
 import { findBySpotifyIds, findFamousArtists, type FamousArtist } from './wikidataFame'
 
@@ -122,8 +130,9 @@ const MAX_FAMOUS_EXTRA = 5
 
 // ---------- Recherches déjà faites : gardées 24 h, même app fermée ----------
 
-// « -3 » : les recherches gardées d'avant le tri (non-musiciens, artistes d'avant 2000) sont oubliées.
-const STORE_KEY = 'rapdex-recherches-3'
+// « -4 » : les recherches gardées d'avant le tri (non-musiciens, artistes d'avant 2000, noms qui ne
+// correspondent pas) sont oubliées.
+const STORE_KEY = 'rapdex-recherches-4'
 const KEEP_MS = 24 * 60 * 60 * 1000
 const MAX_STORED = 60
 
@@ -278,7 +287,7 @@ async function combine(
   // si Spotify confirme l'artiste ; les non-artistes (entreprises, logiciels) jamais.
   const kept = new Set(ranked.map((r) => r.id))
   const ghosts: MbArtist[] = withFame
-    .filter((a) => !kept.has(a.id) && isArtist(a) && a.score >= 70)
+    .filter((a) => !kept.has(a.id) && isArtist(a) && a.score >= 70 && nameMatchesQuery(input, a) && !describedAsNotMusic(a))
     .sort((a, b) => filledCount(b) - filledCount(a))
     .map((a) => ({
       id: a.id,
