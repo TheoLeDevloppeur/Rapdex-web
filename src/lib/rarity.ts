@@ -22,6 +22,8 @@ let rarities: Record<string, Rarity> = {}
 let formula = 1
 /** Artistes décédés : MBID → date de décès (« 2009-06-25 »), « $deces » dans rarity.json. */
 let deaths: Record<string, string> = {}
+/** Artistes à ne jamais marquer décédés (erreur de Wikidata), « $vivants » dans rarity.json. */
+let alive = new Set<string>()
 
 /**
  * Charge le fichier de rareté. Appelé une fois au démarrage (main.tsx).
@@ -43,6 +45,8 @@ export async function loadRarities() {
           Object.entries(deces).filter((entry): entry is [string, string] => /^\d{4}-\d{2}-\d{2}$/.test(String(entry[1]))),
         )
       }
+      const vivants = record['$vivants']
+      if (Array.isArray(vivants)) alive = new Set(vivants.filter((id): id is string => typeof id === 'string'))
     }
   } catch {
     // Pas de fichier ou pas de réseau : on garde « commune » par défaut.
@@ -62,9 +66,15 @@ export function knownRarity(id: string): Rarity | undefined {
   return rarities[id]
 }
 
-/** Date de décès de l'artiste (« 2009-06-25 »), ou undefined. La carte affiche alors le badge « En mémoire ». */
-export function deathOf(id: string): string | undefined {
-  return deaths[id]
+/**
+ * Date de décès de l'artiste (« 2009-06-25 »), ou undefined : la carte affiche alors le ruban « En mémoire ».
+ * D'abord le calcul quotidien (artistes suivis), sinon la vérification faite par le téléphone (`checked`,
+ * voir checkDeaths dans db.ts). Un artiste marqué « pas décédé » dans scripts/special-artists.txt
+ * (erreur de Wikidata) n'a jamais le ruban.
+ */
+export function deathFor(id: string, checked?: string | null): string | undefined {
+  if (alive.has(id)) return undefined
+  return deaths[id] ?? checked ?? undefined
 }
 
 /** « 2009-06-25 » → « 25 juin 2009 » */

@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import type { Genre } from './genre'
-import { findPhoto, type WikiPhoto } from './photo'
+import { findArtistInfo, findDeath, type WikiPhoto } from './photo'
 import { knownRarity, rarityFormula, type Rarity } from './rarity'
 
 /**
@@ -39,6 +39,13 @@ export type StoredCard = {
   ownPhoto?: string
   /** Identifiant Spotify de l'artiste (carte ajoutée depuis la recherche) : sa photo Spotify, sans erreur d'homonyme. */
   spotifyId?: string
+  /**
+   * Date de décès de l'artiste lue sur Wikidata (« 2026-10-04 ») : ruban « En mémoire » sur la carte.
+   * null : vérifié, vivant. Absente : pas encore vérifié. Reste sur ce téléphone (voir checkDeaths).
+   */
+  death?: string | null
+  /** Dernière vérification du décès : date et heure ISO. */
+  deathCheckedAt?: string
   /** Dernière modification de la carte : date et heure ISO (départage deux téléphones). */
   updatedAt: string
   /** Carte retirée : date et heure ISO. On garde la trace pour que le retrait arrive sur les autres téléphones. */
@@ -48,7 +55,7 @@ export type StoredCard = {
 }
 
 /** Ce qu'il faut pour ajouter une carte : l'artiste vu en concert (et sa photo si on l'a déjà trouvée). */
-export type NewCard = Pick<StoredCard, 'id' | 'name' | 'genre' | 'photo' | 'spotifyId'>
+export type NewCard = Pick<StoredCard, 'id' | 'name' | 'genre' | 'photo' | 'spotifyId' | 'death'>
 
 export const db = new Dexie('rapdex') as Dexie & { cards: Table<StoredCard, string> }
 
@@ -113,7 +120,7 @@ export async function addCard(artist: NewCard, now = new Date()): Promise<'new' 
     }
     // Nouvelle carte (ou carte retirée autrefois, qui repart de zéro) : on fige sa rareté du moment.
     const rarity = knownRarity(artist.id)
-    const { photo, spotifyId, ...rest } = artist
+    const { photo, spotifyId, death, ...rest } = artist
     await db.cards.put({
       ...rest,
       unlockedAt: at,
@@ -123,6 +130,8 @@ export async function addCard(artist: NewCard, now = new Date()): Promise<'new' 
       // Photo pas trouvée à temps (undefined) : fillMissingPhotos la cherchera plus tard.
       ...(photo !== undefined ? { photo, photoCheckedAt: at } : {}),
       ...(spotifyId ? { spotifyId } : {}),
+      // Décès pas vérifié à temps (undefined) : checkDeaths le vérifiera plus tard.
+      ...(death !== undefined ? { death, deathCheckedAt: at } : {}),
       ...touched(at),
     })
     return 'new' as const
@@ -243,16 +252,57 @@ export async function fillMissingPhotos(now = new Date()) {
           (c.photo === null && (!c.photoCheckedAt || now.getTime() - Date.parse(c.photoCheckedAt) > MONTH))),
     )
     for (const card of todo) {
-      const photo = await findPhoto(card.id)
+      // Même lecture de la fiche Wikidata : on vérifie le décès au passage.
+      const { photo, death } = await findArtistInfo(card.id)
       const at = new Date().toISOString()
-      // Une photo trouvée part aussi sur le serveur ; « toujours pas de photo » reste sur ce téléphone.
-      await db.cards.update(card.id, { photo, photoCheckedAt: at, ...(photo ? touched(at) : {}) })
+      // Une photo trouvée part aussi sur le serveur ; « toujours pas de photo » et le décès restent ici.
+      await db.cards.update(card.id, {
+        photo,
+        photoCheckedAt: at,
+        death,
+        deathCheckedAt: at,
+        ...(photo ? touched(at) : {}),
+      })
       if (photo) changed()
     }
   } catch {
     // Pas de réseau ou Wikimedia indisponible : on réessaiera au prochain lancement.
   } finally {
     filling = false
+  }
+}
+
+/** Un artiste vivant est revérifié une fois par semaine (un décès doit vite apparaître sur sa carte). */
+const DEATH_RECHECK_MS = 7 * 24 * 3600 * 1000
+let checkingDeaths = false
+
+/**
+ * Vérifie sur Wikidata si les artistes de la collection sont décédés : cartes jamais vérifiées, et
+ * artistes vivants vérifiés il y a plus d'une semaine. Le ruban apparaît ainsi pour tous les artistes,
+ * même ceux que le calcul de rareté ne suit pas (rarity.json a aussi les décès des artistes suivis).
+ * Une carte à la fois, en arrière-plan ; s'arrête à la première erreur (pas de réseau). Reste sur ce
+ * téléphone : rien n'est envoyé au serveur.
+ */
+export async function checkDeaths(now = new Date()) {
+  if (checkingDeaths || !navigator.onLine) return
+  checkingDeaths = true
+  try {
+    const cards = await db.cards.toArray()
+    const todo = cards.filter(
+      (c) =>
+        !c.deletedAt &&
+        !c.id.startsWith('spotify:') &&
+        typeof c.death !== 'string' &&
+        (!c.deathCheckedAt || now.getTime() - Date.parse(c.deathCheckedAt) > DEATH_RECHECK_MS),
+    )
+    for (const card of todo) {
+      const death = await findDeath(card.id)
+      await db.cards.update(card.id, { death, deathCheckedAt: new Date().toISOString() })
+    }
+  } catch {
+    // Pas de réseau ou Wikidata indisponible : on réessaiera au prochain lancement.
+  } finally {
+    checkingDeaths = false
   }
 }
 

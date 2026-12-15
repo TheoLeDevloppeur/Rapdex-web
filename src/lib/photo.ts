@@ -39,18 +39,51 @@ async function api(base: string, params: Record<string, string>, signal?: AbortS
 /** Le texte d'un petit morceau de HTML (l'auteur est parfois un lien). */
 const textOf = (html = '') => new DOMParser().parseFromString(html, 'text/html').body.textContent?.trim() ?? ''
 
-/** Photo Wikimedia d'un artiste à partir de son MBID ; null s'il n'en a pas. */
-export async function findPhoto(mbid: string, signal?: AbortSignal): Promise<WikiPhoto | null> {
-  // Artiste que seul Spotify connaît (« spotify:… ») : pas de fiche Wikidata, sa photo vient de Spotify.
+type Claims = Record<string, { mainsnak?: { datavalue?: { value?: unknown } } }[] | undefined>
+
+/** Les propriétés de la fiche Wikidata d'un artiste (retrouvée par son MBID) ; null s'il n'en a pas. */
+async function wikidataClaims(mbid: string, signal?: AbortSignal): Promise<Claims | null> {
+  // Artiste que seul Spotify connaît (« spotify:… ») : pas de fiche Wikidata.
   if (mbid.startsWith('spotify:')) return null
-  // MBID → fiche Wikidata
   const search = await api(WIKIDATA, { action: 'query', list: 'search', srsearch: `haswbstatement:P434=${mbid}`, srlimit: '1' }, signal)
   const qid: string | undefined = search.query?.search?.[0]?.title
   if (!qid) return null
-
-  // Fiche Wikidata → nom du fichier de la photo
   const entity = await api(WIKIDATA, { action: 'wbgetentities', ids: qid, props: 'claims' }, signal)
-  const file: string | undefined = entity.entities?.[qid]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value
+  return entity.entities?.[qid]?.claims ?? null
+}
+
+/**
+ * Date de décès (propriété P570) : « 2026-10-04 », ou null si l'artiste est vivant (ou la date
+ * n'est connue qu'à l'année près : on ne montre pas une date fausse).
+ */
+function deathFrom(claims: Claims | null): string | null {
+  const value = claims?.P570?.[0]?.mainsnak?.datavalue?.value as { time?: string; precision?: number } | undefined
+  const date = value?.time?.match(/^\+(\d{4}-\d{2}-\d{2})/)?.[1]
+  return date && (value?.precision ?? 0) >= 11 ? date : null
+}
+
+/** Date de décès d'un artiste à partir de son MBID (« 2026-10-04 »), ou null. Voir checkDeaths (db.ts). */
+export async function findDeath(mbid: string, signal?: AbortSignal): Promise<string | null> {
+  return deathFrom(await wikidataClaims(mbid, signal))
+}
+
+/** Photo Wikimedia d'un artiste à partir de son MBID ; null s'il n'en a pas. */
+export async function findPhoto(mbid: string, signal?: AbortSignal): Promise<WikiPhoto | null> {
+  return (await findArtistInfo(mbid, signal)).photo
+}
+
+/** Photo Wikimedia et date de décès d'un artiste, avec une seule lecture de sa fiche Wikidata. */
+export async function findArtistInfo(
+  mbid: string,
+  signal?: AbortSignal,
+): Promise<{ photo: WikiPhoto | null; death: string | null }> {
+  const claims = await wikidataClaims(mbid, signal)
+  return { photo: await photoFrom(claims, signal), death: deathFrom(claims) }
+}
+
+async function photoFrom(claims: Claims | null, signal?: AbortSignal): Promise<WikiPhoto | null> {
+  // Fiche Wikidata → nom du fichier de la photo
+  const file = claims?.P18?.[0]?.mainsnak?.datavalue?.value as string | undefined
   if (!file) return null
 
   // Fichier → miniature, auteur et licence
@@ -80,23 +113,27 @@ export async function findPhoto(mbid: string, signal?: AbortSignal): Promise<Wik
 }
 
 /**
- * Cherche la photo et la télécharge, en moins de `ms` millisecondes (pour que la carte révélée
- * l'affiche tout de suite). Renvoie undefined si c'est trop long ou sans réseau : on réessaiera plus tard.
+ * Cherche la photo (et la date de décès) et télécharge la photo, en moins de `ms` millisecondes (pour
+ * que la carte révélée l'affiche tout de suite). Renvoie undefined si c'est trop long ou sans réseau :
+ * on réessaiera plus tard (fillMissingPhotos, checkDeaths).
  */
-export async function findPhotoQuickly(mbid: string, ms = 4000): Promise<WikiPhoto | null | undefined> {
+export async function findArtistInfoQuickly(
+  mbid: string,
+  ms = 4000,
+): Promise<{ photo: WikiPhoto | null; death: string | null } | undefined> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), ms)
   try {
-    const photo = await findPhoto(mbid, controller.signal)
-    if (photo) {
+    const info = await findArtistInfo(mbid, controller.signal)
+    if (info.photo) {
       const img = new Image()
-      img.src = photo.url
+      img.src = info.photo.url
       await Promise.race([
         img.decode(),
         new Promise((_, reject) => controller.signal.addEventListener('abort', () => reject(new Error('timeout')))),
       ])
     }
-    return photo
+    return info
   } catch {
     return undefined
   } finally {

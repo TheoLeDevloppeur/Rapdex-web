@@ -104,6 +104,8 @@ function fromRow(row: Row, local: StoredCard | undefined): StoredCard {
     photoCheckedAt: local?.photoCheckedAt,
     ownPhoto: local?.ownPhoto,
     spotifyId: row.spotify_id ?? local?.spotifyId,
+    death: local?.death,
+    deathCheckedAt: local?.deathCheckedAt,
     updatedAt: iso(row.updated_at),
     deletedAt: isoOrUndefined(row.deleted_at),
     dirty: 0,

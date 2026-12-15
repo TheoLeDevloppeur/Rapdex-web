@@ -1,11 +1,11 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { ArtistAvatar } from '../components/ArtistAvatar'
 import { Reveal, type RevealInfo } from '../components/Reveal'
-import { addCard, fillMissingPhotos, getStoredCard, undoAdd, type StoredCard } from '../lib/db'
+import { addCard, checkDeaths, fillMissingPhotos, getStoredCard, undoAdd, type StoredCard } from '../lib/db'
 import type { Genre } from '../lib/genre'
 import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
 import type { MbArtist } from '../lib/musicbrainz'
-import { findPhotoQuickly } from '../lib/photo'
+import { findArtistInfoQuickly } from '../lib/photo'
 import { rarityOf } from '../lib/rarity'
 import { fold } from '../lib/searchRanking'
 import { showToast } from '../lib/toast'
@@ -51,12 +51,16 @@ export function Ajouter() {
     try {
       const previous = await getStoredCard(artist.id)
       // Photo Wikimedia : gardée pour le hors-ligne (la photo Spotify, elle, n'est jamais gardée).
-      const photo = before ? before.photo : await findPhotoQuickly(artist.id)
-      const result = await addCard({ id: artist.id, name: artist.name, genre, photo, spotifyId })
+      // Nouvelle carte : photo Wikimedia et date de décès, lues ensemble sur sa fiche Wikidata.
+      const info = before ? undefined : await findArtistInfoQuickly(artist.id)
+      const photo = before ? before.photo : info?.photo
+      const death = before ? before.death : info?.death
+      const result = await addCard({ id: artist.id, name: artist.name, genre, photo, spotifyId, death })
       // Une nouvelle carte « atterrira » dans la collection, avec l'étiquette NEW.
       if (result === 'new') setLastAdded(artist.id)
       // Photo pas trouvée à temps : on la cherche en arrière-plan.
       if (photo === undefined) void fillMissingPhotos()
+      if (death === undefined) void checkDeaths()
       setUndo({ id: artist.id, previous })
       setReveal({
         // Artiste déjà vu : sa carte garde la rareté figée à l'obtention, et ses photos.
@@ -68,6 +72,7 @@ export function Ajouter() {
           photo,
           ownPhoto: before?.ownPhoto,
           spotifyId,
+          death,
         },
         number: before?.number ?? cards.length + 1,
         result,

@@ -10,7 +10,7 @@ import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
 import { useSpotifyArtist } from '../lib/spotify'
 import { SpotifyIcon } from '../components/SpotifyIcon'
-import { deathOf, longDeathDate, RARITY_LABELS } from '../lib/rarity'
+import { deathFor, longDeathDate, RARITY_LABELS } from '../lib/rarity'
 import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
 import './Detail.css'
@@ -51,7 +51,7 @@ export function Detail() {
   }
 
   const cardId = card.id
-  const death = deathOf(card.id)
+  const death = deathFor(card.id, card.death)
   function finishRemove() {
     // On quitte l'écran d'abord, puis on retire : pas de « Carte introuvable » entre les deux.
     navigate('/', { replace: true })

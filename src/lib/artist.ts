@@ -17,4 +17,6 @@ export type Artist = {
   ownPhoto?: string
   /** Identifiant Spotify (photo Spotify, voir lib/spotify.ts). */
   spotifyId?: string
+  /** Date de décès vérifiée par le téléphone (voir checkDeaths) ; voir aussi deathFor (rarity.ts). */
+  death?: string | null
 }

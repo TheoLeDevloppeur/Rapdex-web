@@ -340,7 +340,7 @@ async function wikidataFacts(mbids) {
  *   pas décédé : Nom       — date de décès erronée sur Wikidata : pas de badge
  */
 async function readSpecials() {
-  const specials = { icons: [], notIcons: new Set(), alive: new Set() }
+  const specials = { icons: [], notIcons: new Set(), alive: new Set(), aliveMbids: new Set() }
   let text = ''
   try {
     text = await readText(SPECIAL_FILE)
@@ -359,7 +359,10 @@ async function readSpecials() {
     const [name, mbid] = match[2].split('|').map((part) => part.trim())
     if (rule === 'icone') specials.icons.push({ name, mbid })
     else if (rule === 'pasicone') specials.notIcons.add(fold(name))
-    else if (rule === 'pasdecede') specials.alive.add(fold(name))
+    else if (rule === 'pasdecede') {
+      specials.alive.add(fold(name))
+      if (mbid) specials.aliveMbids.add(mbid)
+    }
     else console.log(`  ! ${SPECIAL_FILE} : règle inconnue « ${match[1].trim()} »`)
   }
   return specials
@@ -587,6 +590,13 @@ async function main() {
   }
   const iconNames = measurable.filter(isIcon)
   const iconMbids = new Set(iconNames.map((name) => cache[name].mbid))
+  // « pas décédé » : l'appli ne met pas de ruban, même si le téléphone lit une date sur Wikidata.
+  const alive = [
+    ...new Set([
+      ...specials.aliveMbids,
+      ...measurable.filter((name) => names(name).some((n) => n && specials.alive.has(n))).map((name) => cache[name].mbid),
+    ]),
+  ].sort()
   const deaths = Object.fromEntries(
     measurable
       .filter((name) => cache[name].death && !names(name).some((n) => n && specials.alive.has(n)))
@@ -653,6 +663,7 @@ async function main() {
     ...Object.fromEntries([...iconMbids].map((mbid) => [mbid, 'icone'])),
     $formule: FORMULA,
     $deces: sortKeys(deaths),
+    $vivants: alive,
   })
   if (!dryRun) await writeFile(OUTPUT_FILE, JSON.stringify(rarity, null, 2) + '\n')
   const special = {

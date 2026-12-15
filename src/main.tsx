@@ -14,7 +14,7 @@ import './lib/motion'
 import { Layout } from './components/Layout'
 import { startAuth } from './lib/auth'
 import { startSync } from './lib/sync'
-import { fillMissingPhotos, freezeRarities } from './lib/db'
+import { checkDeaths, fillMissingPhotos, freezeRarities } from './lib/db'
 import { loadRarities } from './lib/rarity'
 import { Ajouter } from './pages/Ajouter'
 import { Collection } from './pages/Collection'
@@ -48,6 +48,9 @@ createRoot(document.getElementById('root')!).render(
 // Photos Wikimedia des cartes qui n'en ont pas encore, en arrière-plan (et dès que le réseau revient).
 void fillMissingPhotos()
 window.addEventListener('online', () => void fillMissingPhotos())
+// Artistes décédés (ruban « En mémoire »), vérifiés sur Wikidata en arrière-plan.
+void checkDeaths()
+window.addEventListener('online', () => void checkDeaths())
 
 // Compte Discord (optionnel) et synchro de la collection. Rien ne se passe si les comptes sont désactivés.
 startSync()

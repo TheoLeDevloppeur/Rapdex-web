@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
-import { deathOf, longDeathDate, RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { deathFor, longDeathDate, RARITY_LABELS, type Rarity } from '../lib/rarity'
 import { spotifySrcSet, useSpotifyArtist } from '../lib/spotify'
 import { visualFor, type Pattern } from '../lib/visual'
 import { CardVisual } from './CardVisual'
@@ -86,7 +86,7 @@ export function Card({ artist, number }: Props) {
   const showPhoto = photoUrl !== undefined
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
   // Artiste décédé : ruban « En mémoire » en haut à gauche de la photo (la carte garde sa rareté).
-  const death = deathOf(artist.id)
+  const death = deathFor(artist.id, artist.death)
 
   return (
     <div className={`card r-${artist.rarity}`} style={{ '--genre': `var(--${artist.genre})` } as CSSProperties}>

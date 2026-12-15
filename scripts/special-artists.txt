@@ -9,7 +9,8 @@
 #
 # En mémoire = badge des artistes décédés (date de décès sur Wikidata). Si Wikidata se trompe :
 #
-#   pas décédé : Nom             pas de badge pour cet artiste
+#   pas décédé : Nom             pas de ruban pour cet artiste
+#   pas décédé : Nom | MBID      pareil, avec le bon artiste (marche même s'il n'est pas suivi)
 #
 # Les noms sont comparés sans accents ni majuscules. Les lignes qui commencent par # sont ignorées.
 
