@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { Artist } from './artist'
 import { getAuthState, subscribeAuth } from './auth'
+import { checkArtists } from './eligibility'
 import type { Genre } from './genre'
 import type { WikiPhoto } from './photo'
 import { displayRarity, RARITIES, type Rarity } from './rarity'
@@ -135,6 +136,9 @@ export async function refreshSocial() {
     ])
     const error = profile.error ?? friends.error ?? cards.error ?? requests.error
     if (error) throw error
+    // Cartes de non-musiciens ou d'artistes trop anciens (ajoutées avant la règle, téléphone de l'ami
+    // pas encore mis à jour) : on ne les montre pas (voir eligibility.ts).
+    const verdicts = await checkArtists((cards.data as Row[]).map((c) => c.artist_id))
     if (getAuthState().status !== 'signed-in' || loadedFor !== userId) return
     const code = (profile.data as { friend_code: string; invite_token: string }[])[0]
     const next: Extract<SocialState, { status: 'ready' }> = {
@@ -143,7 +147,7 @@ export async function refreshSocial() {
       friends: (friends.data as { user_id: string; name: string; avatar_url: string | null; since: string }[]).map(
         (f) => ({ id: f.user_id, name: f.name, avatarUrl: f.avatar_url ?? undefined, since: f.since }),
       ),
-      cards: (cards.data as Row[]).map(toCard),
+      cards: (cards.data as Row[]).filter((c) => (verdicts.get(c.artist_id) ?? 'ok') === 'ok').map(toCard),
       requests: (
         requests.data as { user_id: string; name: string; avatar_url: string | null; direction: 'in' | 'out'; created_at: string }[]
       ).map((r) => ({

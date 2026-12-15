@@ -5,6 +5,7 @@ import { CardBack } from '../components/CardBack'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
 import { addCard, checkDeaths, getStoredCard, undoAdd } from '../lib/db'
+import { checkArtists } from '../lib/eligibility'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic } from '../lib/motion'
 import { deathFor, longDeathDate, RARITY_LABELS } from '../lib/rarity'
@@ -81,6 +82,10 @@ export function AmiCarte() {
   async function addToMine() {
     setBusy(true)
     try {
+      // Même règle que la recherche (voir eligibility.ts)
+      if ((await checkArtists([current.id])).get(current.id) !== 'ok') {
+        return void showToast(`${current.name} ne peut pas avoir de carte : pas un artiste de musique vu en concert.`)
+      }
       const previous = await getStoredCard(current.id)
       await addCard({
         id: current.id,

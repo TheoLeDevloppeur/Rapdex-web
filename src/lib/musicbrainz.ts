@@ -1,3 +1,4 @@
+import { checkArtists, endedTooLongAgo } from './eligibility'
 import type { Genre } from './genre'
 import { filledCount, fold, isArtist, rankArtists, type MbCandidate } from './searchRanking'
 import { searchSpotify, type SpotifyArtist } from './spotify'
@@ -121,7 +122,8 @@ const MAX_FAMOUS_EXTRA = 5
 
 // ---------- Recherches déjà faites : gardées 24 h, même app fermée ----------
 
-const STORE_KEY = 'rapdex-recherches'
+// « -2 » : les recherches gardées d'avant le tri des non-musiciens sont oubliées.
+const STORE_KEY = 'rapdex-recherches-2'
 const KEEP_MS = 24 * 60 * 60 * 1000
 const MAX_STORED = 60
 
@@ -206,16 +208,33 @@ export async function searchArtists(
     () => (spotifyArrived = true),
     () => {},
   )
-  const found = await fetchMusicBrainz(buildQuery(input), signal)
+  // Morts ou séparés avant 1940 (d'après MusicBrainz) : personne de vivant ne les a vus en concert.
+  const found = (await fetchMusicBrainz(buildQuery(input), signal)).filter((a) => !endedTooLongAgo(a['life-span']?.end))
+  // Pas musiciens (Abraham Lincoln a un disque de discours…) : vérifié sur Wikidata pendant qu'on
+  // attend les autres sources, avant d'afficher quoi que ce soit (voir eligibility.ts).
+  const checked = checkArtists(
+    found.map((a) => a.id),
+    signal,
+  )
   if (onPartial && !(famousArrived && spotifyArrived)) {
+    await checked
     const famousSoFar = famousArrived ? ((await famousPromise) ?? []) : []
     const spotifySoFar = spotifyArrived ? await spotifyPromise : null
-    onPartial(await combine(input, found, famousSoFar, spotifySoFar, false, signal))
+    onPartial(await keepEligible(await combine(input, found, famousSoFar, spotifySoFar, false, signal), signal))
   }
-  const [famousOrNull, spotifyOrNull] = await Promise.all([famousPromise, spotifyPromise])
-  const results = await combine(input, found, famousOrNull ?? [], spotifyOrNull, true, signal)
+  const [famousOrNull, spotifyOrNull] = await Promise.all([famousPromise, spotifyPromise, checked])
+  const results = await keepEligible(await combine(input, found, famousOrNull ?? [], spotifyOrNull, true, signal), signal)
   if (famousOrNull && spotifyOrNull !== null) remember(cacheKey(input), results)
   return results
+}
+
+/** Sans les non-musiciens et les artistes trop anciens (voir eligibility.ts). */
+async function keepEligible(list: MbArtist[], signal?: AbortSignal): Promise<MbArtist[]> {
+  const verdicts = await checkArtists(
+    list.map((a) => a.id),
+    signal,
+  )
+  return list.filter((a) => (verdicts.get(a.id) ?? 'ok') === 'ok')
 }
 
 /**

@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie'
+import { checkArtists, knownVerdict } from './eligibility'
 import type { Genre } from './genre'
 import { findArtistInfo, findDeath, type WikiPhoto } from './photo'
 import { knownRarity, rarityFormula, type Rarity } from './rarity'
@@ -324,6 +325,35 @@ export async function checkDeaths(now = new Date()) {
     // Pas de réseau ou Wikidata indisponible : on réessaiera au prochain lancement.
   } finally {
     checkingDeaths = false
+  }
+}
+
+let sorting = false
+
+/**
+ * Retire les cartes qui n'ont rien à faire dans un RapDex (ajoutées avant la règle) : pas un artiste
+ * de musique, ou plus sur scène depuis avant 1940 (voir eligibility.ts). Le retrait part au serveur
+ * comme un retrait à la main. Wikidata injoignable : rien n'est retiré.
+ * Renvoie les noms des cartes retirées, et s'il reste des cartes pas encore vérifiées (à refaire).
+ */
+export async function removeIneligibleCards(): Promise<{ removed: string[]; pending: boolean }> {
+  if (sorting || !navigator.onLine) return { removed: [], pending: false }
+  sorting = true
+  try {
+    const cards = (await db.cards.toArray()).filter(isLive)
+    const verdicts = await checkArtists(cards.map((c) => c.id))
+    const pending = cards.some((c) => knownVerdict(c.id) === undefined)
+    const wrong = cards.filter((c) => (verdicts.get(c.id) ?? 'ok') !== 'ok')
+    if (wrong.length > 0) {
+      const at = new Date().toISOString()
+      await db.cards.bulkUpdate(wrong.map((c) => ({ key: c.id, changes: { deletedAt: at, ...touched(at) } })))
+      changed()
+    }
+    return { removed: wrong.map((c) => c.name), pending }
+  } catch {
+    return { removed: [], pending: true }
+  } finally {
+    sorting = false
   }
 }
 

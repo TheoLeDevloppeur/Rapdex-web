@@ -368,6 +368,60 @@ async function readSpecials() {
   return specials
 }
 
+/** Mort ou séparé avant cette année : personne de vivant n'a pu le voir en concert (src/lib/eligibility.ts). */
+const OLDEST_YEAR = 1940
+
+/**
+ * Les MBID qui n'ont rien à faire dans RapDex, même règle que l'appli (src/lib/eligibility.ts) :
+ * une personne dont aucun métier n'est dans la musique (Abraham Lincoln, Elizabeth II…), ou un artiste
+ * mort / un groupe séparé avant OLDEST_YEAR. Wikidata en panne : personne n'est écarté.
+ */
+async function ineligibleMbids(mbids) {
+  const bad = new Set()
+  for (let i = 0; i < mbids.length; i += 60) {
+    const chunk = mbids.slice(i, i + 60)
+    const query = `SELECT ?mbid ?music ?human ?jobs (MIN(?year) AS ?end) WHERE {
+      VALUES ?mbid { ${chunk.map((m) => `"${m}"`).join(' ')} }
+      ?item wdt:P434 ?mbid.
+      BIND(EXISTS {
+        { ?item wdt:P106/wdt:P279?/wdt:P279?/wdt:P279? ?root.
+          VALUES ?root { wd:Q639669 wd:Q177220 wd:Q36834 wd:Q130857 wd:Q183945 wd:Q753110 wd:Q2252262
+                         wd:Q488205 wd:Q822146 wd:Q158852 wd:Q1278335 } }
+        UNION { ?item wdt:P31/wdt:P279?/wdt:P279?/wdt:P279? ?group. VALUES ?group { wd:Q2088357 wd:Q215380 } }
+      } AS ?music)
+      BIND(EXISTS { ?item wdt:P31 wd:Q5 } AS ?human)
+      BIND(EXISTS { ?item wdt:P106 [] } AS ?jobs)
+      OPTIONAL { ?item wdt:P570|wdt:P576 ?date. BIND(YEAR(?date) AS ?year) }
+    } GROUP BY ?mbid ?item ?music ?human ?jobs`
+    try {
+      await waitWikidata()
+      const response = await fetch('https://query.wikidata.org/sparql', {
+        method: 'POST',
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'application/sparql-results+json',
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `query=${encodeURIComponent(query)}`,
+      })
+      if (!response.ok) throw new Error(`Wikidata : ${response.status}`)
+      const data = await response.json()
+      // Plusieurs fiches pour un MBID : il suffit d'une qui soit acceptable.
+      const verdicts = new Map()
+      for (const row of data.results.bindings) {
+        const yes = (b) => b?.value === 'true' || b?.value === '1'
+        const end = Number(row.end?.value)
+        const ok = !(yes(row.human) && yes(row.jobs) && !yes(row.music)) && !(end > 0 && end < OLDEST_YEAR)
+        verdicts.set(row.mbid.value, verdicts.get(row.mbid.value) || ok)
+      }
+      for (const [mbid, ok] of verdicts) if (!ok) bad.add(mbid)
+    } catch (err) {
+      console.log(`  ! ${err.message} (pas de tri des non-musiciens cette fois)`)
+    }
+  }
+  return bad
+}
+
 // ---------- 5. Artistes collectionnés par les joueurs (Supabase) ----------
 
 /**
@@ -453,6 +507,20 @@ async function main() {
   const collectedKeys = new Set()
   const collected = limit === Infinity ? await collectedArtists() : []
   if (collected.length) {
+    // Non-musiciens et artistes trop anciens ajoutés par des joueurs : ni rareté, ni place dans l'Index.
+    const mbidOf = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+    const excluded = await ineligibleMbids(
+      [...new Set([...collected.map((c) => c.artist_id), ...Object.values(cache).filter((e) => e.fromPlayers).map((e) => e.mbid)])].filter(
+        (id) => id && mbidOf.test(id),
+      ),
+    )
+    for (const [key, entry] of Object.entries(cache)) {
+      if (entry.fromPlayers && excluded.has(entry.mbid)) {
+        delete cache[key]
+        followed.delete(key)
+      }
+    }
+    if (excluded.size) console.log(`Écartés (pas musiciens ou trop anciens) : ${excluded.size} artistes des joueurs.`)
     const byMbid = new Map(Object.entries(cache).filter(([, e]) => e.mbid).map(([key, e]) => [e.mbid, key]))
     let fresh = 0
     for (const { artist_id: id, name } of collected) {
@@ -460,7 +528,7 @@ async function main() {
         spotifyOnly.add(id)
         continue
       }
-      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) continue
+      if (!mbidOf.test(id) || excluded.has(id)) continue
       let key = byMbid.get(id)
       if (!key) {
         // Même nom qu'un autre artiste suivi (homonyme) : on ajoute le début du MBID au nom.

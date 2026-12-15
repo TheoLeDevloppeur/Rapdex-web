@@ -14,7 +14,8 @@ import './lib/motion'
 import { Layout } from './components/Layout'
 import { startAuth } from './lib/auth'
 import { startSync } from './lib/sync'
-import { checkDeaths, fillMissingPhotos, freezeRarities } from './lib/db'
+import { checkDeaths, fillMissingPhotos, freezeRarities, removeIneligibleCards } from './lib/db'
+import { showToast } from './lib/toast'
 import { loadRarities } from './lib/rarity'
 import { captureInvite } from './lib/social'
 import { Ajouter } from './pages/Ajouter'
@@ -63,6 +64,21 @@ window.addEventListener('online', () => void fillMissingPhotos())
 // Artistes décédés (ruban « En mémoire »), vérifiés sur Wikidata en arrière-plan.
 void checkDeaths()
 window.addEventListener('online', () => void checkDeaths())
+// Cartes de non-musiciens ou d'artistes trop anciens, ajoutées avant la règle : retirées (une fois).
+// Wikidata lent ou débordé : on réessaie une minute plus tard (5 fois au plus).
+let sortRetries = 0
+async function sortCards() {
+  const { removed: names, pending } = await removeIneligibleCards()
+  if (pending && sortRetries++ < 5) setTimeout(() => void sortCards(), 60_000)
+  if (names.length === 0) return
+  const list = names.length > 3 ? `${names.slice(0, 3).join(', ')} et ${names.length - 3} autres` : names.join(', ')
+  showToast(
+    `${names.length > 1 ? `${names.length} cartes retirées` : 'Carte retirée'} : ${list}. ` +
+      'Seuls les artistes de musique vus en concert ont une carte.',
+  )
+}
+void sortCards()
+window.addEventListener('online', () => void sortCards())
 
 // Compte Discord (optionnel) et synchro de la collection. Rien ne se passe si les comptes sont désactivés.
 startSync()

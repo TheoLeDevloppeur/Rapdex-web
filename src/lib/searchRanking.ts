@@ -29,7 +29,7 @@ export type MbCandidate = {
   country?: string
   disambiguation?: string
   tags?: { name: string; count: number }[]
-  'life-span'?: { begin?: string | null }
+  'life-span'?: { begin?: string | null; end?: string | null }
   /** Nombre de Wikipédia (langues) qui ont une page sur l'artiste (0 ou absent : inconnu de Wikipédia). */
   fame?: number
 }

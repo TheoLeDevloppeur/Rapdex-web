@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react'
 import { ArtistAvatar } from '../components/ArtistAvatar'
 import { Reveal, type RevealInfo } from '../components/Reveal'
 import { addCard, checkDeaths, fillMissingPhotos, getStoredCard, undoAdd, type StoredCard } from '../lib/db'
+import { checkArtists, OLDEST_YEAR } from '../lib/eligibility'
 import type { Genre } from '../lib/genre'
 import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
 import type { MbArtist } from '../lib/musicbrainz'
@@ -17,6 +18,12 @@ const ERROR_TEXT = {
   offline: "Pas de réseau. La recherche a besoin d'internet : réessaie une fois connecté.",
   busy: 'MusicBrainz est débordé en ce moment. Réessaie dans quelques secondes.',
   unknown: "La recherche n'a pas marché. Réessaie dans un instant.",
+}
+
+/** Carte refusée (voir eligibility.ts). */
+const REFUSED = {
+  'not-music': (name: string) => `${name} n'est pas un artiste de musique : pas de carte possible.`,
+  'too-old': (name: string) => `${name} a quitté la scène avant ${OLDEST_YEAR} : personne de vivant n'a pu assister à ses concerts.`,
 }
 
 /** Ce qu'il faut pour ajouter une carte : un résultat de recherche ou une carte déjà dans la collection. */
@@ -49,6 +56,12 @@ export function Ajouter() {
     const genre = before?.genre ?? artist.genre
     const spotifyId = before?.spotifyId ?? artist.spotifyId
     try {
+      // Nouvelle carte : seulement un artiste de musique qu'on a pu voir en concert (déjà vérifié par
+      // la recherche, d'où une réponse immédiate ; voir eligibility.ts).
+      if (!before) {
+        const verdict = (await checkArtists([artist.id])).get(artist.id)
+        if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
+      }
       const previous = await getStoredCard(artist.id)
       // Photo Wikimedia : gardée pour le hors-ligne (la photo Spotify, elle, n'est jamais gardée).
       // Nouvelle carte : photo Wikimedia et date de décès, lues ensemble sur sa fiche Wikidata.
