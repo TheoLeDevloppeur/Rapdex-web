@@ -85,7 +85,7 @@ export function Card({ artist, number }: Props) {
   const fromSpotify = photoUrl !== undefined && photoUrl === spotifyUrl
   const showPhoto = photoUrl !== undefined
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
-  // Artiste décédé : bandeau de deuil dans le coin du visuel (la carte garde sa rareté).
+  // Artiste décédé : badge « En mémoire » en haut de la carte (la carte garde sa rareté).
   const death = deathOf(artist.id)
 
   return (
@@ -93,7 +93,15 @@ export function Card({ artist, number }: Props) {
       <div className="card-in">
         <div className="card-top">
           <span>#{pad(number)}</span>
-          <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
+          <span className="card-badges">
+            {/* Artiste décédé : badge « En mémoire » à côté de la rareté (la carte garde sa rareté) */}
+            {death && (
+              <span className="card-memorial" title={`Décédé le ${longDeathDate(death)}`}>
+                En mémoire
+              </span>
+            )}
+            <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
+          </span>
         </div>
         <div className={`card-art${showPhoto ? ' has-photo' : ''}`}>
           {showPhoto ? (
@@ -113,14 +121,6 @@ export function Card({ artist, number }: Props) {
             <>
               <CardVisual visual={visual} />
               <div className={`card-initials${letters.length > 2 ? ' n3' : ''}`}>{letters}</div>
-            </>
-          )}
-          {death && (
-            <>
-              <span className="card-memorial" aria-hidden="true" />
-              <span className="card-memorial-tag" aria-label={`En mémoire, décédé le ${longDeathDate(death)}`}>
-                En mémoire · {death.slice(0, 4)}
-              </span>
             </>
           )}
         </div>
