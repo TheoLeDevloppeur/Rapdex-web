@@ -414,43 +414,38 @@
 }
 
 /*
- * Éternel : les artistes décédés, au-dessus d'Icône. Carte noir et argent, sobre, façon hommage :
- * fond noir profond éclairé d'en haut, double filet argent, pastille argent, photo presque en noir
- * et blanc. Un reflet argent passe lentement, comme sur les légendaires et les icônes.
+ * Éternel : les artistes décédés, au-dessus d'Icône. Carte noire baignée d'une lumière blanche :
+ * contour blanc qui brille doucement vers l'intérieur, photo en couleur cerclée de lumière,
+ * pastille blanche lumineuse. Un reflet passe lentement, comme sur les légendaires et les icônes.
  */
 .r-eternel {
   --tone: var(--eternel);
-  --argent: #aab1bd; /* cadre et filets */
 }
 
 .r-eternel .card-in {
-  border-color: var(--argent);
+  border-color: #fff;
   background:
-    radial-gradient(120% 70% at 50% 0%, rgb(201 206 216 / 0.14) 0%, transparent 60%),
-    #060609;
-  /* second filet argent, à l'intérieur du cadre */
-  box-shadow: inset 0 0 0 1.4cqi #060609, inset 0 0 0 1.8cqi rgb(201 206 216 / 0.45);
+    radial-gradient(100% 60% at 50% 0%, rgb(255 255 255 / 0.12), transparent 70%),
+    #0b0b0f;
+  box-shadow: inset 0 0 5cqi rgb(255 255 255 / 0.35);
 }
 
 .r-eternel .card-art {
-  box-shadow: 0 0 0 max(1px, 0.4cqi) rgb(201 206 216 / 0.6);
-}
-
-/* Photo presque en noir et blanc */
-.r-eternel .card-photo {
-  filter: grayscale(0.85) contrast(1.05);
+  box-shadow:
+    0 0 0 max(1px, 0.4cqi) rgb(255 255 255 / 0.8),
+    0 0 5cqi rgb(255 255 255 / 0.35);
 }
 
 .r-eternel .card-rarity {
-  background: linear-gradient(180deg, #f4f6fa, #9aa1ad);
-  color: var(--encre);
+  background: #fff;
+  box-shadow: 0 0 3cqi rgb(255 255 255 / 0.8);
 }
 
 .r-eternel .card-date,
 .r-eternel .cb-facts dt,
 .r-eternel .cb-facts small,
 .r-eternel .cb-foot {
-  color: #b3b9c4;
+  color: #c8c8d0;
 }
 
 .r-eternel .card-in::after {
@@ -462,7 +457,7 @@
   background: linear-gradient(
     115deg,
     rgba(255, 255, 255, 0) 20%,
-    rgba(230, 236, 245, 0.14) var(--mx),
+    rgba(255, 255, 255, 0.12) var(--mx),
     rgba(255, 255, 255, 0) 80%
   );
   mix-blend-mode: screen;
