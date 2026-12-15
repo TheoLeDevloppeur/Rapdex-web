@@ -108,8 +108,9 @@ const MAX_FAMOUS_EXTRA = 5
 // ---------- Recherches déjà faites : gardées 24 h, même app fermée ----------
 
 // « -5 » : les recherches gardées d'avant le tri (non-musiciens, artistes d'avant 2000, noms qui ne
-// correspondent pas, artistes absents de Spotify, petits comptes) sont oubliées.
-const STORE_KEY = 'rapdex-recherches-6'
+// correspondent pas, artistes absents de Spotify, petits comptes) sont oubliées. « -7 » : Sasso et les
+// autres artistes bloqués à tort par le contrôle du nom reviennent.
+const STORE_KEY = 'rapdex-recherches-7'
 const KEEP_MS = 24 * 60 * 60 * 1000
 const MAX_STORED = 60
 
@@ -206,15 +207,16 @@ export async function searchArtists(
     await checked
     const famousSoFar = famousArrived ? ((await famousPromise) ?? []) : []
     const spotifySoFar = spotifyArrived ? await spotifyPromise : null
-    onPartial(await keepEligible(await combine(input, found, famousSoFar, spotifySoFar, false, signal), 0, signal))
+    onPartial((await keepEligible(await combine(input, found, famousSoFar, spotifySoFar, false, signal), 0, signal)).list)
   }
   const [famousOrNull, spotifyOrNull] = await Promise.all([famousPromise, spotifyPromise, checked])
-  const results = await keepEligible(
+  const { list: results, complete } = await keepEligible(
     await combine(input, found, famousOrNull ?? [], spotifyOrNull, true, signal),
     MAX_LOOKUPS,
     signal,
   )
-  if (famousOrNull && spotifyOrNull !== null) remember(cacheKey(input), results)
+  // Gardée seulement si tout a répondu, vérifications comprises : sinon on refera la recherche.
+  if (famousOrNull && spotifyOrNull !== null && complete) remember(cacheKey(input), results)
   return results
 }
 
@@ -231,18 +233,27 @@ const LOOKUP_BUDGET_MS = 3000
  * Preuve Spotify : résultat associé à Spotify, identifiant Spotify sur Wikidata, ou lien sur la fiche
  * MusicBrainz (ouverte seulement pour les premiers résultats ; les autres sont cachés).
  */
-async function keepEligible(list: MbArtist[], maxLookups: number, signal?: AbortSignal): Promise<MbArtist[]> {
+async function keepEligible(
+  list: MbArtist[],
+  maxLookups: number,
+  signal?: AbortSignal,
+): Promise<{ list: MbArtist[]; complete: boolean }> {
+  const onSpotify = new Set(list.filter((a) => a.spotify).map((a) => a.id))
   const verdicts = await checkArtists(
     list.map((a) => ({ id: a.id, name: a.name })),
     {
       signal,
-      onSpotify: new Set(list.filter((a) => a.spotify).map((a) => a.id)),
+      onSpotify,
       maxLookups,
       mayLookUp: (id) => list.some((a) => a.id === id && !a.secondary),
       lookupBudgetMs: LOOKUP_BUDGET_MS,
     },
   )
-  return list.filter((a) => verdicts.get(a.id) === 'ok')
+  return {
+    list: list.filter((a) => verdicts.get(a.id) === 'ok'),
+    // Un verdict pas gardé : une source n'a pas répondu (Wikidata, MusicBrainz, relais).
+    complete: list.every((a) => knownVerdict(a.id, onSpotify.has(a.id)) !== undefined),
+  }
 }
 
 /**

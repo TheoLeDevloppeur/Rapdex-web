@@ -8,11 +8,12 @@
  *   et dont aucun n'est un métier de la musique (chanteur, rappeur, musicien, compositeur, DJ,
  *   producteur… et leurs sous-métiers) ; ou dont la description courte dit acteur, youtubeur… sans un
  *   mot de musique (Gérard Depardieu, « French actor » : écarté ; « singer and actress » : gardée) ;
- * - pas musicien (Wikidata, par le nom exact) : l'artiste n'a pas de fiche Wikidata à lui (artiste que
- *   seul Spotify connaît, ou fiche MusicBrainz sans lien), et la fiche la plus connue qui porte
- *   exactement ce nom est une personne qui n'est pas musicienne, une marque, une entreprise ou un
- *   produit (« Larry Page » : le fondateur de Google, bien plus connu que le chanteur anglais du même
- *   nom). Aucune fiche de ce nom : bénéfice du doute (le rappeur qui monte n'est nulle part) ;
+ * - pas musicien (Wikidata, par le nom exact) : seulement pour un artiste que seul Spotify connaît
+ *   (ni MusicBrainz ni Wikidata), si la fiche la plus connue qui porte exactement ce nom est une
+ *   personne qui n'est pas musicienne, une marque, une entreprise ou un produit (« Nespresso »,
+ *   « Michael Robotham »). Sauf s'il a au moins NAME_OVERRIDE_FANS fans Deezer : c'est alors un vrai
+ *   artiste qui partage son nom (« Sasso » est aussi un cardinal et une boisson Coca-Cola). Une fiche
+ *   MusicBrainz, elle, est déjà celle d'un artiste de musique : pas de contrôle par le nom ;
  * - trop ancien (Wikidata) : décès (P570) ou fin du groupe (P576) avant OLDEST_YEAR ;
  * - pas sur Spotify : il faut une preuve que l'artiste a sa page Spotify, l'une de :
  *   1. son identifiant Spotify sur Wikidata (P1902), demandé en même temps que le reste ;
@@ -40,6 +41,12 @@ import { fetchArtistSize } from './spotify'
 export const MIN_FANS = 30
 
 /**
+ * Au moins autant de fans Deezer : le contrôle par le nom ne compte plus (vrai artiste qui porte le nom
+ * d'une marque ou d'une personne connue). Les marques en ont bien moins : Nespresso 143, Google 1 130.
+ */
+const NAME_OVERRIDE_FANS = 5000
+
+/**
  * Mort (ou groupe séparé) avant cette année : le public de RapDex (20-30 ans) n'a pas pu le voir en
  * concert. Même valeur dans scripts/rarity.mjs.
  */
@@ -56,8 +63,8 @@ const SPARQL = 'https://query.wikidata.org/sparql'
 const MB_API = 'https://musicbrainz.org/ws/2/artist'
 // L'année et la version de la règle dans le nom : si elles changent, les anciens verdicts sont oubliés.
 // (v2 : description courte ; v3 : présence sur Spotify ; v4 : artistes que seul Spotify connaît, nom exact ;
-// v6 : fans Deezer et sorties Spotify)
-const STORE_KEY = `rapdex-eligibilite-${OLDEST_YEAR}-${MIN_FANS}-v6`
+// v6 : fans Deezer et sorties Spotify ; v7 : nom exact seulement pour les artistes que seul Spotify connaît)
+const STORE_KEY = `rapdex-eligibilite-${OLDEST_YEAR}-${MIN_FANS}-v7`
 const KEEP_MS = 30 * 24 * 3600 * 1000
 const CHUNK = 60
 const NAME_CHUNK = 30
@@ -68,9 +75,10 @@ const checkable = (id: string) => isMbid(id) || spotifyIdOf(id) !== undefined
 
 /**
  * v : verdict Wikidata ; s : sur Spotify (true / false) ; f : fans Deezer (-1 : absent de Deezer) ;
- * r : sorties Spotify. s, f, r absents tant que ce n'est pas vérifié.
+ * r : sorties Spotify ; n : le nom est d'abord celui d'un non-musicien (voir NAME_OVERRIDE_FANS).
+ * s, f, r absents tant que ce n'est pas vérifié.
  */
-type Stored = Record<string, { v: WikiVerdict; s?: boolean; f?: number; r?: number; at: number }>
+type Stored = Record<string, { v: WikiVerdict; s?: boolean; f?: number; r?: number; n?: boolean; at: number }>
 let stored: Stored | null = null
 
 function store(): Stored {
@@ -107,13 +115,18 @@ export function knownVerdict(id: string, onSpotify = false): Verdict | undefined
   if (entry.r === 0) return 'no-release'
   if (entry.f === undefined) return undefined
   // -1 : absent de Deezer, gardé.
-  return entry.f >= 0 && entry.f < MIN_FANS ? 'too-small' : 'ok'
+  if (entry.f >= 0 && entry.f < MIN_FANS) return 'too-small'
+  if (entry.n && entry.f < NAME_OVERRIDE_FANS) return 'not-music'
+  return 'ok'
 }
 
-/** Sur Spotify et musicien, mais pas encore mesuré (fans Deezer). */
-function needsSize(id: string, onSpotify: boolean) {
+/**
+ * Musicien pas encore mesuré (fans Deezer) : sur Spotify, ou sans réponse de MusicBrainz sur ce point
+ * (`noProof` : les fans servent alors de preuve, voir checkArtists étape 3).
+ */
+function needsSize(id: string, onSpotify: boolean, noProof: boolean) {
   const entry = store()[id]
-  return !!entry && entry.v === 'ok' && !!(entry.s || onSpotify || spotifyIdOf(id)) && entry.f === undefined
+  return !!entry && entry.v === 'ok' && (!!(entry.s || onSpotify || spotifyIdOf(id)) || noProof) && entry.f === undefined
 }
 
 /** Trop ancien d'après une date MusicBrainz (« 1865-04-15 », « 1431 »). */
@@ -162,7 +175,8 @@ export async function checkArtists(artists: ArtistRef[], options: CheckOptions =
   const at = Date.now()
 
   // 1. La fiche Wikidata de l'artiste (par son MBID, ou son identifiant Spotify), par paquets.
-  /** Sans fiche Wikidata à eux : vérifiés par leur nom (étape 2). */
+  //    Fiche MusicBrainz sans fiche Wikidata : un artiste de musique, rien de plus à demander à Wikidata.
+  /** Connus seulement de Spotify, sans fiche Wikidata : vérifiés par leur nom (étape 2). */
   const nameless: string[] = []
   for (const [property, ids] of [
     ['P434', all.filter((id) => isMbid(id) && !store()[id])],
@@ -178,14 +192,15 @@ export async function checkArtists(artists: ArtistRef[], options: CheckOptions =
       }
       for (const id of chunk) {
         const info = found.get(keyOf(id))
-        if (!info) nameless.push(id)
-        else store()[id] = { v: info.verdict, ...(info.spotify || property === 'P1902' ? { s: true } : {}), at }
+        if (!info && property === 'P1902') nameless.push(id)
+        else store()[id] = { v: info?.verdict ?? 'ok', ...(info?.spotify || property === 'P1902' ? { s: true } : {}), at }
       }
       save()
     }
   }
 
-  // 2. Pas de fiche à eux : la fiche la plus connue qui porte exactement leur nom.
+  // 2. Connus seulement de Spotify : la fiche la plus connue qui porte exactement leur nom. Le verdict
+  //    ne compte qu'avec les fans Deezer (voir knownVerdict et NAME_OVERRIDE_FANS).
   const names = [...new Set(nameless.map((id) => nameOf.get(id)?.trim()).filter((n): n is string => !!n))]
   const nameVerdicts = new Map<string, WikiVerdict>()
   let namesFailed = false
@@ -200,23 +215,27 @@ export async function checkArtists(artists: ArtistRef[], options: CheckOptions =
       result.set(id, 'ok')
       continue
     }
-    store()[id] = { v: (name && nameVerdicts.get(name)) || 'ok', ...(spotifyIdOf(id) ? { s: true } : {}), at }
+    const notMusicName = !!name && nameVerdicts.get(name) === 'not-music'
+    store()[id] = { v: 'ok', s: true, ...(notMusicName ? { n: true } : {}), at }
   }
   if (nameless.length) save()
 
   // 3. Fiches MusicBrainz, pour les musiciens sans preuve Spotify.
   let lookups = 0
   const stopAt = Date.now() + lookupBudgetMs
+  /** MusicBrainz n'a pas répondu : les fans Deezer servent de preuve (étape 4). */
+  const noProof = new Set<string>()
   for (const id of all) {
-    if (!isMbid(id) || result.has(id) || knownVerdict(id, onSpotify.has(id)) !== undefined) continue
+    if (!isMbid(id) || result.has(id) || store()[id]?.v !== 'ok' || store()[id]?.s !== undefined || onSpotify.has(id)) continue
     if (lookups >= maxLookups || !mayLookUp(id) || Date.now() > stopAt) continue
     lookups++
     // Pressé (recherche) : un seul essai, MusicBrainz débordé ne doit pas faire attendre.
     const hurried = lookupBudgetMs !== Infinity
     const linked = await spotifyLinkOnMusicBrainz(id, signal, hurried ? 1 : 3)
     if (linked === null) {
-      // Pas de réponse : la recherche le cache (« unchecked ») ; le tri des cartes, lui, ne retire rien.
-      if (!hurried) result.set(id, 'ok')
+      // Pas de réponse : la recherche se fie aux fans Deezer ; le tri des cartes, lui, ne retire rien.
+      if (hurried) noProof.add(id)
+      else result.set(id, 'ok')
       continue
     }
     store()[id] = { ...store()[id], s: linked, at: Date.now() }
@@ -225,15 +244,17 @@ export async function checkArtists(artists: ArtistRef[], options: CheckOptions =
 
   // 4. Taille : fans Deezer, et sorties Spotify pour ceux que seul Spotify connaît.
   const toMeasure = checkSize
-    ? all.filter((id) => !result.has(id) && !!nameOf.get(id)?.trim() && needsSize(id, onSpotify.has(id)))
+    ? all.filter((id) => !result.has(id) && !!nameOf.get(id)?.trim() && needsSize(id, onSpotify.has(id), noProof.has(id)))
     : []
   for (let i = 0; i < toMeasure.length; i += SIZE_PARALLEL) {
     await Promise.all(
       toMeasure.slice(i, i + SIZE_PARALLEL).map(async (id) => {
         const size = await fetchArtistSize({ name: nameOf.get(id)!, spotifyId: spotifyIdOf(id) }, signal)
         // Pas de réponse (relais muet ou pas encore redéployé, Deezer ou Spotify muet) : rien n'est
-        // bloqué ni gardé.
-        if (!size || (size.fans === null && !size.missing) || size.releases === null) return void result.set(id, 'ok')
+        // gardé ; bloqué seulement si son nom est d'abord celui d'un non-musicien (Nespresso).
+        if (!size || (size.fans === null && !size.missing) || size.releases === null) {
+          return void result.set(id, store()[id]?.n ? 'not-music' : 'ok')
+        }
         store()[id] = {
           ...store()[id],
           f: size.fans ?? -1,
@@ -246,7 +267,12 @@ export async function checkArtists(artists: ArtistRef[], options: CheckOptions =
   }
 
   for (const id of all) {
-    if (!result.has(id)) result.set(id, knownVerdict(id, onSpotify.has(id)) ?? 'unchecked')
+    if (result.has(id)) continue
+    const known = knownVerdict(id, onSpotify.has(id))
+    if (known) result.set(id, known)
+    // Pas de preuve Spotify (MusicBrainz muet), mais des fans Deezer : un artiste actif, on le montre.
+    else if (noProof.has(id)) result.set(id, (store()[id]?.f ?? -1) >= MIN_FANS ? 'ok' : 'unchecked')
+    else result.set(id, 'unchecked')
   }
   return result
 }
@@ -285,17 +311,25 @@ const MUSIC_CLAUSE = `BIND(EXISTS {
 
 const yes = (b?: { value: string }) => b?.value === 'true' || b?.value === '1'
 
+/** Wikidata est souvent lent : 10 s par essai, et un deuxième essai si le premier échoue. */
 async function sparql(query: string, signal?: AbortSignal) {
-  const timeout = AbortSignal.timeout(6000)
-  const response = await fetch(SPARQL, {
-    method: 'POST',
-    headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: `query=${encodeURIComponent(query)}`,
-    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-  })
-  if (!response.ok) throw new Error(`Wikidata : ${response.status}`)
-  const data = await response.json()
-  return (data.results?.bindings ?? []) as Partial<Record<string, { value: string }>>[]
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const timeout = AbortSignal.timeout(10_000)
+      const response = await fetch(SPARQL, {
+        method: 'POST',
+        headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `query=${encodeURIComponent(query)}`,
+        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      })
+      if (!response.ok) throw new Error(`Wikidata : ${response.status}`)
+      const data = await response.json()
+      return (data.results?.bindings ?? []) as Partial<Record<string, { value: string }>>[]
+    } catch (err) {
+      if (signal?.aborted || attempt >= 1) throw err
+      await sleep(1000, signal)
+    }
+  }
 }
 
 /**
