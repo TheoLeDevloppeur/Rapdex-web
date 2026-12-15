@@ -136,9 +136,15 @@ export async function refreshSocial() {
     ])
     const error = profile.error ?? friends.error ?? cards.error ?? requests.error
     if (error) throw error
-    // Cartes de non-musiciens ou d'artistes trop anciens (ajoutées avant la règle, téléphone de l'ami
-    // pas encore mis à jour) : on ne les montre pas (voir eligibility.ts).
-    const verdicts = await checkArtists((cards.data as Row[]).map((c) => c.artist_id))
+    // Cartes de non-musiciens, d'artistes trop anciens ou absents de Spotify (ajoutées avant la règle,
+    // téléphone de l'ami pas encore mis à jour) : on ne les montre pas (voir eligibility.ts). Pas de
+    // fiche MusicBrainz ouverte ici (trop lent pour toutes les cartes des amis) : seules les cartes
+    // dont on sait déjà qu'elles n'ont rien à faire là sont cachées ; le téléphone de l'ami les retire.
+    const rows = cards.data as Row[]
+    const verdicts = await checkArtists(
+      rows.map((c) => c.artist_id),
+      { onSpotify: new Set(rows.filter((c) => c.spotify_id).map((c) => c.artist_id)), maxLookups: 0 },
+    )
     if (getAuthState().status !== 'signed-in' || loadedFor !== userId) return
     const code = (profile.data as { friend_code: string; invite_token: string }[])[0]
     const next: Extract<SocialState, { status: 'ready' }> = {
@@ -147,7 +153,9 @@ export async function refreshSocial() {
       friends: (friends.data as { user_id: string; name: string; avatar_url: string | null; since: string }[]).map(
         (f) => ({ id: f.user_id, name: f.name, avatarUrl: f.avatar_url ?? undefined, since: f.since }),
       ),
-      cards: (cards.data as Row[]).filter((c) => (verdicts.get(c.artist_id) ?? 'ok') === 'ok').map(toCard),
+      cards: rows
+        .filter((c) => ['ok', 'unchecked'].includes(verdicts.get(c.artist_id) ?? 'ok'))
+        .map(toCard),
       requests: (
         requests.data as { user_id: string; name: string; avatar_url: string | null; direction: 'in' | 'out'; created_at: string }[]
       ).map((r) => ({

@@ -64,8 +64,9 @@ window.addEventListener('online', () => void fillMissingPhotos())
 // Artistes décédés (ruban « En mémoire »), vérifiés sur Wikidata en arrière-plan.
 void checkDeaths()
 window.addEventListener('online', () => void checkDeaths())
-// Cartes de non-musiciens ou d'artistes trop anciens, ajoutées avant la règle : retirées (une fois).
-// Wikidata lent ou débordé : on réessaie une minute plus tard (5 fois au plus).
+// Cartes de non-musiciens, d'artistes trop anciens ou absents de Spotify, ajoutées avant la règle :
+// retirées (une fois). Wikidata, MusicBrainz ou Spotify lent ou débordé : on réessaie une minute plus
+// tard (5 fois au plus), puis à la prochaine ouverture de l'appli.
 let sortRetries = 0
 async function sortCards() {
   const { removed: names, pending } = await removeIneligibleCards()
@@ -74,7 +75,7 @@ async function sortCards() {
   const list = names.length > 3 ? `${names.slice(0, 3).join(', ')} et ${names.length - 3} autres` : names.join(', ')
   showToast(
     `${names.length > 1 ? `${names.length} cartes retirées` : 'Carte retirée'} : ${list}. ` +
-      'Seuls les artistes de musique vus en concert ont une carte.',
+      'Seuls les artistes de musique sur Spotify ont une carte.',
   )
 }
 void sortCards()

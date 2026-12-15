@@ -124,6 +124,16 @@ function lookup(name: string, spotifyId?: string): Promise<SpotifyArtist | null>
 }
 
 /**
+ * L'artiste Spotify qui porte exactement ce nom (accents et majuscules ignorés), ou null s'il n'y en a pas.
+ * Erreur si Spotify ne répond pas (en pause, hors ligne) ou si le relais n'est pas configuré.
+ */
+export async function findOnSpotify(name: string): Promise<SpotifyArtist | null> {
+  if (!spotifyEnabled) throw new Error('Spotify pas configuré')
+  const artist = await lookup(name)
+  return artist && fold(artist.name) === fold(name) ? artist : null
+}
+
+/**
  * L'artiste sur Spotify, pour la photo d'une carte.
  * undefined : réponse en attente ; null : rien sur Spotify, ou relais injoignable (hors ligne).
  */

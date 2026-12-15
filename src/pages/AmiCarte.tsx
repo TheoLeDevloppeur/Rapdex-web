@@ -83,8 +83,9 @@ export function AmiCarte() {
     setBusy(true)
     try {
       // Même règle que la recherche (voir eligibility.ts)
-      if ((await checkArtists([current.id])).get(current.id) !== 'ok') {
-        return void showToast(`${current.name} ne peut pas avoir de carte : pas un artiste de musique vu en concert.`)
+      const onSpotify = new Set(current.spotifyId ? [current.id] : [])
+      if ((await checkArtists([current.id], { onSpotify })).get(current.id) !== 'ok') {
+        return void showToast(`${current.name} ne peut pas avoir de carte : seuls les artistes de musique sur Spotify en ont une.`)
       }
       const previous = await getStoredCard(current.id)
       await addCard({

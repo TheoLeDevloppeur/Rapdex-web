@@ -24,6 +24,8 @@ const ERROR_TEXT = {
 const REFUSED = {
   'not-music': (name: string) => `${name} n'est pas un artiste de musique : pas de carte possible.`,
   'too-old': (name: string) => `${name} a quitté la scène avant ${OLDEST_YEAR} : trop tôt pour avoir une carte.`,
+  'not-spotify': (name: string) => `${name} n'est pas sur Spotify : pas de carte possible.`,
+  unchecked: (name: string) => `${name} n'est pas sur Spotify : pas de carte possible.`,
 }
 
 /** Ce qu'il faut pour ajouter une carte : un résultat de recherche ou une carte déjà dans la collection. */
@@ -56,10 +58,11 @@ export function Ajouter() {
     const genre = before?.genre ?? artist.genre
     const spotifyId = before?.spotifyId ?? artist.spotifyId
     try {
-      // Nouvelle carte : seulement un artiste de musique qu'on a pu voir en concert (déjà vérifié par
-      // la recherche, d'où une réponse immédiate ; voir eligibility.ts).
+      // Nouvelle carte : seulement un artiste de musique sur Spotify qu'on a pu voir en concert (déjà
+      // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts).
       if (!before) {
-        const verdict = (await checkArtists([artist.id])).get(artist.id)
+        const onSpotify = new Set(spotifyId ? [artist.id] : [])
+        const verdict = (await checkArtists([artist.id], { onSpotify })).get(artist.id)
         if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
       }
       const previous = await getStoredCard(artist.id)

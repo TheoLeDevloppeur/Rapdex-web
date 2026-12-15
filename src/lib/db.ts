@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { checkArtists, knownVerdict } from './eligibility'
+import { findOnSpotify } from './spotify'
 import type { Genre } from './genre'
 import { findArtistInfo, findDeath, type WikiPhoto } from './photo'
 import { knownRarity, rarityFormula, type Rarity } from './rarity'
@@ -332,8 +333,10 @@ let sorting = false
 
 /**
  * Retire les cartes qui n'ont rien à faire dans un RapDex (ajoutées avant la règle) : pas un artiste
- * de musique, ou plus sur scène depuis avant 2000 (voir eligibility.ts). Le retrait part au serveur
- * comme un retrait à la main. Wikidata injoignable : rien n'est retiré.
+ * de musique, plus sur scène depuis avant 2000, ou absent de Spotify (voir eligibility.ts). Le retrait
+ * part au serveur comme un retrait à la main. Wikidata ou MusicBrainz injoignable : rien n'est retiré.
+ * Avant de retirer une carte « pas sur Spotify », dernière chance : on cherche son nom exact sur
+ * Spotify (un appel par carte, une seule fois : trouvé, la carte garde l'identifiant Spotify).
  * Renvoie les noms des cartes retirées, et s'il reste des cartes pas encore vérifiées (à refaire).
  */
 export async function removeIneligibleCards(): Promise<{ removed: string[]; pending: boolean }> {
@@ -341,9 +344,31 @@ export async function removeIneligibleCards(): Promise<{ removed: string[]; pend
   sorting = true
   try {
     const cards = (await db.cards.toArray()).filter(isLive)
-    const verdicts = await checkArtists(cards.map((c) => c.id))
-    const pending = cards.some((c) => knownVerdict(c.id) === undefined)
-    const wrong = cards.filter((c) => (verdicts.get(c.id) ?? 'ok') !== 'ok')
+    const onSpotify = new Set(cards.filter((c) => c.spotifyId).map((c) => c.id))
+    const verdicts = await checkArtists(
+      cards.map((c) => c.id),
+      { onSpotify },
+    )
+    let pending = cards.some((c) => knownVerdict(c.id, onSpotify.has(c.id)) === undefined)
+    const wrong: StoredCard[] = []
+    for (const card of cards) {
+      const verdict = verdicts.get(card.id) ?? 'ok'
+      if (verdict === 'ok' || verdict === 'unchecked') continue
+      if (verdict === 'not-spotify') {
+        try {
+          const found = await findOnSpotify(card.name)
+          if (found) {
+            await db.cards.update(card.id, { spotifyId: found.id })
+            continue
+          }
+        } catch {
+          // Spotify ne répond pas : on garde la carte, on réessaiera.
+          pending = true
+          continue
+        }
+      }
+      wrong.push(card)
+    }
     if (wrong.length > 0) {
       const at = new Date().toISOString()
       await db.cards.bulkUpdate(wrong.map((c) => ({ key: c.id, changes: { deletedAt: at, ...touched(at) } })))

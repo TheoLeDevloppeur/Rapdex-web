@@ -1,5 +1,6 @@
-import { checkArtists, endedTooLongAgo } from './eligibility'
+import { checkArtists, endedTooLongAgo, knownVerdict } from './eligibility'
 import type { Genre } from './genre'
+import { sleep, waitForSlot } from './mbSlot'
 import {
   describedAsNotMusic,
   filledCount,
@@ -22,7 +23,6 @@ import { findBySpotifyIds, findFamousArtists, type FamousArtist } from './wikida
 const API = 'https://musicbrainz.org/ws/2/artist'
 /** Relais Netlify (netlify/functions/musicbrainz.mjs) : s'identifie auprès de MusicBrainz et met en cache. */
 const PROXY = '/api/musicbrainz'
-const MIN_GAP_MS = 1100
 const RETRY_DELAYS_MS = [1500, 3000]
 
 export type MbArtist = {
@@ -94,29 +94,6 @@ export function buildQuery(input: string) {
   return `artist:(${exact}) OR artist:(${prefix})`
 }
 
-// ---------- 1 requête par seconde ----------
-
-let nextSlot = 0
-
-function sleep(ms: number, signal?: AbortSignal) {
-  return new Promise<void>((resolve, reject) => {
-    if (ms <= 0) return resolve()
-    const timer = setTimeout(resolve, ms)
-    signal?.addEventListener('abort', () => {
-      clearTimeout(timer)
-      reject(signal.reason)
-    })
-  })
-}
-
-/** Attend son tour : au moins MIN_GAP_MS entre deux requêtes, même si plusieurs partent en même temps. */
-function waitForSlot(signal?: AbortSignal) {
-  const now = Date.now()
-  const at = Math.max(now, nextSlot)
-  nextSlot = at + MIN_GAP_MS
-  return sleep(at - now, signal)
-}
-
 const cache = new Map<string, MbArtist[]>()
 
 /** En ligne (build de production), on passe par le relais ; en développement, directement par MusicBrainz. */
@@ -130,9 +107,9 @@ const MAX_FAMOUS_EXTRA = 5
 
 // ---------- Recherches déjà faites : gardées 24 h, même app fermée ----------
 
-// « -4 » : les recherches gardées d'avant le tri (non-musiciens, artistes d'avant 2000, noms qui ne
-// correspondent pas) sont oubliées.
-const STORE_KEY = 'rapdex-recherches-4'
+// « -5 » : les recherches gardées d'avant le tri (non-musiciens, artistes d'avant 2000, noms qui ne
+// correspondent pas, artistes absents de Spotify) sont oubliées.
+const STORE_KEY = 'rapdex-recherches-5'
 const KEEP_MS = 24 * 60 * 60 * 1000
 const MAX_STORED = 60
 
@@ -219,31 +196,53 @@ export async function searchArtists(
   )
   // Morts ou séparés avant 2000 (d'après MusicBrainz) : trop tôt pour le public de RapDex.
   const found = (await fetchMusicBrainz(buildQuery(input), signal)).filter((a) => !endedTooLongAgo(a['life-span']?.end))
-  // Pas musiciens (Abraham Lincoln a un disque de discours…) : vérifié sur Wikidata pendant qu'on
-  // attend les autres sources, avant d'afficher quoi que ce soit (voir eligibility.ts).
+  // Pas musiciens (Abraham Lincoln a un disque de discours…), pas sur Spotify : vérifié sur Wikidata
+  // pendant qu'on attend les autres sources, avant d'afficher quoi que ce soit (voir eligibility.ts).
   const checked = checkArtists(
     found.map((a) => a.id),
-    signal,
+    { signal, maxLookups: 0 },
   )
   if (onPartial && !(famousArrived && spotifyArrived)) {
     await checked
     const famousSoFar = famousArrived ? ((await famousPromise) ?? []) : []
     const spotifySoFar = spotifyArrived ? await spotifyPromise : null
-    onPartial(await keepEligible(await combine(input, found, famousSoFar, spotifySoFar, false, signal), signal))
+    onPartial(await keepEligible(await combine(input, found, famousSoFar, spotifySoFar, false, signal), 0, signal))
   }
   const [famousOrNull, spotifyOrNull] = await Promise.all([famousPromise, spotifyPromise, checked])
-  const results = await keepEligible(await combine(input, found, famousOrNull ?? [], spotifyOrNull, true, signal), signal)
+  const results = await keepEligible(
+    await combine(input, found, famousOrNull ?? [], spotifyOrNull, true, signal),
+    MAX_LOOKUPS,
+    signal,
+  )
   if (famousOrNull && spotifyOrNull !== null) remember(cacheKey(input), results)
   return results
 }
 
-/** Sans les non-musiciens et les artistes trop anciens (voir eligibility.ts). */
-async function keepEligible(list: MbArtist[], signal?: AbortSignal): Promise<MbArtist[]> {
+/**
+ * Au plus combien de fiches MusicBrainz on ouvre par recherche pour y chercher le lien Spotify
+ * (1 par seconde : surtout quand Spotify est en pause et ne confirme rien lui-même).
+ */
+const MAX_LOOKUPS = 3
+/** Et pas plus de 3 s en tout pour ces fiches. */
+const LOOKUP_BUDGET_MS = 3000
+
+/**
+ * Seulement les artistes de musique présents sur Spotify et pas trop anciens (voir eligibility.ts).
+ * Preuve Spotify : résultat associé à Spotify, identifiant Spotify sur Wikidata, ou lien sur la fiche
+ * MusicBrainz (ouverte seulement pour les premiers résultats ; les autres sont cachés).
+ */
+async function keepEligible(list: MbArtist[], maxLookups: number, signal?: AbortSignal): Promise<MbArtist[]> {
   const verdicts = await checkArtists(
     list.map((a) => a.id),
-    signal,
+    {
+      signal,
+      onSpotify: new Set(list.filter((a) => a.spotify).map((a) => a.id)),
+      maxLookups,
+      mayLookUp: (id) => list.some((a) => a.id === id && !a.secondary),
+      lookupBudgetMs: LOOKUP_BUDGET_MS,
+    },
   )
-  return list.filter((a) => (verdicts.get(a.id) ?? 'ok') === 'ok')
+  return list.filter((a) => verdicts.get(a.id) === 'ok')
 }
 
 /**
@@ -297,7 +296,13 @@ async function combine(
       genre: guessGenre(a),
       secondary: false,
     }))
-  const blocked = new Set(withFame.filter((a) => !isArtist(a)).map((a) => fold(a.name)))
+  // Noms qu'on ne reprend pas depuis Spotify : marques, logiciels, et personnes qui ne sont pas des
+  // musiciens (un acteur a souvent une page Spotify pour une bande originale ou un livre audio).
+  const blocked = new Set(
+    withFame
+      .filter((a) => !isArtist(a) || describedAsNotMusic(a) || knownVerdict(a.id) === 'not-music')
+      .map((a) => fold(a.name)),
+  )
   if (spotifyOrNull) return withSpotify(input, ranked, spotifyOrNull, { ghosts, blocked }, complete, signal)
   // Spotify ne répond pas (en pause, hors service) : une fiche maigre au nom exact de ce qui est tapé
   // revient quand même (« bedry » → Bedry, « French rapper »), sinon l'artiste serait introuvable.
@@ -381,6 +386,8 @@ async function withSpotify(
     }
     for (const { artist, index } of alone) {
       const info = wiki.get(artist.id)
+      // Wikidata le décrit comme acteur, youtubeur… : pas une carte.
+      if (describedAsNotMusic({ disambiguation: info?.description })) continue
       // Wikidata donne un MBID déjà dans les résultats (nom écrit autrement) : on complète ce résultat.
       const same = info?.mbid ? linked.find((l) => l.artist.id === info.mbid) : undefined
       if (same) continue
