@@ -25,7 +25,9 @@ export type BackCard = Pick<
  * Même cadre que le recto (Card.tsx : couleur de la rareté, encoches, perforation), tailles en cqi.
  */
 export function CardBack({ card, total }: { card: BackCard; total: number }) {
-  const sameDay = card.unlockedAt.slice(0, 10) === card.lastSeenAt.slice(0, 10)
+  // « Dernier concert » seulement après un 2e concert ce jour-là ou plus tard. Vu 1× : pas de ligne,
+  // même si les dates diffèrent (même carte ajoutée sur deux appareils, fusionnée par sync.ts).
+  const sameDay = card.timesSeen < 2 || card.unlockedAt.slice(0, 10) === card.lastSeenAt.slice(0, 10)
   const death = deathFor(card.id, card.death)
   const facts: { label: string; value: string; note?: string }[] = [
     { label: 'Obtenue le', value: shortDate(card.unlockedAt) },
