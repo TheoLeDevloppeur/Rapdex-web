@@ -23,7 +23,7 @@ const ERROR_TEXT = {
 /** Carte refusée (voir eligibility.ts). */
 const REFUSED = {
   'not-music': (name: string) => `${name} n'est pas un artiste de musique : pas de carte possible.`,
-  'too-old': (name: string) => `${name} a quitté la scène avant ${OLDEST_YEAR} : personne de vivant n'a pu assister à ses concerts.`,
+  'too-old': (name: string) => `${name} a quitté la scène avant ${OLDEST_YEAR} : trop tôt pour avoir une carte.`,
 }
 
 /** Ce qu'il faut pour ajouter une carte : un résultat de recherche ou une carte déjà dans la collection. */

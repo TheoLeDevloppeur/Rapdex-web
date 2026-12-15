@@ -122,8 +122,8 @@ const MAX_FAMOUS_EXTRA = 5
 
 // ---------- Recherches déjà faites : gardées 24 h, même app fermée ----------
 
-// « -2 » : les recherches gardées d'avant le tri des non-musiciens sont oubliées.
-const STORE_KEY = 'rapdex-recherches-2'
+// « -3 » : les recherches gardées d'avant le tri (non-musiciens, artistes d'avant 2000) sont oubliées.
+const STORE_KEY = 'rapdex-recherches-3'
 const KEEP_MS = 24 * 60 * 60 * 1000
 const MAX_STORED = 60
 
@@ -208,7 +208,7 @@ export async function searchArtists(
     () => (spotifyArrived = true),
     () => {},
   )
-  // Morts ou séparés avant 1940 (d'après MusicBrainz) : personne de vivant ne les a vus en concert.
+  // Morts ou séparés avant 2000 (d'après MusicBrainz) : trop tôt pour le public de RapDex.
   const found = (await fetchMusicBrainz(buildQuery(input), signal)).filter((a) => !endedTooLongAgo(a['life-span']?.end))
   // Pas musiciens (Abraham Lincoln a un disque de discours…) : vérifié sur Wikidata pendant qu'on
   // attend les autres sources, avant d'afficher quoi que ce soit (voir eligibility.ts).

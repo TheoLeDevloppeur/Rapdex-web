@@ -368,8 +368,8 @@ async function readSpecials() {
   return specials
 }
 
-/** Mort ou séparé avant cette année : personne de vivant n'a pu le voir en concert (src/lib/eligibility.ts). */
-const OLDEST_YEAR = 1940
+/** Mort ou séparé avant cette année : trop tôt pour le public de RapDex, 20-30 ans (src/lib/eligibility.ts). */
+const OLDEST_YEAR = 2000
 
 /**
  * Les MBID qui n'ont rien à faire dans RapDex, même règle que l'appli (src/lib/eligibility.ts) :
@@ -506,9 +506,9 @@ async function main() {
   /** Clés (cache) des artistes présents aujourd'hui dans au moins une collection : la base du classement. */
   const collectedKeys = new Set()
   const collected = limit === Infinity ? await collectedArtists() : []
+  const mbidOf = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
   if (collected.length) {
     // Non-musiciens et artistes trop anciens ajoutés par des joueurs : ni rareté, ni place dans l'Index.
-    const mbidOf = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
     const excluded = await ineligibleMbids(
       [...new Set([...collected.map((c) => c.artist_id), ...Object.values(cache).filter((e) => e.fromPlayers).map((e) => e.mbid)])].filter(
         (id) => id && mbidOf.test(id),
@@ -542,7 +542,7 @@ async function main() {
     }
     console.log(`Collections des joueurs : ${collected.length} artistes, dont ${fresh} nouveaux à suivre.`)
   }
-  const artists = [...followed]
+  let artists = [...followed]
   await saveCache()
 
   // 1. MBID des nouveaux artistes de la liste
@@ -575,6 +575,16 @@ async function main() {
   }
   if (pending.length) console.log(`À compléter au prochain calcul : ${pending.join(', ')}`)
   if (resolveOnly) return
+
+  // 1 bis. Artistes de la liste de départ trop anciens pour le public (morts ou séparés avant
+  // OLDEST_YEAR) ou pas musiciens : pas de rareté, donc pas de place dans l'Index.
+  const seedMbids = [...new Set(artists.filter((name) => !cache[name]?.fromPlayers).map((name) => cache[name]?.mbid))]
+  const banned = await ineligibleMbids(seedMbids.filter((id) => id && mbidOf.test(id)))
+  if (banned.size) {
+    const out = artists.filter((name) => banned.has(cache[name]?.mbid))
+    console.log(`Écartés de la liste (pas musiciens ou partis avant ${OLDEST_YEAR}) : ${out.join(', ')}`)
+    artists = artists.filter((name) => !banned.has(cache[name]?.mbid))
+  }
 
   // 2 à 4. Demande (fans Deezer) et offre (concerts sur 3 ans), chacune au plus une fois par semaine
   const now = Date.now()

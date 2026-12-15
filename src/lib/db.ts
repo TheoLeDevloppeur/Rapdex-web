@@ -332,7 +332,7 @@ let sorting = false
 
 /**
  * Retire les cartes qui n'ont rien à faire dans un RapDex (ajoutées avant la règle) : pas un artiste
- * de musique, ou plus sur scène depuis avant 1940 (voir eligibility.ts). Le retrait part au serveur
+ * de musique, ou plus sur scène depuis avant 2000 (voir eligibility.ts). Le retrait part au serveur
  * comme un retrait à la main. Wikidata injoignable : rien n'est retiré.
  * Renvoie les noms des cartes retirées, et s'il reste des cartes pas encore vérifiées (à refaire).
  */

@@ -2,8 +2,8 @@
  * Qui peut avoir une carte RapDex : un artiste de musique qu'on a pu voir en concert.
  *
  * MusicBrainz a des fiches pour des gens qui ne sont pas musiciens (un discours, un livre audio :
- * Abraham Lincoln, Albert Einstein, Elizabeth II…) et pour des artistes trop anciens pour que
- * quelqu'un de vivant les ait vus sur scène (Jeanne d'Arc…). On les écarte, d'après Wikidata :
+ * Abraham Lincoln, Albert Einstein, Elizabeth II…) et pour des artistes trop anciens pour le public
+ * de RapDex (20-30 ans : rien vu en concert avant 2000). On les écarte, d'après Wikidata :
  * - pas musicien : une personne dont les métiers (P106) sont renseignés et dont aucun n'est un métier
  *   de la musique (chanteur, rappeur, musicien, compositeur, DJ, producteur… et tous leurs sous-métiers) ;
  * - trop ancien : décès (P570) ou fin du groupe (P576) avant OLDEST_YEAR.
@@ -13,13 +13,17 @@
  * Une requête SPARQL pour toute une liste ; réponses gardées 30 jours sur le téléphone.
  */
 
-/** Mort (ou groupe séparé) avant cette année : personne de vivant n'a pu le voir en concert. */
-export const OLDEST_YEAR = 1940
+/**
+ * Mort (ou groupe séparé) avant cette année : le public de RapDex (20-30 ans) n'a pas pu le voir en
+ * concert. Même valeur dans scripts/rarity.mjs.
+ */
+export const OLDEST_YEAR = 2000
 
 export type Verdict = 'ok' | 'not-music' | 'too-old'
 
 const SPARQL = 'https://query.wikidata.org/sparql'
-const STORE_KEY = 'rapdex-eligibilite'
+// L'année dans le nom : si la limite change, les anciens verdicts sont oubliés.
+const STORE_KEY = `rapdex-eligibilite-${OLDEST_YEAR}`
 const KEEP_MS = 30 * 24 * 3600 * 1000
 const CHUNK = 60
 
