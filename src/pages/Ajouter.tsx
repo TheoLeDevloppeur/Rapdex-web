@@ -62,7 +62,7 @@ export function Ajouter() {
       // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts).
       if (!before) {
         const onSpotify = new Set(spotifyId ? [artist.id] : [])
-        const verdict = (await checkArtists([artist.id], { onSpotify })).get(artist.id)
+        const verdict = (await checkArtists([{ id: artist.id, name: artist.name }], { onSpotify })).get(artist.id)
         if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
       }
       const previous = await getStoredCard(artist.id)

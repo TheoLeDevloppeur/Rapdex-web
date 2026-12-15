@@ -346,7 +346,7 @@ export async function removeIneligibleCards(): Promise<{ removed: string[]; pend
     const cards = (await db.cards.toArray()).filter(isLive)
     const onSpotify = new Set(cards.filter((c) => c.spotifyId).map((c) => c.id))
     const verdicts = await checkArtists(
-      cards.map((c) => c.id),
+      cards.map((c) => ({ id: c.id, name: c.name })),
       { onSpotify },
     )
     let pending = cards.some((c) => knownVerdict(c.id, onSpotify.has(c.id)) === undefined)

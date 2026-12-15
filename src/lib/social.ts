@@ -142,7 +142,7 @@ export async function refreshSocial() {
     // dont on sait déjà qu'elles n'ont rien à faire là sont cachées ; le téléphone de l'ami les retire.
     const rows = cards.data as Row[]
     const verdicts = await checkArtists(
-      rows.map((c) => c.artist_id),
+      rows.map((c) => ({ id: c.artist_id, name: c.name })),
       { onSpotify: new Set(rows.filter((c) => c.spotify_id).map((c) => c.artist_id)), maxLookups: 0 },
     )
     if (getAuthState().status !== 'signed-in' || loadedFor !== userId) return

@@ -199,7 +199,7 @@ export async function searchArtists(
   // Pas musiciens (Abraham Lincoln a un disque de discours…), pas sur Spotify : vérifié sur Wikidata
   // pendant qu'on attend les autres sources, avant d'afficher quoi que ce soit (voir eligibility.ts).
   const checked = checkArtists(
-    found.map((a) => a.id),
+    found.map((a) => ({ id: a.id, name: a.name })),
     { signal, maxLookups: 0 },
   )
   if (onPartial && !(famousArrived && spotifyArrived)) {
@@ -233,7 +233,7 @@ const LOOKUP_BUDGET_MS = 3000
  */
 async function keepEligible(list: MbArtist[], maxLookups: number, signal?: AbortSignal): Promise<MbArtist[]> {
   const verdicts = await checkArtists(
-    list.map((a) => a.id),
+    list.map((a) => ({ id: a.id, name: a.name })),
     {
       signal,
       onSpotify: new Set(list.filter((a) => a.spotify).map((a) => a.id)),
