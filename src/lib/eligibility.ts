@@ -6,12 +6,16 @@
  * de RapDex (20-30 ans : rien vu en concert avant 2000). On les écarte, d'après Wikidata :
  * - pas musicien : une personne dont les métiers (P106) sont renseignés et dont aucun n'est un métier
  *   de la musique (chanteur, rappeur, musicien, compositeur, DJ, producteur… et tous leurs sous-métiers) ;
+ *   ou dont la description courte dit acteur, youtubeur… sans un mot de musique (Gérard Depardieu,
+ *   « French actor », a « chanteur » parmi ses métiers : écarté ; « singer and actress » : gardée) ;
  * - trop ancien : décès (P570) ou fin du groupe (P576) avant OLDEST_YEAR.
  * Pas de fiche Wikidata, ou fiche sans métier : bénéfice du doute (les rappeurs qui montent n'ont
  * souvent rien sur Wikidata). Les artistes que seul Spotify connaît (« spotify:… ») sont musiciens.
  *
  * Une requête SPARQL pour toute une liste ; réponses gardées 30 jours sur le téléphone.
  */
+
+import { describedAsNotMusic } from './searchRanking'
 
 /**
  * Mort (ou groupe séparé) avant cette année : le public de RapDex (20-30 ans) n'a pas pu le voir en
@@ -22,8 +26,9 @@ export const OLDEST_YEAR = 2000
 export type Verdict = 'ok' | 'not-music' | 'too-old'
 
 const SPARQL = 'https://query.wikidata.org/sparql'
-// L'année dans le nom : si la limite change, les anciens verdicts sont oubliés.
-const STORE_KEY = `rapdex-eligibilite-${OLDEST_YEAR}`
+// L'année et la version de la règle dans le nom : si elles changent, les anciens verdicts sont oubliés.
+// (v2 : description courte)
+const STORE_KEY = `rapdex-eligibilite-${OLDEST_YEAR}-v2`
 const KEEP_MS = 30 * 24 * 3600 * 1000
 const CHUNK = 60
 
@@ -100,7 +105,7 @@ async function askWikidata(mbids: string[], signal?: AbortSignal): Promise<Map<s
   // Une ligne par fiche : musicien ou groupe ? personne avec des métiers ? année de décès / de fin ?
   // Sous-métiers sur 3 niveaux au plus (« rappeur » → « chanteur » → « musicien ») : un parcours
   // illimité (P279*) prenait plusieurs secondes.
-  const sparql = `SELECT ?mbid ?item ?music ?human ?jobs (MIN(?year) AS ?end) WHERE {
+  const sparql = `SELECT ?mbid ?item ?music ?human ?jobs (MIN(?year) AS ?end) (SAMPLE(?d) AS ?desc) WHERE {
     VALUES ?mbid { ${mbids.map((m) => `"${m}"`).join(' ')} }
     ?item wdt:P434 ?mbid.
     BIND(EXISTS {
@@ -112,6 +117,7 @@ async function askWikidata(mbids: string[], signal?: AbortSignal): Promise<Map<s
     BIND(EXISTS { ?item wdt:P31 wd:Q5 } AS ?human)
     BIND(EXISTS { ?item wdt:P106 [] } AS ?jobs)
     OPTIONAL { ?item wdt:P570|wdt:P576 ?date. BIND(YEAR(?date) AS ?year) }
+    OPTIONAL { ?item schema:description ?d FILTER(LANG(?d) = "en") }
   } GROUP BY ?mbid ?item ?music ?human ?jobs`
   try {
     const timeout = AbortSignal.timeout(6000)
@@ -123,7 +129,7 @@ async function askWikidata(mbids: string[], signal?: AbortSignal): Promise<Map<s
     })
     if (!response.ok) return null
     const data = await response.json()
-    type Row = Partial<Record<'mbid' | 'music' | 'human' | 'jobs' | 'end', { value: string }>>
+    type Row = Partial<Record<'mbid' | 'music' | 'human' | 'jobs' | 'end' | 'desc', { value: string }>>
     const yes = (b?: { value: string }) => b?.value === 'true' || b?.value === '1'
     // Plusieurs fiches pour un MBID (artiste et projet) : il suffit d'une qui soit musicienne.
     const found = new Map<string, Verdict>()
@@ -132,7 +138,7 @@ async function askWikidata(mbids: string[], signal?: AbortSignal): Promise<Map<s
       if (!mbid) continue
       const end = Number(row.end?.value)
       const verdict: Verdict =
-        yes(row.human) && yes(row.jobs) && !yes(row.music)
+        (yes(row.human) && yes(row.jobs) && !yes(row.music)) || describedAsNotMusic({ disambiguation: row.desc?.value })
           ? 'not-music'
           : Number.isFinite(end) && end > 0 && end < OLDEST_YEAR
             ? 'too-old'

@@ -373,14 +373,22 @@ const OLDEST_YEAR = 2000
 
 /**
  * Les MBID qui n'ont rien à faire dans RapDex, même règle que l'appli (src/lib/eligibility.ts) :
- * une personne dont aucun métier n'est dans la musique (Abraham Lincoln, Elizabeth II…), ou un artiste
+ * une personne dont aucun métier n'est dans la musique (Abraham Lincoln, Elizabeth II…) ou décrite comme
+ * acteur, youtubeur… sans un mot de musique (Gérard Depardieu, « French actor »), ou un artiste
  * mort / un groupe séparé avant OLDEST_YEAR. Wikidata en panne : personne n'est écarté.
  */
+/** Description courte d'un non-musicien, sans mot de musique : mêmes listes que src/lib/searchRanking.ts. */
+const NOT_MUSIC =
+  /\b(actor|actress|acteur|actrice|comedian|humou?rist|humoriste|politician|president|minister|king|queen|prince|princess|footballer|soccer|basketball|tennis|athlete|boxer|wrestler|racing driver|author|writer|novelist|poet|journalist|presenter|television|tv host|radio host|youtuber|vlogger|streamer|influencer|film director|filmmaker|screenwriter|painter|designer|philosopher|scientist|physicist|chef|model|businessman|businesswoman|entrepreneur|narrator|voice actor|activist|religious|priest|pope)\b/i
+const MUSIC =
+  /\b(singer|rapper|rap|musician|band|group|duo|trio|dj|producer|composer|songwriter|guitarist|pianist|drummer|bassist|vocalist|hip[ -]?hop|rock|pop|jazz|metal|soul|r&b|rnb|electro|electronic|techno|house|reggae|funk|orchestra|choir|mc|beatmaker|chanteur|chanteuse|rappeur|rappeuse|musicien|musicienne|groupe|music|musique)\b/i
+const describedAsNotMusic = (desc) => !!desc && NOT_MUSIC.test(desc) && !MUSIC.test(desc)
+
 async function ineligibleMbids(mbids) {
   const bad = new Set()
   for (let i = 0; i < mbids.length; i += 60) {
     const chunk = mbids.slice(i, i + 60)
-    const query = `SELECT ?mbid ?music ?human ?jobs (MIN(?year) AS ?end) WHERE {
+    const query = `SELECT ?mbid ?music ?human ?jobs (MIN(?year) AS ?end) (SAMPLE(?d) AS ?desc) WHERE {
       VALUES ?mbid { ${chunk.map((m) => `"${m}"`).join(' ')} }
       ?item wdt:P434 ?mbid.
       BIND(EXISTS {
@@ -392,6 +400,7 @@ async function ineligibleMbids(mbids) {
       BIND(EXISTS { ?item wdt:P31 wd:Q5 } AS ?human)
       BIND(EXISTS { ?item wdt:P106 [] } AS ?jobs)
       OPTIONAL { ?item wdt:P570|wdt:P576 ?date. BIND(YEAR(?date) AS ?year) }
+      OPTIONAL { ?item schema:description ?d FILTER(LANG(?d) = "en") }
     } GROUP BY ?mbid ?item ?music ?human ?jobs`
     try {
       await waitWikidata()
@@ -411,7 +420,10 @@ async function ineligibleMbids(mbids) {
       for (const row of data.results.bindings) {
         const yes = (b) => b?.value === 'true' || b?.value === '1'
         const end = Number(row.end?.value)
-        const ok = !(yes(row.human) && yes(row.jobs) && !yes(row.music)) && !(end > 0 && end < OLDEST_YEAR)
+        const ok =
+          !(yes(row.human) && yes(row.jobs) && !yes(row.music)) &&
+          !describedAsNotMusic(row.desc?.value) &&
+          !(end > 0 && end < OLDEST_YEAR)
         verdicts.set(row.mbid.value, verdicts.get(row.mbid.value) || ok)
       }
       for (const [mbid, ok] of verdicts) if (!ok) bad.add(mbid)

@@ -73,9 +73,12 @@ export const isArtist = (a: MbCandidate) =>
   !NOT_ARTIST.test(a.disambiguation ?? '') &&
   !(a.tags ?? []).some((t) => NOT_ARTIST.test(t.name))
 
-/** Description d'une personne qui n'est pas dans la musique (règle 7). */
+/**
+ * Description d'une personne qui n'est pas dans la musique (règle 7). Aussi pour le nettoyage des
+ * cartes (eligibility.ts) et le calcul de rareté (scripts/rarity.mjs : même liste, à garder pareille).
+ */
 const NOT_MUSIC =
-  /\b(actor|actress|acteur|actrice|comedian|humou?rist|humoriste|politician|president|minister|king|queen|prince|princess|footballer|soccer|basketball|tennis|athlete|boxer|wrestler|racing driver|author|writer|novelist|poet|journalist|presenter|television|tv host|radio host|youtuber|streamer|influencer|film director|filmmaker|screenwriter|painter|designer|philosopher|scientist|physicist|chef|model|businessman|businesswoman|entrepreneur|narrator|voice actor|activist|religious|priest|pope)\b/i
+  /\b(actor|actress|acteur|actrice|comedian|humou?rist|humoriste|politician|president|minister|king|queen|prince|princess|footballer|soccer|basketball|tennis|athlete|boxer|wrestler|racing driver|author|writer|novelist|poet|journalist|presenter|television|tv host|radio host|youtuber|vlogger|streamer|influencer|film director|filmmaker|screenwriter|painter|designer|philosopher|scientist|physicist|chef|model|businessman|businesswoman|entrepreneur|narrator|voice actor|activist|religious|priest|pope)\b/i
 /** Mots de musique : « singer and actor » reste (règle 7). */
 const MUSIC =
   /\b(singer|rapper|rap|musician|band|group|duo|trio|dj|producer|composer|songwriter|guitarist|pianist|drummer|bassist|vocalist|hip[ -]?hop|rock|pop|jazz|metal|soul|r&b|rnb|electro|electronic|techno|house|reggae|funk|orchestra|choir|mc|beatmaker|chanteur|chanteuse|rappeur|rappeuse|musicien|musicienne|groupe|music|musique)\b/i
