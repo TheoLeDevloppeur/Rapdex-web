@@ -26,6 +26,7 @@
   --epique: #a66bff; /* dates rares, salles pleines */
   --legendaire: #ffc23d; /* difficile à voir, tout le monde le veut */
   --icone: #ecd49a; /* monument de la musique : or pâle (carte ivoire et or) */
+  --eternel: #c9ced8; /* artiste décédé : argent (carte noir et argent) */
 
   /* Polices : toujours en capitales pour Anton */
   --display: 'Anton', 'Arial Narrow', Impact, sans-serif;

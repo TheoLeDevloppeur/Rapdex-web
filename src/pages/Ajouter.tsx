@@ -6,7 +6,7 @@ import type { Genre } from '../lib/genre'
 import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
 import type { MbArtist } from '../lib/musicbrainz'
 import { findArtistInfoQuickly } from '../lib/photo'
-import { rarityOf } from '../lib/rarity'
+import { displayRarity } from '../lib/rarity'
 import { fold } from '../lib/searchRanking'
 import { showToast } from '../lib/toast'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
@@ -68,7 +68,7 @@ export function Ajouter() {
           id: artist.id,
           name: artist.name,
           genre,
-          rarity: before?.rarity ?? rarityOf(artist.id),
+          rarity: before?.rarity ?? displayRarity(artist.id, undefined, death),
           photo,
           ownPhoto: before?.ownPhoto,
           spotifyId,

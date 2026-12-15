@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
-import { deathFor, longDeathDate, RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { RARITY_LABELS, type Rarity } from '../lib/rarity'
 import { spotifySrcSet, useSpotifyArtist } from '../lib/spotify'
 import { visualFor, type Pattern } from '../lib/visual'
 import { CardVisual } from './CardVisual'
@@ -31,6 +31,7 @@ const RARITY_PATTERN: Record<Rarity, Pattern> = {
   epique: 'grid',
   legendaire: 'rays',
   icone: 'halftone',
+  eternel: 'split',
 }
 
 /** Carte « Artiste mystère » de la DA : la prochaine carte, encore à débloquer en concert (écran vide). */
@@ -85,8 +86,6 @@ export function Card({ artist, number }: Props) {
   const fromSpotify = photoUrl !== undefined && photoUrl === spotifyUrl
   const showPhoto = photoUrl !== undefined
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
-  // Artiste décédé : ruban « En mémoire » en haut à gauche de la photo (la carte garde sa rareté).
-  const death = deathFor(artist.id, artist.death)
 
   return (
     <div className={`card r-${artist.rarity}`} style={{ '--genre': `var(--${artist.genre})` } as CSSProperties}>
@@ -96,13 +95,6 @@ export function Card({ artist, number }: Props) {
           <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
         </div>
         <div className={`card-art${showPhoto ? ' has-photo' : ''}`}>
-          {death && (
-            <span className="card-memorial" role="img" aria-label={`En mémoire, décédé le ${longDeathDate(death)}`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2.5c-2.1 0-3.8 1.7-3.8 3.8 0 1.6.9 3.3 2.2 5.2L5.2 20l2.6 1.5 4.2-6.7 4.2 6.7 2.6-1.5-5.2-8.5c1.3-1.9 2.2-3.6 2.2-5.2 0-2.1-1.7-3.8-3.8-3.8zm0 2.1c.9 0 1.7.8 1.7 1.7 0 .9-.6 2.2-1.7 3.7-1.1-1.5-1.7-2.8-1.7-3.7 0-.9.8-1.7 1.7-1.7z" />
-              </svg>
-            </span>
-          )}
           {showPhoto ? (
             <img
               key={photoUrl}

@@ -414,32 +414,65 @@
 }
 
 /*
- * Artiste décédé : un ruban blanc dans une pastille noire, en haut à gauche de la photo.
- * La carte garde sa rareté ; la date est au dos et sur la fiche de la carte.
+ * Éternel : les artistes décédés, au-dessus d'Icône. Carte noir et argent, sobre, façon hommage :
+ * fond noir profond éclairé d'en haut, double filet argent, pastille argent, photo presque en noir
+ * et blanc. Un reflet argent passe lentement, comme sur les légendaires et les icônes.
  */
-.card-memorial {
-  position: absolute;
-  top: 3cqi;
-  left: 3cqi;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 11cqi;
-  height: 11cqi;
-  border: max(1px, 0.4cqi) solid var(--papier);
-  border-radius: 50%;
-  background: var(--encre);
-  color: var(--papier);
+.r-eternel {
+  --tone: var(--eternel);
+  --argent: #aab1bd; /* cadre et filets */
 }
 
-.card-memorial svg {
-  width: 7cqi;
-  height: 7cqi;
-  fill: currentColor;
+.r-eternel .card-in {
+  border-color: var(--argent);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(201 206 216 / 0.14) 0%, transparent 60%),
+    #060609;
+  /* second filet argent, à l'intérieur du cadre */
+  box-shadow: inset 0 0 0 1.4cqi #060609, inset 0 0 0 1.8cqi rgb(201 206 216 / 0.45);
+}
+
+.r-eternel .card-art {
+  box-shadow: 0 0 0 max(1px, 0.4cqi) rgb(201 206 216 / 0.6);
+}
+
+/* Photo presque en noir et blanc */
+.r-eternel .card-photo {
+  filter: grayscale(0.85) contrast(1.05);
+}
+
+.r-eternel .card-rarity {
+  background: linear-gradient(180deg, #f4f6fa, #9aa1ad);
+  color: var(--encre);
+}
+
+.r-eternel .card-date,
+.r-eternel .cb-facts dt,
+.r-eternel .cb-facts small,
+.r-eternel .cb-foot {
+  color: #b3b9c4;
+}
+
+.r-eternel .card-in::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(230, 236, 245, 0.14) var(--mx),
+    rgba(255, 255, 255, 0) 80%
+  );
+  mix-blend-mode: screen;
+  --mx: 30%;
+  animation: holo 6s ease-in-out infinite alternate;
 }
 
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
 .reduce-motion .r-legendaire .card-in::after,
-.reduce-motion .r-icone .card-in::after {
+.reduce-motion .r-icone .card-in::after,
+.reduce-motion .r-eternel .card-in::after {
   animation: none;
 }

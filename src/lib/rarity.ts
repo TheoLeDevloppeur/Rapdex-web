@@ -1,8 +1,10 @@
 /**
  * Les niveaux de rareté, du plus courant au plus rare.
  * Icône : hors classement, les monuments de la musique (Michael Jackson, Beyoncé…), voir scripts/rarity.mjs.
+ * Éternel : les artistes décédés, au-dessus de tout (même une icône décédée est Éternel). Elle n'est jamais
+ * enregistrée : la carte garde sa rareté figée, et s'affiche Éternel dès que le décès est connu (displayRarity).
  */
-export const RARITIES = ['commune', 'rare', 'epique', 'legendaire', 'icone'] as const
+export const RARITIES = ['commune', 'rare', 'epique', 'legendaire', 'icone', 'eternel'] as const
 
 export type Rarity = (typeof RARITIES)[number]
 
@@ -12,9 +14,11 @@ export const RARITY_LABELS: Record<Rarity, string> = {
   epique: 'Épique',
   legendaire: 'Légendaire',
   icone: 'Icône',
+  eternel: 'Éternel',
 }
 
-const isRarity = (value: unknown): value is Rarity => RARITIES.includes(value as Rarity)
+/** Les raretés du fichier de rareté (Éternel vient des décès, pas du calcul). */
+const isRarity = (value: unknown): value is Rarity => RARITIES.includes(value as Rarity) && value !== 'eternel'
 
 /** Table MBID → rareté, lue dans public/rarity.json (produit chaque jour par scripts/rarity.mjs). */
 let rarities: Record<string, Rarity> = {}
@@ -67,14 +71,22 @@ export function knownRarity(id: string): Rarity | undefined {
 }
 
 /**
- * Date de décès de l'artiste (« 2009-06-25 »), ou undefined : la carte affiche alors le ruban « En mémoire ».
+ * Date de décès de l'artiste (« 2009-06-25 »), ou undefined : la carte est alors Éternel.
  * D'abord le calcul quotidien (artistes suivis), sinon la vérification faite par le téléphone (`checked`,
  * voir checkDeaths dans db.ts). Un artiste marqué « pas décédé » dans scripts/special-artists.txt
- * (erreur de Wikidata) n'a jamais le ruban.
+ * (erreur de Wikidata) n'est jamais Éternel.
  */
 export function deathFor(id: string, checked?: string | null): string | undefined {
   if (alive.has(id)) return undefined
   return deaths[id] ?? checked ?? undefined
+}
+
+/**
+ * Rareté affichée d'une carte : Éternel si l'artiste est décédé, sinon sa rareté figée
+ * (ou, pas encore figée, celle du fichier de rareté).
+ */
+export function displayRarity(id: string, frozen?: Rarity, checkedDeath?: string | null): Rarity {
+  return deathFor(id, checkedDeath) ? 'eternel' : (frozen ?? rarityOf(id))
 }
 
 /** « 2009-06-25 » → « 25 juin 2009 » */
