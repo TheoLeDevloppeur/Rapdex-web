@@ -9,7 +9,7 @@ import { checkArtists } from '../lib/eligibility'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic } from '../lib/motion'
 import { deathFor, longDeathDate, RARITY_LABELS } from '../lib/rarity'
-import { refreshSocial, useSocial } from '../lib/social'
+import { knownSpotifyIds, refreshSocial, useSocial } from '../lib/social'
 import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
 import './Amis.css'
@@ -55,7 +55,9 @@ export function AmiCarte() {
     .filter((c) => c.ownerId === id)
     .sort((a, b) => a.unlockedAt.localeCompare(b.unlockedAt))
   const index = theirs.findIndex((c) => c.id === artistId)
-  const card = index >= 0 ? { ...theirs[index], number: index + 1 } : undefined
+  // Sans identifiant Spotify sur sa carte : celui de ta carte ou d'un autre ami (photo Spotify).
+  const spotifyId = index >= 0 ? (theirs[index].spotifyId ?? knownSpotifyIds(mine, social.cards).get(theirs[index].id)) : undefined
+  const card = index >= 0 ? { ...theirs[index], spotifyId, number: index + 1 } : undefined
 
   if (!friend || !card) {
     return (

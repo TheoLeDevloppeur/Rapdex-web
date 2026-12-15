@@ -100,6 +100,24 @@ db.version(3)
       }),
   )
 
+// Version 4 (identifiants Spotify envoyés au serveur) : ceux trouvés par ce téléphone restaient sur
+// lui ; ils partent au serveur, pour que tes amis voient la photo Spotify de ces cartes.
+db.version(4)
+  .stores({
+    cards: 'id, unlockedAt, lastSeenAt, dirty',
+  })
+  .upgrade((tx) =>
+    tx
+      .table('cards')
+      .toCollection()
+      .modify((card: StoredCard) => {
+        if (card.spotifyId) {
+          card.updatedAt = new Date().toISOString()
+          card.dirty = 1
+        }
+      }),
+  )
+
 // ---------- Prévenir la synchro qu'une carte a changé ----------
 
 const changeListeners = new Set<() => void>()
@@ -188,11 +206,15 @@ export function setOwnPhoto(id: string, ownPhoto: string | undefined) {
 /**
  * Ancienne carte sans identifiant Spotify dont on vient de trouver l'artiste par son nom :
  * on garde l'identifiant, pour ne plus refaire de recherche Spotify (Spotify limite les appels).
- * Pas marquée « à envoyer » : un simple raccourci, pas une modification de la carte.
+ * Envoyé au serveur : tes amis voient ainsi la photo Spotify de la carte (ils ne cherchent pas
+ * Spotify par le nom, pour économiser les appels).
  */
 export async function linkSpotifyId(name: string, spotifyId: string) {
   const same = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
-  await db.cards.filter((c) => !c.spotifyId && same(c.name) === same(name)).modify({ spotifyId })
+  const count = await db.cards
+    .filter((c) => !c.spotifyId && same(c.name) === same(name))
+    .modify({ spotifyId, ...touched() })
+  if (count > 0) changed()
 }
 
 // ---------- Tâches de fond ----------
@@ -358,7 +380,8 @@ export async function removeIneligibleCards(): Promise<{ removed: string[]; pend
         try {
           const found = await findOnSpotify(card.name)
           if (found) {
-            await db.cards.update(card.id, { spotifyId: found.id })
+            await db.cards.update(card.id, { spotifyId: found.id, ...touched() })
+            changed()
             continue
           }
         } catch {

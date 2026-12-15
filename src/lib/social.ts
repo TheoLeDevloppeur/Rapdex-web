@@ -74,6 +74,17 @@ function set(next: SocialState) {
 
 const cacheKey = (userId: string) => `rapdex-amis-${userId}`
 
+/**
+ * Identifiant Spotify de chaque artiste, d'après tes cartes et celles de tes amis. La carte d'un ami
+ * sans identifiant (trouvé par son téléphone avant qu'il soit envoyé au serveur) prend celui-ci, pour
+ * avoir sa photo Spotify sans recherche par le nom (Spotify limite les appels).
+ */
+export function knownSpotifyIds(mine: { id: string; spotifyId?: string }[], friends: FriendCard[]) {
+  const ids = new Map<string, string>()
+  for (const card of [...mine, ...friends]) if (card.spotifyId && !ids.has(card.id)) ids.set(card.id, card.spotifyId)
+  return ids
+}
+
 function toCard(row: Row): FriendCard {
   return {
     ownerId: row.user_id,

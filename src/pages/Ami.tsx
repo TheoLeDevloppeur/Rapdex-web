@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { Card } from '../components/Card'
 import { RarityIcon } from '../components/RarityBadge'
 import { RARITIES, RARITY_LABELS } from '../lib/rarity'
-import { refreshSocial, removeFriend, scoreOf, useSocial } from '../lib/social'
+import { knownSpotifyIds, refreshSocial, removeFriend, scoreOf, useSocial } from '../lib/social'
 import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
 import { FriendAvatar } from './Amis'
@@ -76,6 +76,7 @@ export function Ami() {
   const onlyMine = mine.filter((c) => !theirIds.has(c.id)).length
   const score = scoreOf(theirs)
   const shown = show === 'common' ? common : show === 'missing' ? missing : theirs
+  const spotifyIds = knownSpotifyIds(mine, social.cards)
 
   async function confirmRemove() {
     if (!friend) return
@@ -162,7 +163,11 @@ export function Ami() {
               className="card-link"
               aria-label={`${card.name}, ${RARITY_LABELS[card.rarity].toLowerCase()}${mineIds.has(card.id) ? ', tu l’as aussi' : ''}`}
             >
-              <Card artist={card} number={order.get(card.id) ?? 0} spotifySearch={false} />
+              <Card
+                artist={{ ...card, spotifyId: card.spotifyId ?? spotifyIds.get(card.id) }}
+                number={order.get(card.id) ?? 0}
+                spotifySearch={false}
+              />
             </Link>
           </li>
         ))}
