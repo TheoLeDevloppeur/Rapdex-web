@@ -75,7 +75,7 @@ async function sortCards() {
   const list = names.length > 3 ? `${names.slice(0, 3).join(', ')} et ${names.length - 3} autres` : names.join(', ')
   showToast(
     `${names.length > 1 ? `${names.length} cartes retirées` : 'Carte retirée'} : ${list}. ` +
-      'Seuls les artistes de musique sur Spotify ont une carte.',
+      'Seuls les artistes de musique sur Spotify, assez écoutés, ont une carte.',
   )
 }
 void sortCards()

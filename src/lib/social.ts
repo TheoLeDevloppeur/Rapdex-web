@@ -143,7 +143,11 @@ export async function refreshSocial() {
     const rows = cards.data as Row[]
     const verdicts = await checkArtists(
       rows.map((c) => ({ id: c.artist_id, name: c.name })),
-      { onSpotify: new Set(rows.filter((c) => c.spotify_id).map((c) => c.artist_id)), maxLookups: 0 },
+      {
+        onSpotify: new Set(rows.filter((c) => c.spotify_id).map((c) => c.artist_id)),
+        maxLookups: 0,
+        checkSize: false,
+      },
     )
     if (getAuthState().status !== 'signed-in' || loadedFor !== userId) return
     const code = (profile.data as { friend_code: string; invite_token: string }[])[0]

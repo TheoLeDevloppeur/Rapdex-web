@@ -9,9 +9,14 @@
  * GET /artist?id=…        → { found: true, id, name, url, images } ou { found: false }
  * GET /artist?name=Jul    → pareil, seulement si un artiste Spotify a exactement ce nom
  * images : [{ url, width }], de la plus grande à la plus petite.
+ * GET /size?mbid=…&name=…&spotify=… → { listeners, releases } : taille de l'artiste, pour écarter les
+ *   petits comptes et les comptes sans musique (src/lib/eligibility.ts).
+ *   listeners : auditeurs Last.fm (par MBID, sinon par nom), 0 si Last.fm ne le connaît pas, null si
+ *   Last.fm ne répond pas ou si la clé manque. releases : albums et singles sur Spotify (seulement avec
+ *   `spotify`), null si Spotify ne répond pas.
  *
- * Ne répond qu'au site RapDex (en ligne et en local). Secrets : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET
- * (`npx wrangler secret put …` en ligne, fichier .dev.vars en local).
+ * Ne répond qu'au site RapDex (en ligne et en local). Secrets : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET,
+ * LASTFM_API_KEY (`npx wrangler secret put …` en ligne, fichier .dev.vars en local).
  */
 
 const ALLOWED_ORIGINS = new Set([
@@ -114,6 +119,58 @@ async function artistByName(name, env) {
   return match ? { found: true, ...match } : { found: false }
 }
 
+/** Albums et singles d'un artiste Spotify (pas les featurings) ; null si Spotify ne répond pas. */
+async function releaseCount(id, env) {
+  if (!/^[A-Za-z0-9]{10,40}$/.test(id)) return 0
+  if (pausedUntil.artist > Date.now()) return null
+  try {
+    const data = await spotifyGet(
+      `https://api.spotify.com/v1/artists/${id}/albums?include_groups=album,single&limit=1`,
+      env,
+      'artist',
+    )
+    if (!data) return 0
+    return Number.isFinite(data.total) ? data.total : (data.items ?? []).length
+  } catch (err) {
+    console.error(err)
+    return null
+  }
+}
+
+/** Auditeurs Last.fm (par MBID, sinon par nom) ; 0 si inconnu, null si Last.fm ne répond pas. */
+async function lastfmListeners(mbid, name, env) {
+  if (!env.LASTFM_API_KEY) return null
+  const ask = async (params) => {
+    const url = `https://ws.audioscrobbler.com/2.0/?method=artist.getinfo&format=json&api_key=${env.LASTFM_API_KEY}&${params}`
+    const response = await fetch(url, { headers: { 'User-Agent': 'RapDex/1.0' } })
+    if (!response.ok && response.status !== 404) throw new Error(`Last.fm a refusé (${response.status})`)
+    const data = await response.json()
+    // Erreur 6 : artiste inconnu. Les autres (clé refusée, trop d'appels…) : pas de réponse.
+    if (data.error === 6) return undefined
+    if (data.error) throw new Error(`Last.fm : ${data.message ?? data.error}`)
+    return Number(data.artist?.stats?.listeners) || 0
+  }
+  try {
+    const byMbid = /^[0-9a-f-]{36}$/.test(mbid) ? await ask(`mbid=${mbid}`) : undefined
+    if (byMbid !== undefined) return byMbid
+    if (!name) return 0
+    return (await ask(`autocorrect=1&artist=${encodeURIComponent(name)}`)) ?? 0
+  } catch (err) {
+    console.error(err)
+    return null
+  }
+}
+
+async function artistSize(mbid, name, spotify, env) {
+  // Clé Last.fm pas encore installée : on ne dépense pas d'appel Spotify pour une réponse inutilisable.
+  if (!env.LASTFM_API_KEY) return { listeners: null }
+  const [listeners, releases] = await Promise.all([
+    lastfmListeners(mbid, name, env),
+    spotify ? releaseCount(spotify, env) : Promise.resolve(undefined),
+  ])
+  return { listeners, ...(releases !== undefined ? { releases } : {}) }
+}
+
 function json(body, status, origin, maxAge = 0) {
   return new Response(JSON.stringify(body), {
     status,
@@ -144,6 +201,22 @@ export default {
     let key
     let run
     let kind
+
+    // Taille d'un artiste : pas d'attente globale (Last.fm n'a rien à voir avec le quota Spotify).
+    if (request.method === 'GET' && url.pathname === '/size' && (name || id || url.searchParams.get('mbid'))) {
+      const mbid = (url.searchParams.get('mbid') ?? '').trim().toLowerCase()
+      const spotify = (url.searchParams.get('spotify') ?? '').trim()
+      const sizeKey = `size:${mbid}:${fold(name)}:${spotify}`
+      const saved = memory.get(sizeKey)
+      if (saved && Date.now() - saved.at < MAX_AGE * 1000) return json(saved.body, 200, origin, MAX_AGE)
+      const body = await artistSize(mbid, name, spotify, env)
+      // Réponse incomplète (Last.fm ou Spotify muet) : pas gardée.
+      const complete = body.listeners !== null && body.releases !== null
+      if (memory.size > 2000) memory.clear()
+      if (complete) memory.set(sizeKey, { at: Date.now(), body })
+      return json(body, 200, origin, complete ? MAX_AGE : 0)
+    }
+
     if (request.method === 'GET' && url.pathname === '/artist' && id) {
       key = `id:${id}`
       kind = 'artist'

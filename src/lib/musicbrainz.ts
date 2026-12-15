@@ -108,8 +108,8 @@ const MAX_FAMOUS_EXTRA = 5
 // ---------- Recherches déjà faites : gardées 24 h, même app fermée ----------
 
 // « -5 » : les recherches gardées d'avant le tri (non-musiciens, artistes d'avant 2000, noms qui ne
-// correspondent pas, artistes absents de Spotify) sont oubliées.
-const STORE_KEY = 'rapdex-recherches-5'
+// correspondent pas, artistes absents de Spotify, petits comptes) sont oubliées.
+const STORE_KEY = 'rapdex-recherches-6'
 const KEEP_MS = 24 * 60 * 60 * 1000
 const MAX_STORED = 60
 
@@ -200,7 +200,7 @@ export async function searchArtists(
   // pendant qu'on attend les autres sources, avant d'afficher quoi que ce soit (voir eligibility.ts).
   const checked = checkArtists(
     found.map((a) => ({ id: a.id, name: a.name })),
-    { signal, maxLookups: 0 },
+    { signal, maxLookups: 0, checkSize: false },
   )
   if (onPartial && !(famousArrived && spotifyArrived)) {
     await checked

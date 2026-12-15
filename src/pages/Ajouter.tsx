@@ -25,6 +25,8 @@ const REFUSED = {
   'not-music': (name: string) => `${name} n'est pas un artiste de musique : pas de carte possible.`,
   'too-old': (name: string) => `${name} a quitté la scène avant ${OLDEST_YEAR} : trop tôt pour avoir une carte.`,
   'not-spotify': (name: string) => `${name} n'est pas sur Spotify : pas de carte possible.`,
+  'too-small': (name: string) => `${name} n'a pas encore assez d'auditeurs pour avoir une carte.`,
+  'no-release': (name: string) => `${name} n'a encore rien sorti sur Spotify : pas de carte possible.`,
   unchecked: (name: string) => `${name} n'est pas sur Spotify : pas de carte possible.`,
 }
 
