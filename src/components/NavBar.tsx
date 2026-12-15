@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router'
+import { useIncomingRequests } from '../lib/social'
 import { Logo } from './Logo'
 
 const svgProps = {
@@ -63,6 +64,8 @@ function IconProfil() {
 const linkClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'nav-link active' : 'nav-link')
 
 export function NavBar() {
+  // Demandes d'ami reçues : pastille sur l'onglet Amis
+  const requests = useIncomingRequests()
   return (
     <nav className="nav" aria-label="Navigation principale">
       {/* Logo : affiché seulement sur ordinateur, en haut de la barre latérale */}
@@ -93,8 +96,19 @@ export function NavBar() {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/amis" className={linkClass}>
-            <IconAmis />
+          <NavLink
+            to="/amis"
+            className={linkClass}
+            aria-label={requests > 0 ? `Amis, ${requests} ${requests > 1 ? "demandes d'ami" : "demande d'ami"}` : undefined}
+          >
+            <span className="nav-icon">
+              <IconAmis />
+              {requests > 0 && (
+                <span className="nav-badge" aria-hidden="true">
+                  {requests > 9 ? '9+' : requests}
+                </span>
+              )}
+            </span>
             Amis
           </NavLink>
         </li>

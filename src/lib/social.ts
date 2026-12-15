@@ -9,8 +9,8 @@ import { getSupabase } from './supabase'
 /**
  * Amis (voir supabase/schema.sql, partie « Amis »).
  *
- * - Ajouter un ami : avec son code ami (« RDX-4K9P2Z ») ou son lien d'invitation. Partager son code ou
- *   son lien vaut accord : il n'y a pas de demande à accepter.
+ * - Demander quelqu'un en ami : avec son code ami (« RDX-4K9P2Z ») ou son lien d'invitation. Il accepte
+ *   ou refuse ; tant qu'il n'a pas accepté, personne ne voit la collection de l'autre.
  * - Seuls tes amis voient tes cartes (jamais tes notes), et tu ne vois que les leurs.
  * - Le fil d'activité, le classement et les concerts en commun sont calculés ici, à partir des cartes
  *   de tous tes amis (une seule requête, rechargée à chaque visite de l'onglet Amis).
@@ -29,11 +29,21 @@ export type FriendCard = Artist & {
 
 export type MyCodes = { friendCode: string; inviteToken: string }
 
+/** Une demande d'ami en attente : reçue (« in ») ou envoyée (« out »). */
+export type FriendRequest = { id: string; name: string; avatarUrl?: string; direction: 'in' | 'out'; at: string }
+
 export type SocialState =
   | { status: 'off' }
   | { status: 'signed-out' }
   | { status: 'loading' }
-  | { status: 'ready'; codes?: MyCodes; friends: Friend[]; cards: FriendCard[]; offline?: boolean }
+  | {
+      status: 'ready'
+      codes?: MyCodes
+      friends: Friend[]
+      cards: FriendCard[]
+      requests: FriendRequest[]
+      offline?: boolean
+    }
   | { status: 'error' }
 
 type Row = {
@@ -98,7 +108,9 @@ export async function refreshSocial() {
     const cached = localStorage.getItem(cacheKey(userId))
     if (cached) {
       try {
-        set({ ...(JSON.parse(cached) as Extract<SocialState, { status: 'ready' }>), offline: true })
+        // (requests : absent des réponses gardées avant les demandes d'ami)
+        const saved = JSON.parse(cached) as Extract<SocialState, { status: 'ready' }>
+        set({ ...saved, requests: saved.requests ?? [], offline: true })
       } catch {
         set({ status: 'loading' })
       }
@@ -106,12 +118,14 @@ export async function refreshSocial() {
   }
   try {
     const supabase = await client()
-    const [profile, friends, cards] = await Promise.all([
+    const [profile, friends, cards, requests] = await Promise.all([
       supabase.rpc('my_profile'),
       supabase.rpc('my_friends'),
       supabase.rpc('friends_cards'),
+      supabase.rpc('my_requests'),
     ])
-    if (profile.error || friends.error || cards.error) throw profile.error ?? friends.error ?? cards.error
+    const error = profile.error ?? friends.error ?? cards.error ?? requests.error
+    if (error) throw error
     if (getAuthState().status !== 'signed-in' || loadedFor !== userId) return
     const code = (profile.data as { friend_code: string; invite_token: string }[])[0]
     const next: Extract<SocialState, { status: 'ready' }> = {
@@ -121,6 +135,15 @@ export async function refreshSocial() {
         (f) => ({ id: f.user_id, name: f.name, avatarUrl: f.avatar_url ?? undefined, since: f.since }),
       ),
       cards: (cards.data as Row[]).map(toCard),
+      requests: (
+        requests.data as { user_id: string; name: string; avatar_url: string | null; direction: 'in' | 'out'; created_at: string }[]
+      ).map((r) => ({
+        id: r.user_id,
+        name: r.name,
+        avatarUrl: r.avatar_url ?? undefined,
+        direction: r.direction,
+        at: r.created_at,
+      })),
     }
     localStorage.setItem(cacheKey(userId), JSON.stringify(next))
     set(next)
@@ -147,27 +170,83 @@ subscribeAuth(() => {
   if (auth.status === 'signed-in' ? loadedFor !== auth.account.id : state.status !== auth.status) void refreshSocial()
 })
 
-// ---------- Ajouter, retirer ----------
+// Retour sur l'appli (téléphone rallumé, autre appli quittée) : nouvelles demandes, nouvelles cartes.
+// Au plus une fois par minute.
+let lastRefresh = 0
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || getAuthState().status !== 'signed-in') return
+  if (Date.now() - lastRefresh < 60_000) return
+  lastRefresh = Date.now()
+  void refreshSocial()
+})
 
+// ---------- Demandes d'ami ----------
+
+type Named = { id: string; name: string }
 export type AddResult =
-  | { status: 'ok' | 'already'; friend: { id: string; name: string } }
+  | { status: 'sent' | 'pending' | 'accepted' | 'already'; friend: Named }
   | { status: 'self' | 'unknown' | 'too-many' | 'full' | 'error' }
 
-/** Devenir ami avec le joueur de ce code ami ou de ce lien d'invitation. */
+/**
+ * Demander en ami le joueur de ce code ami ou de ce lien d'invitation.
+ * S'il t'avait déjà demandé en ami, vous devenez amis tout de suite (« accepted »).
+ */
 export async function addFriend(code: string): Promise<AddResult> {
   try {
     const supabase = await client()
     const { data, error } = await supabase.rpc('add_friend', { code })
     if (error) throw error
-    const result = data as { status: AddResult['status']; friend?: { id: string; name: string } }
-    if ((result.status === 'ok' || result.status === 'already') && result.friend) {
-      if (result.status === 'ok') void refreshSocial()
-      return { status: result.status, friend: result.friend }
+    const result = data as { status: string; friend?: Named }
+    if (['sent', 'pending', 'accepted', 'already'].includes(result.status) && result.friend) {
+      void refreshSocial()
+      return { status: result.status as 'sent', friend: result.friend }
     }
-    return { status: result.status === 'ok' || result.status === 'already' ? 'error' : result.status }
+    if (['self', 'unknown', 'too-many', 'full'].includes(result.status)) {
+      return { status: result.status as 'self' }
+    }
+    return { status: 'error' }
   } catch {
     return { status: 'error' }
   }
+}
+
+/** Retire une demande de la liste tout de suite (le serveur suit). */
+function dropRequest(id: string, direction: 'in' | 'out') {
+  if (state.status === 'ready') {
+    set({ ...state, requests: state.requests.filter((r) => !(r.id === id && r.direction === direction)) })
+  }
+}
+
+/** Accepter la demande de ce joueur : vous devenez amis (« gone » : il a annulé sa demande). */
+export async function acceptRequest(requesterId: string): Promise<'accepted' | 'gone' | 'full'> {
+  const supabase = await client()
+  const { data, error } = await supabase.rpc('accept_request', { requester: requesterId })
+  if (error) throw error
+  dropRequest(requesterId, 'in')
+  await refreshSocial()
+  return (data as { status: 'accepted' | 'gone' | 'full' }).status
+}
+
+/** Refuser la demande de ce joueur (il n'est pas prévenu). */
+export async function declineRequest(requesterId: string) {
+  const supabase = await client()
+  const { error } = await supabase.rpc('decline_request', { requester: requesterId })
+  if (error) throw error
+  dropRequest(requesterId, 'in')
+}
+
+/** Annuler une demande envoyée. */
+export async function cancelRequest(targetId: string) {
+  const supabase = await client()
+  const { error } = await supabase.rpc('cancel_request', { target: targetId })
+  if (error) throw error
+  dropRequest(targetId, 'out')
+}
+
+/** Nombre de demandes reçues (pastille de l'onglet Amis). */
+export function useIncomingRequests(): number {
+  const social = useSocial()
+  return social.status === 'ready' ? social.requests.filter((r) => r.direction === 'in').length : 0
 }
 
 export async function removeFriend(friendId: string) {

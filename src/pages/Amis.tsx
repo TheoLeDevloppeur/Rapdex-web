@@ -5,9 +5,12 @@ import { RarityIcon } from '../components/RarityBadge'
 import { signInWithDiscord, useAuth } from '../lib/auth'
 import { RARITY_LABELS } from '../lib/rarity'
 import {
+  acceptRequest,
   addFriend,
   ago,
+  cancelRequest,
   clearInvite,
+  declineRequest,
   feedOf,
   formatCode,
   inviteLink,
@@ -19,6 +22,7 @@ import {
   type AddResult,
   type Friend,
   type FriendCard,
+  type FriendRequest,
   type MyCodes,
   type Score,
 } from '../lib/social'
@@ -41,12 +45,28 @@ export function FriendAvatar({ name, url, size = 44 }: { name: string; url?: str
   )
 }
 
-const ADD_MESSAGES: Record<Exclude<AddResult['status'], 'ok' | 'already'>, string> = {
+const ADD_MESSAGES: Record<Exclude<AddResult['status'], 'sent' | 'pending' | 'accepted' | 'already'>, string> = {
   self: "C'est ton propre code.",
   unknown: 'Aucun joueur avec ce code. Vérifie les lettres.',
   'too-many': "Trop d'essais. Réessaie dans une heure.",
-  full: "Tu as atteint le nombre maximum d'amis.",
+  full: "Tu as atteint le nombre maximum d'amis ou de demandes en attente.",
   error: "Ça n'a pas marché. Vérifie ta connexion et réessaie.",
+}
+
+/** Le message après une demande d'ami (code tapé ou lien d'invitation). */
+function addMessage(result: AddResult): string {
+  switch (result.status) {
+    case 'sent':
+      return `Demande envoyée à ${result.friend.name}. Vous verrez vos collections quand la demande sera acceptée.`
+    case 'pending':
+      return `Ta demande à ${result.friend.name} est déjà envoyée.`
+    case 'accepted':
+      return `Vous êtes amis, ${result.friend.name} et toi.`
+    case 'already':
+      return `${result.friend.name} est déjà dans tes amis.`
+    default:
+      return ADD_MESSAGES[result.status]
+  }
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`
@@ -73,11 +93,9 @@ export function Amis() {
     const token = pendingInvite()
     if (!ready || !token) return
     clearInvite()
-    void addFriend(token).then((result) => {
-      if (result.status === 'ok') showToast(`Vous êtes amis, ${result.friend.name} et toi.`)
-      else if (result.status === 'already') showToast(`${result.friend.name} est déjà dans tes amis.`)
-      else showToast(result.status === 'unknown' ? "Ce lien d'invitation ne marche plus." : ADD_MESSAGES[result.status])
-    })
+    void addFriend(token).then((result) =>
+      showToast(result.status === 'unknown' ? "Ce lien d'invitation ne marche plus." : addMessage(result)),
+    )
   }, [ready])
 
   return (
@@ -106,6 +124,7 @@ export function Amis() {
       {social.status === 'ready' && auth.status === 'signed-in' && (
         <>
           {social.offline && <p className="amis-offline">Hors ligne : tes amis tels qu'à ta dernière visite.</p>}
+          <IncomingRequests requests={social.requests.filter((r) => r.direction === 'in')} offline={social.offline} />
           {social.friends.length === 0 ? (
             <>
               <div className="amis-empty">
@@ -113,9 +132,11 @@ export function Amis() {
                   Tes amis, <span>leurs cartes.</span>
                 </h2>
                 <p className="t-body-small">
-                  Ajoute tes amis pour voir leurs cartes, vos concerts en commun, et qui a la plus belle collection.
+                  Demande tes amis en ami avec leur code ou ton lien. Une fois la demande acceptée, vous voyez vos
+                  cartes, vos concerts en commun, et qui a la plus belle collection.
                 </p>
               </div>
+              <SentRequests requests={social.requests.filter((r) => r.direction === 'out')} />
               <AddFriend codes={social.codes} />
             </>
           ) : (
@@ -124,6 +145,7 @@ export function Amis() {
               setTab={setTab}
               friends={social.friends}
               cards={social.cards}
+              sent={social.requests.filter((r) => r.direction === 'out')}
               codes={social.codes}
               me={auth.account}
             />
@@ -142,7 +164,7 @@ function SignedOut() {
       <h3 className="setting-title">{invited ? 'Invitation reçue' : 'Joue avec tes amis'}</h3>
       <p className="t-body-small">
         {invited
-          ? "Tu as reçu un lien d'invitation. Connecte-toi avec Discord pour l'accepter et voir sa collection."
+          ? "Tu as reçu un lien d'invitation. Connecte-toi avec Discord pour envoyer ta demande d'ami."
           : 'Connecte-toi avec Discord pour ajouter tes amis, voir leurs cartes, vos concerts en commun et le classement.'}
       </p>
       <button
@@ -165,6 +187,7 @@ function Tabs(props: {
   setTab: (tab: Tab) => void
   friends: Friend[]
   cards: FriendCard[]
+  sent: FriendRequest[]
   codes?: MyCodes
   me: { id: string; name: string; avatarUrl?: string }
 }) {
@@ -189,10 +212,112 @@ function Tabs(props: {
       {tab === 'amis' && (
         <>
           <FriendList friends={props.friends} cards={props.cards} />
+          <SentRequests requests={props.sent} />
           <AddFriend codes={props.codes} />
         </>
       )}
     </>
+  )
+}
+
+// ---------- Demandes d'ami ----------
+
+/** Demandes reçues : accepter (vous devenez amis) ou refuser (l'autre n'est pas prévenu). */
+function IncomingRequests({ requests, offline }: { requests: FriendRequest[]; offline?: boolean }) {
+  const [busy, setBusy] = useState<string | null>(null)
+  if (requests.length === 0) return null
+
+  async function answer(request: FriendRequest, accept: boolean) {
+    setBusy(request.id)
+    try {
+      if (accept) {
+        const status = await acceptRequest(request.id)
+        if (status === 'accepted') showToast(`Vous êtes amis, ${request.name} et toi.`)
+        else if (status === 'gone') showToast(`${request.name} a annulé sa demande.`)
+        else showToast(ADD_MESSAGES.full)
+      } else {
+        await declineRequest(request.id)
+        showToast(`Demande de ${request.name} refusée.`)
+      }
+    } catch {
+      showToast(ADD_MESSAGES.error)
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  return (
+    <section className="requests incoming" aria-labelledby="requests-title">
+      <h2 id="requests-title" className="setting-title">
+        {requests.length > 1 ? `${requests.length} demandes d'ami` : "Demande d'ami"}
+      </h2>
+      <ul className="friend-list">
+        {requests.map((request) => (
+          <li key={request.id} className="request">
+            <FriendAvatar name={request.name} url={request.avatarUrl} />
+            <span className="friend-text">
+              <b>{request.name}</b>
+              <small>Demande d'ami · {ago(request.at)}</small>
+            </span>
+            <span className="request-actions">
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={busy !== null || offline}
+                onClick={() => void answer(request, true)}
+              >
+                Accepter
+              </button>
+              <button
+                type="button"
+                className="btn-ghost"
+                disabled={busy !== null || offline}
+                onClick={() => void answer(request, false)}
+                aria-label={`Refuser la demande de ${request.name}`}
+              >
+                Refuser
+              </button>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Demandes envoyées, en attente : on peut les annuler. */
+function SentRequests({ requests }: { requests: FriendRequest[] }) {
+  if (requests.length === 0) return null
+  return (
+    <section className="requests" aria-labelledby="sent-title">
+      <h2 id="sent-title" className="setting-title">
+        Demandes envoyées
+      </h2>
+      <ul className="friend-list">
+        {requests.map((request) => (
+          <li key={request.id} className="request">
+            <FriendAvatar name={request.name} url={request.avatarUrl} />
+            <span className="friend-text">
+              <b>{request.name}</b>
+              <small>En attente · {ago(request.at)}</small>
+            </span>
+            <button
+              type="button"
+              className="text-link"
+              onClick={() =>
+                void cancelRequest(request.id).then(
+                  () => showToast(`Demande à ${request.name} annulée.`),
+                  () => showToast(ADD_MESSAGES.error),
+                )
+              }
+              aria-label={`Annuler la demande à ${request.name}`}
+            >
+              Annuler
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -351,13 +476,13 @@ function AddFriend({ codes }: { codes?: MyCodes }) {
     setMessage(null)
     const result = await addFriend(code)
     setBusy(false)
-    if (result.status === 'ok') {
+    if (result.status === 'sent' || result.status === 'accepted') {
       setCode('')
-      showToast(`Vous êtes amis, ${result.friend.name} et toi.`)
-    } else if (result.status === 'already') {
-      setCode('')
-      setMessage(`${result.friend.name} est déjà dans tes amis.`)
-    } else setMessage(ADD_MESSAGES[result.status])
+      showToast(addMessage(result))
+    } else {
+      if (result.status === 'pending' || result.status === 'already') setCode('')
+      setMessage(addMessage(result))
+    }
   }
 
   async function share() {

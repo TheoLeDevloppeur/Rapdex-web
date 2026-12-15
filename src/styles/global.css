@@ -176,6 +176,29 @@ button {
   color: var(--papier);
 }
 
+/* Icône avec pastille (demandes d'ami reçues) */
+.nav-icon {
+  position: relative;
+  display: grid;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -5px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid var(--encre);
+  border-radius: 99px;
+  background: var(--sirene);
+  color: var(--encre);
+  font: 800 10px/1 var(--body);
+  letter-spacing: 0;
+}
+
 .nav-link.active svg {
   color: var(--volt);
 }

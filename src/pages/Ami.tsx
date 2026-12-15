@@ -175,7 +175,7 @@ export function Ami() {
         <h2 id="remove-friend-title" className="t-heading">
           Retirer {friend.name} de tes amis ?
         </h2>
-        <p className="t-body-small">Vous ne verrez plus vos collections. Il faudra un code ou un lien pour redevenir amis.</p>
+        <p className="t-body-small">Vous ne verrez plus vos collections. Pour redevenir amis, il faudra une nouvelle demande d'ami.</p>
         <div className="confirm-actions">
           <button type="button" className="btn-ghost" onClick={() => dialog.current?.close()} autoFocus>
             Garder

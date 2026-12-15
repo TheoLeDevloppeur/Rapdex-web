@@ -101,11 +101,12 @@ revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 
 -- =====================================================================================================
--- Amis (décembre 2026) : profils, code ami, lien d'invitation, collection des amis.
+-- Amis (décembre 2026) : profils, code ami, lien d'invitation, demandes d'ami, collection des amis.
 --
 -- Personne ne lit ces tables directement : tout passe par les fonctions plus bas, qui vérifient qui
 -- appelle (auth.uid()). Un joueur ne voit que ses amis, et seulement leurs cartes (jamais leurs notes).
--- Le code ami et le lien d'invitation valent accord : celui qui les partage accepte de devenir ami.
+-- Le code ami et le lien d'invitation servent à envoyer une demande d'ami : on ne devient amis (et on ne
+-- voit la collection de l'autre) qu'une fois la demande acceptée.
 -- =====================================================================================================
 
 -- Pseudo et avatar Discord (recopiés à chaque ouverture de l'onglet Amis), code ami et jeton d'invitation.
@@ -139,7 +140,20 @@ create table if not exists public.friend_attempts (
 
 create index if not exists friend_attempts_user_at on public.friend_attempts (user_id, at);
 
-revoke all on public.profiles, public.friendships, public.friend_attempts from anon, authenticated;
+-- Demandes d'ami en attente : de from_user vers to_user. Acceptée → amitié ; refusée → effacée.
+create table if not exists public.friend_requests (
+  from_user  uuid        not null references auth.users (id) on delete cascade,
+  to_user    uuid        not null references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (from_user, to_user),
+  check (from_user <> to_user)
+);
+
+create index if not exists friend_requests_to_user on public.friend_requests (to_user);
+
+revoke all on public.profiles, public.friendships, public.friend_attempts, public.friend_requests
+  from anon, authenticated;
+alter table public.friend_requests enable row level security;
 alter table public.profiles enable row level security;
 alter table public.friendships enable row level security;
 alter table public.friend_attempts enable row level security;
@@ -217,16 +231,19 @@ begin
 end;
 $$;
 
--- Devenir ami avec le joueur de ce code ami (« RDX-4K9P2Z », tirets et casse ignorés) ou de ce jeton
--- d'invitation. Réponse : { "status": "ok" | "already" | "self" | "unknown" | "too-many" | "full",
--- "friend": { "id", "name", "avatar_url" } }.
+-- Envoyer une demande d'ami au joueur de ce code ami (« RDX-4K9P2Z », tirets et casse ignorés) ou de ce
+-- jeton d'invitation. Si ce joueur t'avait déjà demandé en ami, vous devenez amis tout de suite.
+-- Réponse : { "status", "friend": { "id", "name", "avatar_url" } }, status :
+--   "sent" demande envoyée · "pending" déjà envoyée · "accepted" il t'avait demandé : amis
+--   "already" déjà amis · "self" ton propre code · "unknown" code inconnu
+--   "too-many" trop de codes faux · "full" trop d'amis ou de demandes en attente
 create or replace function public.add_friend(code text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   uid uuid := auth.uid();
   clean text := upper(regexp_replace(coalesce(code, ''), '[^A-Za-z0-9]', '', 'g'));
   other public.profiles;
-  inserted integer;
+  friend jsonb;
 begin
   if uid is null then
     raise exception 'Pas connecté';
@@ -247,18 +264,77 @@ begin
   if other.user_id = uid then
     return jsonb_build_object('status', 'self');
   end if;
+  friend := jsonb_build_object('id', other.user_id, 'name', other.name, 'avatar_url', other.avatar_url);
+  if exists (
+    select 1 from public.friendships f
+    where (f.user_a, f.user_b) = (least(uid, other.user_id), greatest(uid, other.user_id))
+  ) then
+    return jsonb_build_object('status', 'already', 'friend', friend);
+  end if;
+  -- Il t'avait déjà demandé en ami : envoyer une demande vaut acceptation.
+  if exists (select 1 from public.friend_requests r where r.from_user = other.user_id and r.to_user = uid) then
+    return jsonb_build_object('status', public.accept_request(other.user_id) ->> 'status', 'friend', friend);
+  end if;
+  if exists (select 1 from public.friend_requests r where r.from_user = uid and r.to_user = other.user_id) then
+    return jsonb_build_object('status', 'pending', 'friend', friend);
+  end if;
+  if (select count(*) from public.my_friend_ids()) >= 500
+     or (select count(*) from public.friend_requests r where r.from_user = uid) >= 100 then
+    return jsonb_build_object('status', 'full');
+  end if;
+  insert into public.friend_requests (from_user, to_user) values (uid, other.user_id) on conflict do nothing;
+  return jsonb_build_object('status', 'sent', 'friend', friend);
+end;
+$$;
+
+-- Accepter la demande de ce joueur : vous devenez amis. Réponse : { "status": "accepted" | "gone" | "full" }.
+create or replace function public.accept_request(requester uuid) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+begin
+  if uid is null then
+    raise exception 'Pas connecté';
+  end if;
+  if not exists (select 1 from public.friend_requests r where r.from_user = requester and r.to_user = uid) then
+    return jsonb_build_object('status', 'gone');
+  end if;
   if (select count(*) from public.my_friend_ids()) >= 500 then
     return jsonb_build_object('status', 'full');
   end if;
   insert into public.friendships (user_a, user_b)
-  values (least(uid, other.user_id), greatest(uid, other.user_id))
+  values (least(uid, requester), greatest(uid, requester))
   on conflict do nothing;
-  get diagnostics inserted = row_count;
-  return jsonb_build_object(
-    'status', case when inserted = 1 then 'ok' else 'already' end,
-    'friend', jsonb_build_object('id', other.user_id, 'name', other.name, 'avatar_url', other.avatar_url)
-  );
+  delete from public.friend_requests r
+  where (r.from_user = requester and r.to_user = uid) or (r.from_user = uid and r.to_user = requester);
+  return jsonb_build_object('status', 'accepted');
 end;
+$$;
+
+-- Refuser la demande de ce joueur : elle disparaît des deux côtés, sans message pour lui.
+create or replace function public.decline_request(requester uuid) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.friend_requests r where r.from_user = requester and r.to_user = (select auth.uid());
+$$;
+
+-- Annuler une demande que j'ai envoyée.
+create or replace function public.cancel_request(target uuid) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.friend_requests r where r.from_user = (select auth.uid()) and r.to_user = target;
+$$;
+
+-- Mes demandes : reçues (« in ») et envoyées (« out »), avec le pseudo et l'avatar de l'autre joueur.
+create or replace function public.my_requests()
+returns table (user_id uuid, name text, avatar_url text, direction text, created_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select p.user_id, p.name, p.avatar_url, 'in', r.created_at
+  from public.friend_requests r join public.profiles p on p.user_id = r.from_user
+  where r.to_user = (select auth.uid())
+  union all
+  select p.user_id, p.name, p.avatar_url, 'out', r.created_at
+  from public.friend_requests r join public.profiles p on p.user_id = r.to_user
+  where r.from_user = (select auth.uid())
+  order by 5 desc;
 $$;
 
 -- Ne plus être ami : chacun perd l'accès à la collection de l'autre.
@@ -294,6 +370,8 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 revoke all on function public.my_profile(), public.reset_my_codes(), public.add_friend(text),
+  public.accept_request(uuid), public.decline_request(uuid), public.cancel_request(uuid), public.my_requests(),
   public.remove_friend(uuid), public.my_friends(), public.friends_cards() from public, anon;
 grant execute on function public.my_profile(), public.reset_my_codes(), public.add_friend(text),
+  public.accept_request(uuid), public.decline_request(uuid), public.cancel_request(uuid), public.my_requests(),
   public.remove_friend(uuid), public.my_friends(), public.friends_cards() to authenticated;
