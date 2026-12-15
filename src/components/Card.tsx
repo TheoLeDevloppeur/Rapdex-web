@@ -116,7 +116,12 @@ export function Card({ artist, number }: Props) {
             </>
           )}
           {death && (
-            <span className="card-memorial" role="img" aria-label={`En mémoire, décédé le ${longDeathDate(death)}`} />
+            <>
+              <span className="card-memorial" aria-hidden="true" />
+              <span className="card-memorial-tag" aria-label={`En mémoire, décédé le ${longDeathDate(death)}`}>
+                En mémoire · {death.slice(0, 4)}
+              </span>
+            </>
           )}
         </div>
         <div className="card-perf" />

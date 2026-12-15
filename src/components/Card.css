@@ -437,6 +437,23 @@
   pointer-events: none;
 }
 
+/* « EN MÉMOIRE · 2025 » écrit en bas du visuel : l'écharpe seule ne se comprend pas */
+.card-memorial-tag {
+  position: absolute;
+  left: 3cqi;
+  bottom: 3cqi;
+  z-index: 2;
+  padding: 1.4cqi 2.6cqi;
+  border: max(1px, 0.4cqi) solid var(--papier);
+  border-radius: 99px;
+  background: rgb(11 11 15 / 0.85);
+  color: var(--papier);
+  font: 600 4.2cqi/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
 .reduce-motion .r-legendaire .card-in::after,
 .reduce-motion .r-icone .card-in::after {
