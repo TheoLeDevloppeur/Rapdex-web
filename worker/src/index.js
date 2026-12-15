@@ -9,14 +9,15 @@
  * GET /artist?id=…        → { found: true, id, name, url, images } ou { found: false }
  * GET /artist?name=Jul    → pareil, seulement si un artiste Spotify a exactement ce nom
  * images : [{ url, width }], de la plus grande à la plus petite.
- * GET /size?mbid=…&name=…&spotify=… → { listeners, releases } : taille de l'artiste, pour écarter les
- *   petits comptes et les comptes sans musique (src/lib/eligibility.ts).
- *   listeners : auditeurs Last.fm (par MBID, sinon par nom), 0 si Last.fm ne le connaît pas, null si
- *   Last.fm ne répond pas ou si la clé manque. releases : albums et singles sur Spotify (seulement avec
- *   `spotify`), null si Spotify ne répond pas.
+ * GET /size?name=…&spotify=… → { fans, missing?, releases? } : taille de l'artiste, pour écarter les
+ *   tout petits comptes et les comptes sans musique (src/lib/eligibility.ts).
+ *   fans : fans Deezer du compte le plus suivi qui porte exactement ce nom (API Deezer, gratuite et
+ *   sans clé) ; null avec missing: true si Deezer n'a aucun compte de ce nom, null seul si Deezer ne
+ *   répond pas. releases : albums et singles sur Spotify (seulement avec `spotify`), null si Spotify
+ *   ne répond pas.
  *
- * Ne répond qu'au site RapDex (en ligne et en local). Secrets : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET,
- * LASTFM_API_KEY (`npx wrangler secret put …` en ligne, fichier .dev.vars en local).
+ * Ne répond qu'au site RapDex (en ligne et en local). Secrets : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET
+ * (`npx wrangler secret put …` en ligne, fichier .dev.vars en local).
  */
 
 const ALLOWED_ORIGINS = new Set([
@@ -137,38 +138,33 @@ async function releaseCount(id, env) {
   }
 }
 
-/** Auditeurs Last.fm (par MBID, sinon par nom) ; 0 si inconnu, null si Last.fm ne répond pas. */
-async function lastfmListeners(mbid, name, env) {
-  if (!env.LASTFM_API_KEY) return null
-  const ask = async (params) => {
-    const url = `https://ws.audioscrobbler.com/2.0/?method=artist.getinfo&format=json&api_key=${env.LASTFM_API_KEY}&${params}`
-    const response = await fetch(url, { headers: { 'User-Agent': 'RapDex/1.0' } })
-    if (!response.ok && response.status !== 404) throw new Error(`Last.fm a refusé (${response.status})`)
-    const data = await response.json()
-    // Erreur 6 : artiste inconnu. Les autres (clé refusée, trop d'appels…) : pas de réponse.
-    if (data.error === 6) return undefined
-    if (data.error) throw new Error(`Last.fm : ${data.message ?? data.error}`)
-    return Number(data.artist?.stats?.listeners) || 0
-  }
+/**
+ * Fans Deezer du compte le plus suivi qui porte exactement ce nom (« Dua Lipa » : la vraie, pas un
+ * homonyme à 50 fans). { fans: null, missing: true } : aucun compte de ce nom ; null : Deezer muet.
+ * Deezer répond 200 même en cas d'erreur, avec { error: { code } }.
+ */
+async function deezerFans(name) {
+  if (!name) return { fans: null, missing: true }
   try {
-    const byMbid = /^[0-9a-f-]{36}$/.test(mbid) ? await ask(`mbid=${mbid}`) : undefined
-    if (byMbid !== undefined) return byMbid
-    if (!name) return 0
-    return (await ask(`autocorrect=1&artist=${encodeURIComponent(name)}`)) ?? 0
+    const response = await fetch(`https://api.deezer.com/search/artist?limit=25&q=${encodeURIComponent(name)}`)
+    if (!response.ok) throw new Error(`Deezer a refusé (${response.status})`)
+    const data = await response.json()
+    if (data.error) throw new Error(`Deezer : ${data.error.message ?? data.error.type}`)
+    const same = (data.data ?? []).filter((a) => fold(a.name) === fold(name))
+    if (same.length === 0) return { fans: null, missing: true }
+    return { fans: Math.max(...same.map((a) => Number(a.nb_fan) || 0)) }
   } catch (err) {
     console.error(err)
     return null
   }
 }
 
-async function artistSize(mbid, name, spotify, env) {
-  // Clé Last.fm pas encore installée : on ne dépense pas d'appel Spotify pour une réponse inutilisable.
-  if (!env.LASTFM_API_KEY) return { listeners: null }
-  const [listeners, releases] = await Promise.all([
-    lastfmListeners(mbid, name, env),
+async function artistSize(name, spotify, env) {
+  const [deezer, releases] = await Promise.all([
+    deezerFans(name),
     spotify ? releaseCount(spotify, env) : Promise.resolve(undefined),
   ])
-  return { listeners, ...(releases !== undefined ? { releases } : {}) }
+  return { ...(deezer ?? { fans: null }), ...(releases !== undefined ? { releases } : {}) }
 }
 
 function json(body, status, origin, maxAge = 0) {
@@ -202,16 +198,15 @@ export default {
     let run
     let kind
 
-    // Taille d'un artiste : pas d'attente globale (Last.fm n'a rien à voir avec le quota Spotify).
-    if (request.method === 'GET' && url.pathname === '/size' && (name || id || url.searchParams.get('mbid'))) {
-      const mbid = (url.searchParams.get('mbid') ?? '').trim().toLowerCase()
+    // Taille d'un artiste : pas d'attente globale (Deezer n'a rien à voir avec le quota Spotify).
+    if (request.method === 'GET' && url.pathname === '/size' && name) {
       const spotify = (url.searchParams.get('spotify') ?? '').trim()
-      const sizeKey = `size:${mbid}:${fold(name)}:${spotify}`
+      const sizeKey = `size:${fold(name)}:${spotify}`
       const saved = memory.get(sizeKey)
       if (saved && Date.now() - saved.at < MAX_AGE * 1000) return json(saved.body, 200, origin, MAX_AGE)
-      const body = await artistSize(mbid, name, spotify, env)
-      // Réponse incomplète (Last.fm ou Spotify muet) : pas gardée.
-      const complete = body.listeners !== null && body.releases !== null
+      const body = await artistSize(name, spotify, env)
+      // Réponse incomplète (Deezer ou Spotify muet) : pas gardée.
+      const complete = (body.fans !== null || body.missing) && body.releases !== null
       if (memory.size > 2000) memory.clear()
       if (complete) memory.set(sizeKey, { at: Date.now(), body })
       return json(body, 200, origin, complete ? MAX_AGE : 0)

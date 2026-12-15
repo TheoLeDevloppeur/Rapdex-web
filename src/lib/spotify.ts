@@ -106,31 +106,31 @@ export async function searchSpotify(input: string, signal?: AbortSignal): Promis
 // ---------- Taille d'un artiste (petits comptes, comptes sans musique) ----------
 
 export type ArtistSize = {
-  /** Auditeurs Last.fm ; null : pas de réponse (Last.fm muet, clé pas encore installée sur le relais). */
-  listeners: number | null
+  /** Fans Deezer ; null : aucun compte Deezer de ce nom (`missing`) ou Deezer n'a pas répondu. */
+  fans: number | null
+  /** Aucun compte Deezer de ce nom. */
+  missing: boolean
   /** Albums et singles sur Spotify (seulement si demandé) ; null : Spotify n'a pas répondu. */
   releases?: number | null
 }
 
 /**
- * Auditeurs Last.fm et nombre de sorties Spotify d'un artiste, via le relais (voir worker/src/index.js).
+ * Fans Deezer et nombre de sorties Spotify d'un artiste, via le relais (voir worker/src/index.js).
  * null si le relais n'est pas configuré ou ne répond pas.
  */
 export async function fetchArtistSize(
-  artist: { mbid?: string; name?: string; spotifyId?: string },
+  artist: { name: string; spotifyId?: string },
   signal?: AbortSignal,
 ): Promise<ArtistSize | null> {
   if (!spotifyEnabled) return null
-  const params = new URLSearchParams()
-  if (artist.mbid) params.set('mbid', artist.mbid)
-  if (artist.name) params.set('name', artist.name.trim())
+  const params = new URLSearchParams({ name: artist.name.trim() })
   if (artist.spotifyId) params.set('spotify', artist.spotifyId)
   try {
     const timeout = AbortSignal.timeout(TIMEOUT_MS)
     const response = await fetch(`${PROXY}/size?${params}`, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout })
     if (!response.ok) return null
     const data = await response.json()
-    return { listeners: typeof data.listeners === 'number' ? data.listeners : null, releases: data.releases }
+    return { fans: typeof data.fans === 'number' ? data.fans : null, missing: data.missing === true, releases: data.releases }
   } catch (err) {
     if (signal?.aborted) throw err
     return null

@@ -20,7 +20,8 @@
  *   3. le même nom dans les résultats Spotify de la recherche, ou un identifiant Spotify sur la carte
  *      (`onSpotify`, fourni par l'appelant ; pas gardé : c'est une correspondance par le nom).
  *   Les artistes que seul Spotify connaît (« spotify:… ») y sont forcément.
- * - trop petit : moins de MIN_LISTENERS auditeurs sur Last.fm (comptes à quelques centaines d'écoutes) ;
+ * - tout petit compte : moins de MIN_FANS fans sur Deezer (compte Deezer le plus suivi qui porte
+ *   exactement ce nom, via le relais). Absent de Deezer : gardé (bénéfice du doute) ;
  * - sans musique : artiste que seul Spotify connaît, sans album ni single à son nom (via le relais).
  *
  * Réponses gardées 30 jours sur le téléphone. Wikidata, MusicBrainz ou le relais injoignable : rien
@@ -32,12 +33,11 @@ import { describedAsNotMusic } from './searchRanking'
 import { fetchArtistSize } from './spotify'
 
 /**
- * Moins d'auditeurs Last.fm que ça : pas de carte. Last.fm compte tous ceux qui ont écouté l'artiste
- * depuis toujours, mais n'a qu'une petite partie des auditeurs Spotify (à peu près 1 sur 100 à 1 sur
- * 200) : un compte à 150 auditeurs Spotify par mois en a 0 à 5 ; un rappeur qui remplit de petites
- * salles, plusieurs centaines. À ajuster avec de vrais chiffres.
+ * Moins de fans Deezer que ça : pas de carte. Seulement les comptes quasi vides : les rappeurs
+ * underground restent (mesuré le 2026-12-15 : Louca Le Franc Comtois, le plus petit de l'Index, 570 ;
+ * Lyele 2 024 ; Bedry 7 419 ; le compte « Larry Page » 2).
  */
-export const MIN_LISTENERS = 100
+export const MIN_FANS = 30
 
 /**
  * Mort (ou groupe séparé) avant cette année : le public de RapDex (20-30 ans) n'a pas pu le voir en
@@ -56,8 +56,8 @@ const SPARQL = 'https://query.wikidata.org/sparql'
 const MB_API = 'https://musicbrainz.org/ws/2/artist'
 // L'année et la version de la règle dans le nom : si elles changent, les anciens verdicts sont oubliés.
 // (v2 : description courte ; v3 : présence sur Spotify ; v4 : artistes que seul Spotify connaît, nom exact ;
-// v5 : auditeurs Last.fm et sorties Spotify)
-const STORE_KEY = `rapdex-eligibilite-${OLDEST_YEAR}-${MIN_LISTENERS}-v5`
+// v6 : fans Deezer et sorties Spotify)
+const STORE_KEY = `rapdex-eligibilite-${OLDEST_YEAR}-${MIN_FANS}-v6`
 const KEEP_MS = 30 * 24 * 3600 * 1000
 const CHUNK = 60
 const NAME_CHUNK = 30
@@ -67,10 +67,10 @@ const spotifyIdOf = (id: string) => (id.startsWith('spotify:') ? id.slice('spoti
 const checkable = (id: string) => isMbid(id) || spotifyIdOf(id) !== undefined
 
 /**
- * v : verdict Wikidata ; s : sur Spotify (true / false) ; l : auditeurs Last.fm ; r : sorties Spotify.
- * s, l, r absents tant que ce n'est pas vérifié.
+ * v : verdict Wikidata ; s : sur Spotify (true / false) ; f : fans Deezer (-1 : absent de Deezer) ;
+ * r : sorties Spotify. s, f, r absents tant que ce n'est pas vérifié.
  */
-type Stored = Record<string, { v: WikiVerdict; s?: boolean; l?: number; r?: number; at: number }>
+type Stored = Record<string, { v: WikiVerdict; s?: boolean; f?: number; r?: number; at: number }>
 let stored: Stored | null = null
 
 function store(): Stored {
@@ -105,14 +105,15 @@ export function knownVerdict(id: string, onSpotify = false): Verdict | undefined
   if (entry.v !== 'ok') return entry.v
   if (!(entry.s || onSpotify || spotifyIdOf(id))) return entry.s === false ? 'not-spotify' : undefined
   if (entry.r === 0) return 'no-release'
-  if (entry.l === undefined) return undefined
-  return entry.l < MIN_LISTENERS ? 'too-small' : 'ok'
+  if (entry.f === undefined) return undefined
+  // -1 : absent de Deezer, gardé.
+  return entry.f >= 0 && entry.f < MIN_FANS ? 'too-small' : 'ok'
 }
 
-/** Sur Spotify et musicien, mais pas encore mesuré (auditeurs Last.fm). */
+/** Sur Spotify et musicien, mais pas encore mesuré (fans Deezer). */
 function needsSize(id: string, onSpotify: boolean) {
   const entry = store()[id]
-  return !!entry && entry.v === 'ok' && !!(entry.s || onSpotify || spotifyIdOf(id)) && entry.l === undefined
+  return !!entry && entry.v === 'ok' && !!(entry.s || onSpotify || spotifyIdOf(id)) && entry.f === undefined
 }
 
 /** Trop ancien d'après une date MusicBrainz (« 1865-04-15 », « 1431 »). */
@@ -134,11 +135,11 @@ export type CheckOptions = {
   mayLookUp?: (id: string) => boolean
   /** Temps total pour ces fiches (ms) : après, plus de nouvelle fiche ouverte. Sans limite par défaut. */
   lookupBudgetMs?: number
-  /** Mesurer les artistes pas encore mesurés (auditeurs Last.fm) ; oui par défaut. Sinon `unchecked`. */
+  /** Mesurer les artistes pas encore mesurés (fans Deezer) ; oui par défaut. Sinon `unchecked`. */
   checkSize?: boolean
 }
 
-/** Mesures (relais → Last.fm) en même temps, au plus. */
+/** Mesures (relais → Deezer) en même temps, au plus. */
 const SIZE_PARALLEL = 4
 
 /**
@@ -222,20 +223,20 @@ export async function checkArtists(artists: ArtistRef[], options: CheckOptions =
     save()
   }
 
-  // 4. Taille : auditeurs Last.fm, et sorties Spotify pour ceux que seul Spotify connaît.
-  const toMeasure = checkSize ? all.filter((id) => !result.has(id) && needsSize(id, onSpotify.has(id))) : []
+  // 4. Taille : fans Deezer, et sorties Spotify pour ceux que seul Spotify connaît.
+  const toMeasure = checkSize
+    ? all.filter((id) => !result.has(id) && !!nameOf.get(id)?.trim() && needsSize(id, onSpotify.has(id)))
+    : []
   for (let i = 0; i < toMeasure.length; i += SIZE_PARALLEL) {
     await Promise.all(
       toMeasure.slice(i, i + SIZE_PARALLEL).map(async (id) => {
-        const size = await fetchArtistSize(
-          { mbid: isMbid(id) ? id : undefined, name: nameOf.get(id), spotifyId: spotifyIdOf(id) },
-          signal,
-        )
-        // Pas de réponse (relais muet, clé Last.fm pas encore installée) : rien n'est bloqué ni gardé.
-        if (!size || size.listeners === null || size.releases === null) return void result.set(id, 'ok')
+        const size = await fetchArtistSize({ name: nameOf.get(id)!, spotifyId: spotifyIdOf(id) }, signal)
+        // Pas de réponse (relais muet ou pas encore redéployé, Deezer ou Spotify muet) : rien n'est
+        // bloqué ni gardé.
+        if (!size || (size.fans === null && !size.missing) || size.releases === null) return void result.set(id, 'ok')
         store()[id] = {
           ...store()[id],
-          l: size.listeners,
+          f: size.fans ?? -1,
           ...(typeof size.releases === 'number' ? { r: size.releases } : {}),
           at: Date.now(),
         }
