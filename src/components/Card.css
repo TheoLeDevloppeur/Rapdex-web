@@ -338,7 +338,86 @@
   }
 }
 
+/*
+ * Icône : au-dessus de légendaire. Cadre irisé (dégradé qui tourne autour de la carte), motif en
+ * trame, fond teinté et reflet arc-en-ciel qui passe.
+ */
+.r-icone {
+  --tone: var(--icone);
+  --card-tint: 10%;
+}
+
+.r-icone .card-in {
+  border-color: transparent;
+  background:
+    linear-gradient(color-mix(in srgb, var(--tone) var(--card-tint), var(--asphalte)) 0 0) padding-box,
+    conic-gradient(from var(--spin), #ff7ad9, #ffc23d, #7ef0c8, #6fb7ff, #b48bff, #ff7ad9) border-box;
+  animation: spin 6s linear infinite;
+}
+
+.r-icone .card-in::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 122, 217, 0.14) calc(var(--mx) - 12%),
+    rgba(255, 236, 180, 0.18) var(--mx),
+    rgba(126, 240, 200, 0.14) calc(var(--mx) + 12%),
+    rgba(255, 255, 255, 0) 85%
+  );
+  mix-blend-mode: overlay;
+  --mx: 30%;
+  animation: holo 3.5s ease-in-out infinite alternate;
+}
+
+/* Pastille « Icône » irisée elle aussi */
+.r-icone .card-rarity {
+  background: linear-gradient(100deg, #ff7ad9, #ffc23d 55%, #7ef0c8);
+}
+
+@property --spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin {
+  to {
+    --spin: 360deg;
+  }
+}
+
+/*
+ * Badge « En mémoire » (artiste décédé) : un bandeau de deuil dans le coin du visuel.
+ * La carte garde sa rareté ; la date est sur la fiche de la carte.
+ */
+.card-memorial {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 30cqi;
+  height: 30cqi;
+  /* Écharpe noire liserée de blanc, en travers du coin : lisible sur une photo claire comme sur le motif */
+  background: linear-gradient(
+    135deg,
+    transparent 0 24%,
+    var(--papier) 24% 27%,
+    var(--encre) 27% 45%,
+    var(--papier) 45% 48%,
+    transparent 48%
+  );
+  filter: drop-shadow(0 0 1cqi rgb(0 0 0 / 0.5));
+  pointer-events: none;
+}
+
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
-.reduce-motion .r-legendaire .card-in::after {
+.reduce-motion .r-legendaire .card-in::after,
+.reduce-motion .r-icone .card-in::after,
+.reduce-motion .r-icone .card-in {
   animation: none;
 }

@@ -124,10 +124,12 @@ export function Collection() {
   if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }))
   const concerts = collection.reduce((sum, c) => sum + c.timesSeen, 0)
   const legendaries = countBy('rarity', 'legendaire')
+  const icons = countBy('rarity', 'icone')
   // Seulement ce qui apporte quelque chose : les concerts s'il y en a plus que de cartes
-  // (artistes revus), les légendaires s'il y en a.
+  // (artistes revus), les icônes et les légendaires s'il y en a.
   const highlights = [
     concerts > total ? `${concerts} concerts` : null,
+    icons > 0 ? `${icons} ${icons > 1 ? 'icônes' : 'icône'}` : null,
     legendaries > 0 ? `${legendaries} ${legendaries > 1 ? 'légendaires' : 'légendaire'}` : null,
   ].filter((h): h is string => h !== null)
 

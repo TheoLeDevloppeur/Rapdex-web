@@ -7,6 +7,8 @@ const SHAPES: Record<Rarity, ReactNode> = {
   rare: <path d="M12 4l7 8-7 8-7-8z" />,
   epique: <path d="M12 4l8.5 15h-17z" />,
   legendaire: <path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" />,
+  // Couronne
+  icone: <path d="M3 7.5l4.6 4L12 4l4.4 7.5 4.6-4L19 19H5z" />,
 }
 
 export function RarityIcon({ rarity, className }: { rarity: Rarity; className?: string }) {

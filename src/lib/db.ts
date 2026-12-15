@@ -192,7 +192,10 @@ export async function freezeRarities(now = new Date()) {
         any = true
         continue
       }
-      const rarity = card.rarity ? undefined : knownRarity(card.id)
+      // Icône : ce n'est pas une cote qui bouge mais un statut. Une carte déjà figée (Michael Jackson
+      // en légendaire) devient icône quand l'artiste le devient.
+      const becameIcon = card.rarity && card.rarity !== 'icone' && knownRarity(card.id) === 'icone'
+      const rarity = card.rarity && !becameIcon ? undefined : knownRarity(card.id)
       if (rarity) {
         await db.cards.update(card.id, { rarity, rarityFrozenAt: at, ...touched(at) })
         any = true

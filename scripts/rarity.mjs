@@ -19,19 +19,28 @@
  *   score   = demande ÷ √(offre + 1)
  *             (racine carrée : on collectionne les artistes vus en concert, donc ceux qui tournent ;
  *             diviser par le nombre brut de concerts les rendait presque tous « commune »)
- * Puis classement par centiles parmi les artistes collectionnés par les joueurs : 5 % légendaire,
- * 15 % épique, 30 % rare, 50 % commune. Les autres artistes de la liste prennent la rareté du seuil
+ * Puis classement par centiles parmi les artistes collectionnés par les joueurs : 10 % légendaire,
+ * 15 % épique, 30 % rare, 45 % commune. Les autres artistes de la liste prennent la rareté du seuil
  * qu'ils atteignent.
+ *
+ * Icône (au-dessus de légendaire, hors classement) : les monuments de la musique, dont parlent au moins
+ * ICON_MIN_WIKIPEDIAS Wikipédia (Michael Jackson : 325 langues, Beyoncé 180, Rihanna 159), plus ceux
+ * ajoutés à la main dans scripts/special-artists.txt (et moins ceux qu'on y retire).
+ * En mémoire : artistes décédés (date de décès sur Wikidata), sauf erreur signalée dans le même fichier.
+ * La carte garde sa rareté et affiche un badge.
  *
  * Toutes les sources sont gratuites et ouvertes, sauf setlist.fm qui demande une clé (gratuite).
  * - MusicBrainz : nom → MBID (l'identifiant des cartes et de setlist.fm)
  * - Deezer : la demande (nombre de fans), sans clé
  * - setlist.fm : l'offre (concerts)
+ * - Wikidata : nombre de Wikipédia (icônes) et date de décès
  *
  * Entrées :  scripts/seed-artists.txt   un nom d'artiste par ligne (la liste à suivre) ;
  *                                       « Nom | MBID » pour imposer le bon artiste en cas d'homonyme
+ *            scripts/special-artists.txt icônes ajoutées ou retirées à la main, décès à ignorer
  *            scripts/artists.json       cache nom → MBID, artiste Deezer, mesures (rempli automatiquement)
- * Sorties :  public/rarity.json         { "<mbid>": "legendaire", ..., "$formule": 2 } lu par l'appli
+ * Sorties :  public/rarity.json         { "<mbid>": "legendaire", ..., "$formule": 2,
+ *                                         "$deces": { "<mbid>": "2009-06-25" } } lu par l'appli
  *                                       ($formule : version du calcul, voir FORMULA)
  *            scripts/rarity-report.md   tableau pour vérifier que le classement est crédible
  *
@@ -50,6 +59,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 
 const SEED_FILE = 'scripts/seed-artists.txt'
+const SPECIAL_FILE = 'scripts/special-artists.txt'
 const CACHE_FILE = 'scripts/artists.json'
 const OUTPUT_FILE = 'public/rarity.json'
 const REPORT_FILE = 'scripts/rarity-report.md'
@@ -67,6 +77,13 @@ const TIERS = [
  * collectionnés, on classe tout le monde ensemble.
  */
 const MIN_PLAYER_POOL = 20
+/**
+ * Icône : au moins autant de Wikipédia (une par langue) parlent de l'artiste. En décembre 2026, 150
+ * donne Michael Jackson, The Beatles, Lady Gaga, Queen, Beyoncé, Eminem, Lana Del Rey, Rihanna.
+ */
+const ICON_MIN_WIKIPEDIAS = 150
+/** Notoriété et décès relus sur Wikidata une fois par semaine. */
+const WIKI_MAX_AGE_MS = 7 * 24 * 3600 * 1000
 /** Poids des concerts selon leur ancienneté : 12 derniers mois, année d'avant, année encore avant. */
 const YEAR_WEIGHTS = [1, 0.5, 0.25]
 /** Au-delà (20 concerts par page), on arrête de compter (garde le quota setlist.fm de 1 440 requêtes/jour). */
@@ -268,6 +285,86 @@ async function concertsByYear(mbid) {
 /** Offre pondérée : les concerts récents comptent plus (voir YEAR_WEIGHTS). */
 const weightedSupply = (counts) => counts.reduce((sum, n, i) => sum + n * YEAR_WEIGHTS[i], 0)
 
+// ---------- 4 bis. Icônes et décès (Wikidata) ----------
+
+const waitWikidata = throttle(1000)
+
+/**
+ * Pour chaque MBID : { wikipedias, death } — nombre de Wikipédia qui parlent de l'artiste (0 s'il n'a
+ * pas de fiche) et date de décès (« 2009-06-25 ») ou null. Par paquets de 150 MBID.
+ */
+async function wikidataFacts(mbids) {
+  const facts = new Map(mbids.map((mbid) => [mbid, { wikipedias: 0, death: null }]))
+  for (let i = 0; i < mbids.length; i += 150) {
+    const chunk = mbids.slice(i, i + 150)
+    const query = `SELECT ?mbid ?links ?death WHERE {
+      VALUES ?mbid { ${chunk.map((m) => `"${m}"`).join(' ')} }
+      ?item wdt:P434 ?mbid; wikibase:sitelinks ?links.
+      OPTIONAL { ?item wdt:P570 ?death }
+    }`
+    let data = null
+    for (let attempt = 0; attempt < 4 && !data; attempt++) {
+      await waitWikidata()
+      const response = await fetch('https://query.wikidata.org/sparql', {
+        method: 'POST',
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'application/sparql-results+json',
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `query=${encodeURIComponent(query)}`,
+      })
+      if (response.status === 429 || response.status >= 500) {
+        await sleep(5000 * (attempt + 1))
+        continue
+      }
+      if (!response.ok) throw new Error(`Wikidata : ${response.status}`)
+      data = await response.json()
+    }
+    if (!data) throw new Error('Wikidata refuse toujours après 4 essais')
+    // Plusieurs fiches pour un même MBID (artiste et projet) : on garde la plus connue.
+    for (const row of data.results.bindings) {
+      const fact = facts.get(row.mbid.value)
+      fact.wikipedias = Math.max(fact.wikipedias, Number(row.links.value))
+      // Date de décès précise au jour (les dates incertaines « 1950 » sont ramenées au 1er janvier).
+      if (row.death?.value && /^\d{4}-\d{2}-\d{2}/.test(row.death.value)) fact.death ??= row.death.value.slice(0, 10)
+    }
+  }
+  return facts
+}
+
+/**
+ * scripts/special-artists.txt : une règle par ligne.
+ *   icône : Nom            (ou « icône : Nom | MBID » pour un homonyme) — icône même sous le seuil
+ *   pas icône : Nom        — jamais icône, même au-dessus du seuil
+ *   pas décédé : Nom       — date de décès erronée sur Wikidata : pas de badge
+ */
+async function readSpecials() {
+  const specials = { icons: [], notIcons: new Set(), alive: new Set() }
+  let text = ''
+  try {
+    text = await readText(SPECIAL_FILE)
+  } catch {
+    return specials
+  }
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) continue
+    const match = line.match(/^([^:]+):(.+)$/)
+    if (!match) {
+      console.log(`  ! ${SPECIAL_FILE} : ligne ignorée « ${line} »`)
+      continue
+    }
+    const rule = fold(match[1])
+    const [name, mbid] = match[2].split('|').map((part) => part.trim())
+    if (rule === 'icone') specials.icons.push({ name, mbid })
+    else if (rule === 'pasicone') specials.notIcons.add(fold(name))
+    else if (rule === 'pasdecede') specials.alive.add(fold(name))
+    else console.log(`  ! ${SPECIAL_FILE} : règle inconnue « ${match[1].trim()} »`)
+  }
+  return specials
+}
+
 // ---------- 5. Artistes collectionnés par les joueurs (Supabase) ----------
 
 /**
@@ -316,6 +413,12 @@ async function main() {
     .slice(0, limit)
     .map((l) => l.split('|').map((part) => part.trim()))
   const pinned = new Map(lines.filter(([, mbid]) => mbid).map(([name, mbid]) => [name, mbid]))
+  // Icônes ajoutées à la main : suivies comme les artistes de la liste.
+  const specials = await readSpecials()
+  for (const { name, mbid } of specials.icons) {
+    lines.push([name])
+    if (mbid) pinned.set(name, mbid)
+  }
 
   /** @type {Record<string, CacheEntry>} */
   let cache = {}
@@ -456,6 +559,40 @@ async function main() {
   }
   if (failed.length) console.log(`Pas mesurés cette fois (ancienne mesure gardée s'il y en a une) : ${failed.join(', ')}`)
 
+  // 4 bis. Notoriété (nombre de Wikipédia) et décès, relus une fois par semaine
+  const wikiTodo = measurable.filter((name) => !(cache[name].wikiAt && now - Date.parse(cache[name].wikiAt) < WIKI_MAX_AGE_MS))
+  if (wikiTodo.length) {
+    console.log(`\nWikidata : notoriété et décès de ${wikiTodo.length} artistes…`)
+    try {
+      const facts = await wikidataFacts([...new Set(wikiTodo.map((name) => cache[name].mbid))])
+      const at = new Date().toISOString()
+      for (const name of wikiTodo) Object.assign(cache[name], facts.get(cache[name].mbid), { wikiAt: at })
+      await saveCache()
+    } catch (err) {
+      // Wikidata en panne : on garde les infos de la semaine dernière.
+      console.log(`  ! ${err.message} (anciennes infos gardées)`)
+    }
+  }
+  const names = (name) => [fold(name.replace(/ \[[0-9a-f]{8}\]$/, '')), cache[name].mbName && fold(cache[name].mbName)]
+  const manualIcons = new Set(specials.icons.map((i) => fold(i.name)))
+  const manualIconMbids = new Set(specials.icons.map((i) => i.mbid).filter(Boolean))
+  const isIcon = (name) => {
+    const entry = cache[name]
+    if (!entry?.mbid || names(name).some((n) => n && specials.notIcons.has(n))) return false
+    return (
+      (entry.wikipedias ?? 0) >= ICON_MIN_WIKIPEDIAS ||
+      manualIconMbids.has(entry.mbid) ||
+      names(name).some((n) => n && manualIcons.has(n))
+    )
+  }
+  const iconNames = measurable.filter(isIcon)
+  const iconMbids = new Set(iconNames.map((name) => cache[name].mbid))
+  const deaths = Object.fromEntries(
+    measurable
+      .filter((name) => cache[name].death && !names(name).some((n) => n && specials.alive.has(n)))
+      .map((name) => [cache[name].mbid, cache[name].death]),
+  )
+
   // Score de chaque artiste mesuré (mesure du jour, ou d'il y a moins d'une semaine, ou la dernière connue)
   const rows = []
   /** Mesurés mais sans demande (introuvables sur Deezer, aucun fan) : « commune ». */
@@ -489,8 +626,9 @@ async function main() {
   // Chaque niveau a un score minimum (celui du dernier artiste collectionné qui y entre) ; les artistes
   // de la liste qui ne sont dans aucune collection prennent le niveau du seuil qu'ils atteignent.
   rows.sort((a, b) => b.score - a.score)
-  const playerPool = rows.filter((r) => r.collected)
-  const pool = playerPool.length >= MIN_PLAYER_POOL ? playerPool : rows
+  // Les icônes sont hors classement : elles ne prennent pas les places des légendaires.
+  const playerPool = rows.filter((r) => r.collected && !iconMbids.has(r.mbid))
+  const pool = playerPool.length >= MIN_PLAYER_POOL ? playerPool : rows.filter((r) => !iconMbids.has(r.mbid))
   const minScore = {}
   pool.forEach((row, i) => {
     const share = (i + 1) / pool.length
@@ -498,7 +636,9 @@ async function main() {
     minScore[tier] = row.score // trié du meilleur au moins bon : le dernier vu est le seuil
   })
   for (const row of rows) {
-    row.rarity = TIERS.find((t) => t.rarity === 'commune' || (minScore[t.rarity] !== undefined && row.score >= minScore[t.rarity])).rarity
+    row.rarity = iconMbids.has(row.mbid)
+      ? 'icone'
+      : TIERS.find((t) => t.rarity === 'commune' || (minScore[t.rarity] !== undefined && row.score >= minScore[t.rarity])).rarity
   }
   console.log(
     `Classement sur ${pool === playerPool ? `les ${pool.length} artistes collectionnés` : `les ${pool.length} artistes (pas encore assez de collections)`}.`,
@@ -509,12 +649,23 @@ async function main() {
     ...Object.fromEntries(unscored.map((u) => [u.mbid, 'commune'])),
     ...Object.fromEntries([...spotifyOnly].map((id) => [id, 'commune'])),
     ...Object.fromEntries(rows.map((r) => [r.mbid, r.rarity])),
+    // Icône même sans mesure possible (pas sur Deezer…) : c'est la notoriété qui compte.
+    ...Object.fromEntries([...iconMbids].map((mbid) => [mbid, 'icone'])),
     $formule: FORMULA,
+    $deces: sortKeys(deaths),
   })
   if (!dryRun) await writeFile(OUTPUT_FILE, JSON.stringify(rarity, null, 2) + '\n')
-  await writeFile(REPORT_FILE, report(rows, unscored, spotifyOnly.size))
+  const special = {
+    icons: iconNames.map((name) => `${name} (${cache[name].wikipedias ?? 0} Wikipédia)`),
+    deaths: measurable
+      .filter((name) => deaths[cache[name].mbid])
+      .map((name) => `${name} : ${deaths[cache[name].mbid]}`),
+  }
+  await writeFile(REPORT_FILE, report(rows, unscored, spotifyOnly.size, special))
+  console.log(`Icônes : ${special.icons.join(', ') || 'aucune'}`)
+  console.log(`En mémoire : ${special.deaths.join(', ') || 'personne'}`)
 
-  const counts = TIERS.map((t) => `${rows.filter((r) => r.rarity === t.rarity).length} ${t.rarity}`).join(', ')
+  const counts = [{ rarity: 'icone' }, ...TIERS].map((t) => `${rows.filter((r) => r.rarity === t.rarity).length} ${t.rarity}`).join(', ')
   console.log(
     `\n${dryRun ? `Essai (${OUTPUT_FILE} inchangé)` : OUTPUT_FILE} : ${Object.keys(rarity).length - 1} artistes ` +
       `(classés : ${counts} ; « commune » sans mesure possible : ${unscored.length + spotifyOnly.size}).`,
@@ -526,7 +677,7 @@ function sortKeys(object) {
   return Object.fromEntries(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)))
 }
 
-function report(rows, unscored, spotifyOnlyCount) {
+function report(rows, unscored, spotifyOnlyCount, special) {
   const date = new Date().toISOString().slice(0, 10)
   const fmt = (n) => Math.round(n).toLocaleString('fr-FR')
   const lines = [
@@ -547,6 +698,14 @@ function report(rows, unscored, spotifyOnlyCount) {
     '',
     ...unscored.map((u) => `- ${u.name} : ${u.reason}`),
     ...(spotifyOnlyCount ? [`- ${spotifyOnlyCount} artiste(s) connu(s) seulement de Spotify`] : []),
+    '',
+    `## Icônes (${special.icons.length}) : ${ICON_MIN_WIKIPEDIAS} Wikipédia ou plus, ou ajoutées dans ${SPECIAL_FILE}`,
+    '',
+    ...special.icons.map((line) => `- ${line}`),
+    '',
+    `## En mémoire (${special.deaths.length}) : date de décès sur Wikidata`,
+    '',
+    ...special.deaths.map((line) => `- ${line}`),
     '',
   ]
   return lines.join('\n')

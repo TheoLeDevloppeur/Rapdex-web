@@ -13,7 +13,7 @@ create table if not exists public.cards (
   unlocked_at      timestamptz not null,
   times_seen       integer     not null check (times_seen between 1 and 10000),
   last_seen_at     timestamptz not null,
-  rarity           text        check (rarity in ('commune', 'rare', 'epique', 'legendaire')),
+  rarity           text        check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone')),
   rarity_frozen_at timestamptz,
   -- Photo Wikimedia : { url, author, license, page } ; null = l'artiste n'en a pas
   photo            jsonb,
@@ -29,6 +29,11 @@ create table if not exists public.cards (
 );
 
 create index if not exists cards_user_synced on public.cards (user_id, synced_at);
+
+-- Rareté « icone » (décembre 2026) : la table existait déjà avant, on met à jour sa règle.
+alter table public.cards drop constraint if exists cards_rarity_check;
+alter table public.cards
+  add constraint cards_rarity_check check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone'));
 
 -- Accès à la table : joueurs connectés seulement (les projets récents ne le donnent plus par défaut).
 -- Les visiteurs non connectés (anon) n'ont aucun accès.

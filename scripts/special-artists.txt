@@ -1,0 +1,16 @@
+# Raretés spéciales RapDex (lu chaque jour par scripts/rarity.mjs). Une règle par ligne.
+#
+# Icône = au-dessus de Légendaire. Automatique pour les artistes dont parlent au moins
+# 150 Wikipédia (Michael Jackson, Beyoncé, Rihanna, Eminem…). Ici, tu peux en ajouter ou en retirer :
+#
+#   icône : Nom                  ajoute une icône (même sous les 150 Wikipédia)
+#   icône : Nom | MBID           pareil, avec le bon artiste en cas d'homonyme
+#   pas icône : Nom              jamais icône, même au-dessus des 150 Wikipédia
+#
+# En mémoire = badge des artistes décédés (date de décès sur Wikidata). Si Wikidata se trompe :
+#
+#   pas décédé : Nom             pas de badge pour cet artiste
+#
+# Les noms sont comparés sans accents ni majuscules. Les lignes qui commencent par # sont ignorées.
+
+icône : Michael Jackson | f27ec8db-af05-4f36-916e-3d57f91ecf5e

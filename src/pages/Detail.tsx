@@ -10,7 +10,7 @@ import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
 import { useSpotifyArtist } from '../lib/spotify'
 import { SpotifyIcon } from '../components/SpotifyIcon'
-import { RARITY_LABELS } from '../lib/rarity'
+import { deathOf, longDeathDate, RARITY_LABELS } from '../lib/rarity'
 import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
 import './Detail.css'
@@ -51,6 +51,7 @@ export function Detail() {
   }
 
   const cardId = card.id
+  const death = deathOf(card.id)
   function finishRemove() {
     // On quitte l'écran d'abord, puis on retire : pas de « Carte introuvable » entre les deux.
     navigate('/', { replace: true })
@@ -153,6 +154,11 @@ export function Detail() {
           <RarityIcon rarity={card.rarity} />
           {RARITY_LABELS[card.rarity]}
         </span>
+        {death && (
+          <span className="tag tag-memorial" style={{ '--g': 'var(--papier)' } as CSSProperties}>
+            En mémoire · {longDeathDate(death)}
+          </span>
+        )}
       </div>
 
       <div className="detail-actions">

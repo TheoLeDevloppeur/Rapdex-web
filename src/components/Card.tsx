@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
-import { RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { deathOf, longDeathDate, RARITY_LABELS, type Rarity } from '../lib/rarity'
 import { spotifySrcSet, useSpotifyArtist } from '../lib/spotify'
 import { visualFor, type Pattern } from '../lib/visual'
 import { CardVisual } from './CardVisual'
@@ -30,6 +30,7 @@ const RARITY_PATTERN: Record<Rarity, Pattern> = {
   rare: 'grooves',
   epique: 'grid',
   legendaire: 'rays',
+  icone: 'halftone',
 }
 
 /** Carte « Artiste mystère » de la DA : la prochaine carte, encore à débloquer en concert (écran vide). */
@@ -84,6 +85,8 @@ export function Card({ artist, number }: Props) {
   const fromSpotify = photoUrl !== undefined && photoUrl === spotifyUrl
   const showPhoto = photoUrl !== undefined
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
+  // Artiste décédé : bandeau de deuil dans le coin du visuel (la carte garde sa rareté).
+  const death = deathOf(artist.id)
 
   return (
     <div className={`card r-${artist.rarity}`} style={{ '--genre': `var(--${artist.genre})` } as CSSProperties}>
@@ -111,6 +114,9 @@ export function Card({ artist, number }: Props) {
               <CardVisual visual={visual} />
               <div className={`card-initials${letters.length > 2 ? ' n3' : ''}`}>{letters}</div>
             </>
+          )}
+          {death && (
+            <span className="card-memorial" role="img" aria-label={`En mémoire, décédé le ${longDeathDate(death)}`} />
           )}
         </div>
         <div className="card-perf" />

@@ -25,6 +25,7 @@
   --rare: #3fa2ff; /* artiste qui tourne peu */
   --epique: #a66bff; /* dates rares, salles pleines */
   --legendaire: #ffc23d; /* difficile à voir, tout le monde le veut */
+  --icone: #ff7ad9; /* monument de la musique (cadre irisé sur la carte) */
 
   /* Polices : toujours en capitales pour Anton */
   --display: 'Anton', 'Arial Narrow', Impact, sans-serif;

@@ -1,5 +1,8 @@
-/** Les 4 niveaux de rareté, du plus courant au plus rare. */
-export const RARITIES = ['commune', 'rare', 'epique', 'legendaire'] as const
+/**
+ * Les niveaux de rareté, du plus courant au plus rare.
+ * Icône : hors classement, les monuments de la musique (Michael Jackson, Beyoncé…), voir scripts/rarity.mjs.
+ */
+export const RARITIES = ['commune', 'rare', 'epique', 'legendaire', 'icone'] as const
 
 export type Rarity = (typeof RARITIES)[number]
 
@@ -8,6 +11,7 @@ export const RARITY_LABELS: Record<Rarity, string> = {
   rare: 'Rare',
   epique: 'Épique',
   legendaire: 'Légendaire',
+  icone: 'Icône',
 }
 
 const isRarity = (value: unknown): value is Rarity => RARITIES.includes(value as Rarity)
@@ -16,6 +20,8 @@ const isRarity = (value: unknown): value is Rarity => RARITIES.includes(value as
 let rarities: Record<string, Rarity> = {}
 /** Version du calcul de rareté (« $formule » dans rarity.json ; absente = 1, les vues Wikipédia). */
 let formula = 1
+/** Artistes décédés : MBID → date de décès (« 2009-06-25 »), « $deces » dans rarity.json. */
+let deaths: Record<string, string> = {}
 
 /**
  * Charge le fichier de rareté. Appelé une fois au démarrage (main.tsx).
@@ -29,8 +35,14 @@ export async function loadRarities() {
     const data: unknown = await response.json()
     if (data && typeof data === 'object') {
       rarities = Object.fromEntries(Object.entries(data).filter(([, value]) => isRarity(value)))
-      const version = (data as Record<string, unknown>)['$formule']
-      if (typeof version === 'number') formula = version
+      const record = data as Record<string, unknown>
+      if (typeof record['$formule'] === 'number') formula = record['$formule']
+      const deces = record['$deces']
+      if (deces && typeof deces === 'object') {
+        deaths = Object.fromEntries(
+          Object.entries(deces).filter((entry): entry is [string, string] => /^\d{4}-\d{2}-\d{2}$/.test(String(entry[1]))),
+        )
+      }
     }
   } catch {
     // Pas de fichier ou pas de réseau : on garde « commune » par défaut.
@@ -49,3 +61,12 @@ export const rarityFormula = () => formula
 export function knownRarity(id: string): Rarity | undefined {
   return rarities[id]
 }
+
+/** Date de décès de l'artiste (« 2009-06-25 »), ou undefined. La carte affiche alors le badge « En mémoire ». */
+export function deathOf(id: string): string | undefined {
+  return deaths[id]
+}
+
+/** « 2009-06-25 » → « 25 juin 2009 » */
+export const longDeathDate = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })

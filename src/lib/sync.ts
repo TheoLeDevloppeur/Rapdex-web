@@ -124,10 +124,12 @@ function merge(local: StoredCard, remote: StoredCard): StoredCard {
     const alive = local.deletedAt ? { ...remote, ownPhoto: local.ownPhoto } : local
     return { ...alive, updatedAt: now, dirty: 1 }
   }
-  // Rareté : celle qui a été figée en premier.
-  const frozen = [local, remote]
-    .filter((c) => c.rarity && c.rarityFrozenAt)
-    .sort((a, b) => a.rarityFrozenAt!.localeCompare(b.rarityFrozenAt!))[0]
+  // Rareté : celle qui a été figée en premier, sauf « icône » (un statut, pas une cote) qui l'emporte.
+  const frozen =
+    [local, remote].find((c) => c.rarity === 'icone' && c.rarityFrozenAt) ??
+    [local, remote]
+      .filter((c) => c.rarity && c.rarityFrozenAt)
+      .sort((a, b) => a.rarityFrozenAt!.localeCompare(b.rarityFrozenAt!))[0]
   return {
     ...local,
     unlockedAt: earliest(local.unlockedAt, remote.unlockedAt),
