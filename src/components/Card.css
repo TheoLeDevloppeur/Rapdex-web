@@ -413,28 +413,29 @@
   animation: holo 5s ease-in-out infinite alternate;
 }
 
-/* Les pastilles en haut à droite : « En mémoire » (s'il y a lieu) puis la rareté */
-.card-badges {
-  display: flex;
-  align-items: center;
-  gap: 1.6cqi;
-}
-
 /*
- * Badge « En mémoire » (artiste décédé) : même forme que la pastille de rareté, en noir et blanc.
+ * Artiste décédé : un ruban blanc dans une pastille noire, en haut à gauche de la photo.
  * La carte garde sa rareté ; la date est au dos et sur la fiche de la carte.
  */
 .card-memorial {
-  padding: 1.1cqi 2.4cqi;
+  position: absolute;
+  top: 3cqi;
+  left: 3cqi;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 11cqi;
+  height: 11cqi;
   border: max(1px, 0.4cqi) solid var(--papier);
-  border-radius: 99px;
+  border-radius: 50%;
   background: var(--encre);
   color: var(--papier);
-  font-size: 3.6cqi;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
+}
+
+.card-memorial svg {
+  width: 7cqi;
+  height: 7cqi;
+  fill: currentColor;
 }
 
 /* Animations coupées (réglage système ou Profil → Animations, voir lib/motion.ts) */
