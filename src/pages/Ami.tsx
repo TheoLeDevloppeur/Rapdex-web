@@ -15,7 +15,7 @@ type Show = 'all' | 'common' | 'missing'
 
 /**
  * Profil d'un ami : ses chiffres, vos concerts en commun, et sa collection
- * (tout, en commun, ou ce que tu n'as pas). Ses cartes ne s'ouvrent pas.
+ * (tout, en commun, ou ce que tu n'as pas). Ses cartes s'ouvrent comme les tiennes (AmiCarte.tsx).
  */
 export function Ami() {
   const { id } = useParams()
@@ -156,8 +156,14 @@ export function Ami() {
 
       <ul className="grid">
         {shown.map((card) => (
-          <li key={card.id} aria-label={`${card.name}, ${RARITY_LABELS[card.rarity].toLowerCase()}${mineIds.has(card.id) ? ', tu l’as aussi' : ''}`}>
-            <Card artist={card} number={order.get(card.id) ?? 0} spotifySearch={false} />
+          <li key={card.id}>
+            <Link
+              to={`/amis/${friend.id}/carte/${card.id}`}
+              className="card-link"
+              aria-label={`${card.name}, ${RARITY_LABELS[card.rarity].toLowerCase()}${mineIds.has(card.id) ? ', tu l’as aussi' : ''}`}
+            >
+              <Card artist={card} number={order.get(card.id) ?? 0} spotifySearch={false} />
+            </Link>
           </li>
         ))}
         {shown.length === 0 && (

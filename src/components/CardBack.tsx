@@ -14,11 +14,17 @@ const shortDate = (iso: string) => {
   return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`
 }
 
+/** Ce qu'il faut pour le dos : une carte de ta collection, ou celle d'un ami. */
+export type BackCard = Pick<
+  CollectionCard,
+  'id' | 'name' | 'genre' | 'rarity' | 'unlockedAt' | 'lastSeenAt' | 'timesSeen' | 'number'
+> & { death?: string | null }
+
 /**
  * Dos d'une carte de la collection : ses infos, façon verso de carte à collectionner.
  * Même cadre que le recto (Card.tsx : couleur de la rareté, encoches, perforation), tailles en cqi.
  */
-export function CardBack({ card, total }: { card: CollectionCard; total: number }) {
+export function CardBack({ card, total }: { card: BackCard; total: number }) {
   const sameDay = card.unlockedAt.slice(0, 10) === card.lastSeenAt.slice(0, 10)
   const death = deathFor(card.id, card.death)
   const facts: { label: string; value: string; note?: string }[] = [

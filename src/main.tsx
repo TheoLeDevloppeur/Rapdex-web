@@ -19,6 +19,7 @@ import { loadRarities } from './lib/rarity'
 import { captureInvite } from './lib/social'
 import { Ajouter } from './pages/Ajouter'
 import { Ami } from './pages/Ami'
+import { AmiCarte } from './pages/AmiCarte'
 import { Amis } from './pages/Amis'
 import { Collection } from './pages/Collection'
 import { Detail } from './pages/Detail'
@@ -38,6 +39,7 @@ const router = createBrowserRouter([
       { path: '/index', element: <Index /> },
       { path: '/amis', element: <Amis /> },
       { path: '/amis/:id', element: <Ami /> },
+      { path: '/amis/:id/carte/:artistId', element: <AmiCarte /> },
       { path: '/profil', element: <Profil /> },
     ],
   },

@@ -198,6 +198,68 @@ a.friend-row:active {
   stroke-linejoin: round;
 }
 
+/* ---------- Carte d'un ami (AmiCarte.tsx) ---------- */
+.friend-card-owner {
+  color: var(--brume);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.friend-card-owner b {
+  color: var(--papier);
+}
+
+.friend-card-add {
+  display: grid;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.friend-card-add .t-body-small {
+  color: var(--brume);
+}
+
+.friend-card-owned {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.friend-card-owned p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  color: var(--volt);
+  font-weight: 700;
+}
+
+.friend-card-owned svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 1024px) {
+  .friend-card-owner,
+  .friend-card-add,
+  .friend-card-owned p {
+    justify-content: start;
+    text-align: left;
+  }
+
+  .friend-card-add .btn-primary,
+  .friend-card-owned .btn-ghost {
+    justify-self: start;
+    padding-inline: 24px;
+  }
+}
+
 /* ---------- Demandes d'ami ---------- */
 .requests {
   display: grid;
