@@ -25,6 +25,8 @@ export type FriendCard = Artist & {
   unlockedAt: string
   timesSeen: number
   lastSeenAt: string
+  /** Décès trouvé par le téléphone de ton ami (Wikidata) */
+  death?: string
 }
 
 export type MyCodes = { friendCode: string; inviteToken: string }
@@ -57,6 +59,7 @@ type Row = {
   rarity: Rarity | null
   photo: WikiPhoto | null
   spotify_id: string | null
+  death?: string | null
 }
 
 let state: SocialState = { status: 'loading' }
@@ -76,8 +79,14 @@ function toCard(row: Row): FriendCard {
     id: row.artist_id,
     name: row.name,
     genre: row.genre,
-    // Éternel si l'artiste est décédé (décès connus du calcul quotidien), sinon sa rareté figée
-    rarity: displayRarity(row.artist_id, row.rarity && RARITIES.includes(row.rarity) ? row.rarity : undefined),
+    // Éternel si l'artiste est décédé (décès du calcul quotidien, ou trouvé par le téléphone de ton
+    // ami), sinon sa rareté figée
+    rarity: displayRarity(
+      row.artist_id,
+      row.rarity && RARITIES.includes(row.rarity) ? row.rarity : undefined,
+      row.death ?? undefined,
+    ),
+    death: row.death ?? undefined,
     photo: row.photo,
     spotifyId: row.spotify_id ?? undefined,
     unlockedAt: row.unlocked_at,

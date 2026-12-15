@@ -70,7 +70,7 @@ export function AmiCarte() {
 
   const current = card
   const owned = mine.some((c) => c.id === card.id)
-  const death = deathFor(card.id)
+  const death = deathFor(card.id, card.death)
 
   function flip() {
     setFlipped((f) => !f)

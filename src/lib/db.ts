@@ -80,6 +80,24 @@ db.version(2)
       }),
   )
 
+// Version 3 (décès envoyés au serveur) : les décès déjà trouvés par ce téléphone partent au serveur,
+// pour que tes amis voient ces cartes en « Éternel ».
+db.version(3)
+  .stores({
+    cards: 'id, unlockedAt, lastSeenAt, dirty',
+  })
+  .upgrade((tx) =>
+    tx
+      .table('cards')
+      .toCollection()
+      .modify((card: StoredCard) => {
+        if (typeof card.death === 'string') {
+          card.updatedAt = new Date().toISOString()
+          card.dirty = 1
+        }
+      }),
+  )
+
 // ---------- Prévenir la synchro qu'une carte a changé ----------
 
 const changeListeners = new Set<() => void>()
@@ -297,7 +315,10 @@ export async function checkDeaths(now = new Date()) {
     )
     for (const card of todo) {
       const death = await findDeath(card.id)
-      await db.cards.update(card.id, { death, deathCheckedAt: new Date().toISOString() })
+      const at = new Date().toISOString()
+      // Décès trouvé : envoyé au serveur, pour que la carte soit « Éternel » chez tes amis aussi.
+      await db.cards.update(card.id, { death, deathCheckedAt: at, ...(typeof death === 'string' ? touched(at) : {}) })
+      if (typeof death === 'string') changed()
     }
   } catch {
     // Pas de réseau ou Wikidata indisponible : on réessaiera au prochain lancement.

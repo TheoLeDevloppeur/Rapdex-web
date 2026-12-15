@@ -35,6 +35,10 @@ alter table public.cards drop constraint if exists cards_rarity_check;
 alter table public.cards
   add constraint cards_rarity_check check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone'));
 
+-- Date de décès trouvée par un téléphone (Wikidata) : la carte devient « Éternel » partout, chez tes
+-- amis aussi. Un téléphone qui ne la connaît pas encore ne l'efface pas (voir cards_before_write).
+alter table public.cards add column if not exists death date;
+
 -- Accès à la table : joueurs connectés seulement (les projets récents ne le donnent plus par défaut).
 -- Les visiteurs non connectés (anon) n'ont aucun accès.
 revoke all on public.cards from anon;
@@ -61,6 +65,10 @@ language plpgsql set search_path = '' as $$
 begin
   if tg_op = 'UPDATE' and new.updated_at < old.updated_at then
     return null; -- version plus ancienne : ignorée
+  end if;
+  -- Décès déjà connu : un téléphone qui ne l'a pas encore vérifié ne l'efface pas.
+  if tg_op = 'UPDATE' and new.death is null then
+    new.death := old.death;
   end if;
   new.synced_at := now();
   return new;
@@ -366,14 +374,16 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 -- Les cartes de tous mes amis (sans leurs notes) : leur collection, le fil d'activité et le classement.
-create or replace function public.friends_cards()
+-- (drop : la liste des colonnes a changé avec « death », create or replace ne suffit pas)
+drop function if exists public.friends_cards();
+create function public.friends_cards()
 returns table (
   user_id uuid, artist_id text, name text, genre text, unlocked_at timestamptz, times_seen integer,
-  last_seen_at timestamptz, rarity text, photo jsonb, spotify_id text
+  last_seen_at timestamptz, rarity text, photo jsonb, spotify_id text, death date
 )
 language sql stable security definer set search_path = '' as $$
   select c.user_id, c.artist_id, c.name, c.genre, c.unlocked_at, c.times_seen,
-         c.last_seen_at, c.rarity, c.photo, c.spotify_id
+         c.last_seen_at, c.rarity, c.photo, c.spotify_id, c.death
   from public.cards c
   where c.deleted_at is null and c.user_id in (select public.my_friend_ids());
 $$;

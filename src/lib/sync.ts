@@ -62,7 +62,13 @@ type Row = {
   note: string | null
   updated_at: string
   deleted_at: string | null
+  /** Décès trouvé sur Wikidata (« 2025-05-17 ») ; null = pas connu (le serveur garde l'ancien) */
+  death: string | null
 }
+
+/** Une vraie date de décès (null = vérifié vivant, undefined = pas encore vérifié). */
+const deathOf = (card: Pick<StoredCard, 'death'> | undefined) =>
+  typeof card?.death === 'string' ? card.death : undefined
 
 /** Les dates du serveur (« 2026-12-20T21:30:00+00:00 ») au format du téléphone (« …T21:30:00.000Z »). */
 const iso = (value: string) => new Date(value).toISOString()
@@ -84,6 +90,7 @@ function toRow(card: StoredCard, userId: string): Row {
     note: card.note ?? null,
     updated_at: card.updatedAt,
     deleted_at: card.deletedAt ?? null,
+    death: deathOf(card) ?? null,
   }
 }
 
@@ -104,7 +111,8 @@ function fromRow(row: Row, local: StoredCard | undefined): StoredCard {
     photoCheckedAt: local?.photoCheckedAt,
     ownPhoto: local?.ownPhoto,
     spotifyId: row.spotify_id ?? local?.spotifyId,
-    death: local?.death,
+    // Décès trouvé par ce téléphone ou par un autre (venu du serveur)
+    death: deathOf(local) ?? row.death ?? local?.death,
     deathCheckedAt: local?.deathCheckedAt,
     updatedAt: iso(row.updated_at),
     deletedAt: isoOrUndefined(row.deleted_at),
@@ -143,6 +151,7 @@ function merge(local: StoredCard, remote: StoredCard): StoredCard {
     photo: local.photo ?? remote.photo,
     spotifyId: local.spotifyId ?? remote.spotifyId,
     note: local.note ?? remote.note,
+    death: deathOf(local) ?? deathOf(remote) ?? local.death,
     updatedAt: now,
     dirty: 1,
   }
