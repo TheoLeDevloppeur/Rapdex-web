@@ -39,6 +39,11 @@ type Kind = 'search' | 'artist'
 const PAUSE_KEY = 'rapdex-spotify-pause'
 /** Relais en panne (502, sans temps d'attente) : on laisse souffler une minute. */
 const PAUSE_ON_ERROR_S = 60
+/**
+ * Spotify demande parfois d'attendre des heures, puis se débloque bien avant : on réessaie au plus
+ * tard au bout d'une heure.
+ */
+const MAX_PAUSE_S = 3600
 
 function readPauses(): Partial<Record<Kind, number>> {
   try {
@@ -51,10 +56,33 @@ function readPauses(): Partial<Record<Kind, number>> {
 const paused = (kind: Kind) => (readPauses()[kind] ?? 0) > Date.now()
 
 function pause(kind: Kind, seconds: number) {
+  const until = Date.now() + Math.min(seconds, MAX_PAUSE_S) * 1000
   try {
-    localStorage.setItem(PAUSE_KEY, JSON.stringify({ ...readPauses(), [kind]: Date.now() + seconds * 1000 }))
+    localStorage.setItem(PAUSE_KEY, JSON.stringify({ ...readPauses(), [kind]: until }))
   } catch {
     // Stockage interdit : tant pis, on réessaiera.
+  }
+}
+
+/**
+ * Les cartes passent l'une après l'autre (2 à la fois, espacées) : 40 cartes qui demandent leur photo
+ * d'un coup suffisent à faire bloquer le relais par Spotify.
+ */
+const CARD_CONCURRENCY = 2
+const CARD_SPACING_MS = 300
+let cardsRunning = 0
+const cardQueue: (() => void)[] = []
+
+async function inCardQueue<T>(task: () => Promise<T>): Promise<T> {
+  if (cardsRunning >= CARD_CONCURRENCY) await new Promise<void>((go) => cardQueue.push(go))
+  cardsRunning++
+  try {
+    return await task()
+  } finally {
+    setTimeout(() => {
+      cardsRunning--
+      cardQueue.shift()?.()
+    }, CARD_SPACING_MS)
   }
 }
 
@@ -72,11 +100,46 @@ async function getJson(path: string, kind: Kind, signal?: AbortSignal) {
   return response.json()
 }
 
-// ---------- Mémoire de la visite (rien n'est gardé d'une visite à l'autre) ----------
+// ---------- Mémoire (gardée 7 jours sur l'appareil) ----------
 
 /** Réponses déjà reçues : par identifiant Spotify (« id:… ») ou par nom (« name:… »). */
 const known = new Map<string, SpotifyArtist | null>()
 const pending = new Map<string, Promise<SpotifyArtist | null>>()
+
+/**
+ * Les réponses sont aussi gardées sur l'appareil : à la visite suivante, les cartes ont leur photo
+ * sans rappeler Spotify.
+ */
+const STORE_KEY = 'rapdex-spotify-cartes'
+const STORE_MAX_AGE_MS = 7 * 24 * 3600 * 1000
+const STORE_MAX = 600
+let stored: Record<string, { a: SpotifyArtist | null; t: number }> = {}
+try {
+  stored = JSON.parse(localStorage.getItem(STORE_KEY) ?? '{}')
+  const now = Date.now()
+  for (const [key, { a, t }] of Object.entries(stored)) {
+    if (now - t < STORE_MAX_AGE_MS) known.set(key, a)
+    else delete stored[key]
+  }
+} catch {
+  stored = {}
+}
+let saveTimer: ReturnType<typeof setTimeout> | undefined
+
+function learn(key: string, artist: SpotifyArtist | null) {
+  known.set(key, artist)
+  stored[key] = { a: artist, t: Date.now() }
+  clearTimeout(saveTimer)
+  saveTimer = setTimeout(() => {
+    const entries = Object.entries(stored).sort((x, y) => y[1].t - x[1].t).slice(0, STORE_MAX)
+    stored = Object.fromEntries(entries)
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(stored))
+    } catch {
+      // Stockage plein ou interdit : la mémoire de la visite suffit.
+    }
+  }, 1000)
+}
 
 const keyFor = (name: string, spotifyId?: string) => (spotifyId ? `id:${spotifyId}` : `name:${fold(name)}`)
 
@@ -148,10 +211,12 @@ function lookup(name: string, spotifyId?: string): Promise<SpotifyArtist | null>
   let request = pending.get(key)
   if (!request) {
     const path = spotifyId ? `/artist?id=${encodeURIComponent(spotifyId)}` : `/artist?name=${encodeURIComponent(name.trim())}`
-    request = getJson(path, spotifyId ? 'artist' : 'search').then((data) => {
-      const artist: SpotifyArtist | null = data.found ? data : null
-      known.set(key, artist)
-      if (artist) known.set(`id:${artist.id}`, artist)
+    request = inCardQueue(() => getJson(path, spotifyId ? 'artist' : 'search')).then((data) => {
+      const artist: SpotifyArtist | null = data.found
+        ? { id: data.id, name: data.name, url: data.url, images: data.images ?? [] }
+        : null
+      learn(key, artist)
+      if (artist && key !== `id:${artist.id}`) learn(`id:${artist.id}`, artist)
       return artist
     })
     // Erreur (hors ligne, relais en panne) : on oublie, la carte réessaiera à son prochain affichage.
