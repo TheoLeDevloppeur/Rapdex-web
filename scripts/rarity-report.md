@@ -265,8 +265,8 @@ Du plus rare au plus commun. ★ : artiste collectionné par au moins un joueur 
 - Rihanna (159 Wikipédia)
 - Lana Del Rey (162 Wikipédia)
 - Michael Jackson (325 Wikipédia)
-- Lady Gaga (199 Wikipédia)
 - Céline Dion (163 Wikipédia)
+- Lady Gaga (199 Wikipédia)
 
 ## En mémoire (8) : date de décès sur Wikidata
 
@@ -274,7 +274,7 @@ Du plus rare au plus commun. ★ : artiste collectionné par au moins un joueur 
 - Werenoi : 2025-05-17
 - Luv Resval : 2022-10-21
 - Michael Jackson : 2009-06-25
-- Jimmy Cliff : 2025-11-24
-- David Bowie : 2016-01-10
-- King Von : 2020-11-06
 - Coolio : 2022-09-28
+- David Bowie : 2016-01-10
+- Jimmy Cliff : 2025-11-24
+- King Von : 2020-11-06
