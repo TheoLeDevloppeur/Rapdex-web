@@ -4151,7 +4151,23 @@
     "mbAt": "2026-12-15T18:46:16.801Z",
     "spotifyId": "0PcU18DNfkn3pmbjy5yMFz",
     "playerGenre": "rap",
-    "playerSpotifyId": "0PcU18DNfkn3pmbjy5yMFz"
+    "playerSpotifyId": "0PcU18DNfkn3pmbjy5yMFz",
+    "spotifyUrl": "https://open.spotify.com/artist/0PcU18DNfkn3pmbjy5yMFz",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb4ef988709a6666eab782c338",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051744ef988709a6666eab782c338",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1784ef988709a6666eab782c338",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:08:37.572Z"
   },
   "610946f7-08db-4f4b-b603-c9956cda9a3f": {
     "name": "Sasso",
@@ -4170,7 +4186,23 @@
     "mbAt": "2026-12-15T18:46:17.103Z",
     "spotifyId": "35B6bq5keTR1PYEahq1TAF",
     "playerGenre": "rap",
-    "playerSpotifyId": "35B6bq5keTR1PYEahq1TAF"
+    "playerSpotifyId": "35B6bq5keTR1PYEahq1TAF",
+    "spotifyUrl": "https://open.spotify.com/artist/35B6bq5keTR1PYEahq1TAF",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb51cee95f4a6511b38c89ccc0",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517451cee95f4a6511b38c89ccc0",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17851cee95f4a6511b38c89ccc0",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:08:40.377Z"
   },
   "610b71d9-fa78-47d6-9073-083922e73840": {
     "name": "Addison Rae",
@@ -4244,7 +4276,23 @@
     ],
     "mbSpotifyId": "4gvjmrtzydbMpyJaXUtwvP",
     "mbAt": "2026-12-16T14:11:46.447Z",
-    "spotifyId": "4gvjmrtzydbMpyJaXUtwvP"
+    "spotifyId": "4gvjmrtzydbMpyJaXUtwvP",
+    "spotifyUrl": "https://open.spotify.com/artist/4gvjmrtzydbMpyJaXUtwvP",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb8aaca79d5544dc02bea2b6b2",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051748aaca79d5544dc02bea2b6b2",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1788aaca79d5544dc02bea2b6b2",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:08:43.431Z"
   },
   "6270c326-e810-476a-bc90-8ab0ba5de61d": {
     "name": "Vianney",
@@ -4272,7 +4320,23 @@
     ],
     "mbSpotifyId": "4Nrd0CtP8txoQhnnlRA6V6",
     "mbAt": "2026-12-15T18:46:23.403Z",
-    "spotifyId": "4Nrd0CtP8txoQhnnlRA6V6"
+    "spotifyId": "4Nrd0CtP8txoQhnnlRA6V6",
+    "spotifyUrl": "https://open.spotify.com/artist/4Nrd0CtP8txoQhnnlRA6V6",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebd6cd26bc2e14d652715b1e91",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174d6cd26bc2e14d652715b1e91",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178d6cd26bc2e14d652715b1e91",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:08:46.383Z"
   },
   "6287622e-28d7-4129-b141-34802042c8f0": {
     "name": "Médine",
@@ -4307,7 +4371,23 @@
     ],
     "mbSpotifyId": "1afjj7vSBkpIjkiJdSV6bV",
     "mbAt": "2026-12-15T18:46:29.993Z",
-    "spotifyId": "1afjj7vSBkpIjkiJdSV6bV"
+    "spotifyId": "1afjj7vSBkpIjkiJdSV6bV",
+    "spotifyUrl": "https://open.spotify.com/artist/1afjj7vSBkpIjkiJdSV6bV",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb3d2ac8975d2fb2fabd0b9689",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051743d2ac8975d2fb2fabd0b9689",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1783d2ac8975d2fb2fabd0b9689",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:08:49.378Z"
   },
   "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a": {
     "name": "Leto",
@@ -4330,7 +4410,23 @@
     "mbAt": "2026-12-15T18:46:30.886Z",
     "spotifyId": "6HCBnyTBSLdb3TFn2ayulY",
     "playerGenre": "rap",
-    "playerSpotifyId": "6HCBnyTBSLdb3TFn2ayulY"
+    "playerSpotifyId": "6HCBnyTBSLdb3TFn2ayulY",
+    "spotifyUrl": "https://open.spotify.com/artist/6HCBnyTBSLdb3TFn2ayulY",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebb39e24d4f923c98ccc336023",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174b39e24d4f923c98ccc336023",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178b39e24d4f923c98ccc336023",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:08:52.380Z"
   },
   "64cb417c-d902-41c4-a9c0-6bac865738bf": {
     "name": "Holy Priest",
@@ -4344,7 +4440,23 @@
     "mbAt": "2026-12-15T18:46:31.836Z",
     "spotifyId": "5UG2ipdnA4vk8Eevkf1s06",
     "playerGenre": "chant",
-    "playerSpotifyId": "5UG2ipdnA4vk8Eevkf1s06"
+    "playerSpotifyId": "5UG2ipdnA4vk8Eevkf1s06",
+    "spotifyUrl": "https://open.spotify.com/artist/5UG2ipdnA4vk8Eevkf1s06",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb3ed6781742a2f3159aa4ee69",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051743ed6781742a2f3159aa4ee69",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1783ed6781742a2f3159aa4ee69",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:08:55.431Z"
   },
   "650e7db6-b795-4eb5-a702-5ea2fc46c848": {
     "name": "Lady Gaga",
@@ -4460,7 +4572,23 @@
     "mbAt": "2026-12-15T18:46:33.157Z",
     "spotifyId": "1HY2Jd0NmPuamShAr6KMms",
     "playerGenre": "dj",
-    "playerSpotifyId": "1HY2Jd0NmPuamShAr6KMms"
+    "playerSpotifyId": "1HY2Jd0NmPuamShAr6KMms",
+    "spotifyUrl": "https://open.spotify.com/artist/1HY2Jd0NmPuamShAr6KMms",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebaadc18cac8d48124357c38e6",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174aadc18cac8d48124357c38e6",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178aadc18cac8d48124357c38e6",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:08:58.388Z"
   },
   "66d8b82b-6c11-48c6-bee4-d7c0130a6750": {
     "name": "Beats by Luca",
@@ -4473,7 +4601,23 @@
     "tags": [],
     "mbSpotifyId": "4zWCSVXVIgIscx9kT3vfOs",
     "mbAt": "2026-12-16T14:11:47.110Z",
-    "spotifyId": "4zWCSVXVIgIscx9kT3vfOs"
+    "spotifyId": "4zWCSVXVIgIscx9kT3vfOs",
+    "spotifyUrl": "https://open.spotify.com/artist/4zWCSVXVIgIscx9kT3vfOs",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb0db77f0083f2d6f72d19bf89",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051740db77f0083f2d6f72d19bf89",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1780db77f0083f2d6f72d19bf89",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:01.374Z"
   },
   "67db280d-c3e4-49d9-978e-4050f4e209ef": {
     "name": "Amelie Lens",
@@ -4498,7 +4642,23 @@
     ],
     "mbSpotifyId": "5Ho1vKl1Uz8bJlk4vbmvmf",
     "mbAt": "2026-12-15T18:46:39.249Z",
-    "spotifyId": "5Ho1vKl1Uz8bJlk4vbmvmf"
+    "spotifyId": "5Ho1vKl1Uz8bJlk4vbmvmf",
+    "spotifyUrl": "https://open.spotify.com/artist/5Ho1vKl1Uz8bJlk4vbmvmf",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb033a4201ccdb09df6f7168ea",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174033a4201ccdb09df6f7168ea",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178033a4201ccdb09df6f7168ea",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:04.960Z"
   },
   "67fd5116-7a49-4abf-a34f-b08774128a7a": {
     "name": "Stormzy",
@@ -4554,7 +4714,23 @@
     ],
     "mbSpotifyId": "2SrSdSvpminqmStGELCSNd",
     "mbAt": "2026-12-15T18:46:45.461Z",
-    "spotifyId": "2SrSdSvpminqmStGELCSNd"
+    "spotifyId": "2SrSdSvpminqmStGELCSNd",
+    "spotifyUrl": "https://open.spotify.com/artist/2SrSdSvpminqmStGELCSNd",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb29d341587008be15722a6729",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517429d341587008be15722a6729",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17829d341587008be15722a6729",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:07.400Z"
   },
   "68c0d5e5-c550-4232-b6b0-8eb35404fe16": {
     "name": "Sofiane",
@@ -4594,7 +4770,23 @@
     "mbAt": "2026-12-15T18:46:51.469Z",
     "spotifyId": "6qFt3TjvxMt77YGsktWG8Z",
     "playerGenre": "rap",
-    "playerSpotifyId": "6qFt3TjvxMt77YGsktWG8Z"
+    "playerSpotifyId": "6qFt3TjvxMt77YGsktWG8Z",
+    "spotifyUrl": "https://open.spotify.com/artist/6qFt3TjvxMt77YGsktWG8Z",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb4d63230bd8fcbc83851c678f",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051744d63230bd8fcbc83851c678f",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1784d63230bd8fcbc83851c678f",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:10.404Z"
   },
   "6a2244c9-3122-454e-b83d-b23e2968884e": {
     "name": "Hamza",
@@ -4630,7 +4822,23 @@
     ],
     "mbSpotifyId": "5gs4Sm2WQUkcGeikMcVHbh",
     "mbAt": "2026-12-16T14:11:48.362Z",
-    "spotifyId": "5gs4Sm2WQUkcGeikMcVHbh"
+    "spotifyId": "5gs4Sm2WQUkcGeikMcVHbh",
+    "spotifyUrl": "https://open.spotify.com/artist/5gs4Sm2WQUkcGeikMcVHbh",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb4989afa51afc44459ff08b84",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051744989afa51afc44459ff08b84",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1784989afa51afc44459ff08b84",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:13.371Z"
   },
   "6aa08af3-d00b-4de9-afa0-96aa1decad9e": {
     "name": "Folamour",
@@ -4644,7 +4852,23 @@
     "tags": [],
     "mbSpotifyId": "6pJY5At9SiMpAOBrw9YosS",
     "mbAt": "2026-12-15T18:48:33.956Z",
-    "spotifyId": "6pJY5At9SiMpAOBrw9YosS"
+    "spotifyId": "6pJY5At9SiMpAOBrw9YosS",
+    "spotifyUrl": "https://open.spotify.com/artist/6pJY5At9SiMpAOBrw9YosS",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebc04d75ee934d58e121244a71",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174c04d75ee934d58e121244a71",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178c04d75ee934d58e121244a71",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:16.432Z"
   },
   "6b8f917c-7582-42c0-8a9e-751bf173e63f": {
     "name": "Airbus",
@@ -4661,7 +4885,25 @@
       }
     ],
     "mbSpotifyId": null,
-    "mbAt": "2026-12-16T14:11:49.283Z"
+    "mbAt": "2026-12-16T14:11:49.283Z",
+    "spotifyId": "38WImecqw9DH5L6CK6iLtk",
+    "spotifyByNameAt": "2026-12-16T15:09:19.583Z",
+    "spotifyUrl": "https://open.spotify.com/artist/38WImecqw9DH5L6CK6iLtk",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebaf00e15a4516af79b252f14b",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174af00e15a4516af79b252f14b",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178af00e15a4516af79b252f14b",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:19.583Z"
   },
   "6cad3ce5-6380-4594-a8da-ae7d273b683d": {
     "name": "Orelsan",
@@ -4759,7 +5001,23 @@
     ],
     "mbSpotifyId": "4FpJcNgOvIpSBeJgRg3OfN",
     "mbAt": "2026-12-15T18:48:39.582Z",
-    "spotifyId": "4FpJcNgOvIpSBeJgRg3OfN"
+    "spotifyId": "4FpJcNgOvIpSBeJgRg3OfN",
+    "spotifyUrl": "https://open.spotify.com/artist/4FpJcNgOvIpSBeJgRg3OfN",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb2b44dbe96b6b8e5261e142b1",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051742b44dbe96b6b8e5261e142b1",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1782b44dbe96b6b8e5261e142b1",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:22.439Z"
   },
   "6d138947-ffb5-4da2-874b-9d97577f8b6c": {
     "name": "Dr. Peacock",
@@ -4788,7 +5046,23 @@
     ],
     "mbSpotifyId": "4RbUYWWjEBb4umwqakOEd3",
     "mbAt": "2026-12-16T14:11:50.420Z",
-    "spotifyId": "4RbUYWWjEBb4umwqakOEd3"
+    "spotifyId": "4RbUYWWjEBb4umwqakOEd3",
+    "spotifyUrl": "https://open.spotify.com/artist/4RbUYWWjEBb4umwqakOEd3",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebcc347bd33ef0a9f807b7185b",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174cc347bd33ef0a9f807b7185b",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178cc347bd33ef0a9f807b7185b",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:25.355Z"
   },
   "6de430ed-ccfe-49b4-be6e-5a5d300bf231": {
     "name": "Marco Polo",
@@ -4808,7 +5082,23 @@
     ],
     "mbSpotifyId": "3FQVWA8Owd6lje2nMg1qcl",
     "mbAt": "2026-12-16T14:11:51.521Z",
-    "spotifyId": "3FQVWA8Owd6lje2nMg1qcl"
+    "spotifyId": "3FQVWA8Owd6lje2nMg1qcl",
+    "spotifyUrl": "https://open.spotify.com/artist/3FQVWA8Owd6lje2nMg1qcl",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb90ff9a15c8053b6b215d8948",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517490ff9a15c8053b6b215d8948",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17890ff9a15c8053b6b215d8948",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:28.425Z"
   },
   "6e61b52a-9001-4638-9f10-f684c180a749": {
     "name": "Homixide Gang",
@@ -4841,7 +5131,23 @@
     "mbAt": "2026-12-15T18:48:45.879Z",
     "spotifyId": "2ojqsY1ycYzZOpLDBBwHPU",
     "playerGenre": "rap",
-    "playerSpotifyId": "2ojqsY1ycYzZOpLDBBwHPU"
+    "playerSpotifyId": "2ojqsY1ycYzZOpLDBBwHPU",
+    "spotifyUrl": "https://open.spotify.com/artist/2ojqsY1ycYzZOpLDBBwHPU",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb37f3b59d4e544a0da5a42e76",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517437f3b59d4e544a0da5a42e76",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17837f3b59d4e544a0da5a42e76",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:31.394Z"
   },
   "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f": {
     "name": "Dua Lipa",
@@ -4940,7 +5246,23 @@
     ],
     "mbSpotifyId": "6M2wZ9GZgrQXHCFfjv46we",
     "mbAt": "2026-12-15T18:48:52.252Z",
-    "spotifyId": "6M2wZ9GZgrQXHCFfjv46we"
+    "spotifyId": "6M2wZ9GZgrQXHCFfjv46we",
+    "spotifyUrl": "https://open.spotify.com/artist/6M2wZ9GZgrQXHCFfjv46we",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb0c68f6c95232e716f0abee8d",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051740c68f6c95232e716f0abee8d",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1780c68f6c95232e716f0abee8d",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:34.555Z"
   },
   "6fabf3aa-1822-49f2-b6c7-57560464696f": {
     "name": "Youssoupha",
@@ -4995,7 +5317,23 @@
     ],
     "mbSpotifyId": "5DW7NxqQ2875JtjuV7KMn4",
     "mbAt": "2026-12-15T18:48:53.099Z",
-    "spotifyId": "5DW7NxqQ2875JtjuV7KMn4"
+    "spotifyId": "5DW7NxqQ2875JtjuV7KMn4",
+    "spotifyUrl": "https://open.spotify.com/artist/5DW7NxqQ2875JtjuV7KMn4",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebecf0de18eefbc80d6f379459",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174ecf0de18eefbc80d6f379459",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178ecf0de18eefbc80d6f379459",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:37.384Z"
   },
   "6fcc034a-f0a7-4084-a205-b6622ff9cfd0": {
     "name": "WeRenoi",
@@ -5019,7 +5357,23 @@
     "mbSpotifyId": "3YBJLs7RqR0aPGBgU27nDh",
     "mbAt": "2026-12-15T18:48:59.469Z",
     "spotifyId": "3YBJLs7RqR0aPGBgU27nDh",
-    "playerGenre": "rap"
+    "playerGenre": "rap",
+    "spotifyUrl": "https://open.spotify.com/artist/3YBJLs7RqR0aPGBgU27nDh",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb6296c04d12f719f7ea4fe566",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051746296c04d12f719f7ea4fe566",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1786296c04d12f719f7ea4fe566",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:40.431Z"
   },
   "6fe5bd53-aac5-4db5-b221-5102bf18a89f": {
     "name": "Future",
@@ -5033,7 +5387,23 @@
     "mbAt": "2026-12-15T18:49:05.887Z",
     "playerGenre": "chant",
     "playerSpotifyId": "1RyvyyTE3xzB2ZywiAwp0i",
-    "spotifyId": "1RyvyyTE3xzB2ZywiAwp0i"
+    "spotifyId": "1RyvyyTE3xzB2ZywiAwp0i",
+    "spotifyUrl": "https://open.spotify.com/artist/1RyvyyTE3xzB2ZywiAwp0i",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb2c472c891062acb4f3068583",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051742c472c891062acb4f3068583",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1782c472c891062acb4f3068583",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:43.380Z"
   },
   "71359a06-8384-4f14-80df-833763af18a6": {
     "name": "L2B",
@@ -5052,7 +5422,23 @@
     "mbAt": "2026-12-15T18:49:11.961Z",
     "playerGenre": "rap",
     "playerSpotifyId": "4hYxvgmTzS29XAXlo5adgM",
-    "spotifyId": "4hYxvgmTzS29XAXlo5adgM"
+    "spotifyId": "4hYxvgmTzS29XAXlo5adgM",
+    "spotifyUrl": "https://open.spotify.com/artist/4hYxvgmTzS29XAXlo5adgM",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebfc9b32a6f23d64b135d04db3",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174fc9b32a6f23d64b135d04db3",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178fc9b32a6f23d64b135d04db3",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:46.384Z"
   },
   "71ff695e-896a-4043-aea4-93eadde08d09": {
     "name": "Damso",
@@ -5093,7 +5479,23 @@
     "mbAt": "2026-12-15T18:49:13.164Z",
     "spotifyId": "2UwqpfQtNuhBwviIC0f2ie",
     "playerGenre": "rap",
-    "playerSpotifyId": "2UwqpfQtNuhBwviIC0f2ie"
+    "playerSpotifyId": "2UwqpfQtNuhBwviIC0f2ie",
+    "spotifyUrl": "https://open.spotify.com/artist/2UwqpfQtNuhBwviIC0f2ie",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb301a9c599d85d89e7a90fed0",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174301a9c599d85d89e7a90fed0",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178301a9c599d85d89e7a90fed0",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:49.366Z"
   },
   "720c46ba-a0e4-4b58-aee2-3bd70c70901f": {
     "name": "Rema",
@@ -5130,7 +5532,23 @@
     ],
     "mbSpotifyId": "46pWGuE3dSwY3bMMXGBvVS",
     "mbAt": "2026-12-15T18:49:14.151Z",
-    "spotifyId": "46pWGuE3dSwY3bMMXGBvVS"
+    "spotifyId": "46pWGuE3dSwY3bMMXGBvVS",
+    "spotifyUrl": "https://open.spotify.com/artist/46pWGuE3dSwY3bMMXGBvVS",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebd3c02a2a399fade619a9ae5c",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174d3c02a2a399fade619a9ae5c",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178d3c02a2a399fade619a9ae5c",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:52.394Z"
   },
   "73e5e69d-3554-40d8-8516-00cb38737a1c": {
     "name": "Rihanna",
@@ -5233,7 +5651,23 @@
     ],
     "mbSpotifyId": "5pKCCKE2ajJHZ9KAiaK11H",
     "mbAt": "2026-12-15T18:49:16.732Z",
-    "spotifyId": "5pKCCKE2ajJHZ9KAiaK11H"
+    "spotifyId": "5pKCCKE2ajJHZ9KAiaK11H",
+    "spotifyUrl": "https://open.spotify.com/artist/5pKCCKE2ajJHZ9KAiaK11H",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebcb565a8e684e3be458d329ac",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174cb565a8e684e3be458d329ac",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178cb565a8e684e3be458d329ac",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:55.448Z"
   },
   "74def643-c770-470d-a0b5-21c0fa60069e": {
     "name": "Maes",
@@ -5262,7 +5696,23 @@
     "mbAt": "2026-12-15T18:49:16.973Z",
     "spotifyId": "6L34dW6SKMSDaGIfYDU19j",
     "playerGenre": "rap",
-    "playerSpotifyId": "6L34dW6SKMSDaGIfYDU19j"
+    "playerSpotifyId": "6L34dW6SKMSDaGIfYDU19j",
+    "spotifyUrl": "https://open.spotify.com/artist/6L34dW6SKMSDaGIfYDU19j",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb94d3aff5f84dfc8bf111f157",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517494d3aff5f84dfc8bf111f157",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17894d3aff5f84dfc8bf111f157",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:09:58.479Z"
   },
   "76e3d888-f368-4414-bb9c-c1a797922ca3": {
     "name": "2L",
@@ -5291,7 +5741,23 @@
     "mbAt": "2026-12-15T18:49:35.110Z",
     "spotifyId": "2N6RfSP8wXKS6cTraTbqKj",
     "playerGenre": "rap",
-    "playerSpotifyId": "2N6RfSP8wXKS6cTraTbqKj"
+    "playerSpotifyId": "2N6RfSP8wXKS6cTraTbqKj",
+    "spotifyUrl": "https://open.spotify.com/artist/2N6RfSP8wXKS6cTraTbqKj",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb1e62e85a331ee55fdeae0055",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051741e62e85a331ee55fdeae0055",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1781e62e85a331ee55fdeae0055",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:01.436Z"
   },
   "7713d35f-a6dd-434e-aeae-73d87a9ec68a": {
     "name": "Ronisia",
@@ -5314,7 +5780,23 @@
     ],
     "mbSpotifyId": "4krMq8pXkLVTGplpYgHlnV",
     "mbAt": "2026-12-15T18:49:35.333Z",
-    "spotifyId": "4krMq8pXkLVTGplpYgHlnV"
+    "spotifyId": "4krMq8pXkLVTGplpYgHlnV",
+    "spotifyUrl": "https://open.spotify.com/artist/4krMq8pXkLVTGplpYgHlnV",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb5b950538a4d853b42ca30db6",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051745b950538a4d853b42ca30db6",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1785b950538a4d853b42ca30db6",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:04.477Z"
   },
   "77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7": {
     "name": "Timar",
@@ -5333,7 +5815,23 @@
     "mbAt": "2026-12-15T18:49:41.699Z",
     "spotifyId": "4BUeuxQIWI69tEYuvzbv6D",
     "playerGenre": "rap",
-    "playerSpotifyId": "4BUeuxQIWI69tEYuvzbv6D"
+    "playerSpotifyId": "4BUeuxQIWI69tEYuvzbv6D",
+    "spotifyUrl": "https://open.spotify.com/artist/4BUeuxQIWI69tEYuvzbv6D",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb2c01c3c11c45f05794d0c9df",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051742c01c3c11c45f05794d0c9df",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1782c01c3c11c45f05794d0c9df",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:07.391Z"
   },
   "785c0e9c-89f6-4bf4-8296-443a46632d62": {
     "name": "Booba",
@@ -5373,7 +5871,23 @@
     ],
     "mbSpotifyId": "58wXmynHaAWI5hwlPZP3qL",
     "mbAt": "2026-12-15T18:49:48.059Z",
-    "spotifyId": "58wXmynHaAWI5hwlPZP3qL"
+    "spotifyId": "58wXmynHaAWI5hwlPZP3qL",
+    "spotifyUrl": "https://open.spotify.com/artist/58wXmynHaAWI5hwlPZP3qL",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb96b3ab10e89bad078d125c3a",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517496b3ab10e89bad078d125c3a",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17896b3ab10e89bad078d125c3a",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:10.387Z"
   },
   "788307a8-ca6a-4775-b9a2-8d27d2af71ce": {
     "name": "Anyma",
@@ -5400,7 +5914,23 @@
     ],
     "mbSpotifyId": "4iBwchw0U0GZv5RfVYSMxN",
     "mbAt": "2026-12-15T18:49:49.270Z",
-    "spotifyId": "4iBwchw0U0GZv5RfVYSMxN"
+    "spotifyId": "4iBwchw0U0GZv5RfVYSMxN",
+    "spotifyUrl": "https://open.spotify.com/artist/4iBwchw0U0GZv5RfVYSMxN",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eba5fe44561b6ce2a566c1f272",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174a5fe44561b6ce2a566c1f272",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178a5fe44561b6ce2a566c1f272",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:13.358Z"
   },
   "78a19169-ac75-4868-b504-7e2e073118e0": {
     "name": "Burna Boy",
@@ -5436,7 +5966,23 @@
     ],
     "mbSpotifyId": "3wcj11K77LjEY1PkEazffa",
     "mbAt": "2026-12-15T18:49:57.330Z",
-    "spotifyId": "3wcj11K77LjEY1PkEazffa"
+    "spotifyId": "3wcj11K77LjEY1PkEazffa",
+    "spotifyUrl": "https://open.spotify.com/artist/3wcj11K77LjEY1PkEazffa",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebb4e44d0f4e3e47af2cf06f3f",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174b4e44d0f4e3e47af2cf06f3f",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178b4e44d0f4e3e47af2cf06f3f",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:16.387Z"
   },
   "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05": {
     "name": "IAM",
@@ -5468,7 +6014,27 @@
     ],
     "mbSpotifyId": "56Q6weEROZ1RsVrTak8Bm7",
     "mbAt": "2026-12-15T18:49:57.928Z",
-    "spotifyId": "56Q6weEROZ1RsVrTak8Bm7"
+    "spotifyId": "56Q6weEROZ1RsVrTak8Bm7",
+    "spotifyUrl": "https://open.spotify.com/artist/56Q6weEROZ1RsVrTak8Bm7",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ce03b673d12a1b23eecc4c3f790e36ea6005aa42",
+        "width": 1000
+      },
+      {
+        "url": "https://i.scdn.co/image/1839b461bcc9a0f014441074bbb971806af6bff0",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/210db36e46b7a7d5a4cccb16e722a605f17e9ab9",
+        "width": 200
+      },
+      {
+        "url": "https://i.scdn.co/image/cc683815765e094322acb2edcc86e360ba88f206",
+        "width": 64
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:19.377Z"
   },
   "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680": {
     "name": "Alpha Wann",
@@ -5501,7 +6067,23 @@
     ],
     "mbSpotifyId": "7yeFMUrYTY5cAZx0GKXnti",
     "mbAt": "2026-12-15T18:50:04.930Z",
-    "spotifyId": "7yeFMUrYTY5cAZx0GKXnti"
+    "spotifyId": "7yeFMUrYTY5cAZx0GKXnti",
+    "spotifyUrl": "https://open.spotify.com/artist/7yeFMUrYTY5cAZx0GKXnti",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebd308bf91fbbf4c9cf8cecc05",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174d308bf91fbbf4c9cf8cecc05",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178d308bf91fbbf4c9cf8cecc05",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:22.379Z"
   },
   "7c833b72-32fb-4c9c-9200-d157b35bde15": {
     "name": "RK",
@@ -5517,7 +6099,23 @@
     "tags": [],
     "mbSpotifyId": "08Qt8R18CSCSUxC3woCpsR",
     "mbAt": "2026-12-16T14:11:52.562Z",
-    "spotifyId": "08Qt8R18CSCSUxC3woCpsR"
+    "spotifyId": "08Qt8R18CSCSUxC3woCpsR",
+    "spotifyUrl": "https://open.spotify.com/artist/08Qt8R18CSCSUxC3woCpsR",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab67616d0000b273ed22ae82a48c8b0cf0d62bdc",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616d00001e02ed22ae82a48c8b0cf0d62bdc",
+        "width": 300
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616d00004851ed22ae82a48c8b0cf0d62bdc",
+        "width": 64
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:25.380Z"
   },
   "7c8e4f6b-0c29-4427-aa19-d7795fa13a52": {
     "name": "Todiefor",
@@ -5535,7 +6133,23 @@
     "mbAt": "2026-12-15T18:51:41.127Z",
     "spotifyId": "55SWeOUhlJHrkcuih5J2pQ",
     "playerGenre": "dj",
-    "playerSpotifyId": "55SWeOUhlJHrkcuih5J2pQ"
+    "playerSpotifyId": "55SWeOUhlJHrkcuih5J2pQ",
+    "spotifyUrl": "https://open.spotify.com/artist/55SWeOUhlJHrkcuih5J2pQ",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb6e00ce0a6db5c745fb662201",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051746e00ce0a6db5c745fb662201",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1786e00ce0a6db5c745fb662201",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:28.362Z"
   },
   "7f7e87b2-7680-42f5-8ad0-d0af6555212e": {
     "name": "Jok’Air",
@@ -5568,7 +6182,23 @@
     "mbSpotifyId": "2kIs76sEGiulKeqetZq6ua",
     "mbAt": "2026-12-15T18:51:42.488Z",
     "spotifyId": "2kIs76sEGiulKeqetZq6ua",
-    "playerGenre": "rap"
+    "playerGenre": "rap",
+    "spotifyUrl": "https://open.spotify.com/artist/2kIs76sEGiulKeqetZq6ua",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebc9715d77e38c549c74e7c245",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174c9715d77e38c549c74e7c245",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178c9715d77e38c549c74e7c245",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:31.362Z"
   },
   "7fa03932-cd68-498f-aa4f-d4a6a2ce6071": {
     "name": "Black Coffee",
@@ -5616,7 +6246,23 @@
     ],
     "mbSpotifyId": "3FtwBKVaAz21h1yMj46kt7",
     "mbAt": "2026-12-15T18:51:43.249Z",
-    "spotifyId": "3FtwBKVaAz21h1yMj46kt7"
+    "spotifyId": "3FtwBKVaAz21h1yMj46kt7",
+    "spotifyUrl": "https://open.spotify.com/artist/3FtwBKVaAz21h1yMj46kt7",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab67616d0000b27321129095794671f70b1789a4",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616d00001e0221129095794671f70b1789a4",
+        "width": 300
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616d0000485121129095794671f70b1789a4",
+        "width": 64
+      }
+    ],
+    "imagesAt": "2026-12-16T15:10:34.432Z"
   },
   "81920682-bb79-4b62-afa8-fe8dece0227c": {
     "name": "Kaaris",
