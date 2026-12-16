@@ -4,7 +4,8 @@
 # Une fois fini, la publication GitHub Pages (pages.yml) se relance : l'appli a les nouvelles raretés.
 #
 # À configurer une fois sur GitHub (Settings → Secrets and variables → Actions) :
-#   Secret    : SETLISTFM_API_KEY
+#   Secrets   : SETLISTFM_API_KEY
+#               SUPABASE_SECRET_KEY (Supabase → Project Settings → API Keys → Secret keys) : écrit le catalogue
 #   Variables : VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY (déjà là pour le site)
 #               RAPDEX_CONTACT (optionnel, contact demandé par MusicBrainz et Wikimedia)
 # Lancement à la main : onglet Actions → « Rareté » → Run workflow.
@@ -37,11 +38,24 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
+      # Catalogue des artistes (table Supabase « artists ») : la recherche de l'appli le consulte d'abord.
+      # En cas d'échec, la rareté du jour est quand même enregistrée.
+      - name: Mettre à jour le catalogue
+        continue-on-error: true
+        run: node scripts/catalog.mjs
+        env:
+          RAPDEX_CONTACT: ${{ vars.RAPDEX_CONTACT }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VITE_SPOTIFY_PROXY: https://rapdex-spotify.theo-rapdex.workers.dev
+
       - name: Enregistrer les fichiers mis à jour
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/rarity.json scripts/artists.json scripts/rarity-report.md
+          git add scripts/catalog.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Pas de changement."
             exit 0

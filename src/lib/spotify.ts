@@ -7,8 +7,9 @@ import { fold } from './searchRanking'
  *
  * - Recherche : Spotify classe les artistes par écoutes ; il sert à mettre le bon en haut et à montrer
  *   sa photo dans les résultats (voir musicbrainz.ts).
- * - Cartes : la photo Spotify passe en premier (après ta photo du concert). Elle n'est pas gardée sur
- *   le téléphone : hors ligne, la carte prend la photo Wikimedia (gardée, elle) ou son motif.
+ * - Cartes : la photo Spotify passe en premier (après ta photo du concert). Elle vient d'abord du
+ *   catalogue (catalog.ts, gardée 7 jours sur le téléphone), sinon du relais. Sans réseau ni photo
+ *   gardée, la carte prend la photo Wikimedia ou son motif.
  * - Logo Spotify et lien « Ouvrir sur Spotify » sur les cartes et les fiches.
  */
 
@@ -83,6 +84,9 @@ function remember(artist: SpotifyArtist) {
   known.set(`id:${artist.id}`, artist)
   if (!known.has(`name:${fold(artist.name)}`)) known.set(`name:${fold(artist.name)}`, artist)
 }
+
+/** Artiste Spotify connu d'avance (catalogue, voir catalog.ts) : ses cartes n'appellent pas le relais. */
+export const rememberSpotify = remember
 
 // ---------- Recherche ----------
 

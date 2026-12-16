@@ -49,14 +49,24 @@ vers l'appli est le point fragile.
 
 ## Rareté
 
-`npm run rarity` calcule `public/rarity.json` : vues de la page Wikipédia française sur 12 mois ÷ (concerts
-setlist.fm des 3 dernières années, pondérés 1 / 0,5 / 0,25, + 1), puis classement par centiles.
+`npm run rarity` calcule `public/rarity.json` : fans Deezer ÷ √(concerts setlist.fm des 3 dernières années,
+pondérés 1 / 0,5 / 0,25, + 1), puis classement par centiles (10 % légendaire, 15 % épique, 30 % rare).
 Il faut la variable `SETLISTFM_API_KEY`. Sur GitHub, le calcul tourne chaque jour (`.github/workflows/rarity.yml`).
 
 Artistes suivis : `scripts/seed-artists.txt` + tous ceux que les joueurs connectés ont dans leur collection
 (fonction Supabase `collected_artists`). Un artiste ajouté reçoit sa rareté le lendemain au plus tard.
 Chaque artiste n'est remesuré qu'une fois par semaine (mesures gardées dans `scripts/artists.json`).
-Sans page Wikipédia française, sans vues, ou connu seulement de Spotify : « commune ».
+
+## Catalogue des artistes (recherche rapide)
+
+`npm run catalog` remplit la table Supabase `artists` à partir des artistes de `public/rarity.json` : noms,
+genre, pays et photos Spotify (cache dans `scripts/catalog.json`). Il tourne chaque jour juste après la rareté.
+La recherche de l'appli consulte d'abord ce catalogue (réponse immédiate) et ne fait la recherche complète
+(MusicBrainz, Wikidata, Spotify) que s'il ne connaît pas l'artiste. Les cartes y prennent leur photo Spotify.
+
+À faire une fois : relancer `supabase/schema.sql`, puis ajouter le secret GitHub `SUPABASE_SECRET_KEY`
+(Supabase → Project Settings → API Keys → Secret keys). Cette clé ne va jamais dans le site.
+Entorse assumée : les photos Spotify sont gardées dans le catalogue (Spotify l'interdit en principe).
 
 ## Organisation
 

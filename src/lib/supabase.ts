@@ -17,6 +17,22 @@ const KEY: string | undefined =
 
 export const accountsEnabled = URL !== undefined && KEY !== undefined
 
+/**
+ * Appel direct d'une fonction publique de la base (catalogue des artistes), sans charger la librairie
+ * Supabase : la recherche reste légère, même sans compte. null si Supabase n'est pas configuré.
+ */
+export async function callPublic<T>(fn: string, args: object, signal?: AbortSignal): Promise<T | null> {
+  if (!accountsEnabled) return null
+  const response = await fetch(`${URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: { apikey: KEY!, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args),
+    signal,
+  })
+  if (!response.ok) throw new Error(`Supabase : ${response.status}`)
+  return response.json() as Promise<T>
+}
+
 let client: Promise<SupabaseClient> | null = null
 
 /** Le client Supabase (créé au premier appel), ou null si les comptes sont désactivés. */

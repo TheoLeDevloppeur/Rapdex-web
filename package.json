@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "icons": "pwa-assets-generator",
     "rarity": "node --env-file-if-exists=.env.local scripts/rarity.mjs",
+    "catalog": "node --env-file-if-exists=.env.local scripts/catalog.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

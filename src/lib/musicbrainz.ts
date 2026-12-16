@@ -39,6 +39,8 @@ export type MbArtist = {
   secondary: boolean
   /** Le même artiste sur Spotify (photo des résultats et de la carte). */
   spotify?: SpotifyArtist
+  /** Vient du catalogue (catalog.ts) : déjà vérifié, il peut avoir une carte. */
+  fromCatalog?: boolean
 }
 
 export type SearchErrorKind = 'offline' | 'busy' | 'unknown'

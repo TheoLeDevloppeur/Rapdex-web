@@ -31,13 +31,13 @@ const REFUSED = {
 }
 
 /** Ce qu'il faut pour ajouter une carte : un résultat de recherche ou une carte déjà dans la collection. */
-type Addable = { id: string; name: string; genre: Genre; spotifyId?: string }
+type Addable = { id: string; name: string; genre: Genre; spotifyId?: string; fromCatalog?: boolean }
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 
 export function Ajouter() {
   const [query, setQuery] = useState('')
-  const { state, retry } = useArtistSearch(query)
+  const { state, retry, searchEverywhere } = useArtistSearch(query)
   const cards = useCards()
   const owned = new Map(cards?.map((c) => [c.id, c]))
 
@@ -61,8 +61,9 @@ export function Ajouter() {
     const spotifyId = before?.spotifyId ?? artist.spotifyId
     try {
       // Nouvelle carte : seulement un artiste de musique sur Spotify qu'on a pu voir en concert (déjà
-      // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts).
-      if (!before) {
+      // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts). Un artiste du
+      // catalogue a été vérifié par le calcul quotidien : pas besoin de recommencer.
+      if (!before && !artist.fromCatalog) {
         const onSpotify = new Set(spotifyId ? [artist.id] : [])
         const verdict = (await checkArtists([{ id: artist.id, name: artist.name }], { onSpotify })).get(artist.id)
         if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
@@ -264,6 +265,12 @@ export function Ajouter() {
           >
             {main.map((artist) => renderResult(artist))}
           </ul>
+
+          {state.source === 'catalog' && !state.refining && (
+            <button type="button" className="more-results" onClick={searchEverywhere}>
+              Ce n'est pas lui ? Chercher partout
+            </button>
+          )}
 
           {others.length > 0 &&
             (showOthers ? (

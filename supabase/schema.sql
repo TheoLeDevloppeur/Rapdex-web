@@ -80,19 +80,107 @@ create trigger cards_before_write before insert or update on public.cards
   for each row execute function public.cards_before_write();
 
 -- Artistes collectionnés par les joueurs (sans dire qui les a), pour le calcul de rareté
--- (scripts/rarity.mjs) : un artiste ajouté par un joueur reçoit sa rareté au calcul suivant.
--- Seulement l'identifiant et le nom : aucune donnée sur les joueurs.
-create or replace function public.collected_artists()
-returns table (artist_id text, name text)
+-- (scripts/rarity.mjs) et le catalogue (scripts/catalog.mjs) : un artiste ajouté par un joueur reçoit
+-- sa rareté et entre dans le catalogue au calcul suivant.
+-- Seulement l'artiste (identifiant, nom, genre, identifiant Spotify) : aucune donnée sur les joueurs.
+-- (drop : la liste des colonnes a changé avec genre et spotify_id, create or replace ne suffit pas)
+drop function if exists public.collected_artists();
+create function public.collected_artists()
+returns table (artist_id text, name text, genre text, spotify_id text)
 language sql stable security definer set search_path = '' as $$
-  select distinct on (c.artist_id) c.artist_id, c.name
+  select c.artist_id,
+         (array_agg(c.name order by c.updated_at desc))[1],
+         mode() within group (order by c.genre),
+         (array_agg(c.spotify_id order by c.updated_at desc) filter (where c.spotify_id is not null))[1]
   from public.cards c
   where c.deleted_at is null
-  order by c.artist_id, c.updated_at desc;
+  group by c.artist_id;
 $$;
 
 revoke all on function public.collected_artists() from public;
 grant execute on function public.collected_artists() to anon, authenticated;
+
+-- =====================================================================================================
+-- Catalogue des artistes (décembre 2026) : tous les artistes qui peuvent avoir une carte, avec leur
+-- photo Spotify. Rempli chaque jour par scripts/catalog.mjs (clé secrète Supabase, jamais dans le site).
+-- La recherche de l'appli le consulte d'abord (search_catalog) : réponse immédiate, sans MusicBrainz ni
+-- Wikidata ; les cartes y prennent leur photo Spotify (catalog_photos).
+-- Lecture publique (comme rarity.json), seulement par les fonctions plus bas ; personne n'y écrit depuis
+-- le site.
+-- =====================================================================================================
+
+create extension if not exists pg_trgm with schema extensions;
+
+create table if not exists public.artists (
+  -- MBID MusicBrainz, ou « spotify:… » pour un artiste que seul Spotify connaît (comme cards.artist_id)
+  id             text        primary key check (char_length(id) between 1 and 100),
+  name           text        not null check (char_length(name) between 1 and 200),
+  -- Noms simplifiés (minuscules, sans accents, lettres et chiffres seulement : « Fred again.. » →
+  -- « fredagain »), le nom de scène et les autres noms connus ; search : les mêmes, bout à bout
+  keys           text[]      not null default '{}',
+  search         text        not null default '',
+  -- Précision pour distinguer les homonymes (« French rapper ») et pays (FR, US…)
+  disambiguation text        check (char_length(disambiguation) <= 300),
+  country        text        check (char_length(country) <= 10),
+  genre          text        not null check (genre in ('rap', 'chant', 'dj')),
+  spotify_id     text        check (char_length(spotify_id) <= 64),
+  spotify_url    text        check (char_length(spotify_url) <= 300),
+  -- Photos Spotify : [{ url, width }], de la plus grande à la plus petite
+  images         jsonb       not null default '[]',
+  -- Fans Deezer : départage deux résultats aussi proches de ce qui est tapé
+  fans           integer,
+  -- Dernière fois que le calcul quotidien l'a vu éligible : au-delà de 10 jours, il n'apparaît plus
+  seen_at        timestamptz not null default now()
+);
+
+create index if not exists artists_search on public.artists using gin (search extensions.gin_trgm_ops);
+
+revoke all on public.artists from anon, authenticated;
+grant all on public.artists to service_role;
+alter table public.artists enable row level security;
+
+-- Recherche dans le catalogue. `q` : ce qui est tapé, simplifié comme `keys` (fait aussi ici).
+-- Classement : nom exact, puis nom qui commence par ce qui est tapé, puis qui le contient, puis nom
+-- proche (fautes de frappe) ; à égalité, le plus suivi. hit : 3, 2, 1 ou 0 (proche seulement).
+create or replace function public.search_catalog(q text)
+returns table (
+  id text, name text, disambiguation text, country text, genre text,
+  spotify_id text, spotify_url text, images jsonb, hit integer
+)
+language sql stable security definer set search_path = '' as $$
+  with typed as (
+    select left(regexp_replace(lower(coalesce(q, '')), '[^a-z0-9]', '', 'g'), 100) as t
+  ),
+  scored as (
+    select a.*,
+           case
+             when typed.t = any (a.keys) then 3
+             when exists (select 1 from unnest(a.keys) k where k like typed.t || '%') then 2
+             when a.search like '%' || typed.t || '%' then 1
+             else 0
+           end as hit,
+           (select max(extensions.similarity(k, typed.t)) from unnest(a.keys) k) as sim
+    from public.artists a, typed
+    where char_length(typed.t) >= 2 and a.seen_at > now() - interval '10 days'
+  )
+  select s.id, s.name, s.disambiguation, s.country, s.genre, s.spotify_id, s.spotify_url, s.images, s.hit
+  from scored s
+  where s.hit > 0 or s.sim >= 0.45
+  order by s.hit desc, s.sim desc, s.fans desc nulls last
+  limit 8;
+$$;
+
+-- Photos Spotify des cartes : pour ces identifiants d'artistes (500 au plus), ceux du catalogue.
+create or replace function public.catalog_photos(ids text[])
+returns table (id text, name text, spotify_id text, spotify_url text, images jsonb)
+language sql stable security definer set search_path = '' as $$
+  select a.id, a.name, a.spotify_id, a.spotify_url, a.images
+  from public.artists a
+  where a.id = any (ids[1:500]) and a.spotify_id is not null;
+$$;
+
+revoke all on function public.search_catalog(text), public.catalog_photos(text[]) from public;
+grant execute on function public.search_catalog(text), public.catalog_photos(text[]) to anon, authenticated;
 
 -- Supprimer son compte (bouton du Profil) : le compte et toutes ses cartes disparaissent.
 create or replace function public.delete_my_account() returns void

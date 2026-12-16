@@ -14,7 +14,8 @@ import './lib/motion'
 import { Layout } from './components/Layout'
 import { startAuth } from './lib/auth'
 import { startSync } from './lib/sync'
-import { checkDeaths, fillMissingPhotos, freezeRarities, removeIneligibleCards } from './lib/db'
+import { loadCatalogPhotos } from './lib/catalog'
+import { checkDeaths, fillMissingPhotos, freezeRarities, getCards, removeIneligibleCards } from './lib/db'
 import { showToast } from './lib/toast'
 import { loadRarities } from './lib/rarity'
 import { captureInvite } from './lib/social'
@@ -51,6 +52,9 @@ const router = createBrowserRouter([
 // puis on fige celle des cartes qui n'en avaient pas encore (voir freezeRarities).
 await loadRarities()
 await freezeRarities().catch(() => {})
+// Photos Spotify des cartes, venues du catalogue des artistes : gardées sur le téléphone, mises à jour
+// une fois par jour (voir catalog.ts). Les cartes n'ont alors plus à les demander au relais Spotify.
+loadCatalogPhotos(await getCards().then((cards) => cards.map((c) => c.id), () => []))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
