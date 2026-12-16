@@ -58,8 +58,11 @@
   font: 500 12px/1.5 var(--mono);
 }
 
-/* ---------- Fil d'activité ---------- */
-.feed,
+/* Deux onglets : Classement, Amis */
+.segmented.amis-tabs {
+  grid-template-columns: 1fr 1fr;
+}
+
 .ranking,
 .friend-list {
   display: grid;
@@ -69,7 +72,6 @@
   list-style: none;
 }
 
-.feed-item,
 .ranking-row,
 .friend-row {
   display: flex;
@@ -81,45 +83,172 @@
   background: var(--asphalte);
   color: var(--papier);
   text-decoration: none;
+  transition:
+    background 0.15s,
+    transform 0.15s;
 }
 
-a.feed-item:active,
 a.ranking-row:active,
 a.friend-row:active {
   background: var(--asphalte-2);
+  transform: scale(0.98);
 }
 
-.feed-text {
-  display: grid;
-  gap: 2px;
-  font: 500 15px/1.35 var(--body);
+@media (hover: hover) {
+  a.ranking-row:hover,
+  a.friend-row:hover {
+    background: var(--asphalte-2);
+  }
 }
 
-.feed-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  color: var(--brume);
-  font: 500 12px/1.4 var(--mono);
-}
-
-.feed-rarity {
+/* Carte la plus rare d'un joueur : petite étiquette dans sa couleur */
+.best-rarity {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-weight: 700;
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
-.feed-rarity svg,
-.ranking-name small svg {
+.best-rarity svg {
   width: 12px;
   height: 12px;
+  flex: none;
 }
 
-/* ---------- Classement ---------- */
+/* ---------- Podium ---------- */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Deux joueurs seulement : 1er et 2e, centrés */
+.podium-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 440px;
+  justify-self: center;
+  width: 100%;
+}
+
+.podium > li {
+  display: grid;
+  min-width: 0;
+}
+
+.podium-step {
+  --medal: #d6d9e0;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--papier);
+  text-align: center;
+  text-decoration: none;
+  animation: podium-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.podium-step.place-1 {
+  --medal: var(--legendaire);
+}
+
+.podium-step.place-2 {
+  animation-delay: 0.08s;
+}
+
+.podium-step.place-3 {
+  --medal: #d8955a;
+  animation-delay: 0.16s;
+}
+
+@keyframes podium-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.podium-crown {
+  width: 28px;
+  height: 28px;
+  margin-bottom: -4px;
+  fill: var(--medal);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--medal) 60%, transparent));
+}
+
+.podium-avatar {
+  display: grid;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px var(--medal),
+    0 0 0 6px var(--encre);
+}
+
+.podium-step.me .podium-avatar {
+  box-shadow:
+    0 0 0 3px var(--medal),
+    0 0 0 6px var(--encre),
+    0 0 0 8px var(--volt);
+}
+
+.podium-name {
+  max-width: 100%;
+  margin-top: 4px;
+  font: 700 15px/1.2 var(--body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-step.me .podium-name {
+  color: var(--volt);
+}
+
+.podium-value {
+  color: var(--brume);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.podium-value b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--papier);
+  font: 400 30px/1 var(--display);
+}
+
+/* La marche : plus haute pour le 1er */
+.podium-block {
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  height: 56px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-radius: var(--radius-md) var(--radius-md) 4px 4px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--medal) 32%, transparent), transparent 85%),
+    var(--asphalte);
+  box-shadow: inset 0 2px 0 var(--medal);
+  color: var(--medal);
+  font: 400 30px/1 var(--display);
+}
+
+.place-1 .podium-block {
+  height: 84px;
+}
+
+.place-3 .podium-block {
+  height: 40px;
+}
+
+/* ---------- Classement (4e et suivants) ---------- */
 .ranking li.me .ranking-row {
   box-shadow: inset 0 0 0 2px var(--volt);
 }
@@ -132,33 +261,12 @@ a.friend-row:active {
   text-align: center;
 }
 
-.rank.top-1 {
-  color: var(--legendaire);
-}
-
-.rank.top-2 {
-  color: #d6d9e0;
-}
-
-.rank.top-3 {
-  color: #d8955a;
-}
-
 .ranking-name {
   display: grid;
   flex: 1;
   min-width: 0;
   font: 700 16px/1.3 var(--body);
   overflow-wrap: anywhere;
-}
-
-.ranking-name small {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font: 600 11px/1.4 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .ranking-value {
@@ -175,6 +283,23 @@ a.friend-row:active {
 }
 
 /* ---------- Liste d'amis ---------- */
+/* Liseré et anneau dans la couleur de sa carte la plus rare (--g) */
+.friend-row {
+  min-height: 76px;
+  border-left: 4px solid var(--g, var(--beton));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--g, transparent) 12%, transparent), transparent 55%),
+    var(--asphalte);
+}
+
+.friend-ring {
+  display: grid;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--g, var(--beton)),
+    0 0 0 4px var(--asphalte);
+}
+
 .friend-text {
   display: grid;
   flex: 1;
@@ -182,9 +307,36 @@ a.friend-row:active {
   font: 700 16px/1.3 var(--body);
 }
 
-.friend-text small {
+.friend-text b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-text small:not(.best-rarity) {
   color: var(--brume);
   font: 500 13px/1.4 var(--mono);
+}
+
+/* Ses chiffres : cartes et en commun */
+.friend-figures {
+  display: grid;
+  flex: none;
+  gap: 2px;
+  color: var(--brume);
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: 0.04em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.friend-figures b {
+  color: var(--papier);
+  font: 400 18px/1 var(--display);
+}
+
+.friend-figures .common b {
+  color: var(--volt);
 }
 
 .chevron {
@@ -296,18 +448,40 @@ a.friend-row:active {
 }
 
 /* ---------- Ajouter un ami ---------- */
-.friend-code {
+/* Le code ami en ticket : bande Volt, code, perforation, talon avec les boutons */
+.code-ticket .friend-code {
   display: grid;
-  gap: 4px;
+  gap: 6px;
   justify-items: center;
   width: 100%;
-  padding: var(--space-md);
-  border: 2px dashed var(--beton);
-  border-radius: var(--radius-md);
-  background: var(--encre);
+  padding: var(--space-xl) var(--space-md);
+  border: 0;
+  background: none;
   color: var(--volt);
-  font: 400 40px/1 var(--display);
+  font: 400 clamp(40px, 12cqi, 56px)/1 var(--display);
   letter-spacing: 0.06em;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--volt) 35%, transparent);
+  cursor: pointer;
+}
+
+.code-ticket .friend-code:active {
+  transform: scale(0.97);
+}
+
+.code-wait {
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+}
+
+.code-actions {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: center;
+  padding: var(--space-lg);
+}
+
+.code-actions .btn-primary {
+  width: 100%;
 }
 
 .friend-code small {
@@ -354,8 +528,16 @@ a.friend-row:active {
   font: 500 14px/1.4 var(--body);
 }
 
-.add-friend > .text-link {
-  justify-self: start;
+.add-friend .add-form {
+  margin-top: 0;
+}
+
+.reduce-motion .podium-step,
+.reduce-motion a.ranking-row:active,
+.reduce-motion a.friend-row:active,
+.reduce-motion .code-ticket .friend-code:active {
+  animation: none;
+  transform: none;
 }
 
 /* ---------- Profil d'un ami ---------- */

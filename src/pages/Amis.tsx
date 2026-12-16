@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Logo } from '../components/Logo'
 import { RarityIcon } from '../components/RarityBadge'
@@ -11,7 +11,6 @@ import {
   cancelRequest,
   clearInvite,
   declineRequest,
-  feedOf,
   formatCode,
   inviteLink,
   pendingInvite,
@@ -81,10 +80,10 @@ function addMessage(result: AddResult): string {
   }
 }
 
-type Tab = 'fil' | 'classement' | 'amis'
+type Tab = 'classement' | 'amis'
 
 /**
- * Onglet Amis : fil d'activité, classement entre amis, liste d'amis et ajout d'un ami
+ * Onglet Amis : classement entre amis (podium), liste d'amis et ajout d'un ami
  * (code ami ou lien d'invitation). Demande un compte Discord.
  */
 export function Amis() {
@@ -151,7 +150,7 @@ export function Amis() {
             </>
           ) : (
             <Tabs
-              tab={tab ?? 'fil'}
+              tab={tab ?? 'classement'}
               setTab={setTab}
               friends={social.friends}
               cards={social.cards}
@@ -203,13 +202,12 @@ function Tabs(props: {
 }) {
   const { tab, setTab } = props
   const choices: { value: Tab; label: string }[] = [
-    { value: 'fil', label: 'Fil' },
     { value: 'classement', label: 'Classement' },
-    { value: 'amis', label: 'Amis' },
+    { value: 'amis', label: `Amis · ${props.friends.length}` },
   ]
   return (
     <>
-      <div className="segmented" role="radiogroup" aria-label="Affichage">
+      <div className="segmented amis-tabs" role="radiogroup" aria-label="Affichage">
         {choices.map(({ value, label }) => (
           <label key={value} className="segment">
             <input type="radio" name="amis-tab" value={value} checked={tab === value} onChange={() => setTab(value)} />
@@ -217,7 +215,6 @@ function Tabs(props: {
           </label>
         ))}
       </div>
-      {tab === 'fil' && <Feed friends={props.friends} cards={props.cards} />}
       {tab === 'classement' && <Ranking friends={props.friends} cards={props.cards} me={props.me} />}
       {tab === 'amis' && (
         <>
@@ -331,39 +328,6 @@ function SentRequests({ requests }: { requests: FriendRequest[] }) {
   )
 }
 
-// ---------- Fil d'activité ----------
-
-function Feed({ friends, cards }: { friends: Friend[]; cards: FriendCard[] }) {
-  const items = feedOf(friends, cards)
-  if (items.length === 0) {
-    return <p className="amis-none">Rien de neuf chez tes amis ces deux derniers mois.</p>
-  }
-  return (
-    <ol className="feed">
-      {items.map(({ key, friend, card, kind, at }) => (
-        <li key={key}>
-          <Link to={`/amis/${friend.id}`} className="feed-item">
-            <FriendAvatar name={friend.name} url={friend.avatarUrl} />
-            <span className="feed-text">
-              <span>
-                <b>{friend.name}</b> {kind === 'new' ? 'a débloqué' : `a revu (${card.timesSeen}ᵉ fois)`}{' '}
-                <b>{card.name}</b>
-              </span>
-              <span className="feed-meta">
-                <span className="feed-rarity" style={{ color: `var(--${card.rarity})` }}>
-                  <RarityIcon rarity={card.rarity} />
-                  {RARITY_LABELS[card.rarity]}
-                </span>
-                · {ago(at)}
-              </span>
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
 // ---------- Classement ----------
 
 type Metric = 'cards' | 'concerts' | 'points'
@@ -384,19 +348,37 @@ function Ranking({
 }) {
   const mine = useCards()
   const [metric, setMetric] = useState<Metric>('cards')
-  const rows: { id: string; name: string; avatarUrl?: string; score: Score; isMe?: boolean }[] = [
+  const rows: Row[] = [
     { id: me.id, name: me.name, avatarUrl: me.avatarUrl, score: scoreOf(mine ?? []), isMe: true },
     ...friends.map((f) => ({ ...f, score: scoreOf(cards.filter((c) => c.ownerId === f.id)) })),
   ]
   rows.sort((a, b) => b.score[metric] - a.score[metric] || b.score.points - a.score.points)
   const unit = METRICS.find((m) => m.value === metric)!.unit
+  const podium = rows.slice(0, 3)
+  const rest = rows.slice(3)
+
+  /** La ligne d'un joueur : un lien vers son profil, sauf pour toi. */
+  const linkTo = (row: Row, className: string, content: ReactNode) =>
+    row.isMe ? (
+      <div className={className}>{content}</div>
+    ) : (
+      <Link to={`/amis/${row.id}`} className={className} aria-label={`${row.name}, voir sa collection`}>
+        {content}
+      </Link>
+    )
 
   return (
     <>
       <div className="segmented" role="radiogroup" aria-label="Classer par">
         {METRICS.map(({ value, label }) => (
           <label key={value} className="segment">
-            <input type="radio" name="metric" value={value} checked={metric === value} onChange={() => setMetric(value)} />
+            <input
+              type="radio"
+              name="metric"
+              value={value}
+              checked={metric === value}
+              onChange={() => setMetric(value)}
+            />
             {label}
           </label>
         ))}
@@ -404,40 +386,76 @@ function Ranking({
       {metric === 'points' && (
         <p className="amis-hint">Commune 1 pt · Rare 2 · Épique 4 · Légendaire 8 · Icône et Éternel 12</p>
       )}
-      <ol className="ranking">
-        {rows.map((row, i) => {
-          const content = (
-            <>
-              <span className={`rank${i < 3 ? ` top top-${i + 1}` : ''}`}>{i + 1}</span>
-              <FriendAvatar name={row.name} url={row.avatarUrl} size={40} />
-              <span className="ranking-name">
-                {row.isMe ? 'Toi' : row.name}
-                {row.score.best && (
-                  <small style={{ color: `var(--${row.score.best})` }}>
-                    <RarityIcon rarity={row.score.best} />
-                    {RARITY_LABELS[row.score.best]}
-                  </small>
+      {/* Podium : 2e, 1er, 3e (l'ordre de lecture reste 1, 2, 3) */}
+      <ol className={`podium podium-${podium.length}`}>
+        {podium
+          .map((row, i) =>
+            linkTo(
+              row,
+              `podium-step place-${i + 1}${row.isMe ? ' me' : ''}`,
+              <>
+                {i === 0 && (
+                  <svg className="podium-crown" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" />
+                  </svg>
                 )}
-              </span>
-              <span className="ranking-value">
-                <b>{row.score[metric]}</b> {unit(row.score[metric])}
-              </span>
-            </>
+                <span className="podium-avatar">
+                  <FriendAvatar name={row.name} url={row.avatarUrl} size={i === 0 ? 76 : 60} />
+                </span>
+                <span className="podium-name">{row.isMe ? 'Toi' : row.name}</span>
+                <span className="podium-value">
+                  <b>{row.score[metric]}</b> {unit(row.score[metric])}
+                </span>
+                <span className="podium-block" aria-hidden="true">
+                  {i + 1}
+                </span>
+              </>,
+            ),
           )
-          return (
+          .map((step, i) => (
+            <li key={podium[i].id} style={{ order: i === 0 ? 2 : i === 1 ? 1 : 3 }}>
+              {step}
+            </li>
+          ))}
+      </ol>
+
+      {rest.length > 0 && (
+        <ol className="ranking" start={4}>
+          {rest.map((row, i) => (
             <li key={row.id} className={row.isMe ? 'me' : undefined}>
-              {row.isMe ? (
-                <div className="ranking-row">{content}</div>
-              ) : (
-                <Link to={`/amis/${row.id}`} className="ranking-row">
-                  {content}
-                </Link>
+              {linkTo(
+                row,
+                'ranking-row',
+                <>
+                  <span className="rank">{i + 4}</span>
+                  <FriendAvatar name={row.name} url={row.avatarUrl} size={40} />
+                  <span className="ranking-name">
+                    {row.isMe ? 'Toi' : row.name}
+                    <BestRarity score={row.score} />
+                  </span>
+                  <span className="ranking-value">
+                    <b>{row.score[metric]}</b> {unit(row.score[metric])}
+                  </span>
+                </>,
               )}
             </li>
-          )
-        })}
-      </ol>
+          ))}
+        </ol>
+      )}
     </>
+  )
+}
+
+type Row = { id: string; name: string; avatarUrl?: string; score: Score; isMe?: boolean }
+
+/** Sa carte la plus rare, dans la couleur de sa rareté. */
+function BestRarity({ score }: { score: Score }) {
+  if (!score.best) return null
+  return (
+    <small className="best-rarity" style={{ color: `var(--${score.best})` }}>
+      <RarityIcon rarity={score.best} />
+      {RARITY_LABELS[score.best]}
+    </small>
   )
 }
 
@@ -451,15 +469,28 @@ function FriendList({ friends, cards }: { friends: Friend[]; cards: FriendCard[]
       {friends.map((friend) => {
         const theirs = cards.filter((c) => c.ownerId === friend.id)
         const common = theirs.filter((c) => mineIds.has(c.id)).length
+        const score = scoreOf(theirs)
         return (
           <li key={friend.id}>
-            <Link to={`/amis/${friend.id}`} className="friend-row">
-              <FriendAvatar name={friend.name} url={friend.avatarUrl} />
+            <Link
+              to={`/amis/${friend.id}`}
+              className="friend-row"
+              style={score.best ? { ['--g' as string]: `var(--${score.best})` } : undefined}
+            >
+              <span className="friend-ring">
+                <FriendAvatar name={friend.name} url={friend.avatarUrl} size={48} />
+              </span>
               <span className="friend-text">
                 <b>{friend.name}</b>
-                <small>
-                  {plural(theirs.length, 'carte', 'cartes')} · {common} en commun
-                </small>
+                <BestRarity score={score} />
+              </span>
+              <span className="friend-figures">
+                <span>
+                  <b>{theirs.length}</b> {theirs.length > 1 ? 'cartes' : 'carte'}
+                </span>
+                <span className={common > 0 ? 'common' : undefined}>
+                  <b>{common}</b> en commun
+                </span>
               </span>
               <svg className="chevron" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6" />
@@ -509,7 +540,7 @@ function AddFriend({ codes }: { codes?: MyCodes }) {
     }
     await navigator.clipboard.writeText(url).then(
       () => showToast("Lien d'invitation copié."),
-      () => showToast("Impossible de copier le lien."),
+      () => showToast('Impossible de copier le lien.'),
     )
   }
 
@@ -523,10 +554,14 @@ function AddFriend({ codes }: { codes?: MyCodes }) {
   }
 
   return (
-    <div className="setting add-friend">
-      <h3 className="setting-title">Ton code ami</h3>
-      {codes ? (
-        <>
+    <>
+      {/* Le code ami, en ticket (comme le pass du Profil) */}
+      <div className="pass code-ticket">
+        <div className="pass-band">
+          <span>Ton code ami</span>
+          <span className="pass-rank-chip">Invitation</span>
+        </div>
+        {codes ? (
           <button
             type="button"
             className="friend-code"
@@ -541,50 +576,56 @@ function AddFriend({ codes }: { codes?: MyCodes }) {
             {formatCode(codes.friendCode)}
             <small>Toucher pour copier</small>
           </button>
-          <button type="button" className="btn-primary" onClick={() => void share()}>
-            Partager mon lien d'invitation
-          </button>
-        </>
-      ) : (
-        <p className="t-body-small">Ton code arrive dès que tu es en ligne.</p>
-      )}
-
-      <form className="add-form" onSubmit={(e) => void submit(e)}>
-        <label htmlFor="friend-code-input" className="setting-title">
-          Ajouter un ami
-        </label>
-        <div className="add-row">
-          <input
-            id="friend-code-input"
-            className="field"
-            value={code}
-            onChange={(e) => {
-              setCode(e.target.value.toUpperCase())
-              setMessage(null)
-            }}
-            placeholder="RDX-XXXXXX"
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
-            maxLength={200}
-            aria-describedby={message ? 'add-message' : undefined}
-          />
-          <button type="submit" className="btn-ghost" disabled={busy || !code.trim()}>
-            {busy ? '…' : 'Ajouter'}
-          </button>
-        </div>
-        {message && (
-          <p id="add-message" className="add-message" role="alert">
-            {message}
-          </p>
+        ) : (
+          <p className="t-body-small code-wait">Ton code arrive dès que tu es en ligne.</p>
         )}
-      </form>
+        <div className="pass-perf" aria-hidden="true" />
+        <div className="code-actions">
+          {codes && (
+            <>
+              <button type="button" className="btn-primary" onClick={() => void share()}>
+                Partager mon lien d'invitation
+              </button>
+              <button type="button" className="text-link" onClick={() => void reset()}>
+                Changer mon code et mon lien
+              </button>
+            </>
+          )}
+        </div>
+      </div>
 
-      {codes && (
-        <button type="button" className="text-link" onClick={() => void reset()}>
-          Changer mon code et mon lien
-        </button>
-      )}
-    </div>
+      <div className="setting add-friend">
+        <form className="add-form" onSubmit={(e) => void submit(e)}>
+          <label htmlFor="friend-code-input" className="setting-title">
+            Ajouter un ami
+          </label>
+          <div className="add-row">
+            <input
+              id="friend-code-input"
+              className="field"
+              value={code}
+              onChange={(e) => {
+                setCode(e.target.value.toUpperCase())
+                setMessage(null)
+              }}
+              placeholder="RDX-XXXXXX"
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={200}
+              aria-describedby={message ? 'add-message' : undefined}
+            />
+            <button type="submit" className="btn-ghost" disabled={busy || !code.trim()}>
+              {busy ? '…' : 'Ajouter'}
+            </button>
+          </div>
+          {message && (
+            <p id="add-message" className="add-message" role="alert">
+              {message}
+            </p>
+          )}
+        </form>
+      </div>
+    </>
   )
 }

@@ -13,7 +13,7 @@ import { getSupabase } from './supabase'
  * - Demander quelqu'un en ami : avec son code ami (« RDX-4K9P2Z ») ou son lien d'invitation. Il accepte
  *   ou refuse ; tant qu'il n'a pas accepté, personne ne voit la collection de l'autre.
  * - Seuls tes amis voient tes cartes (jamais tes notes), et tu ne vois que les leurs.
- * - Le fil d'activité, le classement et les concerts en commun sont calculés ici, à partir des cartes
+ * - Le classement et les cartes en commun sont calculés ici, à partir des cartes
  *   de tous tes amis (une seule requête, rechargée à chaque visite de l'onglet Amis).
  * La dernière réponse est gardée sur le téléphone : l'onglet s'affiche aussi hors ligne.
  */
@@ -341,7 +341,7 @@ export function captureInvite() {
 export const pendingInvite = () => localStorage.getItem(INVITE_KEY)
 export const clearInvite = () => localStorage.removeItem(INVITE_KEY)
 
-// ---------- Calculs : classement, fil, en commun ----------
+// ---------- Calculs : classement, en commun ----------
 
 /** Points de rareté du classement : une carte rare compte plus qu'une commune. */
 export const RARITY_POINTS: Record<Rarity, number> = {
@@ -366,34 +366,6 @@ export function scoreOf(cards: { rarity: Rarity; timesSeen: number }[]): Score {
     points: cards.reduce((sum, c) => sum + RARITY_POINTS[c.rarity], 0),
     best,
   }
-}
-
-export type FeedItem = {
-  key: string
-  friend: Friend
-  card: FriendCard
-  /** Nouvelle carte, ou un concert de plus pour une carte qu'il avait déjà. */
-  kind: 'new' | 'again'
-  at: string
-}
-
-/** Les dernières cartes de tes amis (60 derniers jours, 40 au plus), la plus récente d'abord. */
-export function feedOf(friends: Friend[], cards: FriendCard[], now = Date.now()): FeedItem[] {
-  const byId = new Map(friends.map((f) => [f.id, f]))
-  const since = now - 60 * 24 * 3600 * 1000
-  const items: FeedItem[] = []
-  for (const card of cards) {
-    const friend = byId.get(card.ownerId)
-    if (!friend) continue
-    if (Date.parse(card.unlockedAt) >= since) {
-      items.push({ key: `${card.ownerId}-${card.id}-new`, friend, card, kind: 'new', at: card.unlockedAt })
-    }
-    // Revu en concert (sa dernière fois, si ce n'est pas le jour de la première)
-    if (card.timesSeen > 1 && Date.parse(card.lastSeenAt) >= since && card.lastSeenAt.slice(0, 10) !== card.unlockedAt.slice(0, 10)) {
-      items.push({ key: `${card.ownerId}-${card.id}-again`, friend, card, kind: 'again', at: card.lastSeenAt })
-    }
-  }
-  return items.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40)
 }
 
 /** « il y a 3 h », « hier », « il y a 5 j », « 12 nov. » */
