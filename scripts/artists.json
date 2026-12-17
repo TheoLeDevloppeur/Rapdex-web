@@ -870,6 +870,44 @@
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
   },
+  "Christophe Maé": {
+    "mbid": "48292311-c32c-41b6-af08-b7f61efd2f68",
+    "mbName": "Christophe Maé",
+    "fromPlayers": true,
+    "deezerId": 11907,
+    "deezerName": "Christophe Maé",
+    "fans": 1117160,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:18.444Z",
+    "concerts": [
+      18,
+      1,
+      15
+    ],
+    "measuredAt": "2026-12-17T10:49:19.339Z",
+    "wikipedias": 18,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
+  "Cigarettes After Sex": {
+    "mbid": "34557d8f-ee4a-44ab-ae6e-49bb8ac604d0",
+    "mbName": "Cigarettes After Sex",
+    "fromPlayers": true,
+    "deezerId": 9568982,
+    "deezerName": "Cigarettes After Sex",
+    "fans": 924482,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:15.715Z",
+    "concerts": [
+      0,
+      24,
+      45
+    ],
+    "measuredAt": "2026-12-17T10:49:17.788Z",
+    "wikipedias": 36,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
   "Clara Luciani": {
     "mbid": "a6386935-e6ee-4aaa-aaa8-70f56b79bc29",
     "mbName": "Clara Luciani",
@@ -1859,6 +1897,25 @@
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
   },
+  "Hatik": {
+    "mbid": "b436035e-1cc0-488d-8122-58ecc6c706f1",
+    "mbName": "Hatik",
+    "fromPlayers": true,
+    "deezerId": 12422192,
+    "deezerName": "Hatik",
+    "fans": 751355,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:31.721Z",
+    "concerts": [
+      1,
+      1,
+      1
+    ],
+    "measuredAt": "2026-12-17T10:49:31.969Z",
+    "wikipedias": 7,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
   "Heuss L'enfoiré": {
     "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b",
     "mbName": "Heuss L’enfoiré",
@@ -2095,6 +2152,44 @@
     "wikipedias": 88,
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
+  },
+  "Jean‐Louis Aubert": {
+    "mbid": "f8e2ddaf-f556-4e1f-8ab2-f111bc6410ee",
+    "mbName": "Jean‐Louis Aubert",
+    "fromPlayers": true,
+    "deezerId": 2236,
+    "deezerName": "Jean-Louis Aubert",
+    "fans": 544124,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:38.430Z",
+    "concerts": [
+      9,
+      52,
+      1
+    ],
+    "measuredAt": "2026-12-17T10:49:40.498Z",
+    "wikipedias": 11,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
+  "Jessie J": {
+    "mbid": "d24fb461-dee8-41fc-bb15-2f13bb2644a6",
+    "mbName": "Jessie J",
+    "fromPlayers": true,
+    "deezerId": 985109,
+    "deezerName": "Jessie J",
+    "fans": 5099763,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:32.885Z",
+    "concerts": [
+      48,
+      20,
+      18
+    ],
+    "measuredAt": "2026-12-17T10:49:35.542Z",
+    "wikipedias": 68,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
   },
   "Jimmy Cliff": {
     "mbid": "2caa54a7-b08c-41da-b892-3a41abe778be",
@@ -2525,6 +2620,25 @@
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
   },
+  "Krill": {
+    "mbid": "6f150bd2-d256-4438-b25f-91eba511ae83",
+    "mbName": "Krill",
+    "fromPlayers": true,
+    "deezerId": 407788,
+    "deezerName": "Krill",
+    "fans": 493,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:19.713Z",
+    "concerts": [
+      3,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-17T10:49:19.977Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
   "Kungs": {
     "mbid": "a125cd83-a379-4935-a7ec-beaa778bad70",
     "mbName": "Kungs",
@@ -2611,6 +2725,25 @@
     "wikipedias": 4,
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
+  },
+  "La Rioule des Compagnons du Monde": {
+    "mbid": "33c1bc2a-0074-4d3b-ab2a-447f6b1d0f6d",
+    "mbName": "La Rioule des Compagnons du Monde",
+    "fromPlayers": true,
+    "deezerId": 102357622,
+    "deezerName": "La Rioule des Compagnons du Monde",
+    "fans": 3803,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-17T10:49:14.965Z",
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-17T10:49:15.214Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
   },
   "La Rvfleuze": {
     "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
@@ -3226,6 +3359,25 @@
     "wikipedias": 325,
     "death": "2009-06-25",
     "wikiAt": "2026-12-15T08:50:18.357Z"
+  },
+  "MIKA": {
+    "mbid": "8a9ac1cb-faae-434e-8d60-b139a3707dfc",
+    "mbName": "MIKA",
+    "fromPlayers": true,
+    "deezerId": 6603,
+    "deezerName": "MIKA",
+    "fans": 1080756,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:21.217Z",
+    "concerts": [
+      64,
+      20,
+      54
+    ],
+    "measuredAt": "2026-12-17T10:49:25.114Z",
+    "wikipedias": 60,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
   },
   "Mitsi Studio": {
     "mbid": "a9d675ee-be78-4160-b7a5-8fd94b75540a",
@@ -4309,6 +4461,25 @@
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
   },
+  "Sofiane Pamart": {
+    "mbid": "04896676-1b8f-4457-9fa6-458c346bc1ae",
+    "mbName": "Sofiane Pamart",
+    "fromPlayers": true,
+    "deezerId": 5335252,
+    "deezerName": "Sofiane Pamart",
+    "fans": 235307,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:06.739Z",
+    "concerts": [
+      20,
+      29,
+      23
+    ],
+    "measuredAt": "2026-12-17T10:49:08.793Z",
+    "wikipedias": 6,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
   "Solomun": {
     "mbid": "dff718ca-db66-4ce5-98b3-9585935b3dd1",
     "mbName": "Solomun",
@@ -4503,6 +4674,25 @@
     "wikipedias": 34,
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
+  },
+  "The Jackson 5": {
+    "mbid": "e5257dc5-1edd-4fca-b7e6-1158e00522c8",
+    "mbName": "The Jackson 5",
+    "fromPlayers": true,
+    "deezerId": 7012135,
+    "deezerName": "The Jackson 5ive",
+    "fans": 5307,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:36.308Z",
+    "concerts": [
+      17,
+      16,
+      23
+    ],
+    "measuredAt": "2026-12-17T10:49:37.761Z",
+    "wikipedias": 58,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
   },
   "The Weeknd": {
     "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
@@ -4861,6 +5051,25 @@
     "wikipedias": 26,
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
+  },
+  "Vitaa": {
+    "mbid": "aad54e51-0619-4b21-a69b-d0901d2ef7e0",
+    "mbName": "Vitaa",
+    "fromPlayers": true,
+    "deezerId": 11971,
+    "deezerName": "Vitaa",
+    "fans": 1907322,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-17T10:49:30.938Z",
+    "concerts": [
+      0,
+      6,
+      7
+    ],
+    "measuredAt": "2026-12-17T10:49:31.202Z",
+    "wikipedias": 20,
+    "death": null,
+    "wikiAt": "2026-12-17T10:49:40.632Z"
   },
   "Vladimir Cauchemar": {
     "mbid": "fb5b5da8-61f3-445e-8e2d-f9873b330b13",
