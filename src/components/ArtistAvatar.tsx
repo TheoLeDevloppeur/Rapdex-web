@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Genre } from '../lib/genre'
-import { spotifyThumb, useSpotifyArtist, type SpotifyArtist } from '../lib/spotify'
+import { useCardSpotify } from '../lib/catalog'
+import { spotifyThumb, type SpotifyArtist } from '../lib/spotify'
 import { GenreIcon } from './GenreBadge'
 
 type Props = {
@@ -8,8 +9,8 @@ type Props = {
   genre: Genre
   /** L'artiste Spotify déjà connu (résultat de recherche). */
   spotify?: SpotifyArtist
-  /** Sinon, le chercher sur Spotify (carte de la collection : par son identifiant, ou son nom). */
-  lookup?: { spotifyId?: string }
+  /** Sinon, sa photo dans la base (carte de la collection), à défaut sur Spotify. */
+  lookup?: { id: string; spotifyId?: string }
   /** Photo de secours (ta photo du concert, photo Wikimedia). */
   fallback?: string
 }
@@ -20,7 +21,7 @@ type Props = {
  * en petite pastille de couleur.
  */
 export function ArtistAvatar({ name, genre, spotify, lookup, fallback }: Props) {
-  const found = useSpotifyArtist(name, lookup?.spotifyId, !spotify && lookup !== undefined)
+  const found = useCardSpotify({ id: lookup?.id, name, spotifyId: lookup?.spotifyId }, !spotify && lookup !== undefined)
   const artist = spotify ?? found ?? undefined
   const src = (artist && spotifyThumb(artist)) || fallback
   return (

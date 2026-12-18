@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import type { Genre } from './genre'
 import type { MbArtist } from './musicbrainz'
-import { rememberSpotify, type SpotifyArtist } from './spotify'
+import { rememberSpotify, useSpotifyArtist, type SpotifyArtist } from './spotify'
 import { callPublic } from './supabase'
 
 /**
@@ -10,8 +11,7 @@ import { callPublic } from './supabase'
  * - Recherche : le catalogue répond tout de suite (search_catalog). Si l'artiste n'y est pas, la
  *   recherche complète (MusicBrainz, Wikidata, Spotify : voir musicbrainz.ts) prend le relais. Un artiste
  *   ajouté depuis la recherche complète entre dans le catalogue au calcul du lendemain.
- * - Photos des cartes : celles du catalogue (catalog_photos), gardées 7 jours sur le téléphone ; la
- *   carte n'a plus besoin d'appeler le relais Spotify.
+ * - Photos des cartes : toutes viennent du catalogue (catalog_photos, voir plus bas).
  */
 
 type Row = {
@@ -70,7 +70,8 @@ export async function searchCatalog(input: string, signal?: AbortSignal): Promis
     const answer: CatalogResults = {
       results: rows.map((row) => {
         const spotify = spotifyOf(row)
-        if (spotify) rememberSpotify(spotify)
+        // Sans photo encore : pas retenu, sinon sa carte ne la demanderait jamais au relais.
+        if (spotify?.images.length) rememberSpotify(spotify)
         return {
           id: row.id,
           name: row.name,
@@ -94,48 +95,168 @@ export async function searchCatalog(input: string, signal?: AbortSignal): Promis
 
 // ---------- Photos des cartes ----------
 
-const PHOTOS_KEY = 'rapdex-catalogue-photos'
-const PHOTOS_MAX_AGE_MS = 7 * 24 * 3600 * 1000
-/** Pas plus d'une mise à jour des photos par jour. */
+/*
+ * Toutes les photos Spotify des cartes viennent de la base (catalogue, fonction catalog_photos) : les
+ * tiennes, celles de l'Index, celles de tes amis, la fiche d'une carte et les vignettes des listes.
+ * - Les cartes affichées en même temps sont demandées en une seule fois (une requête pour tout l'écran).
+ * - Les réponses sont gardées sur le téléphone : à la visite suivante, les photos sont là tout de suite
+ *   (et hors ligne). Elles sont redemandées une fois par jour (le catalogue change chaque jour).
+ * - Le relais Spotify ne sert plus qu'aux artistes dont le catalogue n'a pas encore de photo (ajoutés
+ *   aujourd'hui, ou photo pas encore récupérée par le calcul quotidien), par identifiant Spotify.
+ */
+
+const PHOTOS_KEY = 'rapdex-catalogue-photos-2'
+/** Réponse gardée au plus 30 jours ; redemandée au bout d'un jour. */
+const PHOTOS_MAX_AGE_MS = 30 * 24 * 3600 * 1000
 const PHOTOS_REFRESH_MS = 24 * 3600 * 1000
+const PHOTOS_MAX = 3000
+/** Le temps de réunir les cartes d'un même écran avant de demander. */
+const BATCH_DELAY_MS = 30
+const BATCH_MAX = 500
 
-type StoredPhotos = { at: number; artists: Record<string, SpotifyArtist> }
-
-function readPhotos(): StoredPhotos | null {
-  try {
-    const data = JSON.parse(localStorage.getItem(PHOTOS_KEY) ?? 'null') as StoredPhotos | null
-    return data && Date.now() - data.at < PHOTOS_MAX_AGE_MS ? data : null
-  } catch {
-    return null
+/** a : l'artiste Spotify du catalogue (images peut-être vides), null : pas dans le catalogue. t : date. */
+type StoredPhoto = { a: SpotifyArtist | null; t: number }
+let photos: Record<string, StoredPhoto> = {}
+try {
+  localStorage.removeItem('rapdex-catalogue-photos') // ancienne version
+  photos = JSON.parse(localStorage.getItem(PHOTOS_KEY) ?? '{}')
+  const now = Date.now()
+  for (const [id, entry] of Object.entries(photos)) {
+    if (now - entry.t > PHOTOS_MAX_AGE_MS) delete photos[id]
+    else if (entry.a?.images.length) rememberSpotify(entry.a)
   }
+} catch {
+  photos = {}
+}
+
+let saveTimer: ReturnType<typeof setTimeout> | undefined
+function savePhotos() {
+  clearTimeout(saveTimer)
+  saveTimer = setTimeout(() => {
+    const kept = Object.entries(photos).sort((x, y) => y[1].t - x[1].t).slice(0, PHOTOS_MAX)
+    photos = Object.fromEntries(kept)
+    try {
+      localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos))
+    } catch {
+      // Stockage plein ou interdit : la mémoire de la visite suffit.
+    }
+  }, 1000)
+}
+
+/** Identifiants à demander au prochain envoi, et ceux dont la réponse est en route. */
+const queued = new Set<string>()
+const inFlight = new Map<string, Promise<void>>()
+let batch: { timer: ReturnType<typeof setTimeout>; done: Promise<void>; resolve: () => void } | null = null
+/** Base injoignable ou pas configurée pendant cette visite : les cartes font sans (relais, Wikimedia). */
+let unreachable = false
+
+async function sendBatch() {
+  const ids = [...queued]
+  queued.clear()
+  const current = batch!
+  batch = null
+  try {
+    for (let i = 0; i < ids.length; i += BATCH_MAX) {
+      const chunk = ids.slice(i, i + BATCH_MAX)
+      const rows = await callPublic<Row[]>('catalog_photos', { ids: chunk }, AbortSignal.timeout(8000))
+      if (!rows) {
+        unreachable = true
+        break
+      }
+      const t = Date.now()
+      for (const id of chunk) photos[id] = { a: null, t }
+      for (const row of rows) {
+        const spotify = spotifyOf(row)
+        if (!spotify) continue
+        photos[row.id] = { a: spotify, t }
+        // Sans photo encore : pas retenu, sinon la carte ne la demanderait jamais au relais.
+        if (spotify.images.length) rememberSpotify(spotify)
+      }
+    }
+    savePhotos()
+  } catch {
+    unreachable = true
+  } finally {
+    for (const id of ids) inFlight.delete(id)
+    current.resolve()
+  }
+}
+
+/** Demande la photo de ces artistes à la base (regroupés avec ceux du même écran). */
+function request(ids: string[]): Promise<void> {
+  const waits: Promise<void>[] = []
+  for (const id of ids) {
+    const running = inFlight.get(id)
+    if (running) {
+      waits.push(running)
+      continue
+    }
+    if (!batch) {
+      let resolve!: () => void
+      const done = new Promise<void>((r) => (resolve = r))
+      batch = { timer: setTimeout(() => void sendBatch(), BATCH_DELAY_MS), done, resolve }
+    }
+    queued.add(id)
+    inFlight.set(id, batch.done)
+    waits.push(batch.done)
+  }
+  return Promise.all(waits).then(() => {})
+}
+
+const fresh = (entry: StoredPhoto | undefined) => !!entry && Date.now() - entry.t < PHOTOS_REFRESH_MS
+
+/**
+ * Au démarrage (main.tsx) : les photos de tes cartes sont redemandées tout de suite à la base si elles
+ * ont plus d'un jour, sans attendre que les cartes s'affichent.
+ */
+export function loadCatalogPhotos(cardIds: string[]) {
+  if (unreachable) return
+  const stale = cardIds.filter((id) => !fresh(photos[id]))
+  if (stale.length) void request(stale)
 }
 
 /**
- * Au démarrage (main.tsx), avant d'afficher les cartes : leurs photos Spotify gardées sur le téléphone.
- * Puis, une fois par jour au plus, les photos du catalogue pour ces cartes.
+ * L'artiste Spotify d'une carte d'après la base.
+ * undefined : réponse en attente ; null : pas dans le catalogue, ou base injoignable.
+ * Le résultat peut ne pas avoir d'images (photo pas encore récupérée par le calcul quotidien).
  */
-export function loadCatalogPhotos(cardIds: string[]) {
-  const stored = readPhotos()
-  for (const artist of Object.values(stored?.artists ?? {})) rememberSpotify(artist)
-  const missing = cardIds.some((id) => !stored?.artists[id])
-  if (stored && !missing && Date.now() - stored.at < PHOTOS_REFRESH_MS) return
-  void refreshPhotos(cardIds, stored)
+export function useCatalogArtist(id: string | undefined, wanted: boolean): SpotifyArtist | null | undefined {
+  const entry = id ? photos[id] : undefined
+  const [, setVersion] = useState(0)
+  const needed = wanted && !!id && !unreachable && !fresh(entry)
+
+  useEffect(() => {
+    if (!needed || !id) return
+    let alive = true
+    void request([id]).then(() => alive && setVersion((v) => v + 1))
+    return () => {
+      alive = false
+    }
+  }, [id, needed])
+
+  if (!wanted || !id) return null
+  // Réponse un peu ancienne : affichée tout de suite, la nouvelle arrive en arrière-plan.
+  if (entry) return entry.a
+  return unreachable ? null : undefined
 }
 
-async function refreshPhotos(cardIds: string[], stored: StoredPhotos | null) {
-  if (cardIds.length === 0) return
-  try {
-    const rows = await callPublic<Row[]>('catalog_photos', { ids: cardIds.slice(0, 500) }, AbortSignal.timeout(8000))
-    if (!rows) return
-    const artists: Record<string, SpotifyArtist> = {}
-    for (const row of rows) {
-      const spotify = spotifyOf(row)
-      if (!spotify) continue
-      artists[row.id] = spotify
-      rememberSpotify(spotify)
-    }
-    localStorage.setItem(PHOTOS_KEY, JSON.stringify({ at: Date.now(), artists: { ...stored?.artists, ...artists } }))
-  } catch {
-    // Hors ligne, catalogue pas encore créé : les cartes demandent leur photo au relais, comme avant.
-  }
+/**
+ * La photo Spotify d'une carte : d'abord la base (catalogue), sinon le relais Spotify (par identifiant
+ * Spotify, ou par nom si `byName`). undefined : réponse en attente.
+ */
+export function useCardSpotify(
+  artist: { id?: string; name: string; spotifyId?: string },
+  wanted: boolean,
+  byName = true,
+): SpotifyArtist | null | undefined {
+  const fromCatalog = useCatalogArtist(artist.id, wanted)
+  const hasPhoto = !!fromCatalog?.images.length
+  // Identifiant Spotify : celui de la carte, sinon celui que la base connaît.
+  const spotifyId = artist.spotifyId ?? fromCatalog?.id
+  const relayWanted = wanted && fromCatalog !== undefined && !hasPhoto && (byName || spotifyId !== undefined)
+  const fromRelay = useSpotifyArtist(artist.name, spotifyId, relayWanted)
+  if (!wanted) return null
+  if (fromCatalog === undefined) return undefined
+  if (hasPhoto) return fromCatalog
+  return fromRelay
 }

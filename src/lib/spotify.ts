@@ -7,9 +7,9 @@ import { fold } from './searchRanking'
  *
  * - Recherche : Spotify classe les artistes par écoutes ; il sert à mettre le bon en haut et à montrer
  *   sa photo dans les résultats (voir musicbrainz.ts).
- * - Cartes : la photo Spotify passe en premier (après ta photo du concert). Elle vient d'abord du
- *   catalogue (catalog.ts, gardée 7 jours sur le téléphone), sinon du relais. Sans réseau ni photo
- *   gardée, la carte prend la photo Wikimedia ou son motif.
+ * - Cartes : la photo Spotify passe en premier (après ta photo du concert). Elle vient de la base
+ *   (catalogue, voir useCardSpotify dans catalog.ts) ; le relais seulement si la base n'en a pas.
+ *   Sans réseau ni photo gardée, la carte prend la photo Wikimedia ou son motif.
  * - Logo Spotify et lien « Ouvrir sur Spotify » sur les cartes et les fiches.
  */
 

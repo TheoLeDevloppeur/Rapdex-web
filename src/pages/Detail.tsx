@@ -8,7 +8,7 @@ import { addCard, getStoredCard, removeCard, setOwnPhoto, undoAdd, type StoredCa
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
-import { useSpotifyArtist } from '../lib/spotify'
+import { useCardSpotify } from '../lib/catalog'
 import { SpotifyIcon } from '../components/SpotifyIcon'
 import { deathFor, longDeathDate, RARITY_LABELS } from '../lib/rarity'
 import { showToast } from '../lib/toast'
@@ -209,7 +209,7 @@ function PhotoBlock({ card }: { card: StoredCard }) {
   const input = useRef<HTMLInputElement>(null)
   const [error, setError] = useState(false)
   // Même photo que la carte : ta photo, sinon Spotify, sinon Wikimedia (voir Card.tsx).
-  const spotify = useSpotifyArtist(card.name, card.spotifyId, !card.ownPhoto)
+  const spotify = useCardSpotify(card, !card.ownPhoto)
   const spotifyPhoto = spotify?.images.length ? spotify : null
 
   async function choose(file: File | undefined) {

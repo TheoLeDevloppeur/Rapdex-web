@@ -2,7 +2,8 @@ import { useState, type CSSProperties } from 'react'
 import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS, type Rarity } from '../lib/rarity'
-import { spotifySrcSet, useSpotifyArtist } from '../lib/spotify'
+import { useCardSpotify } from '../lib/catalog'
+import { spotifySrcSet } from '../lib/spotify'
 import { visualFor, type Pattern } from '../lib/visual'
 import { CardVisual } from './CardVisual'
 import { GenreIcon } from './GenreBadge'
@@ -84,8 +85,8 @@ type Props = {
   /** Numéro affiché en haut à gauche (#0001). */
   number: number
   /**
-   * Chercher la photo Spotify par le nom quand la carte n'a pas d'identifiant Spotify (par défaut oui).
-   * Non pour les cartes des amis : la recherche Spotify est très limitée (quota).
+   * Photo absente de la base (catalog.ts) et carte sans identifiant Spotify : la chercher sur Spotify
+   * par le nom (par défaut oui). Non pour les cartes des amis : la recherche Spotify est très limitée.
    */
   spotifySearch?: boolean
 }
@@ -105,11 +106,7 @@ export function Card({ artist, number, spotifySearch = true }: Props) {
   // Ta photo du concert d'abord, puis la photo Spotify, puis la photo Wikimedia, sinon motif + initiales.
   // La photo Spotify n'est jamais gardée : hors ligne, la carte prend la photo Wikimedia (gardée en cache).
   // Le temps que Spotify réponde (une fois par visite), la carte montre son motif, puis la photo apparaît en fondu.
-  const spotify = useSpotifyArtist(
-    artist.name,
-    artist.spotifyId,
-    !artist.ownPhoto && (spotifySearch || artist.spotifyId !== undefined),
-  )
+  const spotify = useCardSpotify(artist, !artist.ownPhoto, spotifySearch)
   const waiting = !artist.ownPhoto && spotify === undefined
   const spotifyUrl = spotify?.images[0]?.url
   const [failed, setFailed] = useState<string[]>([])

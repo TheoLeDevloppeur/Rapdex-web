@@ -152,7 +152,7 @@ export function Ajouter() {
       <ArtistAvatar
         name={card.name}
         genre={card.genre}
-        lookup={card.ownPhoto ? undefined : { spotifyId: card.spotifyId }}
+        lookup={card.ownPhoto ? undefined : { id: card.id, spotifyId: card.spotifyId }}
         fallback={card.ownPhoto ?? card.photo?.url}
       />,
     )
