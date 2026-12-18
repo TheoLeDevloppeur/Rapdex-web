@@ -19,6 +19,12 @@ on:
 permissions:
   contents: write
 
+# Un seul calcul à la fois (lancé à la main pendant celui du matin) : le second attend son tour,
+# sinon les deux mesureraient les mêmes artistes et se gêneraient à l'envoi.
+concurrency:
+  group: rarete
+  cancel-in-progress: false
+
 jobs:
   rarity:
     runs-on: ubuntu-latest
@@ -50,10 +56,20 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           VITE_SPOTIFY_PROXY: https://rapdex-spotify.theo-rapdex.workers.dev
 
+      # Aussi quand le calcul s'est arrêté en route (temps dépassé, service en panne) : les mesures déjà
+      # faites (scripts/artists.json) sont gardées, le calcul suivant ne les refait pas.
       - name: Enregistrer les fichiers mis à jour
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Un fichier coupé en pleine écriture n'est pas enregistré (il ferait tout recommencer).
+          for f in public/rarity.json scripts/artists.json scripts/catalog.json; do
+            if [ -f "$f" ] && ! node -e "JSON.parse(require('fs').readFileSync('$f', 'utf8'))"; then
+              echo "$f abîmé : pas enregistré."
+              git checkout -- "$f"
+            fi
+          done
           git add public/rarity.json scripts/artists.json scripts/rarity-report.md
           git add scripts/catalog.json 2>/dev/null || true
           if git diff --cached --quiet; then

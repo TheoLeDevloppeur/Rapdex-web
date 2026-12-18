@@ -75,7 +75,11 @@ export function Collection() {
   const [sort, setSort] = useState<Sort>(savedSort)
   function changeSort(value: Sort) {
     setSort(value)
-    localStorage.setItem(SORT_KEY, value)
+    try {
+      localStorage.setItem(SORT_KEY, value)
+    } catch {
+      // Stockage interdit : le tri vaut pour cette visite.
+    }
   }
   const reduced = useReducedMotion()
 

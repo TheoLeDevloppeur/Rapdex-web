@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 const encre = '#0B0B0F' // fond de l'app (DA)
 
-// Dossier où l'appli est servie : « / » en local et sur Netlify, « /Rapdex-web/ » sur GitHub Pages
+// Dossier où l'appli est servie : « / » en local, « /Rapdex-web/ » sur GitHub Pages
 // (theoledevloppeur.github.io/Rapdex-web/, voir .github/workflows/pages.yml qui définit BASE_PATH).
 const base = process.env.BASE_PATH || '/'
 
@@ -40,12 +40,24 @@ export default defineConfig({
       workbox: {
         // Tout ce qu'il faut pour ouvrir l'appli sans réseau (polices woff2 comprises).
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,json}'],
-        // Les adresses comme /carte/xyz ouvrent l'appli même hors ligne (mais pas le relais /api).
+        // Les adresses comme /carte/xyz ouvrent l'appli même hors ligne.
         navigateFallback: `${base}index.html`,
-        navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
-        // Photos d'artistes (Wikimedia Commons) : gardées après le premier affichage, pour la collection hors ligne.
+        // Photos d'artistes (Spotify et Wikimedia Commons) : gardées après le premier affichage, pour la
+        // collection hors ligne et pour ne pas les retélécharger à chaque visite.
         runtimeCaching: [
+          {
+            // Photos Spotify des cartes (i.scdn.co) : une adresse = une image qui ne change jamais.
+            urlPattern: ({ url }) => url.hostname === 'i.scdn.co',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'photos-spotify',
+              // Images « opaques » (balise <img>, sans CORS) : le navigateur les compte large, d'où la
+              // limite et le nettoyage automatique si la place manque.
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 24 * 3600, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             // Les miniatures viennent de thumb.wikimedia.org (ou upload.wikimedia.org) ; pas les API.
             urlPattern: ({ url }) => url.hostname === 'thumb.wikimedia.org' || url.hostname === 'upload.wikimedia.org',

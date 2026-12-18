@@ -28,6 +28,8 @@ export function Detail() {
 
   // La carte se retourne au toucher : ses infos sont au dos.
   const [flipped, setFlipped] = useState(false)
+  /** « +1 » en cours : un double toucher ne compte pas deux concerts. */
+  const adding = useRef(false)
   function flip() {
     setFlipped((f) => !f)
     haptic.selection()
@@ -74,13 +76,21 @@ export function Detail() {
 
   /** Revu en concert : un concert de plus, sans repasser par la recherche (annulable). */
   async function seenAgain() {
-    const previous = await getStoredCard(current.id)
-    await addCard({ id: current.id, name: current.name, genre: current.genre, photo: current.photo })
-    haptic.success()
-    showToast(`Concert ajouté · vu ${current.timesSeen + 1}×`, {
-      label: 'Annuler',
-      run: () => void undoAdd(current.id, previous),
-    })
+    if (adding.current) return
+    adding.current = true
+    try {
+      const previous = await getStoredCard(current.id)
+      await addCard({ id: current.id, name: current.name, genre: current.genre, photo: current.photo })
+      haptic.success()
+      showToast(`Concert ajouté · vu ${current.timesSeen + 1}×`, {
+        label: 'Annuler',
+        run: () => void undoAdd(current.id, previous),
+      })
+    } catch {
+      showToast("Le concert n'a pas pu être ajouté. Réessaie dans un instant.")
+    } finally {
+      adding.current = false
+    }
   }
 
   /** Partage la carte (menu de partage du téléphone, sinon texte copié). */

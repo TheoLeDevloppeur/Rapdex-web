@@ -81,8 +81,9 @@ export function Ajouter() {
     setSavingId(picked.id)
     try {
       // Le compte Spotify montré appartient à un autre artiste du même nom (le rappeur Future, pas le
-      // groupe italien) : la carte va à celui-là, c'est lui que la photo montre.
-      const artist = await rightArtist(picked)
+      // groupe italien) : la carte va à celui-là, c'est lui que la photo montre. Une carte déjà dans la
+      // collection a été vérifiée au lancement (fixSpotifyOwners) : son +1 est immédiat.
+      const artist = owned.has(picked.id) ? picked : await rightArtist(picked)
       const before = owned.get(artist.id)
       const genre = before?.genre ?? artist.genre
       const spotifyId = before?.spotifyId ?? artist.spotifyId
@@ -125,6 +126,9 @@ export function Ajouter() {
         total: result === 'new' ? cards.length + 1 : cards.length,
         unlockedAt: before?.unlockedAt,
       })
+    } catch {
+      // Stockage du téléphone indisponible (navigation privée, plein…) : rien n'a été ajouté.
+      showToast("La carte n'a pas pu être ajoutée. Réessaie dans un instant.")
     } finally {
       setSavingId(null)
     }

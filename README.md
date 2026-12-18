@@ -20,10 +20,12 @@ Autres commandes : `npm run build` (vérifie les types et construit le site), `n
 L'appli n'a besoin d'aucune clé. Seul le calcul de rareté en demande une : copie `.env.example` en `.env.local`
 et remplis `SETLISTFM_API_KEY`. `.env.local` n'est jamais envoyé sur GitHub.
 
-## Mise en ligne (Netlify)
+## Mise en ligne (GitHub Pages)
 
-Chaque push sur `main` reconstruit l'appli (`netlify.toml`). La recherche passe par un relais Netlify
-(`netlify/functions/musicbrainz.mjs`). Variable Netlify optionnelle : `RAPDEX_CONTACT` (contact demandé par MusicBrainz).
+Chaque push sur `main` reconstruit l'appli et la publie sur https://theoledevloppeur.github.io/Rapdex-web/
+(`.github/workflows/pages.yml`), comme chaque calcul de rareté réussi. La recherche appelle MusicBrainz,
+Wikidata et le catalogue Supabase directement ; les photos Spotify de secours passent par le relais
+Cloudflare (`worker/`).
 
 ## Comptes (Discord, optionnel)
 

@@ -13,6 +13,7 @@ import {
   declineRequest,
   formatCode,
   inviteLink,
+  keepInvite,
   pendingInvite,
   refreshSocial,
   resetCodes,
@@ -102,9 +103,11 @@ export function Amis() {
     const token = pendingInvite()
     if (!ready || !token) return
     clearInvite()
-    void addFriend(token).then((result) =>
-      showToast(result.status === 'unknown' ? "Ce lien d'invitation ne marche plus." : addMessage(result)),
-    )
+    void addFriend(token).then((result) => {
+      // Réseau coupé pendant l'envoi : l'invitation est gardée, elle repartira à la prochaine visite.
+      if (result.status === 'error') keepInvite(token)
+      showToast(result.status === 'unknown' ? "Ce lien d'invitation ne marche plus." : addMessage(result))
+    })
   }, [ready])
 
   return (

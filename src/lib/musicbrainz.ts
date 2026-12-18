@@ -21,8 +21,6 @@ import { findBySpotifyIds, findFamousArtists, ownerOf, type FamousArtist, type S
  */
 
 const API = 'https://musicbrainz.org/ws/2/artist'
-/** Relais Netlify (netlify/functions/musicbrainz.mjs) : s'identifie auprès de MusicBrainz et met en cache. */
-const PROXY = '/api/musicbrainz'
 const RETRY_DELAYS_MS = [1500, 3000]
 
 export type MbArtist = {
@@ -97,9 +95,6 @@ export function buildQuery(input: string) {
 }
 
 const cache = new Map<string, MbArtist[]>()
-
-/** En ligne (build de production), on passe par le relais ; en développement, directement par MusicBrainz. */
-let useProxy = import.meta.env.PROD
 
 /** Attente en plus avant d'appeler Spotify (voir searchArtists). */
 const SPOTIFY_DELAY_MS = 500
@@ -460,10 +455,10 @@ async function fetchMusicBrainz(lucene: string, signal?: AbortSignal): Promise<R
     if (!navigator.onLine) throw new SearchError('offline')
 
     // 15 candidats : assez pour que le tri retrouve le bon artiste, les règles n'en gardent que 5.
-    const url = useProxy ? `${PROXY}?${query}` : `${API}?fmt=json&limit=15&${query}`
+    // (Plus de relais : GitHub Pages n'en a pas, MusicBrainz accepte les appels directs du navigateur.)
     let response: Response
     try {
-      response = await fetch(url, { signal, headers: { Accept: 'application/json' } })
+      response = await fetch(`${API}?fmt=json&limit=15&${query}`, { signal, headers: { Accept: 'application/json' } })
     } catch (err) {
       if (signal?.aborted) throw err
       if (!navigator.onLine) throw new SearchError('offline')
@@ -474,13 +469,6 @@ async function fetchMusicBrainz(lucene: string, signal?: AbortSignal): Promise<R
         continue
       }
       throw new SearchError('unknown')
-    }
-
-    // Pas de relais ici (npm run dev, npm run preview) : on passe en direct, sans compter d'essai.
-    if (useProxy && (response.status === 404 || !response.headers.get('content-type')?.includes('json'))) {
-      useProxy = false
-      attempt--
-      continue
     }
 
     if (response.status === 503 && attempt < RETRY_DELAYS_MS.length) {

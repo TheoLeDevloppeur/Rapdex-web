@@ -340,6 +340,8 @@ export function captureInvite() {
 
 export const pendingInvite = () => localStorage.getItem(INVITE_KEY)
 export const clearInvite = () => localStorage.removeItem(INVITE_KEY)
+/** Remet l'invitation de côté (envoi raté, réseau coupé) : elle repartira à la prochaine visite. */
+export const keepInvite = (token: string) => localStorage.setItem(INVITE_KEY, token)
 
 // ---------- Calculs : classement, en commun ----------
 

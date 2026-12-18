@@ -56,7 +56,7 @@
  *                       le classement avant qu'il ne se fige dans les cartes)
  *   --limit=N           ne traiter que les N premiers artistes (pour tester)
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, rename, writeFile } from 'node:fs/promises'
 
 const SEED_FILE = 'scripts/seed-artists.txt'
 const SPECIAL_FILE = 'scripts/special-artists.txt'
@@ -496,7 +496,11 @@ async function main() {
   } catch {
     // Premier lancement : pas encore de cache.
   }
-  const saveCache = () => writeFile(CACHE_FILE, JSON.stringify(sortKeys(cache), null, 2) + '\n')
+  // Écrit à côté puis remplace d'un coup : un arrêt en pleine écriture ne laisse pas un fichier coupé.
+  const saveCache = async () => {
+    await writeFile(`${CACHE_FILE}.tmp`, JSON.stringify(sortKeys(cache), null, 2) + '\n')
+    await rename(`${CACHE_FILE}.tmp`, CACHE_FILE)
+  }
 
   // 0. MBID imposés dans seed-artists.txt : on remplace l'ancienne association (et ses mesures).
   for (const [name, mbid] of pinned) {
