@@ -26,7 +26,15 @@ export type FamousArtist = {
   description?: string
   /** La fiche Wikidata a plusieurs MBID (artiste + un de ses projets) : on ne sait pas lequel est le bon. */
   ambiguous: boolean
+  /** Ses identifiants Spotify (P1902) : la recherche lui donne son compte Spotify, pas à un homonyme. */
+  spotifyIds: string[]
 }
+
+/**
+ * L'artiste (MBID) à qui appartient ce compte Spotify d'après Wikidata, s'il n'y en a qu'un.
+ * undefined : Wikidata ne sait pas, ou plusieurs MBID (on ne sait pas lequel).
+ */
+export const ownerOf = (linked: SpotifyLinked | undefined) => (linked?.mbids.length === 1 ? linked.mbids[0] : undefined)
 
 /**
  * Métiers (P106) et natures (P31) Wikidata qui font d'une fiche un artiste musical.
@@ -66,8 +74,12 @@ export function nameMatches(query: string, name: string) {
   return fold(name).startsWith(fold(query))
 }
 
-/** Ce que Wikidata sait d'un artiste retrouvé par son identifiant Spotify (propriété P1902). */
-export type SpotifyLinked = { mbid?: string; description?: string; country?: string }
+/**
+ * Ce que Wikidata sait d'un artiste retrouvé par son identifiant Spotify (propriété P1902).
+ * mbids : tous ses MBID (plusieurs : l'artiste et un de ses projets, ou deux fiches pour un même
+ * compte Spotify) ; mbid : le premier.
+ */
+export type SpotifyLinked = { mbid?: string; mbids: string[]; name?: string; description?: string; country?: string }
 
 /**
  * Artistes Spotify absents de MusicBrainz : Wikidata les connaît parfois par leur identifiant Spotify,
@@ -75,13 +87,21 @@ export type SpotifyLinked = { mbid?: string; description?: string; country?: str
  * Renvoie une table identifiant Spotify → infos ; vide si Wikidata ne répond pas (on fait sans).
  */
 export async function findBySpotifyIds(ids: string[], signal?: AbortSignal): Promise<Map<string, SpotifyLinked>> {
+  return (await askBySpotifyIds(ids, signal)) ?? new Map()
+}
+
+/** Comme findBySpotifyIds, mais null si Wikidata n'a pas répondu (rien à conclure). */
+export async function askBySpotifyIds(ids: string[], signal?: AbortSignal): Promise<Map<string, SpotifyLinked> | null> {
   const found = new Map<string, SpotifyLinked>()
   const safe = ids.filter((id) => /^[A-Za-z0-9]+$/.test(id))
   if (safe.length === 0) return found
-  const sparql = `SELECT ?sid (SAMPLE(?mbid) AS ?mb) (SAMPLE(?desc) AS ?description) (SAMPLE(?cc) AS ?country) WHERE {
+  const sparql = `SELECT ?sid (GROUP_CONCAT(DISTINCT ?mbid) AS ?mb) (SAMPLE(?desc) AS ?description) (SAMPLE(?cc) AS ?country)
+      (SAMPLE(?fr) AS ?frLabel) (SAMPLE(?en) AS ?enLabel) WHERE {
     VALUES ?sid { ${safe.map((id) => `"${id}"`).join(' ')} }
     ?item wdt:P1902 ?sid.
     OPTIONAL { ?item wdt:P434 ?mbid }
+    OPTIONAL { ?item rdfs:label ?fr FILTER(LANG(?fr) = "fr") }
+    OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") }
     OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
     OPTIONAL { ?item wdt:P495|wdt:P27 ?place. ?place wdt:P297 ?cc }
   } GROUP BY ?sid`
@@ -91,16 +111,25 @@ export async function findBySpotifyIds(ids: string[], signal?: AbortSignal): Pro
       headers: { Accept: 'application/sparql-results+json' },
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     })
-    if (!response.ok) return found
+    if (!response.ok) return null
     const data = await response.json()
-    type Row = Partial<Record<'sid' | 'mb' | 'description' | 'country', { value: string }>>
+    type Row = Partial<Record<'sid' | 'mb' | 'description' | 'country' | 'frLabel' | 'enLabel', { value: string }>>
     for (const row of (data.results?.bindings ?? []) as Row[]) {
-      if (row.sid) found.set(row.sid.value, { mbid: row.mb?.value, description: row.description?.value, country: row.country?.value })
+      if (!row.sid) continue
+      const mbids = row.mb?.value.split(' ').filter(Boolean) ?? []
+      found.set(row.sid.value, {
+        mbid: mbids[0],
+        mbids,
+        name: row.frLabel?.value ?? row.enLabel?.value,
+        description: row.description?.value,
+        country: row.country?.value,
+      })
     }
+    return found
   } catch (err) {
     if (signal?.aborted) throw err
+    return null
   }
-  return found
 }
 
 /**
@@ -154,7 +183,8 @@ async function fetchFamous(input: string, signal?: AbortSignal): Promise<FamousA
   const sparql = `SELECT ?item ?links (GROUP_CONCAT(DISTINCT ?mbid) AS ?mbids) (SAMPLE(?fr) AS ?frLabel)
       (SAMPLE(?en) AS ?enLabel) (SAMPLE(?desc) AS ?description) (SAMPLE(?cc) AS ?country)
       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?job), "entity/")) AS ?jobs)
-      (GROUP_CONCAT(DISTINCT STRAFTER(STR(?kind), "entity/")) AS ?kinds) WHERE {
+      (GROUP_CONCAT(DISTINCT STRAFTER(STR(?kind), "entity/")) AS ?kinds)
+      (GROUP_CONCAT(DISTINCT ?sp) AS ?spotifyIds) WHERE {
     VALUES ?item { ${qids.map((q) => `wd:${q}`).join(' ')} }
     ?item wdt:P434 ?mbid; wikibase:sitelinks ?links.
     OPTIONAL { ?item rdfs:label ?fr FILTER(LANG(?fr) = "fr") }
@@ -163,14 +193,18 @@ async function fetchFamous(input: string, signal?: AbortSignal): Promise<FamousA
     OPTIONAL { ?item wdt:P495|wdt:P27 ?place. ?place wdt:P297 ?cc }
     OPTIONAL { ?item wdt:P106 ?job }
     OPTIONAL { ?item wdt:P31 ?kind }
+    OPTIONAL { ?item wdt:P1902 ?sp }
   } GROUP BY ?item ?links`
   const data = await getJson(`${SPARQL}?format=json&query=${encodeURIComponent(sparql)}`, {
     headers: { Accept: 'application/sparql-results+json' },
   })
   type Binding = Partial<
-    Record<'mbids' | 'links' | 'frLabel' | 'enLabel' | 'description' | 'country' | 'jobs' | 'kinds', { value: string }>
+    Record<
+      'mbids' | 'links' | 'frLabel' | 'enLabel' | 'description' | 'country' | 'jobs' | 'kinds' | 'spotifyIds',
+      { value: string }
+    >
   >
-  const codes = (b: Binding, key: 'jobs' | 'kinds') => b[key]?.value.split(' ').filter(Boolean) ?? []
+  const codes = (b: Binding, key: 'jobs' | 'kinds' | 'spotifyIds') => b[key]?.value.split(' ').filter(Boolean) ?? []
   const found: FamousArtist[] = []
   for (const b of (data.results?.bindings ?? []) as Binding[]) {
     const fr = b.frLabel?.value
@@ -186,6 +220,7 @@ async function fetchFamous(input: string, signal?: AbortSignal): Promise<FamousA
         country: b.country?.value,
         description: b.description?.value,
         ambiguous: mbids.length > 1,
+        spotifyIds: codes(b, 'spotifyIds'),
       })
     }
   }

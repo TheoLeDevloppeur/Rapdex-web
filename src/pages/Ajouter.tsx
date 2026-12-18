@@ -5,13 +5,14 @@ import { addCard, checkDeaths, fillMissingPhotos, getStoredCard, undoAdd, type S
 import { checkArtists, OLDEST_YEAR } from '../lib/eligibility'
 import type { Genre } from '../lib/genre'
 import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
-import type { MbArtist } from '../lib/musicbrainz'
+import { guessGenre, type MbArtist } from '../lib/musicbrainz'
 import { findArtistInfoQuickly } from '../lib/photo'
 import { displayRarity } from '../lib/rarity'
 import { fold } from '../lib/searchRanking'
 import { showToast } from '../lib/toast'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
 import { useCards } from '../lib/useCards'
+import { findBySpotifyIds, ownerOf } from '../lib/wikidataFame'
 import './Ajouter.css'
 
 const ERROR_TEXT = {
@@ -35,6 +36,28 @@ type Addable = { id: string; name: string; genre: Genre; spotifyId?: string; fro
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 
+const isMbid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
+
+/**
+ * L'artiste à qui appartient vraiment le compte Spotify du résultat touché, d'après Wikidata.
+ * Deux artistes du même nom (le rappeur Future et un groupe italien) : la recherche a pu donner le
+ * compte (et la photo) de l'un à l'autre ; la carte va à celui que la photo montre.
+ * Wikidata muet ou sans avis : le résultat touché, tel quel.
+ */
+async function rightArtist(picked: Addable): Promise<Addable> {
+  if (!picked.spotifyId || !(isMbid(picked.id) || picked.id.startsWith('spotify:'))) return picked
+  const linked = (await findBySpotifyIds([picked.spotifyId])).get(picked.spotifyId)
+  const owner = ownerOf(linked)
+  if (!owner || owner === picked.id) return picked
+  return {
+    ...picked,
+    id: owner,
+    name: linked?.name ?? picked.name,
+    genre: linked?.description ? guessGenre({ name: picked.name, disambiguation: linked.description }) : picked.genre,
+    fromCatalog: false,
+  }
+}
+
 export function Ajouter() {
   const [query, setQuery] = useState('')
   const { state, retry, searchEverywhere } = useArtistSearch(query)
@@ -53,13 +76,16 @@ export function Ajouter() {
    * Le genre est deviné automatiquement (voir guessGenre) ; un artiste déjà vu garde le sien.
    * Nouvelle carte : on cherche d'abord sa photo Wikimedia (4 s au plus) pour que la révélation l'affiche.
    */
-  async function add(artist: Addable) {
+  async function add(picked: Addable) {
     if (!cards || saving) return
-    setSavingId(artist.id)
-    const before = owned.get(artist.id)
-    const genre = before?.genre ?? artist.genre
-    const spotifyId = before?.spotifyId ?? artist.spotifyId
+    setSavingId(picked.id)
     try {
+      // Le compte Spotify montré appartient à un autre artiste du même nom (le rappeur Future, pas le
+      // groupe italien) : la carte va à celui-là, c'est lui que la photo montre.
+      const artist = await rightArtist(picked)
+      const before = owned.get(artist.id)
+      const genre = before?.genre ?? artist.genre
+      const spotifyId = before?.spotifyId ?? artist.spotifyId
       // Nouvelle carte : seulement un artiste de musique sur Spotify qu'on a pu voir en concert (déjà
       // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts). Un artiste du
       // catalogue a été vérifié par le calcul quotidien : pas besoin de recommencer.

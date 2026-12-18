@@ -2,8 +2,12 @@ import Dexie, { type Table } from 'dexie'
 import { checkArtists, knownVerdict } from './eligibility'
 import { findOnSpotify } from './spotify'
 import type { Genre } from './genre'
+import { guessGenre } from './musicbrainz'
 import { findArtistInfo, findDeath, type WikiPhoto } from './photo'
 import { knownRarity, rarityFormula, type Rarity } from './rarity'
+import { askBySpotifyIds, ownerOf } from './wikidataFame'
+
+const isMbid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
 
 /**
  * Une carte telle qu'elle est enregistrée sur le téléphone (IndexedDB).
@@ -402,6 +406,101 @@ export async function removeIneligibleCards(): Promise<{ removed: string[]; pend
     return { removed: [], pending: true }
   } finally {
     sorting = false
+  }
+}
+
+// ---------- Compte Spotify d'un homonyme ----------
+
+/** Réponses de Wikidata (compte Spotify → son artiste), gardées 30 jours : une question par compte. */
+const OWNERS_KEY = 'rapdex-spotify-proprietaires'
+const OWNERS_MAX_AGE_MS = 30 * 24 * 3600 * 1000
+const OWNERS_CHUNK = 50
+let fixingOwners = false
+
+/**
+ * Cartes qui portent le compte Spotify d'un autre artiste du même nom : la recherche donnait le compte
+ * Spotify (et la photo) au premier résultat de ce nom (le groupe italien « Future » avait celui du
+ * rappeur Future). Wikidata dit à quel artiste (MBID) appartient chaque compte Spotify : la carte
+ * passe à cet artiste, c'est lui que sa photo montrait. Si tu as déjà sa carte, les deux sont
+ * fusionnées (concerts additionnés, premier concert le plus ancien) ; sinon la carte change d'artiste.
+ * Renvoie les noms des cartes corrigées.
+ */
+export async function fixSpotifyOwners(): Promise<string[]> {
+  if (fixingOwners || !navigator.onLine) return []
+  fixingOwners = true
+  try {
+    let owners: Record<string, { o: string | null; t: number }> = {}
+    try {
+      owners = JSON.parse(localStorage.getItem(OWNERS_KEY) ?? '{}')
+    } catch {
+      owners = {}
+    }
+    const now = Date.now()
+    // Cartes MusicBrainz avec un compte Spotify, et cartes « spotify:… » (un artiste que la recherche
+    // ne connaissait que par Spotify, alors qu'il a une fiche MusicBrainz : Diam's en double).
+    const sidOf = (c: StoredCard) => c.spotifyId ?? (c.id.startsWith('spotify:') ? c.id.slice('spotify:'.length) : undefined)
+    const cards = (await db.cards.toArray()).filter((c) => isLive(c) && sidOf(c) && (isMbid(c.id) || c.id.startsWith('spotify:')))
+    const toAsk = [...new Set(cards.map((c) => sidOf(c)!))].filter((sid) => !(now - (owners[sid]?.t ?? 0) < OWNERS_MAX_AGE_MS))
+    const infos = new Map<string, { name?: string; description?: string }>()
+    for (let i = 0; i < toAsk.length; i += OWNERS_CHUNK) {
+      const chunk = toAsk.slice(i, i + OWNERS_CHUNK)
+      const found = await askBySpotifyIds(chunk)
+      if (!found) break // Wikidata muet : on réessaiera au prochain lancement.
+      for (const sid of chunk) {
+        owners[sid] = { o: ownerOf(found.get(sid)) ?? null, t: now }
+        infos.set(sid, { name: found.get(sid)?.name, description: found.get(sid)?.description })
+      }
+    }
+    try {
+      localStorage.setItem(OWNERS_KEY, JSON.stringify(owners))
+    } catch {
+      // Stockage plein : on redemandera.
+    }
+
+    const fixed: string[] = []
+    for (const card of cards) {
+      const sid = sidOf(card)!
+      const owner = owners[sid]?.o
+      if (!owner || owner === card.id) continue
+      // Nom et description du bon artiste ; demandés à Wikidata cette fois-ci seulement (sinon : ceux de la carte).
+      const { name: rightName, description } = infos.get(sid) ?? {}
+      await db.transaction('rw', db.cards, async () => {
+        const at = new Date().toISOString()
+        const target = await db.cards.get(owner)
+        if (isLive(target)) {
+          await db.cards.update(owner, {
+            timesSeen: target.timesSeen + card.timesSeen,
+            unlockedAt: card.unlockedAt < target.unlockedAt ? card.unlockedAt : target.unlockedAt,
+            lastSeenAt: card.lastSeenAt > target.lastSeenAt ? card.lastSeenAt : target.lastSeenAt,
+            note: target.note ?? card.note,
+            ownPhoto: target.ownPhoto ?? card.ownPhoto,
+            spotifyId: target.spotifyId ?? sid,
+            ...touched(at),
+          })
+        } else {
+          // La carte change d'artiste : sa rareté, sa photo Wikimedia et son décès sont ceux du bon.
+          const rarity = knownRarity(owner)
+          const { rarity: _r, rarityFrozenAt: _f, photo: _p, photoCheckedAt: _pc, death: _d, deathCheckedAt: _dc, deletedAt: _x, ...rest } = card
+          await db.cards.put({
+            ...rest,
+            id: owner,
+            name: rightName ?? card.name,
+            spotifyId: sid,
+            genre: description ? guessGenre({ name: card.name, disambiguation: description }) : card.genre,
+            ...(rarity ? { rarity, rarityFrozenAt: at } : {}),
+            ...touched(at),
+          })
+        }
+        await db.cards.update(card.id, { deletedAt: at, ...touched(at) })
+      })
+      fixed.push(card.name)
+    }
+    if (fixed.length > 0) changed()
+    return fixed
+  } catch {
+    return []
+  } finally {
+    fixingOwners = false
   }
 }
 

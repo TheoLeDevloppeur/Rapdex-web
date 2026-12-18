@@ -197,6 +197,16 @@ async function upsert(rows) {
   }
 }
 
+/** Efface ces artistes du catalogue. */
+async function remove(ids) {
+  const list = ids.map((id) => `"${id.replace(/"/g, '')}"`).join(',')
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/artists?id=in.(${encodeURIComponent(list)})`, {
+    method: 'DELETE',
+    headers: { apikey: SECRET_KEY, Prefer: 'return=minimal' },
+  })
+  if (!response.ok) throw new Error(`Supabase : ${response.status} ${await response.text()}`)
+}
+
 // ---------- Programme principal ----------
 
 async function main() {
@@ -282,7 +292,7 @@ async function main() {
 
   // 4. Lignes du catalogue : seulement les artistes sur Spotify, pas les tout petits comptes
   const seenAt = new Date().toISOString()
-  const rows = []
+  let rows = []
   for (const id of ids) {
     const e = cache[id]
     if (!e?.name || !e.spotifyId) continue
@@ -304,10 +314,27 @@ async function main() {
       seen_at: seenAt,
     })
   }
+  // Un compte Spotify n'appartient qu'à un artiste. Deux artistes du même nom avec le même compte (le
+  // groupe italien « Future » avait reçu celui du rappeur par la carte d'un joueur) : il va à celui
+  // dont la fiche MusicBrainz donne ce compte, sinon au plus suivi sur Deezer. L'autre sort du catalogue.
+  const bySpotify = new Map()
+  for (const row of rows) bySpotify.set(row.spotify_id, [...(bySpotify.get(row.spotify_id) ?? []), row])
+  const dropped = new Set()
+  for (const [spotifyId, same] of bySpotify) {
+    if (same.length < 2) continue
+    const linked = (row) => cache[row.id].mbSpotifyId === spotifyId || row.id === `spotify:${spotifyId}`
+    const [keep] = [...same].sort((a, b) => Number(linked(b)) - Number(linked(a)) || (b.fans ?? 0) - (a.fans ?? 0))
+    for (const row of same) if (row !== keep) dropped.add(row.id)
+    console.log(`  Compte Spotify ${spotifyId} : gardé pour ${keep.name} [${keep.id.slice(0, 8)}], retiré de ${same.length - 1} homonyme(s).`)
+  }
+  rows = rows.filter((row) => !dropped.has(row.id))
+
   const withPhoto = rows.filter((r) => r.images.length > 0).length
   console.log(`${rows.length} artistes au catalogue (${withPhoto} avec photo Spotify), ${ids.length - rows.length} sans Spotify connu.`)
   if (dryRun) return console.log('Essai : rien envoyé à Supabase.')
   await upsert(rows)
+  // Homonymes retirés : effacés tout de suite (sinon ils resteraient visibles 10 jours).
+  if (dropped.size > 0) await remove([...dropped])
   console.log('Catalogue envoyé à Supabase.')
 }
 

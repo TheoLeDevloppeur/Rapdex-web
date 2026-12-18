@@ -11,7 +11,7 @@ import {
   type MbCandidate,
 } from './searchRanking'
 import { searchSpotify, type SpotifyArtist } from './spotify'
-import { findBySpotifyIds, findFamousArtists, type FamousArtist } from './wikidataFame'
+import { findBySpotifyIds, findFamousArtists, ownerOf, type FamousArtist, type SpotifyLinked } from './wikidataFame'
 
 /**
  * Recherche d'artistes dans MusicBrainz (gratuit, sans clé).
@@ -111,8 +111,9 @@ const MAX_FAMOUS_EXTRA = 5
 
 // « -5 » : les recherches gardées d'avant le tri (non-musiciens, artistes d'avant 2000, noms qui ne
 // correspondent pas, artistes absents de Spotify, petits comptes) sont oubliées. « -7 » : Sasso et les
-// autres artistes bloqués à tort par le contrôle du nom reviennent.
-const STORE_KEY = 'rapdex-recherches-7'
+// autres artistes bloqués à tort par le contrôle du nom reviennent. « -8 » : un compte Spotify va à son
+// artiste, plus au premier homonyme (le groupe italien « Future » avait celui du rappeur).
+const STORE_KEY = 'rapdex-recherches-8'
 const KEEP_MS = 24 * 60 * 60 * 1000
 const MAX_STORED = 60
 
@@ -316,7 +317,11 @@ async function combine(
       .filter((a) => !isArtist(a) || describedAsNotMusic(a) || knownVerdict(a.id) === 'not-music')
       .map((a) => fold(a.name)),
   )
-  if (spotifyOrNull) return withSpotify(input, ranked, spotifyOrNull, { ghosts, blocked }, complete, signal)
+  // Comptes Spotify connus de Wikidata, par MBID : « Future » le rappeur a le sien, le groupe italien
+  // du même nom non. Le compte Spotify va à son artiste, pas au premier homonyme.
+  const spotifyIdsOf = new Map<string, string[]>()
+  for (const f of famous) if (f.spotifyIds.length) spotifyIdsOf.set(f.mbid, f.spotifyIds)
+  if (spotifyOrNull) return withSpotify(input, ranked, spotifyOrNull, { ghosts, blocked, spotifyIdsOf }, complete, signal)
   // Spotify ne répond pas (en pause, hors service) : une fiche maigre au nom exact de ce qui est tapé
   // revient quand même (« bedry » → Bedry, « French rapper »), sinon l'artiste serait introuvable.
   const exact = ghosts.find((g) => fold(g.name) === target)
@@ -346,7 +351,7 @@ async function withSpotify(
   input: string,
   results: MbArtist[],
   spotify: SpotifyArtist[],
-  mb: { ghosts: MbArtist[]; blocked: Set<string> },
+  mb: { ghosts: MbArtist[]; blocked: Set<string>; spotifyIdsOf: Map<string, string[]> },
   complete: boolean,
   signal?: AbortSignal,
 ): Promise<MbArtist[]> {
@@ -355,13 +360,29 @@ async function withSpotify(
   const rescued: { artist: MbArtist; index: number }[] = []
   const used = new Set<MbArtist>()
   const unmatched: { artist: SpotifyArtist; index: number }[] = []
+  // Liste finale : à qui appartient chaque compte Spotify, d'après Wikidata (une requête pour tous).
+  const wiki = complete ? await findBySpotifyIds(spotify.map((s) => s.id), signal) : new Map<string, SpotifyLinked>()
+  // Ce compte Spotify peut aller à ce résultat : c'est le sien d'après Wikidata, ou Wikidata ne sait
+  // pas. Sinon c'est un homonyme : le groupe italien « Future » n'a pas le compte du rappeur.
+  const owns = (r: MbArtist, s: SpotifyArtist) => ownerOf(wiki.get(s.id)) === r.id || !!mb.spotifyIdsOf.get(r.id)?.includes(s.id)
+  const mayHave = (r: MbArtist, s: SpotifyArtist) => {
+    const owner = ownerOf(wiki.get(s.id))
+    if (owner) return owner === r.id
+    const ids = mb.spotifyIdsOf.get(r.id)
+    return !ids || ids.includes(s.id)
+  }
   spotify.forEach((s, index) => {
     const name = fold(s.name)
-    const match = results.find((r) => !position.has(r) && fold(r.name) === name)
+    const match =
+      results.find((r) => !position.has(r) && owns(r, s)) ??
+      results.find((r) => !position.has(r) && fold(r.name) === name && mayHave(r, s))
     if (match) return void position.set(match, index)
-    // Homonyme Spotify d'un résultat déjà associé (deuxième « Dave ») : rien.
+    // Homonyme Spotify d'un résultat déjà associé (deuxième « Dave ») : rien. Sauf si Wikidata donne
+    // son artiste et qu'il n'est pas dans les résultats : ajouté plus bas (comme un artiste « seul »).
+    const owner = ownerOf(wiki.get(s.id))
+    if (owner && !results.some((r) => r.id === owner) && fold(s.name) === target) return void unmatched.push({ artist: s, index })
     if (results.some((r) => fold(r.name) === name)) return
-    const ghost = mb.ghosts.find((g) => !used.has(g) && fold(g.name) === name)
+    const ghost = mb.ghosts.find((g) => !used.has(g) && fold(g.name) === name && mayHave(g, s))
     if (ghost) {
       used.add(ghost)
       return void rescued.push({ artist: { ...ghost, spotify: s }, index })
@@ -383,10 +404,6 @@ async function withSpotify(
   // Fiches repêchées sans description (BB Trickz) : Wikidata la donne parfois, pour deviner le genre.
   const vague = complete ? rescued.filter((r) => !r.artist.disambiguation && r.artist.spotify) : []
   if (alone.length > 0 || vague.length > 0) {
-    const wiki = await findBySpotifyIds(
-      [...alone.map((a) => a.artist.id), ...vague.map((v) => v.artist.spotify!.id)],
-      signal,
-    )
     for (const v of vague) {
       const info = wiki.get(v.artist.spotify!.id)
       if (!info?.description) continue

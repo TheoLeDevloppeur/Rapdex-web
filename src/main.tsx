@@ -15,7 +15,7 @@ import { Layout } from './components/Layout'
 import { startAuth } from './lib/auth'
 import { startSync } from './lib/sync'
 import { loadCatalogPhotos } from './lib/catalog'
-import { checkDeaths, fillMissingPhotos, freezeRarities, getCards, removeIneligibleCards } from './lib/db'
+import { checkDeaths, fillMissingPhotos, fixSpotifyOwners, freezeRarities, getCards, removeIneligibleCards } from './lib/db'
 import { showToast } from './lib/toast'
 import { loadRarities } from './lib/rarity'
 import { captureInvite } from './lib/social'
@@ -73,6 +73,15 @@ window.addEventListener('online', () => void checkDeaths())
 // tard (5 fois au plus), puis à la prochaine ouverture de l'appli.
 let sortRetries = 0
 async function sortCards() {
+  // D'abord les cartes qui portaient le compte Spotify d'un homonyme (le groupe italien « Future » avec
+  // la photo du rappeur) : elles passent au bon artiste, fusionnées si tu l'avais déjà.
+  const merged = await fixSpotifyOwners()
+  if (merged.length > 0) {
+    showToast(
+      `${merged.join(', ')} : ${merged.length > 1 ? "cartes au nom d'un homonyme, corrigées" : "carte au nom d'un homonyme, corrigée"}. ` +
+        'Tes concerts sont gardés sur la bonne carte.',
+    )
+  }
   const { removed: names, pending } = await removeIneligibleCards()
   if (pending && sortRetries++ < 5) setTimeout(() => void sortCards(), 60_000)
   if (names.length === 0) return
