@@ -22,6 +22,11 @@
  * Puis classement par centiles parmi les artistes collectionnés par les joueurs : 10 % légendaire,
  * 15 % épique, 30 % rare, 45 % commune. Les autres artistes de la liste prennent la rareté du seuil
  * qu'ils atteignent.
+ * Rareté figée : la première rareté donnée à un artiste ne change plus (sauf s'il devient icône) ; le
+ * calcul du jour ne sert qu'aux nouveaux artistes. Tout le monde a la même rareté pour le même artiste.
+ *
+ * Artistes suivis aussi : ceux que la recherche de l'appli a fait entrer au catalogue (scripts/catalog.json,
+ * « requested »), MAX_NEW_FROM_SEARCH nouveaux par calcul.
  *
  * Icône (au-dessus de légendaire, hors classement) : les monuments de la musique, dont parlent au moins
  * ICON_MIN_WIKIPEDIAS Wikipédia (Michael Jackson : 325 langues, Beyoncé 180, Rihanna 159), plus ceux
@@ -92,9 +97,19 @@ const MAX_SETLIST_PAGES = 12
 const MEASURE_MAX_AGE_MS = 6 * 24 * 3600 * 1000
 /**
  * Version du calcul, écrite dans rarity.json. Quand elle change, l'appli refige une fois la rareté
- * des cartes déjà obtenues (src/lib/db.ts, freezeRarities). 1 : vues Wikipédia ; 2 : fans Deezer.
+ * des cartes déjà obtenues (src/lib/db.ts, freezeRarities). 1 : vues Wikipédia ; 2 : fans Deezer ;
+ * 3 : rareté figée par artiste (même calcul que 2 : les cartes prennent une fois la rareté figée de
+ * leur artiste, tout le monde a ainsi la même).
  */
-const FORMULA = 2
+const FORMULA = 3
+/** Depuis cette version, le calcul est le même : les raretés déjà données sont gardées (figées). */
+const SAME_CALC_SINCE = 2
+/**
+ * Artistes venus des recherches de l'appli (scripts/catalog.json) mesurés pour la première fois, au plus
+ * par calcul (quota setlist.fm : 1 440 requêtes par jour, jusqu'à 12 par artiste). Les autres attendent.
+ */
+const MAX_NEW_FROM_SEARCH = 50
+const CATALOG_FILE = 'scripts/catalog.json'
 
 const args = process.argv.slice(2)
 const resolveOnly = args.includes('--resolve-only')
@@ -523,6 +538,8 @@ async function main() {
   const collectedKeys = new Set()
   const collected = limit === Infinity ? await collectedArtists() : []
   const mbidOf = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+  /** MBID écartés (pas musiciens, trop anciens) : leur ancienne rareté n'est pas gardée. */
+  const removedIds = new Set()
   if (collected.length) {
     // Non-musiciens et artistes trop anciens ajoutés par des joueurs : ni rareté, ni place dans l'Index.
     const excluded = await ineligibleMbids(
@@ -536,6 +553,7 @@ async function main() {
         followed.delete(key)
       }
     }
+    excluded.forEach((id) => removedIds.add(id))
     if (excluded.size) console.log(`Écartés (pas musiciens ou trop anciens) : ${excluded.size} artistes des joueurs.`)
     const byMbid = new Map(Object.entries(cache).filter(([, e]) => e.mbid).map(([key, e]) => [e.mbid, key]))
     let fresh = 0
@@ -557,6 +575,36 @@ async function main() {
       collectedKeys.add(key)
     }
     console.log(`Collections des joueurs : ${collected.length} artistes, dont ${fresh} nouveaux à suivre.`)
+  }
+
+  // Artistes entrés au catalogue grâce aux recherches de l'appli (vérifiés par scripts/catalog.mjs) :
+  // ils reçoivent aussi une rareté, figée comme les autres.
+  if (limit === Infinity) {
+    let catalog = {}
+    try {
+      catalog = JSON.parse(await readText(CATALOG_FILE))
+    } catch {
+      // Pas encore de catalogue.
+    }
+    const byMbid = new Map(Object.entries(cache).filter(([, e]) => e.mbid).map(([key, e]) => [e.mbid, key]))
+    let fromSearch = 0
+    for (const [id, entry] of Object.entries(catalog)) {
+      if (!entry?.requested || !entry.name) continue
+      if (id.startsWith('spotify:')) {
+        spotifyOnly.add(id)
+        continue
+      }
+      if (!mbidOf.test(id) || removedIds.has(id)) continue
+      let key = byMbid.get(id)
+      if (!key) {
+        key = cache[entry.name] ? `${entry.name} [${id.slice(0, 8)}]` : entry.name
+        cache[key] = { mbid: id, mbName: entry.name, fromSearch: true }
+        byMbid.set(id, key)
+      }
+      followed.add(key)
+      fromSearch++
+    }
+    if (fromSearch) console.log(`Venus des recherches de l'appli (catalogue) : ${fromSearch} artistes suivis.`)
   }
   let artists = [...followed]
   await saveCache()
@@ -600,6 +648,7 @@ async function main() {
     const out = artists.filter((name) => banned.has(cache[name]?.mbid))
     console.log(`Écartés de la liste (pas musiciens ou partis avant ${OLDEST_YEAR}) : ${out.join(', ')}`)
     artists = artists.filter((name) => !banned.has(cache[name]?.mbid))
+    banned.forEach((id) => removedIds.add(id))
   }
 
   // 2 à 4. Demande (fans Deezer) et offre (concerts sur 3 ans), chacune au plus une fois par semaine
@@ -607,7 +656,11 @@ async function main() {
   const recent = (date) => date && now - Date.parse(date) < MEASURE_MAX_AGE_MS
   const measurable = artists.filter((name) => cache[name]?.mbid)
   const isFresh = (e) => recent(e.fansAt) && e.fans !== undefined && (e.fans === 0 || (recent(e.measuredAt) && e.concerts))
-  const todo = measurable.filter((name) => !isFresh(cache[name]))
+  // Venus des recherches et jamais mesurés : MAX_NEW_FROM_SEARCH par calcul (les autres attendent).
+  let newFromSearch = 0
+  const todo = measurable
+    .filter((name) => !isFresh(cache[name]))
+    .filter((name) => !(cache[name].fromSearch && cache[name].fans === undefined) || newFromSearch++ < MAX_NEW_FROM_SEARCH)
   console.log(
     `\nFans Deezer et concerts des 3 dernières années : ` +
       `${todo.length} artistes à mesurer, ${measurable.length - todo.length} déjà mesurés cette semaine.`,
@@ -739,19 +792,41 @@ async function main() {
     const tier = TIERS.find((t) => share <= t.upTo).rarity
     minScore[tier] = row.score // trié du meilleur au moins bon : le dernier vu est le seuil
   })
-  for (const row of rows) {
-    row.rarity = iconMbids.has(row.mbid)
-      ? 'icone'
-      : TIERS.find((t) => t.rarity === 'commune' || (minScore[t.rarity] !== undefined && row.score >= minScore[t.rarity])).rarity
+  // Rareté figée : celle déjà donnée à l'artiste (rarity.json d'avant) est gardée ; le classement du
+  // jour ne sert qu'aux nouveaux. Une icône reste un statut : elle passe devant.
+  let previous = {}
+  try {
+    previous = JSON.parse(await readText(OUTPUT_FILE))
+  } catch {
+    // Premier calcul.
   }
+  const carryOver = (Number(previous.$formule) || 1) >= SAME_CALC_SINCE
+  const isTier = (r) => TIERS.some((t) => t.rarity === r)
+  const frozenOf = (id) => (carryOver && isTier(previous[id]) ? previous[id] : undefined)
+  let newlyRated = 0
+  for (const row of rows) {
+    const computed = TIERS.find((t) => t.rarity === 'commune' || (minScore[t.rarity] !== undefined && row.score >= minScore[t.rarity])).rarity
+    row.frozen = frozenOf(row.mbid)
+    if (!row.frozen && !iconMbids.has(row.mbid)) newlyRated++
+    row.rarity = iconMbids.has(row.mbid) ? 'icone' : (row.frozen ?? computed)
+  }
+  // Déjà notés mais pas recalculés aujourd'hui (mesure en panne, plus suivis…) : ils gardent leur rareté,
+  // sauf les artistes écartés (pas musiciens, trop anciens) et les anciennes icônes qui ne le sont plus.
+  const kept = carryOver
+    ? Object.fromEntries(
+        Object.entries(previous).filter(([id, r]) => !id.startsWith('$') && isTier(r) && !removedIds.has(id)),
+      )
+    : {}
+  console.log(`Rareté figée : ${rows.length - newlyRated} artistes gardent la leur, ${newlyRated} nouveaux classés.`)
   console.log(
     `Classement sur ${pool === playerPool ? `les ${pool.length} artistes collectionnés` : `les ${pool.length} artistes (pas encore assez de collections)`}.`,
   )
 
   // 6. Fichiers de sortie
   const rarity = sortKeys({
-    ...Object.fromEntries(unscored.map((u) => [u.mbid, 'commune'])),
-    ...Object.fromEntries([...spotifyOnly].map((id) => [id, 'commune'])),
+    ...kept,
+    ...Object.fromEntries(unscored.map((u) => [u.mbid, frozenOf(u.mbid) ?? 'commune'])),
+    ...Object.fromEntries([...spotifyOnly].map((id) => [id, frozenOf(id) ?? 'commune'])),
     ...Object.fromEntries(rows.map((r) => [r.mbid, r.rarity])),
     // Icône même sans mesure possible (pas sur Deezer…) : c'est la notoriété qui compte.
     ...Object.fromEntries([...iconMbids].map((mbid) => [mbid, 'icone'])),

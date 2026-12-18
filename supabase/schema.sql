@@ -135,6 +135,31 @@ create table if not exists public.artists (
 
 create index if not exists artists_search on public.artists using gin (search extensions.gin_trgm_ops);
 
+-- Rareté de l'artiste (décembre 2026), copiée de public/rarity.json par scripts/catalog.mjs. Figée : la
+-- première rareté donnée à un artiste ne change plus (sauf s'il devient icône), tout le monde a la même
+-- pour le même artiste. La règle est tenue ici aussi (artists_keep_rarity), pas seulement par le calcul.
+alter table public.artists add column if not exists rarity text
+  check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone'));
+alter table public.artists add column if not exists rarity_frozen_at timestamptz;
+
+create or replace function public.artists_keep_rarity() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if old.rarity is not null
+     and (new.rarity is null or (new.rarity is distinct from old.rarity and new.rarity <> 'icone')) then
+    new.rarity := old.rarity;
+    new.rarity_frozen_at := old.rarity_frozen_at;
+  elsif new.rarity is not distinct from old.rarity then
+    new.rarity_frozen_at := old.rarity_frozen_at;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists artists_keep_rarity on public.artists;
+create trigger artists_keep_rarity before update on public.artists
+  for each row execute function public.artists_keep_rarity();
+
 revoke all on public.artists from anon, authenticated;
 grant all on public.artists to service_role;
 alter table public.artists enable row level security;
@@ -181,6 +206,81 @@ $$;
 
 revoke all on function public.search_catalog(text), public.catalog_photos(text[]) from public;
 grant execute on function public.search_catalog(text), public.catalog_photos(text[]) to anon, authenticated;
+
+-- Artistes proposés au catalogue (décembre 2026) : ceux que la recherche complète de l'appli a trouvés
+-- (MusicBrainz, Wikidata, Spotify) et que le catalogue n'a pas encore. Le calcul quotidien
+-- (scripts/catalog.mjs) les revérifie (musicien, sur scène depuis 2000, compte Spotify à lui, assez de
+-- fans Deezer) avant de les ajouter : le catalogue se remplit au fur et à mesure des recherches.
+-- verdict : null = à vérifier, « ok » = ajouté, autre = refusé (reproposable au bout de 30 jours).
+create table if not exists public.artist_requests (
+  id         text        primary key
+             check (id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' or id ~ '^spotify:[A-Za-z0-9]{10,40}$'),
+  name       text        not null check (char_length(name) between 1 and 200),
+  spotify_id text        check (spotify_id ~ '^[A-Za-z0-9]{10,40}$'),
+  -- Photos Spotify vues par l'appli : [{ url, width }] (i.scdn.co seulement)
+  images     jsonb       not null default '[]',
+  asks       integer     not null default 1,
+  asked_at   timestamptz not null default now(),
+  verdict    text        check (char_length(verdict) <= 30),
+  checked_at timestamptz
+);
+
+create index if not exists artist_requests_todo on public.artist_requests (asks desc, asked_at) where verdict is null;
+
+revoke all on public.artist_requests from anon, authenticated;
+grant all on public.artist_requests to service_role;
+alter table public.artist_requests enable row level security;
+
+-- Proposer des artistes trouvés par la recherche : [{ id, name, spotify_id, images }], 10 au plus par
+-- appel. Les artistes déjà au catalogue et les données mal formées sont ignorés. Renvoie le nombre gardé.
+create or replace function public.suggest_artists(items jsonb) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  item jsonb;
+  kept integer := 0;
+  clean_images jsonb;
+  sid text;
+begin
+  if jsonb_typeof(items) is distinct from 'array' then
+    return 0;
+  end if;
+  -- Garde-fou : la file ne grossit pas sans fin si le calcul quotidien ne tourne plus.
+  if (select count(*) from public.artist_requests r where r.verdict is null) >= 5000 then
+    return 0;
+  end if;
+  for item in select value from jsonb_array_elements(items) limit 10 loop
+    if jsonb_typeof(item) is distinct from 'object'
+       or coalesce(item ->> 'id', '') !~ '^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|spotify:[A-Za-z0-9]{10,40})$'
+       or char_length(coalesce(item ->> 'name', '')) not between 1 and 200
+       or exists (select 1 from public.artists a where a.id = item ->> 'id' and a.seen_at > now() - interval '10 days') then
+      continue;
+    end if;
+    sid := case when coalesce(item ->> 'spotify_id', '') ~ '^[A-Za-z0-9]{10,40}$' then item ->> 'spotify_id' end;
+    select coalesce(jsonb_agg(jsonb_build_object(
+             'url', i ->> 'url',
+             'width', case when coalesce(i ->> 'width', '') ~ '^\d{1,5}$' then (i ->> 'width')::integer else 0 end)), '[]')
+      into clean_images
+      from (select value as i from jsonb_array_elements(
+              case when jsonb_typeof(item -> 'images') = 'array' then item -> 'images' else '[]'::jsonb end) limit 4) s
+     where coalesce(i ->> 'url', '') ~ '^https://i\.scdn\.co/image/[A-Za-z0-9]{10,60}$';
+    insert into public.artist_requests as r (id, name, spotify_id, images)
+    values (item ->> 'id', item ->> 'name', sid, clean_images)
+    on conflict (id) do update set
+      asks = least(r.asks + 1, 1000000),
+      asked_at = now(),
+      name = excluded.name,
+      spotify_id = coalesce(excluded.spotify_id, r.spotify_id),
+      images = case when jsonb_array_length(excluded.images) > 0 then excluded.images else r.images end,
+      -- Refusé il y a plus de 30 jours (il a pu grandir) : revérifié.
+      verdict = case when r.verdict <> 'ok' and r.checked_at < now() - interval '30 days' then null else r.verdict end;
+    kept := kept + 1;
+  end loop;
+  return kept;
+end;
+$$;
+
+revoke all on function public.suggest_artists(jsonb) from public;
+grant execute on function public.suggest_artists(jsonb) to anon, authenticated;
 
 -- Supprimer son compte (bouton du Profil) : le compte et toutes ses cartes disparaissent.
 create or replace function public.delete_my_account() returns void

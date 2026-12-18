@@ -9,8 +9,8 @@ import { callPublic } from './supabase'
  * tous les artistes qui peuvent avoir une carte, avec leur photo Spotify.
  *
  * - Recherche : le catalogue répond tout de suite (search_catalog). Si l'artiste n'y est pas, la
- *   recherche complète (MusicBrainz, Wikidata, Spotify : voir musicbrainz.ts) prend le relais. Un artiste
- *   ajouté depuis la recherche complète entre dans le catalogue au calcul du lendemain.
+ *   recherche complète (MusicBrainz, Wikidata, Spotify : voir musicbrainz.ts) prend le relais. Les
+ *   artistes qu'elle trouve sont proposés au catalogue (suggestArtists) et y entrent au calcul suivant.
  * - Photos des cartes : toutes viennent du catalogue (catalog_photos, voir plus bas).
  */
 
@@ -91,6 +91,33 @@ export async function searchCatalog(input: string, signal?: AbortSignal): Promis
     if (signal?.aborted) throw err
     return null
   }
+}
+
+// ---------- Le catalogue se remplit au fil des recherches ----------
+
+/** Artistes déjà proposés pendant cette visite. */
+const suggested = new Set<string>()
+
+/**
+ * Artistes trouvés par la recherche complète (MusicBrainz, Wikidata, Spotify) que le catalogue n'a pas :
+ * proposés à la base (suggest_artists), avec leur photo Spotify. Le calcul quotidien les revérifie et
+ * les ajoute au catalogue : la prochaine recherche de ce nom est immédiate, pour tout le monde, et leurs
+ * cartes ont leur photo et leur rareté. Seulement les résultats principaux, avec un compte Spotify.
+ */
+export function suggestArtists(results: MbArtist[]) {
+  const items = results
+    .filter((a) => !a.fromCatalog && !a.secondary && a.spotify && !suggested.has(a.id))
+    .slice(0, 10)
+    .map((a) => ({
+      id: a.id,
+      name: a.name,
+      spotify_id: a.spotify!.id,
+      images: a.spotify!.images.slice(0, 4),
+    }))
+  if (items.length === 0) return
+  items.forEach((i) => suggested.add(i.id))
+  // Rien d'important si ça échoue : une prochaine recherche les reproposera.
+  callPublic('suggest_artists', { items }, AbortSignal.timeout(8000)).catch(() => items.forEach((i) => suggested.delete(i.id)))
 }
 
 // ---------- Photos des cartes ----------

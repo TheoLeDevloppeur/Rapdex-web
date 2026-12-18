@@ -9,7 +9,10 @@
  *
  * Artistes du catalogue : ceux de public/rarity.json (la liste de départ et les artistes des joueurs,
  * déjà triés par le calcul de rareté : musiciens, pas partis avant 2000), présents sur Spotify et avec
- * au moins 30 fans Deezer (même règle que src/lib/eligibility.ts).
+ * au moins 30 fans Deezer (même règle que src/lib/eligibility.ts). Plus, au fur et à mesure, ceux que la
+ * recherche de l'appli a trouvés ailleurs (table artist_requests, voir takeRequests), revérifiés ici ;
+ * scripts/rarity.mjs leur calcule ensuite une rareté.
+ * Rareté : copiée de public/rarity.json, figée (la base garde la première donnée).
  *
  * Sources :
  * - MusicBrainz (une fiche par artiste, relue tous les 90 jours) : autres noms, description, pays,
@@ -29,7 +32,7 @@
  * Options :
  *   --dry-run   tout calculer et remplir catalog.json, sans écrire dans Supabase
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, rename, writeFile } from 'node:fs/promises'
 
 const RARITY_FILE = 'public/rarity.json'
 const ARTISTS_FILE = 'scripts/artists.json'
@@ -197,6 +200,177 @@ async function upsert(rows) {
   }
 }
 
+// ---------- Artistes proposés par l'appli (table artist_requests) ----------
+
+/** Requête à la base avec la clé secrète. */
+async function supabase(path, init = {}) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...init,
+    headers: { apikey: SECRET_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal', ...init.headers },
+  })
+  if (!response.ok) throw new Error(`Supabase : ${response.status} ${await response.text()}`)
+  return response.status === 204 ? null : response.json()
+}
+
+/** Artistes proposés au plus par calcul (MusicBrainz : ~1 s chacun ensuite). */
+const MAX_REQUESTS = 150
+/** Mort ou séparé avant cette année : même règle que src/lib/eligibility.ts et scripts/rarity.mjs. */
+const OLDEST_YEAR = 2000
+const waitDeezer = throttle(150)
+const waitWikidata = throttle(1000)
+
+/** Fans Deezer du compte le plus suivi qui porte exactement ce nom ; 0 si aucun ; null si Deezer muet. */
+async function deezerFans(name) {
+  try {
+    const data = await getJson(`https://api.deezer.com/search/artist?limit=25&q=${encodeURIComponent(name)}`, { wait: waitDeezer })
+    if (!data || data.error) return null
+    const same = (data.data ?? []).filter((a) => key(a.name) === key(name))
+    return same.length ? Math.max(...same.map((a) => Number(a.nb_fan) || 0)) : 0
+  } catch {
+    return null
+  }
+}
+
+async function sparql(query) {
+  const data = await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`, {
+    wait: waitWikidata,
+    headers: { Accept: 'application/sparql-results+json' },
+  })
+  return data?.results?.bindings ?? []
+}
+
+/** Description courte d'un non-musicien sans mot de musique : mêmes listes que scripts/rarity.mjs. */
+const NOT_MUSIC =
+  /\b(actor|actress|acteur|actrice|comedian|humou?rist|humoriste|politician|president|minister|king|queen|prince|princess|footballer|soccer|basketball|tennis|athlete|boxer|wrestler|racing driver|author|writer|novelist|poet|journalist|presenter|television|tv host|radio host|youtuber|vlogger|streamer|influencer|film director|filmmaker|screenwriter|painter|designer|philosopher|scientist|physicist|chef|model|businessman|businesswoman|entrepreneur|narrator|voice actor|activist|religious|priest|pope)\b/i
+const MUSIC =
+  /\b(singer|rapper|rap|musician|band|group|duo|trio|dj|producer|composer|songwriter|guitarist|pianist|drummer|bassist|vocalist|hip[ -]?hop|rock|pop|jazz|metal|soul|r&b|rnb|electro|electronic|techno|house|reggae|funk|orchestra|choir|mc|beatmaker|chanteur|chanteuse|rappeur|rappeuse|musicien|musicienne|groupe|music|musique)\b/i
+
+/**
+ * Verdict Wikidata de ces MBID : « not-music » ou « too-old » (même règle que l'appli) ; absent = rien
+ * à redire (ou pas de fiche). Erreur si Wikidata ne répond pas.
+ */
+async function wikidataVerdicts(mbids) {
+  const verdicts = new Map()
+  for (let i = 0; i < mbids.length; i += 60) {
+    const chunk = mbids.slice(i, i + 60)
+    const rows = await sparql(`SELECT ?mbid ?music ?human ?jobs (MIN(?year) AS ?end) (SAMPLE(?d) AS ?desc) WHERE {
+      VALUES ?mbid { ${chunk.map((m) => `"${m}"`).join(' ')} }
+      ?item wdt:P434 ?mbid.
+      BIND(EXISTS {
+        { ?item wdt:P106/wdt:P279?/wdt:P279?/wdt:P279? ?root.
+          VALUES ?root { wd:Q639669 wd:Q177220 wd:Q36834 wd:Q130857 wd:Q183945 wd:Q753110 wd:Q2252262
+                         wd:Q488205 wd:Q822146 wd:Q158852 wd:Q1278335 } }
+        UNION { ?item wdt:P31/wdt:P279?/wdt:P279?/wdt:P279? ?group. VALUES ?group { wd:Q2088357 wd:Q215380 } }
+      } AS ?music)
+      BIND(EXISTS { ?item wdt:P31 wd:Q5 } AS ?human)
+      BIND(EXISTS { ?item wdt:P106 [] } AS ?jobs)
+      OPTIONAL { ?item wdt:P570|wdt:P576 ?date. BIND(YEAR(?date) AS ?year) }
+      OPTIONAL { ?item schema:description ?d FILTER(LANG(?d) = "en") }
+    } GROUP BY ?mbid ?item ?music ?human ?jobs`)
+    const yes = (b) => b?.value === 'true' || b?.value === '1'
+    // Plusieurs fiches pour un MBID : il suffit d'une qui soit acceptable.
+    const ok = new Map()
+    for (const row of rows) {
+      const end = Number(row.end?.value)
+      const desc = row.desc?.value
+      const verdict =
+        (yes(row.human) && yes(row.jobs) && !yes(row.music)) || (desc && NOT_MUSIC.test(desc) && !MUSIC.test(desc))
+          ? 'not-music'
+          : end > 0 && end < OLDEST_YEAR
+            ? 'too-old'
+            : 'ok'
+      const before = ok.get(row.mbid.value)
+      if (!before || verdict === 'ok') ok.set(row.mbid.value, verdict)
+    }
+    for (const [mbid, verdict] of ok) if (verdict !== 'ok') verdicts.set(mbid, verdict)
+  }
+  return verdicts
+}
+
+/** À quel MBID Wikidata rattache chaque compte Spotify (un seul : sinon pas d'avis). Erreur si Wikidata muet. */
+async function spotifyOwners(spotifyIds) {
+  const owners = new Map()
+  for (let i = 0; i < spotifyIds.length; i += 80) {
+    const chunk = spotifyIds.slice(i, i + 80)
+    const rows = await sparql(`SELECT ?sp (GROUP_CONCAT(DISTINCT ?mbid) AS ?mbids) WHERE {
+      VALUES ?sp { ${chunk.map((s) => `"${s}"`).join(' ')} }
+      ?item wdt:P1902 ?sp; wdt:P434 ?mbid.
+    } GROUP BY ?sp`)
+    for (const row of rows) {
+      const mbids = row.mbids.value.split(' ').filter(Boolean)
+      if (mbids.length === 1) owners.set(row.sp.value, mbids[0])
+    }
+  }
+  return owners
+}
+
+/**
+ * Vérifie les artistes proposés par l'appli et ajoute les bons au catalogue (cache[id].requested).
+ * Même règles que l'appli : musicien, sur scène depuis 2000, compte Spotify qui est le sien (pas celui
+ * d'un homonyme), au moins MIN_FANS fans Deezer. Une source muette : on réessaie au prochain calcul.
+ */
+async function takeRequests(cache, known) {
+  const requests = await supabase(
+    `artist_requests?select=id,name,spotify_id,images&verdict=is.null&order=asks.desc,asked_at.asc&limit=${MAX_REQUESTS}`,
+  )
+  if (!requests?.length) return console.log('Artistes proposés par l’appli : aucun.')
+  const verdicts = new Map()
+  const todo = []
+  for (const r of requests) {
+    if (known.has(r.id) || cache[r.id]?.requested) verdicts.set(r.id, 'ok')
+    else if (!r.spotify_id && !r.id.startsWith('spotify:')) verdicts.set(r.id, 'not-spotify')
+    else todo.push(r)
+  }
+  let wiki
+  let owners
+  try {
+    wiki = await wikidataVerdicts(todo.map((r) => r.id).filter(isMbid))
+    owners = await spotifyOwners(todo.map((r) => r.spotify_id ?? r.id.slice('spotify:'.length)))
+  } catch (err) {
+    console.log(`  ! Wikidata : ${err.message} (artistes proposés vérifiés au prochain calcul)`)
+    todo.length = 0
+  }
+  const now = new Date().toISOString()
+  for (const r of todo) {
+    const sid = r.spotify_id ?? r.id.slice('spotify:'.length)
+    const owner = owners.get(sid)
+    if (wiki.has(r.id)) verdicts.set(r.id, wiki.get(r.id))
+    else if (owner && owner !== r.id) verdicts.set(r.id, 'homonym')
+    else {
+      const fans = await deezerFans(r.name)
+      if (fans === null) continue // Deezer muet : la suite au prochain calcul.
+      if (fans < MIN_FANS) {
+        verdicts.set(r.id, 'too-small')
+        continue
+      }
+      verdicts.set(r.id, 'ok')
+      cache[r.id] = {
+        ...cache[r.id],
+        name: r.name,
+        requested: true,
+        requestedAt: now,
+        fans,
+        requestSpotifyId: sid,
+        // Photos vues par l'appli : affichées tout de suite, relues sur Spotify dans 30 jours.
+        ...(Array.isArray(r.images) && r.images.length ? { images: r.images, imagesAt: now } : {}),
+      }
+    }
+  }
+  const byVerdict = new Map()
+  for (const [id, verdict] of verdicts) byVerdict.set(verdict, [...(byVerdict.get(verdict) ?? []), id])
+  for (const [verdict, ids] of byVerdict) {
+    if (!dryRun) {
+      const list = ids.map((id) => `"${id}"`).join(',')
+      await supabase(`artist_requests?id=in.(${encodeURIComponent(list)})`, {
+        method: 'PATCH',
+        body: JSON.stringify({ verdict, checked_at: now }),
+      })
+    }
+  }
+  const summary = [...byVerdict].map(([verdict, ids]) => `${ids.length} ${verdict}`).join(', ')
+  console.log(`Artistes proposés par l’appli : ${requests.length} (${summary || 'pas encore vérifiés'}).`)
+}
+
 /** Efface ces artistes du catalogue. */
 async function remove(ids) {
   const list = ids.map((id) => `"${id.replace(/"/g, '')}"`).join(',')
@@ -214,7 +388,7 @@ async function main() {
     throw new Error('VITE_SUPABASE_URL ou SUPABASE_SECRET_KEY manquante (voir .env.example).')
   }
   const rarity = JSON.parse(await readText(RARITY_FILE))
-  const ids = Object.keys(rarity).filter((id) => !id.startsWith('$'))
+  const rated = Object.keys(rarity).filter((id) => !id.startsWith('$'))
   const measured = JSON.parse(await readText(ARTISTS_FILE))
   /** Mesures du calcul de rareté, par MBID : nom suivi, fans Deezer. */
   const byMbid = new Map()
@@ -230,10 +404,28 @@ async function main() {
   } catch {
     // Premier lancement.
   }
-  const save = () =>
-    writeFile(CACHE_FILE, JSON.stringify(Object.fromEntries(Object.entries(cache).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n')
+  // Écrit à côté puis remplace d'un coup : un arrêt en pleine écriture ne laisse pas un fichier coupé.
+  const save = async () => {
+    const sorted = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => a.localeCompare(b)))
+    await writeFile(`${CACHE_FILE}.tmp`, JSON.stringify(sorted, null, 2) + '\n')
+    await rename(`${CACHE_FILE}.tmp`, CACHE_FILE)
+  }
 
-  console.log(`Catalogue : ${ids.length} artistes dans ${RARITY_FILE}, ${players.size} dans les collections.`)
+  // Artistes trouvés par la recherche de l'appli, vérifiés ici : ils entrent au catalogue.
+  if (SUPABASE_URL && SECRET_KEY) {
+    try {
+      await takeRequests(cache, new Set(rated))
+      await save()
+    } catch (err) {
+      console.log(`  ! Artistes proposés : ${err.message}`)
+    }
+  }
+  const ids = [...new Set([...rated, ...Object.keys(cache).filter((id) => cache[id].requested)])]
+
+  console.log(
+    `Catalogue : ${rated.length} artistes dans ${RARITY_FILE}, ${ids.length - rated.length} venus des recherches, ` +
+      `${players.size} dans les collections.`,
+  )
   let spotifyDown = false
   let mbFailures = 0
   for (const id of ids) {
@@ -262,7 +454,11 @@ async function main() {
     }
 
     // 2. Identifiant Spotify : fiche MusicBrainz, carte d'un joueur, sinon le même nom sur Spotify
-    entry.spotifyId ??= entry.mbSpotifyId ?? entry.playerSpotifyId
+    entry.spotifyId ??= entry.mbSpotifyId ?? entry.playerSpotifyId ?? entry.requestSpotifyId
+    // Photos vues par l'appli, mais d'un autre compte que celui retenu : relues sur Spotify.
+    if (entry.requestSpotifyId && entry.spotifyId !== entry.requestSpotifyId && entry.imagesAt === entry.requestedAt) {
+      delete entry.imagesAt
+    }
     if (!entry.spotifyId && !entry.spotifyByNameAt && !spotifyDown && PROXY) {
       try {
         const found = await relay(`/artist?name=${encodeURIComponent(entry.name)}`)
@@ -311,6 +507,10 @@ async function main() {
       spotify_url: e.spotifyUrl ?? `https://open.spotify.com/artist/${e.spotifyId}`,
       images: e.images ?? [],
       fans: typeof e.fans === 'number' ? e.fans : null,
+      // Rareté figée (voir scripts/rarity.mjs) ; la base garde la première donnée (artists_keep_rarity).
+      // Pas encore calculée (artiste venu d'une recherche) : arrive au calcul suivant.
+      rarity: typeof rarity[id] === 'string' ? rarity[id] : null,
+      rarity_frozen_at: typeof rarity[id] === 'string' ? seenAt : null,
       seen_at: seenAt,
     })
   }

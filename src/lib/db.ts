@@ -230,9 +230,9 @@ export async function linkSpotifyId(name: string, spotifyId: string) {
  */
 export async function freezeRarities(now = new Date()) {
   const at = now.toISOString()
-  // Nouveau calcul de rareté (fans Deezer au lieu des vues Wikipédia) : une seule fois sur ce téléphone,
-  // les cartes déjà figées reprennent la rareté du nouveau calcul. Les autres téléphones la reçoivent
-  // par la synchro (la carte est marquée modifiée).
+  // Nouveau calcul de rareté (2 : fans Deezer ; 3 : rareté figée par artiste) : une seule fois sur ce
+  // téléphone, les cartes déjà figées reprennent la rareté du fichier, celle de leur artiste, la même pour
+  // tout le monde. Les autres téléphones la reçoivent par la synchro (la carte est marquée modifiée).
   const formula = rarityFormula()
   const recompute = formula > appliedFormula()
   let any = false

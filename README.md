@@ -65,6 +65,11 @@ Chaque artiste n'est remesuré qu'une fois par semaine (mesures gardées dans `s
 genre, pays et photos Spotify (cache dans `scripts/catalog.json`). Il tourne chaque jour juste après la rareté.
 La recherche de l'appli consulte d'abord ce catalogue (réponse immédiate) et ne fait la recherche complète
 (MusicBrainz, Wikidata, Spotify) que s'il ne connaît pas l'artiste. Les cartes y prennent leur photo Spotify.
+Les artistes trouvés par la recherche complète sont proposés au catalogue (table `artist_requests`) : le calcul
+suivant les revérifie et les ajoute, puis leur donne une rareté. Le catalogue grandit ainsi au fil des recherches.
+
+La rareté est figée par artiste : la première donnée ne change plus (sauf passage en icône), dans
+`public/rarity.json` comme dans la table `artists` (colonnes `rarity`, `rarity_frozen_at`).
 
 À faire une fois : relancer `supabase/schema.sql`, puis ajouter le secret GitHub `SUPABASE_SECRET_KEY`
 (Supabase → Project Settings → API Keys → Secret keys). Cette clé ne va jamais dans le site.

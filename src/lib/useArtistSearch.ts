@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { searchCatalog } from './catalog'
+import { searchCatalog, suggestArtists } from './catalog'
 import { searchArtists, SearchError, type MbArtist, type SearchErrorKind } from './musicbrainz'
 
 const DEBOUNCE_MS = 300
@@ -66,6 +66,8 @@ export function useArtistSearch(query: string): {
           set({ status: 'done', results: partial, refining: true, source: 'everywhere' }),
         )
         set({ status: 'done', results, refining: false, source: 'everywhere' })
+        // Trouvés ailleurs que dans le catalogue : proposés au catalogue (la prochaine fois, immédiat).
+        if (!signal.aborted) suggestArtists(results)
       } catch (err: unknown) {
         if (signal.aborted) return
         // Recherche complète en échec : les résultats du catalogue valent mieux qu'une erreur.
