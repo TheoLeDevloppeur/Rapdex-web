@@ -2681,6 +2681,25 @@
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
   },
+  "L2B [fa5e4230]": {
+    "mbid": "fa5e4230-1c4c-439b-b55d-b068899b302e",
+    "mbName": "L2B",
+    "fromPlayers": true,
+    "deezerId": 13790723,
+    "deezerName": "L2B",
+    "fans": 887824,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-18T10:23:10.718Z",
+    "concerts": [
+      8,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-18T10:23:10.960Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-18T10:23:11.093Z"
+  },
   "La Fouine": {
     "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73",
     "mbName": "La Fouine",
@@ -4271,6 +4290,25 @@
     "death": null,
     "wikiAt": "2026-12-16T00:07:26.333Z"
   },
+  "Sex Pistols": {
+    "mbid": "e5db18cb-4b1f-496d-a308-548b611090d3",
+    "mbName": "Sex Pistols",
+    "fromPlayers": true,
+    "deezerId": 3299,
+    "deezerName": "Sex Pistols",
+    "fans": 590145,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-18T10:23:09.731Z",
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-18T10:23:09.996Z",
+    "wikipedias": 83,
+    "death": null,
+    "wikiAt": "2026-12-18T10:23:11.093Z"
+  },
   "Shay": {
     "mbid": "20b36b99-c141-4ff6-8dfd-c6d2d26bb424",
     "mbName": "Shay",
@@ -4377,6 +4415,25 @@
     "wikipedias": 35,
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
+  },
+  "Slipknot": {
+    "mbid": "a466c2a2-6517-42fb-a160-1087c3bafd9f",
+    "mbName": "Slipknot",
+    "fromPlayers": true,
+    "deezerId": 117,
+    "deezerName": "Slipknot",
+    "fans": 4167755,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-18T10:23:06.984Z",
+    "concerts": [
+      0,
+      25,
+      44
+    ],
+    "measuredAt": "2026-12-18T10:23:09.071Z",
+    "wikipedias": 74,
+    "death": null,
+    "wikiAt": "2026-12-18T10:23:11.093Z"
   },
   "Snoop Dogg": {
     "mbid": "f90e8b26-9e52-4669-a5c9-e28529c47894",
