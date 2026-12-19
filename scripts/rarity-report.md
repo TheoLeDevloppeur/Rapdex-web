@@ -1,4 +1,4 @@
-# Rareté RapDex — 2026-12-18
+# Rareté RapDex — 2026-12-19
 
 Score = fans Deezer ÷ √(offre + 1).
 Offre = concerts des 12 derniers mois × 1 + de l'année d'avant × 0.5 + de celle d'encore avant × 0.25.
