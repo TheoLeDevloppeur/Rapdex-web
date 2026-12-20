@@ -1,4 +1,4 @@
-# Rareté RapDex — 2026-12-19
+# Rareté RapDex — 2026-12-20
 
 Score = fans Deezer ÷ √(offre + 1).
 Offre = concerts des 12 derniers mois × 1 + de l'année d'avant × 0.5 + de celle d'encore avant × 0.25.
@@ -265,11 +265,15 @@ Du plus rare au plus commun. ★ : artiste collectionné par au moins un joueur 
 | 257 | Victoria Monét | 22 | 44 / 0 / 15 | 47.75 | 3 | commune |
 | 258 | Skrillex | 6 | 36 / 21 / 28 | 53.5 | 1 | commune |
 
-## « Commune » sans mesure possible (5)
+## « Commune » sans mesure possible (9)
 
 - Future [6fe5bd53] ★ : introuvable sur Deezer
 - Zed [8ad166a1] ★ : introuvable sur Deezer
 - Zed [af27e3ff] ★ : introuvable sur Deezer
+- Euphoria [2e542ea1] : introuvable sur Deezer
+- Euphoria [4db8aeae] : introuvable sur Deezer
+- Euphoria [795b836c] : introuvable sur Deezer
+- Lorenzo [a0fc7a10] : introuvable sur Deezer
 - 2 artiste(s) connu(s) seulement de Spotify
 
 ## Icônes (7) : 150 Wikipédia ou plus, ou ajoutées dans scripts/special-artists.txt

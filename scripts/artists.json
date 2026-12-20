@@ -848,6 +848,14 @@
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
   },
+  "Chris Lorenzo": {
+    "mbid": "f491ebd7-5e18-4961-aaaf-e6210f387f1f",
+    "mbName": "Chris Lorenzo",
+    "fromSearch": true,
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
   "Christine and the Queens": {
     "mbid": "9c90ffbf-b137-4dee-bfcc-b8010787840d",
     "mbName": "Christine and the Queens",
@@ -1520,6 +1528,47 @@
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
   },
+  "Euphoria": {
+    "mbid": "2c3e5285-e6a0-4e4d-903e-dca79770a9f0",
+    "mbName": "Euphoria",
+    "fromSearch": true,
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
+  "Euphoria [2e542ea1]": {
+    "mbid": "2e542ea1-7f31-4da5-9aaf-d6f61f94ef5e",
+    "mbName": "Euphoria",
+    "fromSearch": true,
+    "deezerId": null,
+    "fans": 0,
+    "fansAt": "2026-12-20T09:57:58.901Z",
+    "wikipedias": 6,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
+  "Euphoria [4db8aeae]": {
+    "mbid": "4db8aeae-90bc-4613-94d4-3dabe6e08a9e",
+    "mbName": "Euphoria",
+    "fromSearch": true,
+    "deezerId": null,
+    "fans": 0,
+    "fansAt": "2026-12-20T09:57:59.620Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
+  "Euphoria [795b836c]": {
+    "mbid": "795b836c-4237-4e95-af34-3957cf71f638",
+    "mbName": "Euphoria",
+    "fromSearch": true,
+    "deezerId": null,
+    "fans": 0,
+    "fansAt": "2026-12-20T09:58:18.962Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
   "Fatal Bazooka": {
     "mbid": "9b1caaca-7617-4b6c-beb9-5470457fa765",
     "mbName": "Fatal Bazooka",
@@ -2022,6 +2071,22 @@
     "wikipedias": 15,
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
+  },
+  "ICO": {
+    "mbid": "5b172ba5-ca5b-4404-b911-6d7a2ddcee0b",
+    "mbName": "ICO",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
+  "Icona Pop": {
+    "mbid": "c5f259d0-abd8-418e-81ee-3965fd4e4e9a",
+    "mbName": "Icona Pop",
+    "fromSearch": true,
+    "wikipedias": 32,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
   },
   "Imen Es": {
     "mbid": "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0",
@@ -2579,6 +2644,22 @@
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
   },
+  "Khali": {
+    "mbid": "b5c72510-11b4-45ce-afed-f8c54570cc84",
+    "mbName": "Khali",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
+  "Khalid": {
+    "mbid": "28737730-ec70-4da5-89c5-77ac13c5c34d",
+    "mbName": "Khalid",
+    "fromSearch": true,
+    "wikipedias": 43,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
   "King Von": {
     "mbid": "a542a08c-9434-4028-8da5-3120c4fdd3fb",
     "mbName": "King Von",
@@ -3026,6 +3107,41 @@
     "wikipedias": 9,
     "death": null,
     "wikiAt": "2026-12-15T08:50:18.357Z"
+  },
+  "Lorenzo": {
+    "mbid": "12fb2839-52b8-47e8-8265-886b5b613763",
+    "mbName": "Lorenzo",
+    "fromSearch": true,
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
+  "Lorenzo [a0fc7a10]": {
+    "mbid": "a0fc7a10-ddbe-4371-91cf-604bc448e123",
+    "mbName": "Lorenzo",
+    "fromSearch": true,
+    "deezerId": null,
+    "fans": 0,
+    "fansAt": "2026-12-20T09:58:19.480Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
+  "Lorenzo [c1fba7ff]": {
+    "mbid": "c1fba7ff-e49f-4910-91c0-2e091bc667b8",
+    "mbName": "Lorenzo",
+    "fromSearch": true,
+    "wikipedias": 7,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
+  },
+  "Lorenzo Senni": {
+    "mbid": "6d048374-a963-4b59-8d49-11406ea8a244",
+    "mbName": "Lorenzo Senni",
+    "fromSearch": true,
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
   },
   "Lost Frequencies": {
     "mbid": "ea7260de-e1b1-43f1-bb11-f78274a36308",
@@ -5250,6 +5366,14 @@
     "wikipedias": 14,
     "death": null,
     "wikiAt": "2026-12-16T00:07:26.333Z"
+  },
+  "Wiz Khalifa": {
+    "mbid": "f5dfa020-ad69-41cd-b3d4-fd7af0414e94",
+    "mbName": "Wiz Khalifa",
+    "fromSearch": true,
+    "wikipedias": 71,
+    "death": null,
+    "wikiAt": "2026-12-20T09:59:58.413Z"
   },
   "Wizkid": {
     "mbid": "efc5d365-a448-4e2f-9b5f-4a7c84be725c",
