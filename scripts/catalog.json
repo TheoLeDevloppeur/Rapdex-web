@@ -1,7 +1,7 @@
 {
   "0052c396-de2c-4fca-8bd8-d30f73cc92d7": {
     "name": "Wejdene",
-    "fans": 528338,
+    "fans": 528629,
     "mbName": "Wejdene",
     "aliases": [],
     "disambiguation": null,
@@ -35,6 +35,39 @@
       }
     ],
     "imagesAt": "2026-12-15T18:32:34.340Z"
+  },
+  "0221734a-35a8-40f7-b5c5-2f61a200bc7c": {
+    "name": "Migos",
+    "fans": 2932356,
+    "playerGenre": "rap",
+    "playerSpotifyId": "6oMuImdp5ZcFhWP0ESe6mG",
+    "mbName": "Migos",
+    "aliases": [
+      "Trap Migos",
+      "ミーゴス"
+    ],
+    "disambiguation": null,
+    "country": "US",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 3
+      },
+      {
+        "name": "southern hip hop",
+        "count": 1
+      },
+      {
+        "name": "trap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0UA3DS6MF4O2KjaaSfsRpN",
+    "mbAt": "2026-12-21T11:35:14.439Z",
+    "spotifyId": "0UA3DS6MF4O2KjaaSfsRpN",
+    "spotifyUrl": "https://open.spotify.com/artist/0UA3DS6MF4O2KjaaSfsRpN",
+    "images": [],
+    "imagesAt": "2026-12-21T11:35:15.165Z"
   },
   "04896676-1b8f-4457-9fa6-458c346bc1ae": {
     "name": "Sofiane Pamart",
@@ -87,7 +120,7 @@
   },
   "04dd304d-9d27-4d64-85c5-4f9707fb8cac": {
     "name": "Lefa",
-    "fans": 519950,
+    "fans": 520182,
     "mbName": "Lefa",
     "aliases": [
       "Karim Fall"
@@ -209,7 +242,7 @@
   },
   "062ab94e-b7a5-47a9-b3f4-cc1750c3f859": {
     "name": "Vald",
-    "fans": 1412647,
+    "fans": 1413317,
     "mbName": "Vald",
     "aliases": [
       "Valentin Le Du",
@@ -297,7 +330,7 @@
   },
   "06db73fd-57e2-4a6f-bcd3-699fb7bb7af4": {
     "name": "Martin Solveig",
-    "fans": 1668930,
+    "fans": 1669128,
     "mbName": "Martin Solveig",
     "aliases": [
       "Martin Laurent Picandet",
@@ -359,7 +392,7 @@
   },
   "070a4a70-705b-41ba-a30a-cac559c781f8": {
     "name": "SCH",
-    "fans": 3009102,
+    "fans": 3012013,
     "mbName": "SCH",
     "aliases": [
       "Julien Schwartzer",
@@ -412,7 +445,7 @@
   },
   "076caf66-1bb1-4486-8f46-910c83441eab": {
     "name": "Indochine",
-    "fans": 1316979,
+    "fans": 1319591,
     "mbName": "Indochine",
     "aliases": [],
     "disambiguation": null,
@@ -475,7 +508,7 @@
   },
   "08629d18-2a02-4f41-87fe-7129e7dff06e": {
     "name": "Houdi",
-    "fans": 120574,
+    "fans": 120737,
     "mbName": "Houdi",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -505,7 +538,7 @@
   },
   "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b": {
     "name": "Caballero & JeanJass",
-    "fans": 178262,
+    "fans": 178431,
     "mbName": "Caballero & JeanJass",
     "aliases": [],
     "disambiguation": "Belgian hip‐hop duo",
@@ -537,8 +570,8 @@
     "imagesAt": "2026-12-15T18:33:02.246Z"
   },
   "0a8d3e94-ff62-446e-86f5-19d2a5f5dfb1": {
-    "name": "menace Santana",
-    "fans": 425572,
+    "name": "Menace Santana",
+    "fans": 426001,
     "mbName": "menace Santana",
     "aliases": [],
     "disambiguation": null,
@@ -566,9 +599,94 @@
     "playerGenre": "chant",
     "playerSpotifyId": "5Y5EJ20jDQkkB213zwuDXR"
   },
+  "0c502791-4ee9-4c5f-9696-0602b721ff3b": {
+    "name": "Electric Light Orchestra",
+    "requested": true,
+    "requestedAt": "2026-12-21T11:35:08.092Z",
+    "fans": 480877,
+    "requestSpotifyId": "7jefIIksOi1EazgRTfW2Pk",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb6ee22df4403027ae525ced87",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051746ee22df4403027ae525ced87",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1786ee22df4403027ae525ced87",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-21T11:35:08.092Z",
+    "mbName": "Electric Light Orchestra",
+    "aliases": [
+      "E. L. O.",
+      "E.L.O",
+      "E.L.O.",
+      "ELO",
+      "Electric Light Orchestra ELO",
+      "Jeff Lynne's ELO",
+      "Jeff Lynne's Elo",
+      "The Electric Light Orchestra",
+      "エレクトリック・ライト・オーケストラ"
+    ],
+    "disambiguation": "British rock group",
+    "country": "GB",
+    "tags": [
+      {
+        "name": "art rock",
+        "count": 10
+      },
+      {
+        "name": "classic rock",
+        "count": 1
+      },
+      {
+        "name": "crossover prog",
+        "count": 2
+      },
+      {
+        "name": "pop",
+        "count": 2
+      },
+      {
+        "name": "pop rock",
+        "count": 6
+      },
+      {
+        "name": "progressive",
+        "count": 2
+      },
+      {
+        "name": "progressive pop",
+        "count": 2
+      },
+      {
+        "name": "progressive rock",
+        "count": 15
+      },
+      {
+        "name": "rock",
+        "count": 2
+      },
+      {
+        "name": "symphonic prog",
+        "count": 4
+      },
+      {
+        "name": "symphonic rock",
+        "count": 4
+      }
+    ],
+    "mbSpotifyId": "7jefIIksOi1EazgRTfW2Pk",
+    "mbAt": "2026-12-21T11:35:32.662Z",
+    "spotifyId": "7jefIIksOi1EazgRTfW2Pk"
+  },
   "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb": {
     "name": "Tayc",
-    "fans": 1518301,
+    "fans": 1520381,
     "mbName": "Tayc",
     "aliases": [],
     "disambiguation": null,
@@ -639,7 +757,7 @@
   },
   "100616d1-c61c-4de8-8e99-9ea2e19578db": {
     "name": "Bu$hi",
-    "fans": 169731,
+    "fans": 169881,
     "mbName": "Bu$hi",
     "aliases": [
       "Bu$hi",
@@ -678,7 +796,7 @@
   },
   "1036b808-f58c-4a3e-b461-a2c4492ecf1b": {
     "name": "Nicki Minaj",
-    "fans": 7430791,
+    "fans": 7432246,
     "mbName": "Nicki Minaj",
     "aliases": [
       "Nicki Maraj",
@@ -788,7 +906,7 @@
   },
   "10df38da-1292-4881-bd96-c6dfead3934b": {
     "name": "Lacrim",
-    "fans": 3830566,
+    "fans": 3834097,
     "mbName": "Lacrim",
     "aliases": [
       "Karim Zenoud",
@@ -821,7 +939,7 @@
     "name": "Lorenzo",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 749063,
+    "fans": 749184,
     "requestSpotifyId": "3g1jvSXObFAKJCAU4bX4b6",
     "images": [
       {
@@ -865,7 +983,7 @@
   },
   "142b484a-599e-4009-a17d-f6107ab9b860": {
     "name": "So La Lune",
-    "fans": 137406,
+    "fans": 137593,
     "mbName": "So La Lune",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -900,7 +1018,7 @@
   },
   "14e2fbdb-7b85-452a-a37c-b264a26e8db6": {
     "name": "Keinemusik",
-    "fans": 26098,
+    "fans": 26134,
     "mbName": "Keinemusik",
     "aliases": [
       "&ME, Rampa, Adam Port"
@@ -991,7 +1109,7 @@
   },
   "1ac853d2-f97d-42fa-9206-5fbbeaf0cf0a": {
     "name": "Döria",
-    "fans": 34795,
+    "fans": 34893,
     "spotifyId": "4ddqz1AzqYMRKYTslXO839",
     "spotifyByNameAt": "2026-12-15T18:35:21.554Z",
     "spotifyUrl": "https://open.spotify.com/artist/4ddqz1AzqYMRKYTslXO839",
@@ -1081,7 +1199,7 @@
   },
   "1d81a1be-1b66-427d-9335-c777a259eadb": {
     "name": "Ofenbach",
-    "fans": 502579,
+    "fans": 503129,
     "mbName": "Ofenbach",
     "aliases": [],
     "disambiguation": "French DJ duo",
@@ -1130,7 +1248,7 @@
   },
   "1d9ec7ea-0fa4-41d9-917b-723c735ebbfe": {
     "name": "Polo & Pan",
-    "fans": 196202,
+    "fans": 196432,
     "mbName": "Polo & Pan",
     "aliases": [
       "P&P"
@@ -1185,7 +1303,7 @@
   },
   "1de4e373-e597-4087-bf3d-256ec597749e": {
     "name": "Charlotte de Witte",
-    "fans": 165332,
+    "fans": 165532,
     "mbName": "Charlotte de Witte",
     "aliases": [],
     "disambiguation": "formerly Raving George",
@@ -1228,7 +1346,7 @@
   },
   "20b36b99-c141-4ff6-8dfd-c6d2d26bb424": {
     "name": "Shay",
-    "fans": 499456,
+    "fans": 499767,
     "mbName": "Shay",
     "aliases": [
       "Vanessa Lesnicki",
@@ -1278,6 +1396,75 @@
     ],
     "imagesAt": "2026-12-15T18:35:30.260Z"
   },
+  "24e1b53c-3085-4581-8472-0b0088d2508c": {
+    "name": "Avenged Sevenfold",
+    "fans": 1942810,
+    "playerGenre": "chant",
+    "playerSpotifyId": "0nmQIMXWTXfhgOBdNzhGOs",
+    "mbName": "Avenged Sevenfold",
+    "aliases": [
+      "A7X",
+      "Avenge Sevenfold",
+      "Avenged Sevenfold",
+      "STATICA",
+      "Statica"
+    ],
+    "disambiguation": "American metal band",
+    "country": "US",
+    "tags": [
+      {
+        "name": "alternative metal",
+        "count": 6
+      },
+      {
+        "name": "avant-garde metal",
+        "count": 2
+      },
+      {
+        "name": "hard rock",
+        "count": 7
+      },
+      {
+        "name": "heavy metal",
+        "count": 4
+      },
+      {
+        "name": "melodic metalcore",
+        "count": 4
+      },
+      {
+        "name": "metal",
+        "count": 11
+      },
+      {
+        "name": "metalcore",
+        "count": 4
+      },
+      {
+        "name": "rock",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0nmQIMXWTXfhgOBdNzhGOs",
+    "mbAt": "2026-12-21T11:35:21.084Z",
+    "spotifyId": "0nmQIMXWTXfhgOBdNzhGOs",
+    "spotifyUrl": "https://open.spotify.com/artist/0nmQIMXWTXfhgOBdNzhGOs",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb8cfc647b093867d3c7ced5a9",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051748cfc647b093867d3c7ced5a9",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1788cfc647b093867d3c7ced5a9",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-21T11:35:21.283Z"
+  },
   "25b568c4-2f2f-4643-88f7-6b2eddce1d40": {
     "name": "Will Smith",
     "fans": 229604,
@@ -1310,7 +1497,7 @@
   },
   "25b7b584-d952-4662-a8b9-dd8cdfbfeb64": {
     "name": "A$AP Rocky",
-    "fans": 2126041,
+    "fans": 2127308,
     "mbName": "A$AP Rocky",
     "aliases": [
       "A$AP Rocky",
@@ -1378,7 +1565,7 @@
   },
   "25f3abd9-63b5-471a-bd25-feb9672dfa11": {
     "name": "ROSALÍA",
-    "fans": 1077131,
+    "fans": 1078207,
     "mbName": "ROSALÍA",
     "aliases": [
       "LA ROSALÍA",
@@ -1454,7 +1641,7 @@
   },
   "26358518-6dac-4c5c-94d3-de849206097b": {
     "name": "Slimane",
-    "fans": 1291363,
+    "fans": 1291756,
     "mbName": "Slimane",
     "aliases": [
       "Slimane Nebchi"
@@ -1511,7 +1698,7 @@
   },
   "272989c8-5535-492d-a25c-9f58803e027f": {
     "name": "SZA",
-    "fans": 1358594,
+    "fans": 1360264,
     "spotifyId": "7tYKF4w9nC0nq9CsPZTHyP",
     "spotifyByNameAt": "2026-12-15T18:39:06.615Z",
     "spotifyUrl": "https://open.spotify.com/artist/7tYKF4w9nC0nq9CsPZTHyP",
@@ -1598,7 +1785,7 @@
     "name": "Khalid",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 1765694,
+    "fans": 1765781,
     "requestSpotifyId": "6LuN9FCkKOj5PcnpouEgny",
     "images": [
       {
@@ -1723,7 +1910,7 @@
   },
   "28dd4e98-4b84-4497-ab08-02a54740ccc1": {
     "name": "Captaine Roshi",
-    "fans": 103396,
+    "fans": 103485,
     "mbName": "Roshi",
     "aliases": [
       "Captain Roshi"
@@ -1762,7 +1949,7 @@
   },
   "2baf3276-ed6a-4349-8d2e-f4601e7b2167": {
     "name": "Playboi Carti",
-    "fans": 854279,
+    "fans": 854935,
     "mbName": "Playboi Carti",
     "aliases": [
       "$ir Carti",
@@ -1833,11 +2020,11 @@
     ],
     "imagesAt": "2026-12-15T18:39:15.996Z",
     "playerGenre": "rap",
-    "playerSpotifyId": "3smcVHodk7fAFdgLMzjo2Y"
+    "playerSpotifyId": "699OTQXzgjhIYAHMy9RyPD"
   },
   "2bd0c272-dd22-4395-8381-18fa2fa59f1e": {
     "name": "Tiakola",
-    "fans": 1748442,
+    "fans": 1756772,
     "mbName": "Tiakola",
     "aliases": [
       "William Mundala"
@@ -1912,7 +2099,7 @@
   },
   "2c907ae4-162f-4b02-b86a-0aa8fec45c49": {
     "name": "Joé Dwèt Filé",
-    "fans": 512857,
+    "fans": 513342,
     "mbName": "Joé Dwèt Filé",
     "aliases": [],
     "disambiguation": null,
@@ -2029,7 +2216,7 @@
   },
   "2d73aa1e-d8b1-4b8e-ab0d-96aed173336c": {
     "name": "R2",
-    "fans": 241082,
+    "fans": 242426,
     "mbName": "R2",
     "aliases": [],
     "disambiguation": "cover projects from MECADO, \"To France\"",
@@ -2136,7 +2323,7 @@
   },
   "2f3c4d70-0462-40da-bba3-0aec5772c556": {
     "name": "Cardi B",
-    "fans": 2613952,
+    "fans": 2615187,
     "mbName": "Cardi B",
     "aliases": [
       "Belcalis Almanzar",
@@ -2205,7 +2392,7 @@
   },
   "302bd7b9-d012-4360-897a-93b00c855680": {
     "name": "David Guetta",
-    "fans": 20221071,
+    "fans": 20228718,
     "mbName": "David Guetta",
     "aliases": [
       "David Ghetta",
@@ -2342,7 +2529,7 @@
   },
   "30ae6581-15ec-407b-b192-5f7b7ea214b2": {
     "name": "Petit Biscuit",
-    "fans": 540524,
+    "fans": 540672,
     "mbName": "Petit Biscuit",
     "aliases": [
       "Mehdi Benjelloun"
@@ -2417,7 +2604,7 @@
   },
   "3134d99c-a372-424a-9f65-d2dacfdccaba": {
     "name": "Zola",
-    "fans": 1860651,
+    "fans": 1862114,
     "mbName": "Zola",
     "aliases": [],
     "disambiguation": "2000s MarseilleFrench rapper / Lygne 26 crew",
@@ -2450,7 +2637,7 @@
   },
   "31445b1e-96f3-4c7f-84ec-dd02e647e690": {
     "name": "DJ Snake",
-    "fans": 5810793,
+    "fans": 5811347,
     "spotifyId": "540vIaP2JwjQb9dm3aArA4",
     "spotifyByNameAt": "2026-12-15T18:40:58.304Z",
     "spotifyUrl": "https://open.spotify.com/artist/540vIaP2JwjQb9dm3aArA4",
@@ -2564,7 +2751,7 @@
   },
   "324bc359-f062-46d9-a31a-9530b0483fe7": {
     "name": "Luv Resval",
-    "fans": 320953,
+    "fans": 321294,
     "mbName": "Luv Resval",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -2601,7 +2788,7 @@
   },
   "3260ce89-5eb0-4c6a-89c7-379c0dfc2ab9": {
     "name": "Kehlani",
-    "fans": 723823,
+    "fans": 724319,
     "mbName": "Kehlani",
     "aliases": [
       "Kehlani Ashley Parrish"
@@ -2759,7 +2946,7 @@
   },
   "35321b91-98ca-4a78-b34f-cb113722eab9": {
     "name": "Mochakk",
-    "fans": 27295,
+    "fans": 27333,
     "mbName": "Mochakk",
     "aliases": [],
     "disambiguation": "Brazilian DJ and producer",
@@ -2787,7 +2974,7 @@
   },
   "368f3a86-e100-44e3-a65e-3f93b60a0cc1": {
     "name": "Guy2Bezbar",
-    "fans": 574230,
+    "fans": 576506,
     "mbName": "Guy2Bezbar",
     "aliases": [],
     "disambiguation": "French-Congolese rapper",
@@ -2820,7 +3007,7 @@
   },
   "37b2cb82-ef79-4d46-a184-a549450aa231": {
     "name": "21 Savage",
-    "fans": 1545351,
+    "fans": 1546982,
     "mbName": "21 Savage",
     "aliases": [
       "Shayaa Abraham‐Joseph",
@@ -2878,7 +3065,7 @@
   },
   "381086ea-f511-4aba-bdf9-71c753dc5077": {
     "name": "Kendrick Lamar",
-    "fans": 6226417,
+    "fans": 6230387,
     "mbName": "Kendrick Lamar",
     "aliases": [
       "K. Dot",
@@ -3081,7 +3268,7 @@
   },
   "3cdb40fe-a63e-4bb9-b40d-17cda5f50979": {
     "name": "Little Simz",
-    "fans": 104766,
+    "fans": 104955,
     "mbName": "Little Simz",
     "aliases": [
       "Lil Simz",
@@ -3141,7 +3328,7 @@
   },
   "3d253cbd-fb66-4752-a8d1-f9b0db75bcea": {
     "name": "EsDeeKid",
-    "fans": 37892,
+    "fans": 38195,
     "mbName": "EsDeeKid",
     "aliases": [],
     "disambiguation": null,
@@ -3192,7 +3379,7 @@
   },
   "3d519348-d1eb-4e8d-aab4-85ebe819bc46": {
     "name": "Theodora",
-    "fans": 630020,
+    "fans": 634176,
     "mbName": "Theodora",
     "aliases": [
       "Boss Lady",
@@ -3236,7 +3423,7 @@
   },
   "3e1f2ee4-16be-4406-bf18-6173840cf2b1": {
     "name": "Martin Garrix",
-    "fans": 7606159,
+    "fans": 7606848,
     "mbName": "Martin Garrix",
     "aliases": [
       "Area21",
@@ -3373,9 +3560,56 @@
     "imagesAt": "2026-12-16T14:10:37.447Z",
     "playerSpotifyId": "3ICyfoySNDZqtBVmaBT84I"
   },
+  "3ef77bdc-b1ce-4e44-aa4b-acfa763c5284": {
+    "name": "Powerwolf",
+    "fans": 255216,
+    "playerGenre": "chant",
+    "playerSpotifyId": "5HFkc3t0HYETL4JeEbDB1v",
+    "mbName": "Powerwolf",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "DE",
+    "tags": [
+      {
+        "name": "german",
+        "count": 2
+      },
+      {
+        "name": "metal",
+        "count": 2
+      },
+      {
+        "name": "organ",
+        "count": 1
+      },
+      {
+        "name": "power metal",
+        "count": 17
+      }
+    ],
+    "mbSpotifyId": "5HFkc3t0HYETL4JeEbDB1v",
+    "mbAt": "2026-12-21T11:35:21.905Z",
+    "spotifyId": "5HFkc3t0HYETL4JeEbDB1v",
+    "spotifyUrl": "https://open.spotify.com/artist/5HFkc3t0HYETL4JeEbDB1v",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb7eebe31d9542992df74099f3",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051747eebe31d9542992df74099f3",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1787eebe31d9542992df74099f3",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-21T11:35:24.173Z"
+  },
   "4020ea18-d886-483c-910f-a0e7e039c097": {
     "name": "Georgio",
-    "fans": 310050,
+    "fans": 310320,
     "mbName": "Georgio",
     "aliases": [
       "Georges Édouard Nicolo"
@@ -3414,7 +3648,7 @@
   },
   "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1": {
     "name": "Ninho",
-    "fans": 9136966,
+    "fans": 9153185,
     "mbName": "Ninho",
     "aliases": [
       "Ninho SDT",
@@ -3460,7 +3694,7 @@
   },
   "45425c84-9092-4e2c-b732-e1d0280b580a": {
     "name": "Tyla",
-    "fans": 202311,
+    "fans": 202762,
     "mbName": "Tyla",
     "aliases": [
       "Tyla Laura Seethal",
@@ -3520,7 +3754,7 @@
   },
   "465cc0d9-9429-471d-bc35-c3def57a9320": {
     "name": "Naza",
-    "fans": 1084139,
+    "fans": 1085299,
     "mbName": "Naza",
     "aliases": [],
     "disambiguation": "Congolese–French rapper",
@@ -3563,7 +3797,7 @@
   },
   "48262e82-db9f-4a92-b650-dfef979b73ec": {
     "name": "Future",
-    "fans": 4006818,
+    "fans": 4008457,
     "mbName": "Future",
     "aliases": [
       "Future",
@@ -3673,7 +3907,7 @@
   },
   "4846d110-7a9d-473b-99ef-cbdf63212c69": {
     "name": "Sherifflazone",
-    "fans": 16059,
+    "fans": 16118,
     "mbName": "Sherifflazone",
     "aliases": [],
     "disambiguation": "french rapper",
@@ -3703,7 +3937,7 @@
   },
   "4c41d78d-9dd5-430d-81ea-286052158293": {
     "name": "Peggy Gou",
-    "fans": 204461,
+    "fans": 204581,
     "mbName": "Peggy Gou",
     "aliases": [
       "김민지",
@@ -3785,7 +4019,7 @@
   },
   "5073c6cf-1f12-4a4d-8c3d-4318da38df63": {
     "name": "Meryl",
-    "fans": 178314,
+    "fans": 179055,
     "mbName": "Meryl",
     "aliases": [
       "Cindy Elismar",
@@ -3827,7 +4061,7 @@
   },
   "51e4cbfd-4484-4e15-933c-f89ae74cb962": {
     "name": "Ziak",
-    "fans": 637407,
+    "fans": 638123,
     "mbName": "Ziak",
     "aliases": [
       "WillIkno",
@@ -3873,7 +4107,7 @@
   },
   "52315221-8b06-4fb1-bfd3-16057aa4f9e1": {
     "name": "Koba LaD",
-    "fans": 2736933,
+    "fans": 2741226,
     "mbName": "Koba LaD",
     "aliases": [
       "Koba La D",
@@ -3911,7 +4145,7 @@
   },
   "530a9937-4229-4d7e-8457-4853d7d5dd7a": {
     "name": "Soolking",
-    "fans": 1904532,
+    "fans": 1906040,
     "mbName": "Soolking",
     "aliases": [
       "Abderraouf Derradji",
@@ -3959,7 +4193,7 @@
   },
   "5386511f-b7bd-4058-9b5e-2c5dc426e1c9": {
     "name": "Lomepal",
-    "fans": 1186139,
+    "fans": 1186400,
     "mbName": "Lomepal",
     "aliases": [
       "Antoine Valentinelli"
@@ -4154,7 +4388,7 @@
   },
   "548e35d6-05fa-4922-82e3-82f6dd77bb6b": {
     "name": "Louca Le Franc Comtois",
-    "fans": 570,
+    "fans": 580,
     "mbName": "Louca Le Franc Comtois",
     "aliases": [],
     "disambiguation": null,
@@ -4184,7 +4418,7 @@
   },
   "55304866-1b79-4365-a6b1-961c95e9fc57": {
     "name": "PLK",
-    "fans": 2461775,
+    "fans": 2468885,
     "mbName": "PLK",
     "aliases": [
       "Mathieu Claude Daniel Pruski",
@@ -4275,7 +4509,7 @@
     "name": "ICO",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 168568,
+    "fans": 168587,
     "requestSpotifyId": "5VkemxUDiz46ZHPdvh0LX0",
     "images": [
       {
@@ -4324,7 +4558,7 @@
   },
   "5b2a8faa-ffee-4706-a1a8-58f109bc8ca2": {
     "name": "Tems",
-    "fans": 274573,
+    "fans": 274913,
     "mbName": "Tems",
     "aliases": [
       "Temilade Openiyi"
@@ -4375,7 +4609,7 @@
   },
   "5dd3cf5b-474d-465a-a539-456d7e125ebc": {
     "name": "Nina Kraviz",
-    "fans": 132472,
+    "fans": 132512,
     "mbName": "Nina Kraviz",
     "aliases": [
       "Nina Kravets",
@@ -4412,7 +4646,7 @@
   },
   "5df62a88-cac9-490a-b62c-c7c88f4020f4": {
     "name": "Doja Cat",
-    "fans": 43,
+    "fans": 44,
     "mbName": "Doja Cat",
     "aliases": [
       "Amala Ratna Zandile Dlamini",
@@ -4500,7 +4734,7 @@
   },
   "5f95440d-7737-4a36-9bcf-c05337f7129b": {
     "name": "Denzel Curry",
-    "fans": 192541,
+    "fans": 192729,
     "mbName": "Denzel Curry",
     "aliases": [
       "DENZELCURRYPH",
@@ -4576,7 +4810,7 @@
   },
   "609a9087-2c79-4a1f-bf5b-9927f5173911": {
     "name": "Genezio",
-    "fans": 186290,
+    "fans": 186939,
     "mbName": "Genezio",
     "aliases": [
       "Yoan Makangou"
@@ -4617,7 +4851,7 @@
   },
   "610946f7-08db-4f4b-b603-c9956cda9a3f": {
     "name": "Sasso",
-    "fans": 512618,
+    "fans": 513114,
     "mbName": "Sasso",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -4743,7 +4977,7 @@
   },
   "6270c326-e810-476a-bc90-8ab0ba5de61d": {
     "name": "Vianney",
-    "fans": 2048348,
+    "fans": 2051348,
     "mbName": "Vianney",
     "aliases": [
       "Vianney Bureau",
@@ -4787,7 +5021,7 @@
   },
   "6287622e-28d7-4129-b141-34802042c8f0": {
     "name": "Médine",
-    "fans": 401750,
+    "fans": 402059,
     "mbName": "Médine",
     "aliases": [
       "Boulehya",
@@ -4877,7 +5111,7 @@
   },
   "64cb417c-d902-41c4-a9c0-6bac865738bf": {
     "name": "Holy Priest",
-    "fans": 39673,
+    "fans": 39845,
     "mbName": "Holy Priest",
     "aliases": [],
     "disambiguation": null,
@@ -4907,7 +5141,7 @@
   },
   "650e7db6-b795-4eb5-a702-5ea2fc46c848": {
     "name": "Lady Gaga",
-    "fans": 9409936,
+    "fans": 9419264,
     "mbName": "Lady Gaga",
     "aliases": [
       "Jo Calderone",
@@ -5069,7 +5303,7 @@
   },
   "67db280d-c3e4-49d9-978e-4050f4e209ef": {
     "name": "Amelie Lens",
-    "fans": 105064,
+    "fans": 105181,
     "mbName": "Amelie Lens",
     "aliases": [],
     "disambiguation": "Belgian techno DJ & producer",
@@ -5110,7 +5344,7 @@
   },
   "67fd5116-7a49-4abf-a34f-b08774128a7a": {
     "name": "Stormzy",
-    "fans": 860050,
+    "fans": 860210,
     "mbName": "Stormzy",
     "aliases": [
       "Michael Ebenazer Kwadjo Omari Owuo Jr.",
@@ -5238,7 +5472,7 @@
   },
   "6a2244c9-3122-454e-b83d-b23e2968884e": {
     "name": "Hamza",
-    "fans": 1253209,
+    "fans": 1255181,
     "mbName": "Hamza",
     "aliases": [
       "Hamza Al Farissi",
@@ -5290,7 +5524,7 @@
   },
   "6aa08af3-d00b-4de9-afa0-96aa1decad9e": {
     "name": "Folamour",
-    "fans": 27885,
+    "fans": 27923,
     "mbName": "Folamour",
     "aliases": [
       "Bruno Boumendil"
@@ -5356,7 +5590,7 @@
   },
   "6cad3ce5-6380-4594-a8da-ae7d273b683d": {
     "name": "Orelsan",
-    "fans": 2750521,
+    "fans": 2758372,
     "mbName": "Orelsan",
     "aliases": [
       "Aurélien Cotentin",
@@ -5472,7 +5706,7 @@
     "name": "Lorenzo Senni",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 1417,
+    "fans": 1419,
     "requestSpotifyId": "7mKwhB3UiepqzM946jBOyi",
     "images": [
       {
@@ -5592,7 +5826,7 @@
   },
   "6e61b52a-9001-4638-9f10-f684c180a749": {
     "name": "Homixide Gang",
-    "fans": 20915,
+    "fans": 20928,
     "mbName": "HXG",
     "aliases": [
       "HXG"
@@ -5786,7 +6020,7 @@
   },
   "6fabf3aa-1822-49f2-b6c7-57560464696f": {
     "name": "Youssoupha",
-    "fans": 994970,
+    "fans": 995471,
     "mbName": "Youssoupha",
     "aliases": [
       "Youssoupha Mabiki"
@@ -5857,7 +6091,7 @@
   },
   "6fcc034a-f0a7-4084-a205-b6622ff9cfd0": {
     "name": "WeRenoi",
-    "fans": 2222705,
+    "fans": 2232808,
     "mbName": "WeRenoi",
     "aliases": [
       "Jeremy Bana Owona"
@@ -5928,7 +6162,7 @@
   },
   "71359a06-8384-4f14-80df-833763af18a6": {
     "name": "L2B",
-    "fans": 885699,
+    "fans": 890210,
     "mbName": "L2B",
     "aliases": [],
     "disambiguation": "American Rapper",
@@ -5963,7 +6197,7 @@
   },
   "71ff695e-896a-4043-aea4-93eadde08d09": {
     "name": "Damso",
-    "fans": 5193820,
+    "fans": 5199135,
     "mbName": "Damso",
     "aliases": [
       "William Kalubi"
@@ -6020,7 +6254,7 @@
   },
   "720c46ba-a0e4-4b58-aee2-3bd70c70901f": {
     "name": "Rema",
-    "fans": 582873,
+    "fans": 583449,
     "mbName": "Rema",
     "aliases": [
       "Divine Ikubor",
@@ -6073,7 +6307,7 @@
   },
   "73e5e69d-3554-40d8-8516-00cb38737a1c": {
     "name": "Rihanna",
-    "fans": 18241182,
+    "fans": 18254656,
     "mbName": "Rihanna",
     "aliases": [
       "Rhianna",
@@ -6192,7 +6426,7 @@
   },
   "74def643-c770-470d-a0b5-21c0fa60069e": {
     "name": "Maes",
-    "fans": 2236945,
+    "fans": 2241465,
     "mbName": "Maes",
     "aliases": [
       "Walid Georgey"
@@ -6237,7 +6471,7 @@
   },
   "76e3d888-f368-4414-bb9c-c1a797922ca3": {
     "name": "2L",
-    "fans": 26749,
+    "fans": 26856,
     "mbName": "2L",
     "aliases": [
       "Lola Menguy"
@@ -6282,7 +6516,7 @@
   },
   "7713d35f-a6dd-434e-aeae-73d87a9ec68a": {
     "name": "Ronisia",
-    "fans": 541742,
+    "fans": 542571,
     "mbName": "Ronisia",
     "aliases": [
       "Ronizia Menddes Borges"
@@ -6321,7 +6555,7 @@
   },
   "77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7": {
     "name": "Timar",
-    "fans": 183131,
+    "fans": 183849,
     "mbName": "Timar",
     "aliases": [],
     "disambiguation": null,
@@ -6356,7 +6590,7 @@
   },
   "785c0e9c-89f6-4bf4-8296-443a46632d62": {
     "name": "Booba",
-    "fans": 6328351,
+    "fans": 6332766,
     "mbName": "Booba",
     "aliases": [
       "Élie Thitia Yaffa",
@@ -6412,7 +6646,7 @@
   },
   "788307a8-ca6a-4775-b9a2-8d27d2af71ce": {
     "name": "Anyma",
-    "fans": 46727,
+    "fans": 46894,
     "mbName": "Anyma",
     "aliases": [
       "Anyma (ofc)"
@@ -6455,7 +6689,7 @@
   },
   "78a19169-ac75-4868-b504-7e2e073118e0": {
     "name": "Burna Boy",
-    "fans": 1091353,
+    "fans": 1092050,
     "mbName": "Burna Boy",
     "aliases": [
       "Damini Ebunoluwa Ogulu",
@@ -6538,7 +6772,7 @@
   },
   "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05": {
     "name": "IAM",
-    "fans": 787452,
+    "fans": 788239,
     "mbName": "IAM",
     "aliases": [
       "I AM",
@@ -6590,7 +6824,7 @@
   },
   "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680": {
     "name": "Alpha Wann",
-    "fans": 494517,
+    "fans": 494781,
     "mbName": "Alpha Wann",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -6671,7 +6905,7 @@
   },
   "7c8e4f6b-0c29-4427-aa19-d7795fa13a52": {
     "name": "Todiefor",
-    "fans": 15848,
+    "fans": 15911,
     "mbName": "Todiefor",
     "aliases": [
       "Luca Pecoraro",
@@ -6705,7 +6939,7 @@
   },
   "7f7e87b2-7680-42f5-8ad0-d0af6555212e": {
     "name": "Jok’Air",
-    "fans": 982009,
+    "fans": 984424,
     "mbName": "Jok’Air",
     "aliases": [
       "JokAir",
@@ -6755,7 +6989,7 @@
   },
   "7fa03932-cd68-498f-aa4f-d4a6a2ce6071": {
     "name": "Black Coffee",
-    "fans": 251472,
+    "fans": 251618,
     "mbName": "Black Coffee",
     "aliases": [
       "Nkosinathi Innocent Maphumulo",
@@ -6819,7 +7053,7 @@
   },
   "81920682-bb79-4b62-afa8-fe8dece0227c": {
     "name": "Kaaris",
-    "fans": 2168709,
+    "fans": 2170687,
     "mbName": "Kaaris",
     "aliases": [
       "Draaman",
@@ -6868,7 +7102,7 @@
   },
   "8422168a-9c9d-4352-b02a-39b6e736920b": {
     "name": "Heuss L’enfoiré",
-    "fans": 979749,
+    "fans": 981500,
     "mbName": "Heuss L’enfoiré",
     "aliases": [
       "Karim Djeriou"
@@ -6991,7 +7225,7 @@
   },
   "859d0860-d480-4efd-970c-c05d5f1776b8": {
     "name": "Beyoncé",
-    "fans": 12913150,
+    "fans": 12918229,
     "mbName": "Beyoncé",
     "aliases": [
       "B1C",
@@ -7101,7 +7335,7 @@
   },
   "860b2707-6153-4e3a-aa57-74d2b42c55b5": {
     "name": "Justice",
-    "fans": 822844,
+    "fans": 824330,
     "mbName": "Justice",
     "aliases": [
       "Justice (3)",
@@ -7213,7 +7447,7 @@
   },
   "875203e1-8e58-4b86-8dcb-7190faf411c5": {
     "name": "J. Cole",
-    "fans": 2756111,
+    "fans": 2757129,
     "mbName": "J. Cole",
     "aliases": [
       "J Cole",
@@ -7256,7 +7490,7 @@
   },
   "87685458-1aef-49b7-945b-03a892d9c482": {
     "name": "Zaho de Sagazan",
-    "fans": 329307,
+    "fans": 329772,
     "mbName": "Zaho de Sagazan",
     "aliases": [
       "Zaho Mélusine Le Moniès de Sagazan",
@@ -7306,7 +7540,7 @@
   },
   "8837b875-3689-4646-b3fd-d8b53815c7a8": {
     "name": "Lil Uzi Vert",
-    "fans": 1260399,
+    "fans": 1261268,
     "mbName": "Lil Uzi Vert",
     "aliases": [
       "Baby Pluto",
@@ -7404,7 +7638,7 @@
   },
   "89aa5ecb-59ad-46f5-b3eb-2d424e941f19": {
     "name": "Bad Bunny",
-    "fans": 8123278,
+    "fans": 8131103,
     "mbName": "Bad Bunny",
     "aliases": [
       "Benito Antonio Martínez Ocasio"
@@ -7656,7 +7890,7 @@
   },
   "8dd98bdc-80ec-4e93-8509-2f46bafc09a7": {
     "name": "Calvin Harris",
-    "fans": 12369243,
+    "fans": 12371936,
     "mbName": "Calvin Harris",
     "aliases": [
       "Adam Richard Wiles",
@@ -7896,7 +8130,7 @@
   },
   "8e6c44df-06fc-4852-83d0-ef0efed6630a": {
     "name": "Jul",
-    "fans": 11479076,
+    "fans": 11493345,
     "mbName": "Jul",
     "aliases": [
       "Julien Mari",
@@ -7936,7 +8170,7 @@
   },
   "8eedc669-1461-4175-bfa5-99e0b49da603": {
     "name": "Kerchak",
-    "fans": 410770,
+    "fans": 411406,
     "mbName": "Kerchak",
     "aliases": [
       "Haymond Tehy",
@@ -8021,7 +8255,7 @@
   },
   "90ba97be-5daf-4365-8704-9a74b780591b": {
     "name": "Agoria",
-    "fans": 69545,
+    "fans": 69576,
     "mbName": "Agoria",
     "aliases": [],
     "disambiguation": "French electronic record producer, composer and DJ",
@@ -8090,7 +8324,7 @@
   },
   "9167f739-da47-4495-9d63-9c13b40114ac": {
     "name": "Summer Walker",
-    "fans": 719996,
+    "fans": 720472,
     "mbName": "Summer Walker",
     "aliases": [
       "Summer Marjani Walker"
@@ -8197,7 +8431,7 @@
   },
   "9389423b-8325-49d0-a273-952a561bf5ec": {
     "name": "Lujipeka",
-    "fans": 225696,
+    "fans": 225820,
     "mbName": "Lujipeka",
     "aliases": [
       "Lucas Taupin"
@@ -8229,7 +8463,7 @@
   },
   "93998e01-ff53-4af7-ba2a-5674adcdf21e": {
     "name": "H.E.R.",
-    "fans": 1003563,
+    "fans": 1003884,
     "mbName": "H.E.R.",
     "aliases": [
       "Gabi Wilson",
@@ -8320,7 +8554,7 @@
   },
   "93a128e6-80eb-49b3-ab77-485518a0c45e": {
     "name": "Louane",
-    "fans": 2002385,
+    "fans": 2003576,
     "mbName": "Louane",
     "aliases": [
       "Anne Edwige Maria Peichert",
@@ -8381,7 +8615,7 @@
   },
   "9746cc74-449a-433a-90cd-d85a96bd799a": {
     "name": "Yamê",
-    "fans": 147629,
+    "fans": 148239,
     "mbName": "Yamê",
     "aliases": [
       "Emmanuel Sow"
@@ -8462,7 +8696,7 @@
   },
   "987d3d86-0d7a-4292-ae96-a8d59e456436": {
     "name": "Destroy Lonely",
-    "fans": 69170,
+    "fans": 69287,
     "mbName": "Destroy Lonely",
     "aliases": [
       "Bobby Sandimanie III"
@@ -8519,7 +8753,7 @@
   },
   "98f3437b-c45d-4e74-9784-1603f3e9b8c3": {
     "name": "Favé",
-    "fans": 507967,
+    "fans": 508524,
     "mbName": "Favé",
     "aliases": [
       "Mattéo Vendegucht"
@@ -8554,7 +8788,7 @@
   },
   "998f1ece-a2b0-47d2-93df-17553430ab73": {
     "name": "La Fouine",
-    "fans": 2140304,
+    "fans": 2141957,
     "mbName": "La Fouine",
     "aliases": [
       "Forcené",
@@ -8592,7 +8826,7 @@
   },
   "9a893d6b-c293-49fe-9e0e-655b829d735e": {
     "name": "Våld",
-    "fans": 1412649,
+    "fans": 1413318,
     "mbName": "Våld",
     "aliases": [],
     "disambiguation": "Finnish crossover thrash/crust",
@@ -8651,7 +8885,7 @@
   },
   "9b1caaca-7617-4b6c-beb9-5470457fa765": {
     "name": "Fatal Bazooka",
-    "fans": 865130,
+    "fans": 865327,
     "mbName": "Fatal Bazooka",
     "aliases": [],
     "disambiguation": null,
@@ -8728,7 +8962,7 @@
   },
   "9c90ffbf-b137-4dee-bfcc-b8010787840d": {
     "name": "Christine and the Queens",
-    "fans": 686148,
+    "fans": 686302,
     "mbName": "Christine and the Queens",
     "aliases": [
       "Chris",
@@ -8822,7 +9056,7 @@
   },
   "9f75277c-b283-4846-ac8c-f932255cd0ac": {
     "name": "Doechii",
-    "fans": 160645,
+    "fans": 161089,
     "mbName": "Doechii",
     "aliases": [
       "Iamdoechii",
@@ -8895,7 +9129,7 @@
   },
   "9fff2f8a-21e6-47de-a2b8-7f449929d43f": {
     "name": "Drake",
-    "fans": 24169033,
+    "fans": 24175103,
     "mbName": "Drake",
     "aliases": [
       "Aubrey Drake Graham",
@@ -9036,7 +9270,7 @@
   },
   "a125cd83-a379-4935-a7ec-beaa778bad70": {
     "name": "Kungs",
-    "fans": 751726,
+    "fans": 751915,
     "mbName": "Kungs",
     "aliases": [
       "Valentin Brunel"
@@ -9083,7 +9317,7 @@
   },
   "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c": {
     "name": "Green Montana",
-    "fans": 201648,
+    "fans": 201877,
     "mbName": "Green Montana",
     "aliases": [],
     "disambiguation": "Belgian rapper",
@@ -9175,7 +9409,7 @@
   },
   "a4ab6bb1-2b7e-4d5f-bad6-dcd6b6daa5d6": {
     "name": "Djadja & Dinaz",
-    "fans": 3154734,
+    "fans": 3158474,
     "mbName": "Djadja & Dinaz",
     "aliases": [],
     "disambiguation": "French rap duo",
@@ -9271,7 +9505,7 @@
   },
   "a56bd8f9-8ef8-4d63-89a4-794ed1360dd2": {
     "name": "Diplo",
-    "fans": 1304494,
+    "fans": 1304690,
     "mbName": "Diplo",
     "aliases": [
       "Diplodocus"
@@ -9382,7 +9616,7 @@
   },
   "a6386935-e6ee-4aaa-aaa8-70f56b79bc29": {
     "name": "Clara Luciani",
-    "fans": 1047111,
+    "fans": 1047932,
     "mbName": "Clara Luciani",
     "aliases": [],
     "disambiguation": null,
@@ -9465,7 +9699,7 @@
   },
   "aabb1d9f-be12-45b3-a84d-a1fc3e8181fd": {
     "name": "Tiësto",
-    "fans": 4111576,
+    "fans": 4113146,
     "mbName": "Tiësto",
     "aliases": [
       "DJ Testo",
@@ -9619,7 +9853,7 @@
   },
   "ab2528d9-719f-4261-8098-21849222a0f2": {
     "name": "Stromae",
-    "fans": 3518574,
+    "fans": 3521462,
     "mbName": "Stromae",
     "aliases": [
       "Paul Van Haver",
@@ -9675,7 +9909,7 @@
   },
   "abd74614-27a9-40c5-85e3-0d429f8fb834": {
     "name": "Diam’s",
-    "fans": 703402,
+    "fans": 705324,
     "mbName": "Diam’s",
     "aliases": [
       "Diam S",
@@ -9838,7 +10072,7 @@
   },
   "ae0d1794-c9d3-4436-94fc-ceff6130da2c": {
     "name": "Boris Brejcha",
-    "fans": 268193,
+    "fans": 268386,
     "mbName": "Boris Brejcha",
     "aliases": [],
     "disambiguation": null,
@@ -9899,7 +10133,7 @@
   },
   "ae65c507-d9a0-4d42-9a6c-2b1f82158b9f": {
     "name": "Disclosure",
-    "fans": 989103,
+    "fans": 989316,
     "mbName": "Disclosure",
     "aliases": [],
     "disambiguation": "UK electronic duo Guy & Howard Lawrence",
@@ -10038,7 +10272,7 @@
   },
   "afb680f2-b6eb-4cd7-a70b-a63b25c763d5": {
     "name": "Bruno Mars",
-    "fans": 12917181,
+    "fans": 12925720,
     "mbName": "Bruno Mars",
     "aliases": [
       "Bruno Mars",
@@ -10128,7 +10362,7 @@
   },
   "b0337af1-8d93-4671-b6c9-ba306bf942bf": {
     "name": "Central Cee",
-    "fans": 678057,
+    "fans": 678736,
     "mbName": "Central Cee",
     "aliases": [
       "2C",
@@ -10185,7 +10419,7 @@
   },
   "b04c952c-16c4-41ad-bd62-ace5047cdf6e": {
     "name": "Laylow",
-    "fans": 597089,
+    "fans": 597968,
     "mbName": "Laylow",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -10276,7 +10510,7 @@
   },
   "b1e26560-60e5-4236-bbdb-9aa5a8d5ee19": {
     "name": "Post Malone",
-    "fans": 4236429,
+    "fans": 4238540,
     "mbName": "Post Malone",
     "aliases": [
       "Austin Post",
@@ -10414,7 +10648,7 @@
   },
   "b40f0299-fa59-41fb-80bb-cbc091c5452f": {
     "name": "Amel Bent",
-    "fans": 1310805,
+    "fans": 1311569,
     "mbName": "Amel Bent",
     "aliases": [
       "Amel Amara Yasmina Bachir"
@@ -10514,7 +10748,7 @@
   },
   "b46e298d-d3a5-4695-a03e-63e8c523b23e": {
     "name": "Daniel Caesar",
-    "fans": 429652,
+    "fans": 430480,
     "mbName": "Daniel Caesar",
     "aliases": [
       "Ashton D Simmonds",
@@ -10670,7 +10904,7 @@
     "name": "Khali",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 112971,
+    "fans": 113021,
     "requestSpotifyId": "0rqQfmTWtmxzlrNmnruQXS",
     "images": [
       {
@@ -10707,7 +10941,7 @@
   },
   "b6e08f19-dca8-4009-aefe-9feb9f1aa1f2": {
     "name": "Roméo Elvis",
-    "fans": 518119,
+    "fans": 518262,
     "mbName": "Roméo Elvis",
     "aliases": [
       "Elvis Roméo",
@@ -10744,7 +10978,7 @@
   },
   "b7539c32-53e7-4908-bda3-81449c367da6": {
     "name": "Lana Del Rey",
-    "fans": 5878683,
+    "fans": 5883922,
     "mbName": "Lana Del Rey",
     "aliases": [
       "Elizabeth Grant",
@@ -10874,7 +11108,7 @@
   },
   "b95ce3ff-3d05-4e87-9e01-c97b66af13d4": {
     "name": "Eminem",
-    "fans": 19229383,
+    "fans": 19238007,
     "mbName": "Eminem",
     "aliases": [
       "EMINƎM",
@@ -10999,7 +11233,7 @@
   },
   "ba223e4c-fcb0-4e4f-834b-177ce94f6841": {
     "name": "Zuukou Mayzie",
-    "fans": 66362,
+    "fans": 66440,
     "mbName": "Zuukou Mayzie",
     "aliases": [
       "Youssouf Sy",
@@ -11038,7 +11272,7 @@
   },
   "bbbd2644-b4cb-4bb5-a442-315310f68a0b": {
     "name": "MC Solaar",
-    "fans": 309680,
+    "fans": 310023,
     "mbName": "MC Solaar",
     "aliases": [
       "C. M' Barali",
@@ -11086,7 +11320,7 @@
   },
   "bca46a0c-25c9-42ca-98c2-e64c8a5e337e": {
     "name": "Fred again..",
-    "fans": 129919,
+    "fans": 130255,
     "mbName": "Fred again..",
     "aliases": [
       "Fred",
@@ -11199,7 +11433,7 @@
   },
   "bfc041af-595d-4a0d-9026-8bce9aab3e53": {
     "name": "Juliette Armanet",
-    "fans": 435719,
+    "fans": 436007,
     "mbName": "Juliette Armanet",
     "aliases": [],
     "disambiguation": null,
@@ -11293,7 +11527,7 @@
   },
   "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c": {
     "name": "La Mano 1.9",
-    "fans": 678791,
+    "fans": 681228,
     "mbName": "La Mano 1.9",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -11325,7 +11559,7 @@
     "name": "Lorenzo",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 749063,
+    "fans": 749184,
     "requestSpotifyId": "62zLrboqOTPyozwi721CVy",
     "images": [
       {
@@ -11356,7 +11590,7 @@
   },
   "c4ac4b97-2eac-46f6-85ae-f916c93847e4": {
     "name": "Ayra Starr",
-    "fans": 243079,
+    "fans": 243395,
     "mbName": "Ayra Starr",
     "aliases": [
       "Ayra Starr",
@@ -11404,7 +11638,7 @@
   },
   "c585b926-bdda-4515-b4c4-8c0d436f72bd": {
     "name": "63OG",
-    "fans": 23359,
+    "fans": 23494,
     "mbName": "63OG",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -11436,7 +11670,7 @@
     "name": "Icona Pop",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 621889,
+    "fans": 621925,
     "requestSpotifyId": "1VBflYyxBhnDc9uVib98rw",
     "images": [
       {
@@ -11525,7 +11759,7 @@
   },
   "c6217a1f-da06-4760-aeef-3dc7aea999dc": {
     "name": "Bon Entendeur",
-    "fans": 209349,
+    "fans": 209548,
     "mbName": "Bon Entendeur",
     "aliases": [],
     "disambiguation": null,
@@ -11553,7 +11787,7 @@
   },
   "c715bbba-fe0f-4cb1-be89-40aa8d2117f9": {
     "name": "Freeze Corleone",
-    "fans": 582441,
+    "fans": 582958,
     "mbName": "Freeze Corleone",
     "aliases": [
       "Chen Zen",
@@ -11592,7 +11826,7 @@
   },
   "c75b226d-d643-41dc-a2b7-00c0ff8c8e7b": {
     "name": "Pomme",
-    "fans": 467860,
+    "fans": 468429,
     "mbName": "Pomme",
     "aliases": [
       "Claire Isabelle Geo Pommet",
@@ -11708,7 +11942,7 @@
   },
   "c8b03190-306c-4120-bb0b-6f2ebfc06ea9": {
     "name": "The Weeknd",
-    "fans": 14875403,
+    "fans": 14889505,
     "mbName": "The Weeknd",
     "aliases": [
       "Abel Makkonen Tesfaye",
@@ -11809,7 +12043,7 @@
   },
   "cb96c37d-cb64-48d2-9b67-56a0eafb1e45": {
     "name": "La Rvfleuze",
-    "fans": 346581,
+    "fans": 349265,
     "mbName": "La Rvfleuze",
     "aliases": [],
     "disambiguation": null,
@@ -11844,7 +12078,7 @@
   },
   "cbff1646-1480-46e5-958f-a3ea372ff94a": {
     "name": "Anyme023",
-    "fans": 106143,
+    "fans": 106463,
     "mbName": "Anyme023",
     "aliases": [],
     "disambiguation": "French content creator",
@@ -12002,7 +12236,7 @@
   },
   "cc3e537d-ff34-423f-8cd6-635a80f4dba7": {
     "name": "Gesaffelstein",
-    "fans": 336093,
+    "fans": 336274,
     "mbName": "Gesaffelstein",
     "aliases": [
       "Gessafelstein",
@@ -12055,7 +12289,7 @@
   },
   "ce155ad5-afc8-4398-bf38-c99f02cd0814": {
     "name": "Naps",
-    "fans": 2835913,
+    "fans": 2836677,
     "mbName": "Naps",
     "aliases": [
       "Nabil Boukhobza"
@@ -12096,6 +12330,64 @@
     ],
     "imagesAt": "2026-12-19T09:54:24.407Z"
   },
+  "cf075492-d880-4afc-b87b-d6b03e33dacc": {
+    "name": "Electric Callboy",
+    "fans": 158830,
+    "playerGenre": "dj",
+    "playerSpotifyId": "1WNoKxsp715jez1Td4vthc",
+    "mbName": "Electric Callboy",
+    "aliases": [
+      "Electric Callboy",
+      "Eskimo Callboy"
+    ],
+    "disambiguation": "German metalcore, fka Eskimo Callboy",
+    "country": "DE",
+    "tags": [
+      {
+        "name": "electronic",
+        "count": 1
+      },
+      {
+        "name": "electronicore",
+        "count": 10
+      },
+      {
+        "name": "experimental",
+        "count": 1
+      },
+      {
+        "name": "metalcore",
+        "count": 10
+      },
+      {
+        "name": "post-hardcore",
+        "count": 2
+      },
+      {
+        "name": "trancecore",
+        "count": 3
+      }
+    ],
+    "mbSpotifyId": "1WNoKxsp715jez1Td4vthc",
+    "mbAt": "2026-12-21T11:35:24.744Z",
+    "spotifyId": "1WNoKxsp715jez1Td4vthc",
+    "spotifyUrl": "https://open.spotify.com/artist/1WNoKxsp715jez1Td4vthc",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb01818649f565b5aa765ba752",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517401818649f565b5aa765ba752",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17801818649f565b5aa765ba752",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-21T11:35:27.178Z"
+  },
   "cf1d5b80-d6ec-4b61-a737-2bdb7ef17820": {
     "name": "Picasso",
     "fans": 255,
@@ -12132,7 +12424,7 @@
   },
   "cf580d82-3f3e-4b86-8874-7e0fbe794f01": {
     "name": "Aya Nakamura",
-    "fans": 2825945,
+    "fans": 2833801,
     "mbName": "Aya Nakamura",
     "aliases": [
       "Aya Coco Danioko"
@@ -12177,7 +12469,7 @@
   },
   "cfbc0924-0035-4d6c-8197-f024653af823": {
     "name": "Nas",
-    "fans": 1221070,
+    "fans": 1222207,
     "mbName": "Nas",
     "aliases": [
       "Kid Wave",
@@ -12350,7 +12642,7 @@
   },
   "d42a5768-ada1-4fb6-85fd-f61aba6264e0": {
     "name": "Lil Baby",
-    "fans": 1459400,
+    "fans": 1460408,
     "mbName": "Lil Baby",
     "aliases": [
       "Dominique Armani Jones"
@@ -12413,7 +12705,7 @@
   },
   "d5651d1a-6ddd-4650-96fc-0e475d77862d": {
     "name": "Rilès",
-    "fans": 366877,
+    "fans": 367181,
     "mbName": "Rilès",
     "aliases": [
       "Rilès Kacimi"
@@ -12445,7 +12737,7 @@
   },
   "d5be5333-4171-427e-8e12-732087c6b78e": {
     "name": "Black Eyed Peas",
-    "fans": 6136261,
+    "fans": 6138328,
     "mbName": "Black Eyed Peas",
     "aliases": [
       "BEP",
@@ -12512,7 +12804,7 @@
   },
   "d62614aa-ef2c-44cd-8a7b-91292755a1d0": {
     "name": "Jorja Smith",
-    "fans": 851656,
+    "fans": 852087,
     "mbName": "Jorja Smith",
     "aliases": [
       "Jorja Alice Smith"
@@ -12571,7 +12863,7 @@
   },
   "d6f204c1-ea79-4ad0-bac3-862faad14130": {
     "name": "Josman",
-    "fans": 1105562,
+    "fans": 1107063,
     "mbName": "Josman",
     "aliases": [
       "José Nzengo"
@@ -12616,7 +12908,7 @@
   },
   "d721866d-5640-44ee-87f7-23dd062abd8a": {
     "name": "Nekfeu",
-    "fans": 2914182,
+    "fans": 2915312,
     "mbName": "Nekfeu",
     "aliases": [
       "Ken François Celestin Samaras",
@@ -12657,7 +12949,7 @@
   },
   "da04991d-8e8a-43be-9892-1e6342a77410": {
     "name": "PNL",
-    "fans": 6070883,
+    "fans": 6078291,
     "mbName": "PNL",
     "aliases": [
       "Peace N Lovés"
@@ -12690,9 +12982,74 @@
     ],
     "imagesAt": "2026-12-19T09:54:57.337Z"
   },
+  "da7d57e6-0619-4f0f-8d15-d0b4195c3f55": {
+    "name": "Electric Wizard",
+    "requested": true,
+    "requestedAt": "2026-12-21T11:35:08.092Z",
+    "fans": 43916,
+    "requestSpotifyId": "4htjQW3lgIwL6fEJlTOez4",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/bee61096977bc59279c1a3145f4e32df6a5d7b96",
+        "width": 1000
+      },
+      {
+        "url": "https://i.scdn.co/image/4907f291560d0f65bd50c66753018e3e2f8a019d",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/831382bf608ab0cb6c79e523128fa1f166aa7974",
+        "width": 200
+      },
+      {
+        "url": "https://i.scdn.co/image/7b69950d45dc6e477520438db59c6194d037e547",
+        "width": 64
+      }
+    ],
+    "imagesAt": "2026-12-21T11:35:08.092Z",
+    "mbName": "Electric Wizard",
+    "aliases": [
+      "The Electric Wizard"
+    ],
+    "disambiguation": "UK doom metal band",
+    "country": "GB",
+    "tags": [
+      {
+        "name": "doom metal",
+        "count": 10
+      },
+      {
+        "name": "drone",
+        "count": 1
+      },
+      {
+        "name": "heavy psych",
+        "count": 3
+      },
+      {
+        "name": "metal",
+        "count": 2
+      },
+      {
+        "name": "stoner metal",
+        "count": 8
+      },
+      {
+        "name": "stoner rock",
+        "count": 2
+      },
+      {
+        "name": "traditional doom metal",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4htjQW3lgIwL6fEJlTOez4",
+    "mbAt": "2026-12-21T11:35:33.682Z",
+    "spotifyId": "4htjQW3lgIwL6fEJlTOez4"
+  },
   "daba3096-88f2-4322-9b00-10938b0220b8": {
     "name": "Disiz",
-    "fans": 470916,
+    "fans": 473428,
     "mbName": "Disiz",
     "aliases": [
       "Desiz La Peste",
@@ -12719,7 +13076,7 @@
   },
   "dae7d996-38fe-4578-bf75-1e2510f522bb": {
     "name": "Gazo",
-    "fans": 2239411,
+    "fans": 2243630,
     "mbName": "Gazo",
     "aliases": [
       "Bramsou",
@@ -12760,7 +13117,7 @@
   },
   "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0": {
     "name": "Imen Es",
-    "fans": 969784,
+    "fans": 970474,
     "mbName": "Imen Es",
     "aliases": [],
     "disambiguation": null,
@@ -12793,7 +13150,7 @@
   },
   "dcd4701d-64ec-443d-bfbf-73fc87c44bd6": {
     "name": "Angèle",
-    "fans": 1781515,
+    "fans": 1785605,
     "mbName": "Angèle",
     "aliases": [
       "Angele",
@@ -12930,7 +13287,7 @@
   },
   "dff718ca-db66-4ce5-98b3-9585935b3dd1": {
     "name": "Solomun",
-    "fans": 107528,
+    "fans": 107643,
     "mbName": "Solomun",
     "aliases": [
       "Mladen Solomun"
@@ -12981,7 +13338,7 @@
   },
   "e295f4a9-416c-41d5-8672-f50f56fbffe0": {
     "name": "XVBARBAR",
-    "fans": 27796,
+    "fans": 27798,
     "mbName": "XVBARBAR",
     "aliases": [
       "XV Barbar",
@@ -13031,7 +13388,7 @@
   },
   "e369e789-6f07-4ce8-a70f-e136bc57bf3b": {
     "name": "Niska",
-    "fans": 4701199,
+    "fans": 4707249,
     "mbName": "Niska",
     "aliases": [
       "Georges Stanislas Malif Dinga-Pinto"
@@ -13080,7 +13437,7 @@
   },
   "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6": {
     "name": "Travis Scott",
-    "fans": 3176721,
+    "fans": 3179707,
     "mbName": "Travis Scott",
     "aliases": [
       "Jacques Berman Webster II",
@@ -13148,7 +13505,7 @@
   },
   "e520459c-dff4-491d-a6e4-c97be35e0044": {
     "name": "Frank Ocean",
-    "fans": 1287893,
+    "fans": 1289294,
     "mbName": "Frank Ocean",
     "aliases": [
       "Christopher Francis Ocean",
@@ -13325,7 +13682,7 @@
   },
   "e56aee57-d90e-40cf-a70d-beb70f6f3c69": {
     "name": "KAYTRANADA",
-    "fans": 173167,
+    "fans": 173321,
     "mbName": "KAYTRANADA",
     "aliases": [
       "Kaytradamus",
@@ -13486,7 +13843,7 @@
   },
   "ea7260de-e1b1-43f1-bb11-f78274a36308": {
     "name": "Lost Frequencies",
-    "fans": 961715,
+    "fans": 962194,
     "mbName": "Lost Frequencies",
     "aliases": [
       "Felix De Laet",
@@ -13555,7 +13912,7 @@
   },
   "eb6de5f6-98f8-4b5a-bfdc-f87fa4936baa": {
     "name": "Kavinsky",
-    "fans": 501248,
+    "fans": 501536,
     "mbName": "Kavinsky",
     "aliases": [
       "Kavinski",
@@ -13611,7 +13968,7 @@
   },
   "ec477866-bfaa-48e0-affd-1c151ef61b7b": {
     "name": "Laurent Garnier",
-    "fans": 108854,
+    "fans": 108942,
     "mbName": "Laurent Garnier",
     "aliases": [
       "Laurant Garnier",
@@ -13667,7 +14024,7 @@
   },
   "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe": {
     "name": "Dadju",
-    "fans": 3334976,
+    "fans": 3339498,
     "mbName": "Dadju",
     "aliases": [
       "Dadju Djuna Nsungula"
@@ -13734,7 +14091,7 @@
   },
   "ee27b2d8-648c-4a9d-a68c-e55066959975": {
     "name": "Megan Thee Stallion",
-    "fans": 944767,
+    "fans": 945486,
     "mbName": "Megan Thee Stallion",
     "aliases": [
       "H-town Hottie",
@@ -13797,7 +14154,7 @@
   },
   "ee5acbd5-d291-4fe1-a06a-88060b131b77": {
     "name": "SDM",
-    "fans": 1895377,
+    "fans": 1902941,
     "mbName": "SDM",
     "aliases": [
       "Léonard Manzambi"
@@ -13832,7 +14189,7 @@
   },
   "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979": {
     "name": "Dinos",
-    "fans": 612808,
+    "fans": 613529,
     "mbName": "Dinos",
     "aliases": [
       "Dinos Punchlinović",
@@ -13902,7 +14259,7 @@
   },
   "eee14992-d2ab-4c46-b1e2-51080504ba50": {
     "name": "Indila",
-    "fans": 1591981,
+    "fans": 1592540,
     "mbName": "Indila",
     "aliases": [
       "Adila Sedraïa"
@@ -13953,7 +14310,7 @@
   },
   "ef57061a-5919-4c3c-8905-ceb7615eb874": {
     "name": "Nono La Grinta",
-    "fans": 318350,
+    "fans": 320124,
     "mbName": "Nono La Grinta",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -13992,7 +14349,7 @@
   },
   "efc5d365-a448-4e2f-9b5f-4a7c84be725c": {
     "name": "Wizkid",
-    "fans": 1006360,
+    "fans": 1006674,
     "mbName": "Wizkid",
     "aliases": [
       "Ayodeji Ibrahim Balogun",
@@ -14048,7 +14405,7 @@
   },
   "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd": {
     "name": "Jolagreen23",
-    "fans": 102338,
+    "fans": 102663,
     "mbName": "Jolagreen23",
     "aliases": [],
     "disambiguation": "French rapper",
@@ -14083,7 +14440,7 @@
   },
   "f27ec8db-af05-4f36-916e-3d57f91ecf5e": {
     "name": "Michael Jackson",
-    "fans": 13366348,
+    "fans": 13382358,
     "mbName": "Michael Jackson",
     "aliases": [
       "JACKSON MICHAEL JOE",
@@ -14208,7 +14565,7 @@
   },
   "f2c454ec-69a2-49a7-a79c-eaabef25ba44": {
     "name": "Joris Delacroix",
-    "fans": 73320,
+    "fans": 73353,
     "mbName": "Joris Delacroix",
     "aliases": [],
     "disambiguation": "French house DJ & producer",
@@ -14236,7 +14593,7 @@
   },
   "f4824366-d97b-4929-a970-a94845306f4a": {
     "name": "Bigflo & Oli",
-    "fans": 1516851,
+    "fans": 1519176,
     "mbName": "Bigflo & Oli",
     "aliases": [
       "Bigflo et Oli"
@@ -14270,7 +14627,7 @@
     "name": "Chris Lorenzo",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 38398,
+    "fans": 38412,
     "requestSpotifyId": "7tm9Tuc70geXOOyKhtZHIj",
     "images": [
       {
@@ -14307,7 +14664,7 @@
   },
   "f4a92aac-995b-47ab-80a5-33218a3e7823": {
     "name": "Rohff",
-    "fans": 1037051,
+    "fans": 1037596,
     "mbName": "Rohff",
     "aliases": [
       "H. M' Kouboi",
@@ -14358,7 +14715,7 @@
   },
   "f4abc0b5-3f7a-4eff-8f78-ac078dbce533": {
     "name": "Billie Eilish",
-    "fans": 9345623,
+    "fans": 9351900,
     "mbName": "Billie Eilish",
     "aliases": [
       "Bil Cutie",
@@ -14490,7 +14847,7 @@
     "name": "Wiz Khalifa",
     "requested": true,
     "requestedAt": "2026-12-19T09:54:02.559Z",
-    "fans": 6920800,
+    "fans": 6921071,
     "requestSpotifyId": "137W8MRPWKqSmrBGDBFSop",
     "images": [
       {
@@ -14549,7 +14906,7 @@
   },
   "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6": {
     "name": "Tyler, The Creator",
-    "fans": 1406933,
+    "fans": 1408705,
     "mbName": "Tyler, The Creator",
     "aliases": [
       "T. Okonma",
@@ -14646,7 +15003,7 @@
   },
   "f82bcf78-5b69-4622-a5ef-73800768d9ac": {
     "name": "JAŸ-Z",
-    "fans": 3589815,
+    "fans": 3591084,
     "mbName": "JAŸ-Z",
     "aliases": [
       "Hova",
@@ -14726,7 +15083,7 @@
   },
   "f83c5385-84ae-413c-8057-18d2f4fcac67": {
     "name": "Kalash Criminel",
-    "fans": 951435,
+    "fans": 952407,
     "mbName": "Kalash Criminel",
     "aliases": [],
     "disambiguation": "French-Congolese rapper",
@@ -14808,7 +15165,7 @@
   },
   "f90e8b26-9e52-4669-a5c9-e28529c47894": {
     "name": "Snoop Dogg",
-    "fans": 8015439,
+    "fans": 8018797,
     "mbName": "Snoop Dogg",
     "aliases": [
       "Big Snoop Dogg",
@@ -14928,7 +15285,7 @@
   },
   "f93bac9e-b20a-403e-abc9-06a2fc151df1": {
     "name": "Dave",
-    "fans": 547218,
+    "fans": 547805,
     "mbName": "Dave",
     "aliases": [
       "David Omoregie",
@@ -14974,7 +15331,7 @@
   },
   "f9ab44f1-7b19-4ecb-830c-403abcf36cd1": {
     "name": "Bob Sinclar",
-    "fans": 1924053,
+    "fans": 1924451,
     "mbName": "Bob Sinclar",
     "aliases": [
       "Bob Sinclair",
@@ -15043,7 +15400,7 @@
   },
   "fa1de503-aba7-41fa-a1ed-371b3e87a717": {
     "name": "Madeon",
-    "fans": 423368,
+    "fans": 423418,
     "mbName": "Madeon",
     "aliases": [
       "マデオン"
@@ -15165,7 +15522,7 @@
   },
   "faf5d956-ba11-4e01-9634-2f1c9ec92df5": {
     "name": "Oxmo Puccino",
-    "fans": 343201,
+    "fans": 343398,
     "mbName": "Oxmo Puccino",
     "aliases": [
       "Abdoulaye Diarra",
@@ -15227,7 +15584,7 @@
   },
   "fb5b5da8-61f3-445e-8e2d-f9873b330b13": {
     "name": "Vladimir Cauchemar",
-    "fans": 184319,
+    "fans": 184547,
     "mbName": "Vladimir Cauchemar",
     "aliases": [
       "Guillaume Brière",
