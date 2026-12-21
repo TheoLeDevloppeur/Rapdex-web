@@ -230,7 +230,14 @@ async function deezerIdFromMusicBrainz(mbid) {
  *    l'autre, plus connu ; on le laisse sans demande plutôt que de lui donner les fans d'un autre.
  */
 async function resolveDeezer(mbid, name, homonym) {
-  const linked = await deezerIdFromMusicBrainz(mbid)
+  // MusicBrainz débordé (il refuse parfois une requête sur deux) : on passe au nom, sauf pour un homonyme
+  // dont le lien est la seule façon de trouver le bon compte (il sera mesuré au prochain calcul).
+  let linked = null
+  try {
+    linked = await deezerIdFromMusicBrainz(mbid)
+  } catch (err) {
+    if (homonym) throw err
+  }
   if (linked) {
     const data = await deezer(`/artist/${linked}`)
     if (data) return { deezerId: data.id, deezerName: data.name, fans: data.nb_fan ?? 0, deezerVia: 'musicbrainz' }
@@ -589,6 +596,18 @@ async function main() {
     const byMbid = new Map(Object.entries(cache).filter(([, e]) => e.mbid).map(([key, e]) => [e.mbid, key]))
     let fromSearch = 0
     for (const [id, entry] of Object.entries(catalog)) {
+      // Compte Spotify pas prouvé (homonyme obscur qui avait le compte d'un autre, voir catalog.mjs) :
+      // ni suivi ni rareté, même avant que le catalogue ne le retire.
+      const unproven = entry?.requested && !entry.confirmed && !entry.mbSpotifyId && mbidOf.test(id)
+      if (entry?.rejected || unproven) {
+        // Sauf s'il est aussi dans une collection ou la liste de départ : il y garde sa place.
+        const key = byMbid.get(id)
+        if (!key || (cache[key].fromSearch && !collectedKeys.has(key))) {
+          removedIds.add(id)
+          if (key) followed.delete(key)
+        }
+        continue
+      }
       if (!entry?.requested || !entry.name) continue
       if (id.startsWith('spotify:')) {
         spotifyOnly.add(id)
@@ -669,6 +688,8 @@ async function main() {
     throw new Error('Variable SETLISTFM_API_KEY manquante (mets ta clé setlist.fm dans .env.local, voir .env.example).')
   }
   const failed = []
+  /** Toujours en échec après le second essai : nom → raison (écrite dans le rapport). */
+  const failedReasons = new Map()
   for (const [pass, names] of [
     [1, todo],
     [2, failed],
@@ -704,6 +725,7 @@ async function main() {
       } catch (err) {
         console.log(`  ! ${name} : ${err.message}`)
         if (pass === 1) failed.push(name)
+        else failedReasons.set(name, err.message)
       }
     }
   }
@@ -802,7 +824,16 @@ async function main() {
   }
   const carryOver = (Number(previous.$formule) || 1) >= SAME_CALC_SINCE
   const isTier = (r) => TIERS.some((t) => t.rarity === r)
-  const frozenOf = (id) => (carryOver && isTier(previous[id]) ? previous[id] : undefined)
+  // « commune » faute de mesure (introuvable sur Deezer, seulement sur Spotify, homonyme sans lien) :
+  // pas figée, l'artiste reçoit sa vraie rareté dès qu'il peut être mesuré. Avant cette liste ($nonMesures),
+  // on la déduit : les « commune » qui ne sont toujours pas mesurables.
+  const unmeasurableNow = new Set([...unscored.map((u) => u.mbid), ...spotifyOnly])
+  const prevUnmeasured = new Set(
+    Array.isArray(previous.$nonMesures)
+      ? previous.$nonMesures
+      : Object.keys(previous).filter((id) => previous[id] === 'commune' && unmeasurableNow.has(id)),
+  )
+  const frozenOf = (id) => (carryOver && isTier(previous[id]) && !prevUnmeasured.has(id) ? previous[id] : undefined)
   let newlyRated = 0
   for (const row of rows) {
     const computed = TIERS.find((t) => t.rarity === 'commune' || (minScore[t.rarity] !== undefined && row.score >= minScore[t.rarity])).rarity
@@ -817,6 +848,7 @@ async function main() {
         Object.entries(previous).filter(([id, r]) => !id.startsWith('$') && isTier(r) && !removedIds.has(id)),
       )
     : {}
+  const scoredIds = new Set(rows.map((r) => r.mbid))
   console.log(`Rareté figée : ${rows.length - newlyRated} artistes gardent la leur, ${newlyRated} nouveaux classés.`)
   console.log(
     `Classement sur ${pool === playerPool ? `les ${pool.length} artistes collectionnés` : `les ${pool.length} artistes (pas encore assez de collections)`}.`,
@@ -831,6 +863,13 @@ async function main() {
     // Icône même sans mesure possible (pas sur Deezer…) : c'est la notoriété qui compte.
     ...Object.fromEntries([...iconMbids].map((mbid) => [mbid, 'icone'])),
     $formule: FORMULA,
+    // « commune » par défaut (pas mesurables) : pas figées, voir frozenOf.
+    $nonMesures: [
+      ...new Set([
+        ...[...unmeasurableNow].filter((id) => !frozenOf(id) && !iconMbids.has(id)),
+        ...Object.keys(kept).filter((id) => prevUnmeasured.has(id) && !scoredIds.has(id)),
+      ]),
+    ].sort(),
     $deces: sortKeys(deaths),
     $vivants: alive,
   })
@@ -840,6 +879,7 @@ async function main() {
     deaths: measurable
       .filter((name) => deaths[cache[name].mbid])
       .map((name) => `${name} : ${deaths[cache[name].mbid]}`),
+    failures: [...failedReasons].map(([name, reason]) => `${name} : ${reason}`),
   }
   await writeFile(REPORT_FILE, report(rows, unscored, spotifyOnly.size, special))
   console.log(`Icônes : ${special.icons.join(', ') || 'aucune'}`)
@@ -887,6 +927,10 @@ function report(rows, unscored, spotifyOnlyCount, special) {
     '',
     ...special.deaths.map((line) => `- ${line}`),
     '',
+    // Raison de chaque échec : les journaux de GitHub Actions ne sont lisibles que connecté.
+    ...(special.failures.length
+      ? [`## Pas mesurés cette fois (${special.failures.length})`, '', ...special.failures.map((line) => `- ${line}`), '']
+      : []),
   ]
   return lines.join('\n')
 }

@@ -142,10 +142,15 @@ alter table public.artists add column if not exists rarity text
   check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone'));
 alter table public.artists add column if not exists rarity_frozen_at timestamptz;
 
+-- Exception : « commune » sans date (rarity_frozen_at null) = commune faute de mesure, pas figée ; l'artiste
+-- reçoit sa vraie rareté dès qu'il est mesuré.
 create or replace function public.artists_keep_rarity() returns trigger
 language plpgsql set search_path = '' as $$
 begin
-  if old.rarity is not null
+  if new.rarity = 'commune' and new.rarity_frozen_at is null then
+    return new; -- pas mesurable : jamais figée
+  end if;
+  if old.rarity is not null and old.rarity_frozen_at is not null
      and (new.rarity is null or (new.rarity is distinct from old.rarity and new.rarity <> 'icone')) then
     new.rarity := old.rarity;
     new.rarity_frozen_at := old.rarity_frozen_at;

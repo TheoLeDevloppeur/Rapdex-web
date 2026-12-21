@@ -331,30 +331,61 @@ async function takeRequests(cache, known) {
     todo.length = 0
   }
   const now = new Date().toISOString()
+  let mbFailures = 0
   for (const r of todo) {
     const sid = r.spotify_id ?? r.id.slice('spotify:'.length)
     const owner = owners.get(sid)
-    if (wiki.has(r.id)) verdicts.set(r.id, wiki.get(r.id))
-    else if (owner && owner !== r.id) verdicts.set(r.id, 'homonym')
-    else {
-      const fans = await deezerFans(r.name)
-      if (fans === null) continue // Deezer muet : la suite au prochain calcul.
-      if (fans < MIN_FANS) {
-        verdicts.set(r.id, 'too-small')
+    if (wiki.has(r.id)) {
+      verdicts.set(r.id, wiki.get(r.id))
+      continue
+    }
+    if (owner && owner !== r.id) {
+      verdicts.set(r.id, 'homonym')
+      continue
+    }
+    // Le compte Spotify doit être prouvé : la recherche de l'appli donne parfois à un homonyme obscur
+    // (le groupe allemand « Lorenzo ») le compte d'un autre du même nom. Preuve : Wikidata (ce compte est
+    // le sien) ou le lien Spotify de sa fiche MusicBrainz (qui peut être un autre compte : c'est alors
+    // celui-là qu'on garde).
+    let account = r.id.startsWith('spotify:') || owner === r.id ? sid : undefined
+    if (!account) {
+      if (mbFailures >= 5) continue // MusicBrainz débordé : la suite au prochain calcul.
+      let info
+      try {
+        info = await musicBrainzInfo(r.id)
+        mbFailures = 0
+      } catch (err) {
+        console.log(`  ! ${r.name} (MusicBrainz) : ${err.message}`)
+        mbFailures++
         continue
       }
-      verdicts.set(r.id, 'ok')
-      cache[r.id] = {
-        ...cache[r.id],
-        name: r.name,
-        requested: true,
-        requestedAt: now,
-        fans,
-        requestSpotifyId: sid,
-        // Photos vues par l'appli : affichées tout de suite, relues sur Spotify dans 30 jours.
-        ...(Array.isArray(r.images) && r.images.length ? { images: r.images, imagesAt: now } : {}),
+      if (info) cache[r.id] = { ...cache[r.id], ...info, mbAt: now }
+      account = info?.mbSpotifyId ?? undefined
+      if (!account) {
+        verdicts.set(r.id, 'unconfirmed')
+        continue
       }
     }
+    const fans = await deezerFans(r.name)
+    if (fans === null) continue // Deezer muet : la suite au prochain calcul.
+    if (fans < MIN_FANS) {
+      verdicts.set(r.id, 'too-small')
+      continue
+    }
+    verdicts.set(r.id, 'ok')
+    cache[r.id] = {
+      ...cache[r.id],
+      name: r.name,
+      requested: true,
+      confirmed: true,
+      requestedAt: now,
+      fans,
+      spotifyId: account,
+      requestSpotifyId: sid,
+      // Photos vues par l'appli (si c'est bien ce compte) : affichées tout de suite, relues dans 30 jours.
+      ...(account === sid && Array.isArray(r.images) && r.images.length ? { images: r.images, imagesAt: now } : {}),
+    }
+    delete cache[r.id].rejected // Refusé il y a plus de 30 jours, prouvé depuis.
   }
   const byVerdict = new Map()
   for (const [id, verdict] of verdicts) byVerdict.set(verdict, [...(byVerdict.get(verdict) ?? []), id])
@@ -389,6 +420,8 @@ async function main() {
   }
   const rarity = JSON.parse(await readText(RARITY_FILE))
   const rated = Object.keys(rarity).filter((id) => !id.startsWith('$'))
+  /** « commune » faute de mesure : pas figée (voir scripts/rarity.mjs). */
+  const unmeasured = new Set(Array.isArray(rarity.$nonMesures) ? rarity.$nonMesures : [])
   const measured = JSON.parse(await readText(ARTISTS_FILE))
   /** Mesures du calcul de rareté, par MBID : nom suivi, fans Deezer. */
   const byMbid = new Map()
@@ -428,6 +461,8 @@ async function main() {
   )
   let spotifyDown = false
   let mbFailures = 0
+  /** Venus des recherches dont le compte Spotify n'est pas prouvé : retirés du catalogue. */
+  const unconfirmed = new Set()
   for (const id of ids) {
     const entry = (cache[id] ??= {})
     const player = players.get(id)
@@ -453,12 +488,26 @@ async function main() {
       }
     }
 
+    // 1 bis. Venus des recherches avant la preuve du compte Spotify (décembre 2026) : prouvé par la fiche
+    // MusicBrainz, sinon retirés du catalogue (homonymes obscurs qui avaient le compte d'un autre).
+    if (entry.requested && !entry.confirmed && isMbid(id) && entry.mbAt) {
+      if (entry.mbSpotifyId) {
+        if (entry.spotifyId !== entry.mbSpotifyId) {
+          // Photos de l'autre compte : relues sur le bon.
+          Object.assign(entry, { spotifyId: entry.mbSpotifyId, images: [] })
+          delete entry.imagesAt
+        }
+        entry.confirmed = true
+      } else {
+        Object.assign(entry, { requested: false, rejected: 'unconfirmed' })
+        unconfirmed.add(id)
+        console.log(`  ${entry.name} [${id.slice(0, 8)}] : compte Spotify pas prouvé, retiré du catalogue.`)
+        continue
+      }
+    }
+
     // 2. Identifiant Spotify : fiche MusicBrainz, carte d'un joueur, sinon le même nom sur Spotify
     entry.spotifyId ??= entry.mbSpotifyId ?? entry.playerSpotifyId ?? entry.requestSpotifyId
-    // Photos vues par l'appli, mais d'un autre compte que celui retenu : relues sur Spotify.
-    if (entry.requestSpotifyId && entry.spotifyId !== entry.requestSpotifyId && entry.imagesAt === entry.requestedAt) {
-      delete entry.imagesAt
-    }
     if (!entry.spotifyId && !entry.spotifyByNameAt && !spotifyDown && PROXY) {
       try {
         const found = await relay(`/artist?name=${encodeURIComponent(entry.name)}`)
@@ -491,7 +540,7 @@ async function main() {
   let rows = []
   for (const id of ids) {
     const e = cache[id]
-    if (!e?.name || !e.spotifyId) continue
+    if (!e?.name || !e.spotifyId || unconfirmed.has(id)) continue
     if (typeof e.fans === 'number' && e.fans > 0 && e.fans < MIN_FANS) continue
     const names = [e.name, e.mbName, ...(e.aliases ?? [])].filter(Boolean)
     const keys = [...new Set(names.map(key).filter((k) => k.length > 0))]
@@ -510,7 +559,8 @@ async function main() {
       // Rareté figée (voir scripts/rarity.mjs) ; la base garde la première donnée (artists_keep_rarity).
       // Pas encore calculée (artiste venu d'une recherche) : arrive au calcul suivant.
       rarity: typeof rarity[id] === 'string' ? rarity[id] : null,
-      rarity_frozen_at: typeof rarity[id] === 'string' ? seenAt : null,
+      // « commune » faute de mesure : sans date, donc pas figée (voir artists_keep_rarity).
+      rarity_frozen_at: typeof rarity[id] === 'string' && !unmeasured.has(id) ? seenAt : null,
       seen_at: seenAt,
     })
   }
@@ -534,7 +584,16 @@ async function main() {
   if (dryRun) return console.log('Essai : rien envoyé à Supabase.')
   await upsert(rows)
   // Homonymes retirés : effacés tout de suite (sinon ils resteraient visibles 10 jours).
+  unconfirmed.forEach((id) => dropped.add(id))
   if (dropped.size > 0) await remove([...dropped])
+  if (unconfirmed.size > 0) {
+    // Proposables de nouveau dans 30 jours (la fiche MusicBrainz aura peut-être son lien Spotify).
+    const list = [...unconfirmed].map((id) => `"${id}"`).join(',')
+    await supabase(`artist_requests?id=in.(${encodeURIComponent(list)})`, {
+      method: 'PATCH',
+      body: JSON.stringify({ verdict: 'unconfirmed', checked_at: new Date().toISOString() }),
+    })
+  }
   console.log('Catalogue envoyé à Supabase.')
 }
 

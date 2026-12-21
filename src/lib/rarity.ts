@@ -28,6 +28,11 @@ let formula = 1
 let deaths: Record<string, string> = {}
 /** Artistes à ne jamais marquer décédés (erreur de Wikidata), « $vivants » dans rarity.json. */
 let alive = new Set<string>()
+/**
+ * « commune » par défaut, faute de mesure (pas sur Deezer…), « $nonMesures » dans rarity.json : pas figée,
+ * la carte suit le fichier jusqu'à ce que l'artiste reçoive sa vraie rareté.
+ */
+let unmeasured = new Set<string>()
 
 /**
  * Charge le fichier de rareté. Appelé une fois au démarrage (main.tsx).
@@ -51,6 +56,8 @@ export async function loadRarities() {
       }
       const vivants = record['$vivants']
       if (Array.isArray(vivants)) alive = new Set(vivants.filter((id): id is string => typeof id === 'string'))
+      const nonMesures = record['$nonMesures']
+      if (Array.isArray(nonMesures)) unmeasured = new Set(nonMesures.filter((id): id is string => typeof id === 'string'))
     }
   } catch {
     // Pas de fichier ou pas de réseau : on garde « commune » par défaut.
@@ -70,10 +77,16 @@ export function trackedArtists(): string[] {
 /** Version du calcul qui a produit le fichier de rareté chargé. */
 export const rarityFormula = () => formula
 
-/** Rareté calculée pour cet artiste, ou undefined s'il n'est pas (encore) dans le fichier. */
+/**
+ * Rareté calculée pour cet artiste, ou undefined s'il n'est pas (encore) dans le fichier ou n'y est
+ * « commune » que faute de mesure : la carte ne la fige pas encore.
+ */
 export function knownRarity(id: string): Rarity | undefined {
-  return rarities[id]
+  return unmeasured.has(id) ? undefined : rarities[id]
 }
+
+/** L'artiste n'est « commune » que faute de mesure (voir unmeasured). */
+export const isUnmeasured = (id: string) => unmeasured.has(id)
 
 /**
  * Date de décès de l'artiste (« 2009-06-25 »), ou undefined : la carte est alors Éternel.

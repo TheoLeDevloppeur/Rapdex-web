@@ -4,7 +4,7 @@ import { findOnSpotify } from './spotify'
 import type { Genre } from './genre'
 import { guessGenre } from './musicbrainz'
 import { findArtistInfo, findDeath, type WikiPhoto } from './photo'
-import { knownRarity, rarityFormula, type Rarity } from './rarity'
+import { isUnmeasured, knownRarity, rarityFormula, type Rarity } from './rarity'
 import { askBySpotifyIds, ownerOf } from './wikidataFame'
 
 const isMbid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
@@ -240,6 +240,13 @@ export async function freezeRarities(now = new Date()) {
     const cards = await db.cards.toArray()
     for (const card of cards) {
       if (card.deletedAt) continue
+      // Figée « commune » alors que l'artiste ne l'est que faute de mesure : la carte suit de nouveau le
+      // fichier, et prendra sa vraie rareté dès que l'artiste sera mesuré.
+      if (card.rarity === 'commune' && isUnmeasured(card.id)) {
+        await db.cards.update(card.id, { rarity: undefined, rarityFrozenAt: undefined, ...touched(at) })
+        any = true
+        continue
+      }
       if (recompute && card.rarity) {
         const rarity = knownRarity(card.id)
         // Artiste pas (encore) dans le nouveau fichier : la carte suit le fichier jusqu'à ce qu'il y soit.

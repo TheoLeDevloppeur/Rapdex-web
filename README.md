@@ -67,9 +67,15 @@ La recherche de l'appli consulte d'abord ce catalogue (réponse immédiate) et n
 (MusicBrainz, Wikidata, Spotify) que s'il ne connaît pas l'artiste. Les cartes y prennent leur photo Spotify.
 Les artistes trouvés par la recherche complète sont proposés au catalogue (table `artist_requests`) : le calcul
 suivant les revérifie et les ajoute, puis leur donne une rareté. Le catalogue grandit ainsi au fil des recherches.
+Un artiste proposé n'entre que si son compte Spotify est prouvé (Wikidata, ou le lien Spotify de sa fiche
+MusicBrainz) : sinon un homonyme obscur pourrait prendre le compte et les fans d'un autre (verdict `unconfirmed`,
+reproposable dans 30 jours).
 
 La rareté est figée par artiste : la première donnée ne change plus (sauf passage en icône), dans
-`public/rarity.json` comme dans la table `artists` (colonnes `rarity`, `rarity_frozen_at`).
+`public/rarity.json` comme dans la table `artists` (colonnes `rarity`, `rarity_frozen_at`). Exception : un
+« commune » donné faute de mesure (`$nonMesures` dans `public/rarity.json`) n'est pas figé, l'artiste reçoit sa
+vraie rareté dès qu'il peut être mesuré. Les artistes pas mesurés et la raison sont à la fin de
+`scripts/rarity-report.md`.
 
 À faire une fois : relancer `supabase/schema.sql`, puis ajouter le secret GitHub `SUPABASE_SECRET_KEY`
 (Supabase → Project Settings → API Keys → Secret keys). Cette clé ne va jamais dans le site.
