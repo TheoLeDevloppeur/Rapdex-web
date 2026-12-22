@@ -85,6 +85,11 @@
   padding: 0 18px;
 }
 
+/* « Retirer un concert » : sur toute la largeur, sous les deux autres */
+.btn-less {
+  grid-column: 1 / -1;
+}
+
 .btn-share svg {
   width: 20px;
   height: 20px;

@@ -31,6 +31,8 @@ export type StoredCard = {
   timesSeen: number
   /** Dernier concert : date et heure ISO. */
   lastSeenAt: string
+  /** Le concert d'avant le dernier, pour retrouver sa date si on retire le dernier. Reste sur ce téléphone. */
+  previousSeenAt?: string
   /** Souvenir du concert (optionnel). */
   note?: string
   /** Rareté figée à l'obtention. Absente tant que l'artiste n'a pas de rareté calculée. */
@@ -175,6 +177,7 @@ async function putArtist(artist: NewCard, existing: StoredCard | undefined, at: 
     await db.cards.update(artist.id, {
       timesSeen: existing.timesSeen + 1,
       lastSeenAt: at,
+      previousSeenAt: existing.lastSeenAt,
       // Ancienne carte sans identifiant Spotify : on le garde s'il vient d'être trouvé.
       ...(!existing.spotifyId && artist.spotifyId ? { spotifyId: artist.spotifyId } : {}),
       ...touched(at),
@@ -218,6 +221,28 @@ export async function undoAdds(added: Pick<Added, 'id' | 'previous'>[]) {
     }
   })
   changed()
+}
+
+/**
+ * Retire le dernier concert d'un artiste vu plusieurs fois ; la carte reste (pour la retirer : removeCard).
+ * Renvoie la carte telle qu'elle était, pour pouvoir annuler, ou undefined s'il n'y a qu'un concert.
+ */
+export async function removeConcert(id: string): Promise<StoredCard | undefined> {
+  const previous = await db.transaction('rw', db.cards, async () => {
+    const card = await db.cards.get(id)
+    if (!isLive(card) || card.timesSeen < 2) return undefined
+    const timesSeen = card.timesSeen - 1
+    await db.cards.update(id, {
+      timesSeen,
+      // Il ne reste que le premier concert : sa date est celle de la carte. Date inconnue : on garde la dernière.
+      lastSeenAt: timesSeen === 1 ? card.unlockedAt : (card.previousSeenAt ?? card.lastSeenAt),
+      previousSeenAt: undefined,
+      ...touched(),
+    })
+    return card
+  })
+  if (previous) changed()
+  return previous
 }
 
 /** Retire une carte de la collection (gardée en trace pour les autres téléphones). */

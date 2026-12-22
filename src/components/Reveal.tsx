@@ -168,7 +168,8 @@ export function Reveal({ info, onAnother, onUndo }: RevealProps) {
           Ajouter un autre artiste
         </button>
         <button type="button" className="rv-undo" onClick={onUndo}>
-          {isNew ? 'Pas le bon artiste ? Annuler' : 'Concert en trop ? Annuler'}
+          {isNew ? 'Pas le bon artiste ? ' : 'Concert en trop ? '}
+          <u>Annuler</u>
         </button>
       </div>
 

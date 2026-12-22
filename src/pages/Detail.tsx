@@ -5,7 +5,7 @@ import { CardBack } from '../components/CardBack'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
 import { badgesText, badgesWon } from '../lib/badges'
-import { addCard, getStoredCard, removeCard, setOwnPhoto, undoAdd, type StoredCard } from '../lib/db'
+import { addCard, getStoredCard, removeCard, removeConcert, setOwnPhoto, undoAdd, type StoredCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
@@ -91,6 +91,25 @@ export function Detail() {
       })
     } catch {
       showToast("Le concert n'a pas pu être ajouté. Réessaie dans un instant.")
+    } finally {
+      adding.current = false
+    }
+  }
+
+  /** Concert compté en trop : un de moins, à tout moment (annulable). La carte reste. */
+  async function seenLess() {
+    if (adding.current) return
+    adding.current = true
+    try {
+      const previous = await removeConcert(current.id)
+      if (!previous) return
+      haptic.light()
+      showToast(`Concert retiré · vu ${previous.timesSeen - 1}×`, {
+        label: 'Annuler',
+        run: () => void undoAdd(current.id, previous),
+      })
+    } catch {
+      showToast("Le concert n'a pas pu être retiré. Réessaie dans un instant.")
     } finally {
       adding.current = false
     }
@@ -184,6 +203,11 @@ export function Detail() {
           </svg>
           Partager
         </button>
+        {card.timesSeen > 1 && (
+          <button type="button" className="btn-ghost btn-less" onClick={() => void seenLess()}>
+            Vu {card.timesSeen}× · Retirer un concert
+          </button>
+        )}
       </div>
 
       <PhotoBlock card={card} />

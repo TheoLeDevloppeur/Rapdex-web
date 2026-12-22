@@ -103,6 +103,8 @@ function fromRow(row: Row, local: StoredCard | undefined): StoredCard {
     unlockedAt: iso(row.unlocked_at),
     timesSeen: row.times_seen,
     lastSeenAt: iso(row.last_seen_at),
+    // Vaut seulement pour ce dernier concert-là (pas envoyé au serveur)
+    previousSeenAt: local?.lastSeenAt === iso(row.last_seen_at) ? local.previousSeenAt : undefined,
     note: row.note ?? undefined,
     rarity: row.rarity ?? undefined,
     rarityFrozenAt: isoOrUndefined(row.rarity_frozen_at),

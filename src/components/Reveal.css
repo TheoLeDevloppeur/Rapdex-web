@@ -308,6 +308,12 @@
   letter-spacing: 0.04em;
 }
 
+.rv-undo u {
+  color: var(--papier);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
 .rv-skip {
   position: absolute;
   left: 0;
