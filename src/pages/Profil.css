@@ -296,7 +296,7 @@
 }
 
 /* ---------- Tes plus vus ---------- */
-.podium {
+.seen-list {
   display: grid;
   gap: var(--space-sm);
   margin: 0;
@@ -304,7 +304,7 @@
   list-style: none;
 }
 
-.podium-row {
+.seen-list-row {
   display: grid;
   grid-template-columns: 22px 48px 1fr auto;
   align-items: center;
@@ -316,33 +316,33 @@
   text-decoration: none;
 }
 
-.podium-row:active {
+.seen-list-row:active {
   background: var(--asphalte-2);
 }
 
-.podium-rank {
+.seen-list-rank {
   color: var(--brume);
   font: 400 24px/1 var(--display);
   text-align: center;
 }
 
-.podium li:first-child .podium-rank {
+.seen-list li:first-child .seen-list-rank {
   color: var(--volt);
 }
 
-.podium-name {
+.seen-list-name {
   font: 600 17px/22px var(--body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.podium-count {
+.seen-list-count {
   color: var(--brume);
   font: 600 13px var(--mono);
 }
 
-.podium-count b {
+.seen-list-count b {
   color: var(--volt);
   font: 400 28px/1 var(--display);
 }
@@ -516,14 +516,20 @@
 }
 
 /* ---------- Ordinateur : deux colonnes ----------
- * Le pass à gauche (sur deux lignes), les répartitions à droite, puis plus vus / première carte,
- * et les réglages sur toute la largeur, en colonnes.
+ * Le pass à gauche (sur deux lignes), les répartitions à droite, puis les badges sur toute la largeur,
+ * plus vus / première carte, et les réglages sur toute la largeur, en colonnes.
  */
 @media (min-width: 1024px) {
   .profil {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Les répartitions, après les badges sur téléphone, remontent à côté du pass */
+    grid-auto-flow: dense;
     gap: var(--space-xxl) 40px;
     align-items: start;
+  }
+
+  .profil > .badges {
+    grid-column: 1 / -1;
   }
 
   .profil > .pass {
@@ -544,7 +550,7 @@
     max-width: 480px;
   }
 
-  .podium-row:hover {
+  .seen-list-row:hover {
     background: var(--asphalte-2);
   }
 }

@@ -4,6 +4,7 @@ import { Card } from '../components/Card'
 import { CardBack } from '../components/CardBack'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
+import { badgesText, badgesWon } from '../lib/badges'
 import { addCard, getStoredCard, removeCard, setOwnPhoto, undoAdd, type StoredCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
@@ -79,10 +80,12 @@ export function Detail() {
     if (adding.current) return
     adding.current = true
     try {
+      const won = badgesWon(cards ?? [], current)
       const previous = await getStoredCard(current.id)
       await addCard({ id: current.id, name: current.name, genre: current.genre, photo: current.photo })
       haptic.success()
-      showToast(`Concert ajouté · vu ${current.timesSeen + 1}×`, {
+      const { label, names } = badgesText(won)
+      showToast(`Concert ajouté · vu ${current.timesSeen + 1}×${won.length > 0 ? `. ${label} : ${names}` : ''}`, {
         label: 'Annuler',
         run: () => void undoAdd(current.id, previous),
       })

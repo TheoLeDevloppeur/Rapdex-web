@@ -1,11 +1,13 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { ArtistAvatar } from '../components/ArtistAvatar'
+import { Badges } from '../components/Badges'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { TicketMark } from '../components/Logo'
 import { RarityIcon } from '../components/RarityBadge'
 import { deleteAccount, signInWithDiscord, signOut, useAuth, type AuthState } from '../lib/auth'
+import { badgesFor } from '../lib/badges'
 import { GENRES, GENRE_INFO } from '../lib/genre'
 import { isInstalled, isIOS, useInstallPrompt } from '../lib/install'
 import {
@@ -80,6 +82,8 @@ export function Profil() {
         </div>
       ) : (
         <>
+          <Badges badges={badgesFor(cards)} />
+
           <Split
             title="Par rareté"
             total={total}
@@ -109,19 +113,19 @@ export function Profil() {
               <h2 id="most-seen" className="t-label">
                 Tes plus vus
               </h2>
-              <ol className="podium">
+              <ol className="seen-list">
                 {mostSeen.map((card, i) => (
                   <li key={card.id}>
-                    <Link to={`/carte/${card.id}`} className="podium-row">
-                      <span className="podium-rank">{i + 1}</span>
+                    <Link to={`/carte/${card.id}`} className="seen-list-row">
+                      <span className="seen-list-rank">{i + 1}</span>
                       <ArtistAvatar
                         name={card.name}
                         genre={card.genre}
                         lookup={card.ownPhoto ? undefined : { id: card.id, spotifyId: card.spotifyId }}
                         fallback={card.ownPhoto ?? card.photo?.url}
                       />
-                      <span className="podium-name">{card.name}</span>
-                      <span className="podium-count">
+                      <span className="seen-list-name">{card.name}</span>
+                      <span className="seen-list-count">
                         <b>{card.timesSeen}</b>×
                       </span>
                     </Link>

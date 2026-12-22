@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import type { Artist } from '../lib/artist'
+import { badgesText, type Badge } from '../lib/badges'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { Card } from './Card'
 import { Logo } from './Logo'
@@ -17,6 +18,8 @@ export type RevealInfo = {
   total: number
   /** Date d'obtention d'une carte déjà dans la collection (sinon : aujourd'hui). */
   unlockedAt?: string
+  /** Badges gagnés avec ce concert (voir lib/badges.ts). */
+  badges: Badge[]
 }
 
 /**
@@ -48,6 +51,7 @@ export function Reveal({ info, onAnother, onUndo }: RevealProps) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
   const primary = useRef<HTMLButtonElement>(null)
   const { artist } = info
+  const won = info.badges.length > 0 ? badgesText(info.badges) : null
   // Nouvelle carte : la date du jour (« Ajoutée le … ») ; artiste déjà vu : sa date d'obtention.
   const [unlockedAt] = useState(() => info.unlockedAt ?? new Date().toISOString())
 
@@ -149,6 +153,12 @@ export function Reveal({ info, onAnother, onUndo }: RevealProps) {
         <span className="rv-count">
           <b>{count}</b> {count > 1 ? 'cartes' : 'carte'}
         </span>
+        {won && (
+          <p className="rv-badges">
+            <span>{won.label}</span>
+            <b>{won.names}</b>
+          </p>
+        )}
       </div>
 
       <div className="rv-actions" onClick={(e) => e.stopPropagation()}>

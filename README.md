@@ -59,6 +59,12 @@ Artistes suivis : `scripts/seed-artists.txt` + tous ceux que les joueurs connect
 (fonction Supabase `collected_artists`). Un artiste ajouté reçoit sa rareté le lendemain au plus tard.
 Chaque artiste n'est remesuré qu'une fois par semaine (mesures gardées dans `scripts/artists.json`).
 
+## Badges
+
+Les 12 badges du profil sont dans `src/lib/badges.ts` (règles) et `src/components/Badges.tsx` (dessin). Ils se
+déduisent de la collection : rien n'est enregistré, ni sur le téléphone ni dans Supabase. Le nombre total de
+concerts n'a pas de badge, c'est déjà le rang du pass.
+
 ## Catalogue des artistes (recherche rapide)
 
 `npm run catalog` remplit la table Supabase `artists` à partir des artistes de `public/rarity.json` : noms,

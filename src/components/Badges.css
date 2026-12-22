@@ -1,0 +1,117 @@
+/* Les badges du profil : des pin's de merch, 3 par ligne sur téléphone. */
+
+.badges-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.badges-head b {
+  color: var(--volt);
+  font-weight: inherit;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-sm);
+  margin: 0;
+  padding: var(--space-xl) var(--space-sm);
+  border-radius: var(--radius-lg);
+  background: var(--asphalte);
+  list-style: none;
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+}
+
+.badge-pin {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--space-md);
+  border: 2px dashed color-mix(in srgb, var(--papier) 24%, transparent);
+  border-radius: 50%;
+  color: var(--brume);
+  font: 400 28px/1 var(--display);
+}
+
+.badge-pin > span {
+  display: grid;
+  place-items: center;
+}
+
+.badge-pin svg {
+  width: 32px;
+  height: 32px;
+  color: inherit;
+}
+
+/* Grand chelem : les quatre symboles de rareté */
+.badge-four {
+  display: grid;
+  grid-template-columns: repeat(2, 20px);
+  gap: 4px;
+}
+
+.badge-four svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Débloqué : le pin's est en métal, bord sombre puis liseré de sa couleur, posé un peu de travers */
+.badge.done .badge-pin {
+  position: relative;
+  border: 0;
+  background: var(--pin);
+  color: var(--encre);
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.7);
+  transform: rotate(-6deg);
+}
+
+.badge.done:nth-child(even) .badge-pin {
+  transform: rotate(5deg);
+}
+
+.badge.done .badge-pin::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px solid var(--encre);
+  border-radius: 50%;
+}
+
+.badge-name {
+  color: var(--brume);
+  font: 400 17px/1.1 var(--display);
+  text-transform: uppercase;
+}
+
+.badge.done .badge-name {
+  color: var(--papier);
+}
+
+.badge-how {
+  margin-top: 5px;
+  color: var(--brume);
+  font: 500 13px/1.3 var(--body);
+  text-wrap: balance;
+}
+
+.badge-count {
+  margin-top: 6px;
+  color: var(--papier);
+  font: 600 12px/1 var(--mono);
+}
+
+@media (min-width: 1024px) {
+  .badge-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: var(--space-xl) var(--space-lg);
+  }
+}

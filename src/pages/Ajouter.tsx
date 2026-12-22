@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { ArtistAvatar } from '../components/ArtistAvatar'
 import { Reveal, type RevealInfo } from '../components/Reveal'
+import { badgesWon } from '../lib/badges'
 import { addCard, checkDeaths, fillMissingPhotos, getStoredCard, undoAdd, type StoredCard } from '../lib/db'
 import { checkArtists, OLDEST_YEAR } from '../lib/eligibility'
 import type { Genre } from '../lib/genre'
@@ -108,13 +109,14 @@ export function Ajouter() {
       if (photo === undefined) void fillMissingPhotos()
       if (death === undefined) void checkDeaths()
       setUndo({ id: artist.id, previous })
+      const rarity = before?.rarity ?? displayRarity(artist.id, undefined, death)
       setReveal({
         // Artiste déjà vu : sa carte garde la rareté figée à l'obtention, et ses photos.
         artist: {
           id: artist.id,
           name: artist.name,
           genre,
-          rarity: before?.rarity ?? displayRarity(artist.id, undefined, death),
+          rarity,
           photo,
           ownPhoto: before?.ownPhoto,
           spotifyId,
@@ -125,6 +127,7 @@ export function Ajouter() {
         timesSeen: (before?.timesSeen ?? 0) + 1,
         total: result === 'new' ? cards.length + 1 : cards.length,
         unlockedAt: before?.unlockedAt,
+        badges: badgesWon(cards, { id: artist.id, genre, rarity }),
       })
     } catch {
       // Stockage du téléphone indisponible (navigation privée, plein…) : rien n'a été ajouté.
