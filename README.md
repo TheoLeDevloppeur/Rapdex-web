@@ -75,12 +75,12 @@ mêmes règles que l'ajout simple (`checkPicked` dans `src/pages/Ajouter.tsx`). 
 
 ### Boosters de festivals
 
-Un booster donne le programme d'un festival, jour par jour (« Ardentes 2025 ») : on touche les artistes qu'on a
+Un booster donne le programme d'un festival, jour par jour (« Ardentes 2026 ») : on touche les artistes qu'on a
 vus, sans rien taper, puis on ouvre un paquet à ses couleurs. Seuls les artistes choisis donnent une carte.
 
 Pour en ajouter un :
 
-1. écrire son programme dans `scripts/festivals/<festival>.txt` (format en haut de `ardentes-2025.txt`), avec
+1. écrire son programme dans `scripts/festivals/<festival>.txt` (format en haut de `ardentes-2026.txt`), avec
    l'identifiant de chaque artiste. En cas de doute sur un homonyme, le laisser sans identifiant ;
 2. `npm run festivals` : vérifie chaque artiste (compte Spotify, fans Deezer), écrit
    `src/data/festivals/<festival>.json` et liste les absents. MusicBrainz refuse souvent : relancer complète ;

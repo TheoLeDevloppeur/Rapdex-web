@@ -1,4 +1,4 @@
-import ardentes2025 from '../data/festivals/ardentes-2025.json'
+import ardentes2026 from '../data/festivals/ardentes-2026.json'
 import type { Genre } from './genre'
 import { fold } from './searchRanking'
 
@@ -11,12 +11,12 @@ export type EditionArtist = { id: string; name: string; genre: Genre; spotifyId:
 
 export type Edition = {
   id: string
-  /** « Ardentes 2025 » */
+  /** « Ardentes 2026 » */
   name: string
-  /** Sur le paquet : « Ardentes », puis « 2025 ». */
+  /** Sur le paquet : « Ardentes », puis « 2026 ». */
   title: string
   year: string
-  /** « du 3 au 6 juillet 2025 » */
+  /** « du 2 au 5 juillet 2026 » */
   dates: string
   place: string
   /** Couleur du paquet. */
@@ -24,7 +24,7 @@ export type Edition = {
   days: { name: string; stages: { name: string; artists: EditionArtist[] }[] }[]
 }
 
-export const EDITIONS = [ardentes2025] as Edition[]
+export const EDITIONS = [ardentes2026] as Edition[]
 
 export const editionById = (id: string | undefined) => EDITIONS.find((e) => e.id === id)
 

@@ -502,6 +502,8 @@ async function main() {
       `${players.size} dans les collections.`,
   )
   const accounts = await wikidataAccounts(ids.filter(isMbid))
+  // Comptes des boosters : vérifiés à la main, ils passent devant tout le reste.
+  for (const [id, { spotifyId }] of festivals) accounts.set(id, spotifyId)
   let spotifyDown = false
   let mbFailures = 0
   /** Venus des recherches dont le compte Spotify n'est pas prouvé : retirés du catalogue. */
@@ -551,15 +553,15 @@ async function main() {
 
     // 2. Identifiant Spotify : Wikidata, fiche MusicBrainz, carte d'un joueur, sinon le même nom sur Spotify
     const account = accounts.get(id)
-    if (account && entry.spotifyId !== account && (!entry.spotifyId || entry.spotifyId === entry.mbSpotifyId)) {
-      if (entry.spotifyId) console.log(`  ${entry.name} : compte Spotify corrigé d'après Wikidata.`)
+    const doubtful = !entry.spotifyId || entry.spotifyId === entry.mbSpotifyId || festivals.has(id)
+    if (account && entry.spotifyId !== account && doubtful) {
+      if (entry.spotifyId) console.log(`  ${entry.name} : compte Spotify corrigé.`)
       // Photos de l'autre compte : relues sur le bon.
       Object.assign(entry, { spotifyId: account, images: [] })
       delete entry.imagesAt
       delete entry.spotifyUrl
     }
-    entry.spotifyId ??=
-      festivals.get(id)?.spotifyId ?? entry.mbSpotifyId ?? entry.playerSpotifyId ?? entry.requestSpotifyId
+    entry.spotifyId ??= entry.mbSpotifyId ?? entry.playerSpotifyId ?? entry.requestSpotifyId
     if (!entry.spotifyId && !entry.spotifyByNameAt && !spotifyDown && PROXY) {
       try {
         const found = await relay(`/artist?name=${encodeURIComponent(entry.name)}`)

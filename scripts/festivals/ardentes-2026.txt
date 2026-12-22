@@ -1,0 +1,209 @@
+# Les Ardentes 2026, tel qu'il a eu lieu : Booba a annulé la veille, L2B l'a remplacé.
+# Sources : horaires par scène sur https://www.info-lux.com (« horaires, conflits et parcours conseillé »),
+# https://fr.wikipedia.org/wiki/Programmation_des_Ardentes, et https://www.lalibre.be pour le remplacement
+# de Booba (lus le 22 décembre 2026).
+#
+# Format, lu par scripts/festivals.mjs (npm run festivals) :
+#   == Jour    -- Scène    puis un artiste par ligne : Nom | identifiant | genre | identifiant Spotify
+#   identifiant : MBID (adresse de sa page musicbrainz.org), ou « spotify:… ». Genre : rap, chant ou dj.
+#   Les deux derniers sont facultatifs. Sans identifiant (homonymes, artiste inconnu) : pas dans le booster.
+
+nom : Ardentes 2026
+titre : Ardentes
+annee : 2026
+dates : du 2 au 5 juillet 2026
+lieu : Liège
+couleur : #ff5a1f
+
+== Jeudi 2
+
+-- Phoenix
+Fianso | 68c0d5e5-c550-4232-b6b0-8eb35404fe16 | rap
+Rilès | d5651d1a-6ddd-4650-96fc-0e475d77862d | rap
+Niska | e369e789-6f07-4ce8-a70f-e136bc57bf3b | rap
+Theodora | 3d519348-d1eb-4e8d-aab4-85ebe819bc46 | chant
+Vald | 062ab94e-b7a5-47a9-b3f4-cc1750c3f859 | rap
+Vladimir Cauchemar | fb5b5da8-61f3-445e-8e2d-f9873b330b13 | dj
+Todiefor | 7c8e4f6b-0c29-4427-aa19-d7795fa13a52 | dj
+Playboi Carti | 2baf3276-ed6a-4349-8d2e-f4601e7b2167 | rap
+
+-- The Big Eye
+2L | 76e3d888-f368-4414-bb9c-c1a797922ca3 | rap
+So La Lune | 142b484a-599e-4009-a17d-f6107ab9b860 | rap
+Kerchak | 8eedc669-1461-4175-bfa5-99e0b49da603 | rap
+ElGrandeToto | 49487c06-ec80-470d-9f97-e80649a05b90 | rap
+Destroy Lonely | 987d3d86-0d7a-4292-ae96-a8d59e456436 | rap
+Ascendant Vierge | 526ae1b5-6a34-4603-9f75-493c904c9478 | dj
+
+-- Da Hood
+Rappeuses en Liberté | 00b830b1-478a-436e-bc91-6db78c568f24 | rap | 3QnvGU7pmdxETJKMBZZVot
+Rambo Goyard | 55063b76-ad97-4c25-9ac6-b075d2c998b9 | rap
+Lujipeka | 9389423b-8325-49d0-a273-952a561bf5ec | rap
+Homixide Gang | 6e61b52a-9001-4638-9f10-f684c180a749 | rap
+Houdi | 08629d18-2a02-4f41-87fe-7129e7dff06e | rap
+Azyr | beed85a2-8c83-4557-bdd8-3e91074a1c70 | dj
+Von Bikräv | 68a77a31-a669-4513-b8a5-0a9ca149e22c | dj
+Todiefor | 7c8e4f6b-0c29-4427-aa19-d7795fa13a52 | dj
+
+-- 4000 BPM
+Sky
+Changeline | 7d4c99fa-e3c5-4ac5-aa66-d5a9b74de041 | rap
+63OG | c585b926-bdda-4515-b4c4-8c0d436f72bd | rap
+Adés The Planet | 060775b7-375c-45f0-8a50-27847708d61d | rap
+Doria | 9c3219fe-c81a-4dbd-9bc5-89cfa7421944 | rap
+Sasso | 610946f7-08db-4f4b-b603-c9956cda9a3f | rap
+William Luck | 593b59d1-1fb6-4e1c-acf7-fae3c94bb88d | dj
+NØNAME | 19c8b59b-72aa-4589-9035-e356d574f642 | dj
+Samuel Moriero | e63187de-c288-41db-86a2-d4d37e00e598 | dj
+Jacidorex | 997998ba-fc70-4f6b-9900-f1ac6d34b4bc | dj
+
+-- Casa Bacardi
+IMA
+Bigkid
+Yaniss
+Nysos
+Martin Vachiery
+Richard Sexuel
+Junior
+DJ Sebb
+Richie Beats | 5637439d-3aec-4bfc-8679-044aa30ae27b | dj
+
+== Vendredi 3
+
+-- Phoenix
+Rohff | f4a92aac-995b-47ab-80a5-33218a3e7823 | rap
+Naza | 465cc0d9-9429-471d-bc35-c3def57a9320 | chant
+Aya Nakamura | cf580d82-3f3e-4b86-8874-7e0fbe794f01 | chant
+Black Eyed Peas | d5be5333-4171-427e-8e12-732087c6b78e | rap
+Lost Frequencies | ea7260de-e1b1-43f1-bb11-f78274a36308 | dj
+
+-- The Big Eye
+Sinik | 023d37f7-4350-4bdb-863c-92af6bacbac7 | rap
+Georgio | 4020ea18-d886-483c-910f-a0e7e039c097 | rap
+47Ter | d3812f13-0962-42a8-bbcd-0e64c873b2eb | rap
+Leto | 635e50a0-3c8f-4675-a0e6-9e3555cc4e0a | rap
+Kaaris | 81920682-bb79-4b62-afa8-fe8dece0227c | rap
+I Hate Models | f9a4de7f-d3c6-4de8-8892-7aca52610edd | dj
+
+-- Da Hood
+Eve La Marka | 111e4491-7189-4723-8a52-bbc2a18eb4a0 | rap | 17tjZtS3t6aWW4qGVz4DuB
+Folie's | e132494a-9138-49b4-a64e-874974729ef1 | chant
+Monsieur Nov | 39b9f98b-0cde-4aee-9f9f-72098ae2e6e3 | chant | 6dCubgboW2yqxg5cnveToX
+Sniper | 88ad74d6-2dde-496f-86f3-722ff9274ea9 | rap
+Timar | 77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7 | rap
+Jolagreen23 | efe6a158-93c9-4bcd-899f-a1c9ef2da7dd | rap
+Kybba | 1ce21562-47bc-43fa-9a4f-cebc18a56adf | dj
+
+-- 4000 BPM
+Waïv | 93a605a1-46fd-4b54-8612-be27b2e69db9 | rap
+Shannon | 5d08322e-b9ab-4d45-9339-364d9d0d86e1 | chant
+Yuki Chiba | 780269c0-a66f-4970-9c75-27f7f948fbff | rap
+Absolem | 730b5039-9b4e-4326-a1f7-12af7ea8a5bd | rap
+Shayne | 817d31bf-143e-4148-93ab-4df3b6917442 | rap
+Tribal Kush | 38766ba2-4ad5-4392-9103-ef7970c8fa82 | dj
+Paul Seul | 9fab03c5-37fa-4f9c-9008-4f89d2b5426c | dj
+Byørn | 7ee479ba-543a-4a18-b42e-7bef0f249c18 | dj
+Omaks | 7f73438a-974f-4df7-aef2-be0898b055e8 | dj
+Hysta | 8aad4574-7d51-4deb-a451-3caecff8d07b | dj
+
+-- Casa Bacardi
+DJ Bea
+Rakim
+Martin Vachiery
+Crystallmess | ef4ab147-2530-49e6-a90c-070951f01184 | dj
+Belgianly Made
+Marielou | 54058737-b0b8-47bd-a167-ae1553f30dd5 | dj
+
+== Samedi 4
+
+-- Phoenix
+Kalash Criminel | f83c5385-84ae-413c-8057-18d2f4fcac67 | rap
+La Mano 1.9 | c0da285a-81ad-41a2-8d04-d4a7e6cfb90c | rap
+Djadja & Dinaz | a4ab6bb1-2b7e-4d5f-bad6-dcd6b6daa5d6 | rap
+L2B | fa5e4230-1c4c-439b-b55d-b068899b302e | rap
+Future | 48262e82-db9f-4a92-b650-dfef979b73ec | rap
+
+-- The Big Eye
+Dakeez | 4cc56673-0e75-419d-b29c-56974c5c8986 | rap
+R2 | f4a81969-2fa8-4270-8143-c07c42f7338b | rap | 2D8Vb8JwQhndC6H6heA1kD
+Genezio | 609a9087-2c79-4a1f-bf5b-9927f5173911 | rap
+ZKR | f6e6bdb9-78fa-4953-9396-40431d75379a | rap
+La Rvfleuze | cb96c37d-cb64-48d2-9b67-56a0eafb1e45 | rap
+Holy Priest | 64cb417c-d902-41c4-a9c0-6bac865738bf | dj
+
+-- Da Hood
+Al-Walid | 6f5f7155-1ec5-42c2-b885-6597778e97ec | rap | 28hC3HVLmeSdFSDuvn6tkv
+Zed | 751e029b-b5e3-458d-a828-9d0ca3874c0f | rap | 4reog9Hn84AuUWvGX5a2Yq
+XV Barbar | e295f4a9-416c-41d5-8672-f50f56fbffe0 | rap
+Smokedope2016 | c1456889-98fb-4be6-9580-88dc6667fed2 | rap
+Menace Santana | 0a8d3e94-ff62-446e-86f5-19d2a5f5dfb1 | rap
+TK | ce1d406a-5396-4be2-889f-370f3642a17f | rap
+Malaa | a0d47559-6ffc-464a-a4d6-30777e5c76f7 | dj
+Creeds | 8ed48170-3745-4ef5-9f3a-8c6245a626ae | dj
+
+-- 4000 BPM
+Sphères Sonores
+La Draft
+Darlingchouchou | b73088a1-70c5-4dc7-9299-000770c07e21 | dj
+TH | 3282ae38-928c-4c57-8e8e-26de565c2d31 | rap
+Sherifflazone | 4846d110-7a9d-473b-99ef-cbdf63212c69 | rap
+Matrakk | f797ca2d-ebcd-4547-8f67-c7c1bff0b35a | dj
+Part Time Killer | 00eea55a-59f7-4f80-bb36-3a11dac0fa63 | dj
+LB aka Labat | 11dceca3-6c90-449b-92d8-ab466ab045bc | dj
+Panteros666 | e5eec9a6-9193-4096-875a-bcbc47bc8fe9 | dj
+TDJ | 55c3f15a-8e17-434c-a442-b923a2906b34 | dj
+
+-- Casa Bacardi
+Encore Une Autre | 2d4bbae8-2e9a-455c-87ba-089cf844891d | dj
+Ego8 | 62526c12-37f6-4ea9-ba35-9569014b5bdf | dj
+GT1BOIAVANTCSURR
+STO
+Notinbed | 1854fd8e-445c-43fa-a9a8-2c19908210f6 | dj
+XO
+Moneyboys Soundsystem
+
+== Dimanche 5
+
+-- Phoenix
+La Fouine | 998f1ece-a2b0-47d2-93df-17553430ab73 | rap
+Bigflo & Oli | f4824366-d97b-4929-a970-a94845306f4a | rap
+Josman | d6f204c1-ea79-4ad0-bac3-862faad14130 | rap
+PLK | 55304866-1b79-4365-a6b1-961c95e9fc57 | rap
+Damso | 71ff695e-896a-4043-aea4-93eadde08d09 | rap
+Charlotte de Witte | 1de4e373-e597-4087-bf3d-256ec597749e | dj
+
+-- The Big Eye
+Anyme | cbff1646-1480-46e5-958f-a3ea372ff94a | rap
+Rsko | 0f3dd9b6-eb76-47c5-a350-4c4a70bfae1a | rap
+Novah | 6b05b452-df0f-4742-bf88-c33f6df718e0 | dj
+EsDeeKid | 3d253cbd-fb66-4752-a8d1-f9b0db75bcea | rap
+Nico Moreno | 82f2714c-f532-482a-859a-5b170901f9e9 | dj
+
+-- Da Hood
+Camille Yembe | 69105e65-6adc-4364-bf61-bcb3fbd1256a | chant
+Carbonne | 4bcc2994-795c-4100-b64d-4e6d701b0e33 | rap
+Ebony | 0fc76b14-2181-4bc8-a868-168f41b9b7e5 | chant
+Miki | c582bb96-3c61-4500-885b-bd8cb55acae6 | chant
+Trinix | 5a691568-a34e-4fd8-b031-01e4c9e36070 | dj
+Nono La Grinta | ef57061a-5919-4c3c-8905-ceb7615eb874 | rap
+
+-- 4000 BPM
+Bloody$anji | 916aa2c6-81ed-48d6-a57c-9591fc381949 | rap
+Lushe | aaa50b0c-237f-445a-aba4-f08bd045c83e | rap
+La Hasba22 | 9e03546b-6005-4350-aa84-ef2b58e937ac | rap | 4lb9cT2fdVU8h1YDoBPy1o
+Fresh laDouille | 28209158-9ec6-4395-801a-259447857ea8 | rap | 1ssrFpfMmM0vRx85eO2XKL
+Le Crime | f12513a6-e659-4ee6-9713-f214fdf87c1e | rap
+Django | 30af2286-6617-4029-b623-345eae2fc801 | rap
+Asdek | 8936dcce-3cab-4934-b1c8-307ae1b9ddd6 | dj
+Kaaz | cf832b73-c188-4f8c-a7d7-86effb8c38c3 | dj
+Vortek's | c99cc3ce-5126-4997-8efa-010ec6c96901 | dj
+Natte Visstick | 174b89b6-01a1-4a2c-8dca-63707a82f68b | dj
+
+-- Casa Bacardi
+Matou
+OG Wizdom
+Boutcha Bwa | 97124f9e-5d07-45c0-9845-5dcae4dd8b5c | dj
+22heures30 | 6a3663fb-2d7f-4187-9996-d7f521034ebb | dj
+Mopao
+Madpace
+John Gilliot
