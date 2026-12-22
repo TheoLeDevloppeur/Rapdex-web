@@ -155,7 +155,7 @@
   },
   "05701f26-2083-41fa-9549-22ef7714b0c3": {
     "name": "Tom Cruise",
-    "fans": 498,
+    "fans": 499,
     "playerGenre": "chant",
     "mbName": "Tom Cruise",
     "aliases": [
@@ -197,7 +197,7 @@
   },
   "0606626f-9866-49d4-9c7d-6a6c12cca00b": {
     "name": "Unicorn on Ketamine",
-    "fans": 665,
+    "fans": 701,
     "playerGenre": "chant",
     "mbName": "Unicorn on Ketamine",
     "aliases": [
@@ -292,7 +292,7 @@
   },
   "065d44ce-48cf-4b1c-85ad-555d0345ba6e": {
     "name": "Tom Hanks",
-    "fans": 267,
+    "fans": 270,
     "playerGenre": "chant",
     "mbName": "Tom Hanks",
     "aliases": [
@@ -603,7 +603,7 @@
     "name": "Electric Light Orchestra",
     "requested": true,
     "requestedAt": "2026-12-21T11:35:08.092Z",
-    "fans": 480877,
+    "fans": 480949,
     "requestSpotifyId": "7jefIIksOi1EazgRTfW2Pk",
     "images": [
       {
@@ -682,7 +682,8 @@
     ],
     "mbSpotifyId": "7jefIIksOi1EazgRTfW2Pk",
     "mbAt": "2026-12-21T11:35:32.662Z",
-    "spotifyId": "7jefIIksOi1EazgRTfW2Pk"
+    "spotifyId": "7jefIIksOi1EazgRTfW2Pk",
+    "confirmed": true
   },
   "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb": {
     "name": "Tayc",
@@ -727,7 +728,7 @@
   },
   "0da54e83-7bba-4ec9-b619-ee4442333ec6": {
     "name": "The Yogscast",
-    "fans": 1099,
+    "fans": 1114,
     "playerGenre": "chant",
     "mbName": "The Yogscast",
     "aliases": [],
@@ -937,7 +938,7 @@
   },
   "12fb2839-52b8-47e8-8265-886b5b613763": {
     "name": "Lorenzo",
-    "requested": true,
+    "requested": false,
     "requestedAt": "2026-12-19T09:54:02.559Z",
     "fans": 749184,
     "requestSpotifyId": "3g1jvSXObFAKJCAU4bX4b6",
@@ -979,7 +980,8 @@
     ],
     "mbSpotifyId": null,
     "mbAt": "2026-12-19T09:56:16.322Z",
-    "spotifyId": "3g1jvSXObFAKJCAU4bX4b6"
+    "spotifyId": "3g1jvSXObFAKJCAU4bX4b6",
+    "rejected": "unconfirmed"
   },
   "142b484a-599e-4009-a17d-f6107ab9b860": {
     "name": "So La Lune",
@@ -1169,7 +1171,7 @@
   },
   "1d6be11c-ac83-43ca-b4b6-e0d1f9529bb4": {
     "name": "D-Frek",
-    "fans": 12831,
+    "fans": 12859,
     "playerGenre": "dj",
     "mbName": "D-Frek",
     "aliases": [],
@@ -1467,7 +1469,7 @@
   },
   "25b568c4-2f2f-4643-88f7-6b2eddce1d40": {
     "name": "Will Smith",
-    "fans": 229604,
+    "fans": 229771,
     "playerGenre": "chant",
     "playerSpotifyId": "41qil2VaGbD194gaEcmmyx",
     "mbName": "Will Smith",
@@ -1837,7 +1839,8 @@
     ],
     "mbSpotifyId": "6LuN9FCkKOj5PcnpouEgny",
     "mbAt": "2026-12-19T09:56:04.909Z",
-    "spotifyId": "6LuN9FCkKOj5PcnpouEgny"
+    "spotifyId": "6LuN9FCkKOj5PcnpouEgny",
+    "confirmed": true
   },
   "28d83274-26ab-4a6a-b9ff-340f4784e7dd": {
     "name": "Victoria Monét",
@@ -2069,7 +2072,7 @@
   },
   "2c3e5285-e6a0-4e4d-903e-dca79770a9f0": {
     "name": "Euphoria",
-    "requested": true,
+    "requested": false,
     "requestedAt": "2026-12-19T09:54:02.559Z",
     "fans": 4036,
     "requestSpotifyId": "7KAfZiNEJuruEIri1CMQgC",
@@ -2095,7 +2098,8 @@
     "tags": [],
     "mbSpotifyId": null,
     "mbAt": "2026-12-19T09:56:37.079Z",
-    "spotifyId": "7KAfZiNEJuruEIri1CMQgC"
+    "spotifyId": "7KAfZiNEJuruEIri1CMQgC",
+    "rejected": "unconfirmed"
   },
   "2c907ae4-162f-4b02-b86a-0aa8fec45c49": {
     "name": "Joé Dwèt Filé",
@@ -2140,7 +2144,7 @@
   },
   "2caa54a7-b08c-41da-b892-3a41abe778be": {
     "name": "Jimmy Cliff",
-    "fans": 1039043,
+    "fans": 1039157,
     "playerGenre": "chant",
     "mbName": "Jimmy Cliff",
     "aliases": [
@@ -2319,7 +2323,8 @@
     "mbAt": "2026-12-19T09:56:35.238Z",
     "spotifyId": "2P5xJrJ3935zcwkr4BC3wx",
     "spotifyUrl": "https://open.spotify.com/artist/2P5xJrJ3935zcwkr4BC3wx",
-    "imagesAt": "2026-12-20T10:00:01.262Z"
+    "imagesAt": "2026-12-20T10:00:01.262Z",
+    "confirmed": true
   },
   "2f3c4d70-0462-40da-bba3-0aec5772c556": {
     "name": "Cardi B",
@@ -2499,7 +2504,7 @@
   },
   "3094823d-d818-42cf-b475-e7c70cf4eebb": {
     "name": "TECHNO N TEQUILLA",
-    "fans": 2632,
+    "fans": 2642,
     "playerGenre": "chant",
     "mbName": "TECHNO N TEQUILLA",
     "aliases": [],
@@ -3507,7 +3512,7 @@
   },
   "3e6bbdb8-66c8-439c-a3d9-87391ce88740": {
     "name": "War",
-    "fans": 20186,
+    "fans": 20233,
     "playerGenre": "chant",
     "mbName": "War",
     "aliases": [
@@ -3989,7 +3994,7 @@
   },
   "4db8aeae-90bc-4613-94d4-3dabe6e08a9e": {
     "name": "Euphoria",
-    "requested": true,
+    "requested": false,
     "requestedAt": "2026-12-19T09:54:02.559Z",
     "fans": 0,
     "requestSpotifyId": "1I0Pn75QWlmYfIxq6WuscR",
@@ -4015,7 +4020,8 @@
     "tags": [],
     "mbSpotifyId": null,
     "mbAt": "2026-12-19T09:56:38.193Z",
-    "spotifyId": "1I0Pn75QWlmYfIxq6WuscR"
+    "spotifyId": "1I0Pn75QWlmYfIxq6WuscR",
+    "rejected": "unconfirmed"
   },
   "5073c6cf-1f12-4a4d-8c3d-4318da38df63": {
     "name": "Meryl",
@@ -4232,7 +4238,7 @@
   },
   "53c803a6-b08f-4cbd-b395-e1a8f33b665e": {
     "name": "Jamso",
-    "fans": 22112,
+    "fans": 22191,
     "playerGenre": "chant",
     "playerSpotifyId": "42ATKPvmj81n9JDOunFpqr",
     "mbName": "Jamso",
@@ -4262,7 +4268,7 @@
   },
   "5441c29d-3602-4898-b1a1-b77fa23b8e50": {
     "name": "David Bowie",
-    "fans": 2501495,
+    "fans": 2504305,
     "playerGenre": "dj",
     "mbName": "David Bowie",
     "aliases": [
@@ -4464,7 +4470,7 @@
   },
   "592b488d-dd42-4d9a-a343-d7ca4f69d0bb": {
     "name": "Wind Rose",
-    "fans": 55469,
+    "fans": 55537,
     "playerGenre": "chant",
     "mbName": "Wind Rose",
     "aliases": [],
@@ -4507,7 +4513,7 @@
   },
   "5b172ba5-ca5b-4404-b911-6d7a2ddcee0b": {
     "name": "ICO",
-    "requested": true,
+    "requested": false,
     "requestedAt": "2026-12-19T09:54:02.559Z",
     "fans": 168587,
     "requestSpotifyId": "5VkemxUDiz46ZHPdvh0LX0",
@@ -4554,7 +4560,8 @@
     ],
     "mbSpotifyId": null,
     "mbAt": "2026-12-19T09:56:22.668Z",
-    "spotifyId": "5VkemxUDiz46ZHPdvh0LX0"
+    "spotifyId": "5VkemxUDiz46ZHPdvh0LX0",
+    "rejected": "unconfirmed"
   },
   "5b2a8faa-ffee-4706-a1a8-58f109bc8ca2": {
     "name": "Tems",
@@ -4886,7 +4893,7 @@
   },
   "610b71d9-fa78-47d6-9073-083922e73840": {
     "name": "Addison Rae",
-    "fans": 446,
+    "fans": 445,
     "playerGenre": "dj",
     "mbName": "Addison Rae",
     "aliases": [
@@ -5273,7 +5280,7 @@
   },
   "66d8b82b-6c11-48c6-bee4-d7c0130a6750": {
     "name": "Beats by Luca",
-    "fans": 2491,
+    "fans": 2503,
     "playerGenre": "chant",
     "mbName": "Beats by Luca",
     "aliases": [],
@@ -5554,7 +5561,7 @@
   },
   "6b8f917c-7582-42c0-8a9e-751bf173e63f": {
     "name": "Airbus",
-    "fans": 232,
+    "fans": 233,
     "playerGenre": "chant",
     "mbName": "Airbus",
     "aliases": [],
@@ -5739,11 +5746,12 @@
     ],
     "mbSpotifyId": "7mKwhB3UiepqzM946jBOyi",
     "mbAt": "2026-12-19T09:56:13.023Z",
-    "spotifyId": "7mKwhB3UiepqzM946jBOyi"
+    "spotifyId": "7mKwhB3UiepqzM946jBOyi",
+    "confirmed": true
   },
   "6d138947-ffb5-4da2-874b-9d97577f8b6c": {
     "name": "Dr. Peacock",
-    "fans": 115373,
+    "fans": 115475,
     "playerGenre": "dj",
     "mbName": "Dr. Peacock",
     "aliases": [
@@ -5789,7 +5797,7 @@
   },
   "6de430ed-ccfe-49b4-be6e-5a5d300bf231": {
     "name": "Marco Polo",
-    "fans": 8364,
+    "fans": 8368,
     "playerGenre": "rap",
     "mbName": "Marco Polo",
     "aliases": [
@@ -6768,7 +6776,8 @@
     "mbAt": "2026-12-19T09:56:36.001Z",
     "spotifyId": "0v6ZsvpqHQJiB6Kz2J0QGZ",
     "spotifyUrl": "https://open.spotify.com/artist/0v6ZsvpqHQJiB6Kz2J0QGZ",
-    "imagesAt": "2026-12-20T10:00:03.826Z"
+    "imagesAt": "2026-12-20T10:00:03.826Z",
+    "confirmed": true
   },
   "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05": {
     "name": "IAM",
@@ -6873,7 +6882,7 @@
   },
   "7c833b72-32fb-4c9c-9200-d157b35bde15": {
     "name": "RK",
-    "fans": 1195339,
+    "fans": 1196519,
     "playerGenre": "rap",
     "playerSpotifyId": "2s7fZ34RK8RUJQ2ewsh6I5",
     "mbName": "RK",
@@ -7137,7 +7146,7 @@
   },
   "847e8a0c-cc20-4213-9e16-975515c2a926": {
     "name": "Céline Dion",
-    "fans": 3779892,
+    "fans": 3786693,
     "playerGenre": "dj",
     "playerSpotifyId": "4S9EykWXhStSc15wEx8QFK",
     "mbName": "Céline Dion",
@@ -7825,7 +7834,7 @@
   },
   "8b37b520-60e1-466e-a29f-c17d98a38d3a": {
     "name": "Pablo Bolívar",
-    "fans": 2425,
+    "fans": 2430,
     "playerGenre": "dj",
     "mbName": "Pablo Bolívar",
     "aliases": [
@@ -8650,7 +8659,7 @@
   },
   "97aafe0a-1119-4fdb-977a-dfd20921a9aa": {
     "name": "GPF",
-    "fans": 3179,
+    "fans": 3180,
     "playerGenre": "chant",
     "mbName": "GPF",
     "aliases": [
@@ -9240,7 +9249,7 @@
   },
   "a0fc7a10-ddbe-4371-91cf-604bc448e123": {
     "name": "Lorenzo",
-    "requested": true,
+    "requested": false,
     "requestedAt": "2026-12-19T09:54:02.559Z",
     "fans": 0,
     "requestSpotifyId": "3dEmQ7PPSP74llFPSzJxp8",
@@ -9266,7 +9275,8 @@
     "tags": [],
     "mbSpotifyId": null,
     "mbAt": "2026-12-19T09:56:14.175Z",
-    "spotifyId": "3dEmQ7PPSP74llFPSzJxp8"
+    "spotifyId": "3dEmQ7PPSP74llFPSzJxp8",
+    "rejected": "unconfirmed"
   },
   "a125cd83-a379-4935-a7ec-beaa778bad70": {
     "name": "Kungs",
@@ -9448,7 +9458,7 @@
   },
   "a542a08c-9434-4028-8da5-3120c4fdd3fb": {
     "name": "King Von",
-    "fans": 313666,
+    "fans": 314095,
     "playerGenre": "rap",
     "mbName": "King Von",
     "aliases": [
@@ -9669,7 +9679,7 @@
   },
   "a9d675ee-be78-4160-b7a5-8fd94b75540a": {
     "name": "Mitsi Studio",
-    "fans": 162,
+    "fans": 164,
     "playerGenre": "chant",
     "mbName": "Mitsi Studio",
     "aliases": [],
@@ -10456,7 +10466,7 @@
   },
   "b0c29120-f45b-43f2-bf3f-9865aaa07acb": {
     "name": "Louis XIV",
-    "fans": 4802,
+    "fans": 4803,
     "playerGenre": "chant",
     "mbName": "Louis XIV",
     "aliases": [
@@ -10937,7 +10947,8 @@
     ],
     "mbSpotifyId": "0rqQfmTWtmxzlrNmnruQXS",
     "mbAt": "2026-12-19T09:56:03.932Z",
-    "spotifyId": "0rqQfmTWtmxzlrNmnruQXS"
+    "spotifyId": "0rqQfmTWtmxzlrNmnruQXS",
+    "confirmed": true
   },
   "b6e08f19-dca8-4009-aefe-9feb9f1aa1f2": {
     "name": "Roméo Elvis",
@@ -11586,7 +11597,8 @@
     "tags": [],
     "mbSpotifyId": "62zLrboqOTPyozwi721CVy",
     "mbAt": "2026-12-19T09:56:12.142Z",
-    "spotifyId": "62zLrboqOTPyozwi721CVy"
+    "spotifyId": "62zLrboqOTPyozwi721CVy",
+    "confirmed": true
   },
   "c4ac4b97-2eac-46f6-85ae-f916c93847e4": {
     "name": "Ayra Starr",
@@ -11755,7 +11767,8 @@
     ],
     "mbSpotifyId": "1VBflYyxBhnDc9uVib98rw",
     "mbAt": "2026-12-19T09:56:29.098Z",
-    "spotifyId": "1VBflYyxBhnDc9uVib98rw"
+    "spotifyId": "1VBflYyxBhnDc9uVib98rw",
+    "confirmed": true
   },
   "c6217a1f-da06-4760-aeef-3dc7aea999dc": {
     "name": "Bon Entendeur",
@@ -11887,7 +11900,7 @@
   },
   "c81fd471-e2bd-4c7e-9b0a-fd893e74e523": {
     "name": "D‐Block & S‐te‐Fan",
-    "fans": 70442,
+    "fans": 70472,
     "playerGenre": "dj",
     "mbName": "D‐Block & S‐te‐Fan",
     "aliases": [
@@ -12108,7 +12121,7 @@
   },
   "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493": {
     "name": "Adele",
-    "fans": 15564580,
+    "fans": 15571369,
     "playerGenre": "chant",
     "playerSpotifyId": "4dpARuHxo51G3z768sgnrY",
     "mbName": "Adele",
@@ -12186,7 +12199,7 @@
   },
   "cc30e630-8c75-4d78-b205-8e2edc6bdaa7": {
     "name": "Coolio",
-    "fans": 281219,
+    "fans": 281451,
     "playerGenre": "rap",
     "playerSpotifyId": "3y24n3XhZ96wgwRXjvS17T",
     "mbName": "Coolio",
@@ -12390,7 +12403,7 @@
   },
   "cf1d5b80-d6ec-4b61-a737-2bdb7ef17820": {
     "name": "Picasso",
-    "fans": 255,
+    "fans": 256,
     "playerGenre": "chant",
     "mbName": "ピカソ",
     "aliases": [
@@ -12986,7 +12999,7 @@
     "name": "Electric Wizard",
     "requested": true,
     "requestedAt": "2026-12-21T11:35:08.092Z",
-    "fans": 43916,
+    "fans": 43926,
     "requestSpotifyId": "4htjQW3lgIwL6fEJlTOez4",
     "images": [
       {
@@ -13045,7 +13058,8 @@
     ],
     "mbSpotifyId": "4htjQW3lgIwL6fEJlTOez4",
     "mbAt": "2026-12-21T11:35:33.682Z",
-    "spotifyId": "4htjQW3lgIwL6fEJlTOez4"
+    "spotifyId": "4htjQW3lgIwL6fEJlTOez4",
+    "confirmed": true
   },
   "daba3096-88f2-4322-9b00-10938b0220b8": {
     "name": "Disiz",
@@ -13191,7 +13205,7 @@
   },
   "de1edf40-2b3d-4ddd-873c-e4f59585ba92": {
     "name": "Renaud",
-    "fans": 1375148,
+    "fans": 1376494,
     "playerGenre": "chant",
     "playerSpotifyId": "15uNxh8omvRvH71kcdIe2r",
     "mbName": "Renaud",
@@ -13358,7 +13372,7 @@
   },
   "e3600e3f-cc5b-48e8-bb96-a80d443d403d": {
     "name": "Zero Two",
-    "fans": 1993,
+    "fans": 1994,
     "playerGenre": "chant",
     "mbName": "ゼロツー",
     "aliases": [],
@@ -14056,7 +14070,7 @@
   },
   "ee06dfb2-f604-4cd7-a434-d7bb11af851f": {
     "name": "Discord",
-    "fans": 1227,
+    "fans": 1238,
     "playerGenre": "chant",
     "mbName": "Discord",
     "aliases": [],
@@ -14229,7 +14243,7 @@
   },
   "eebd953b-0316-4330-956f-339cf74b1d13": {
     "name": "Renoi Sans Eau",
-    "fans": 17353,
+    "fans": 17439,
     "playerGenre": "chant",
     "mbName": "Renoi Sans Eau",
     "aliases": [],
@@ -14660,7 +14674,8 @@
     ],
     "mbSpotifyId": "7tm9Tuc70geXOOyKhtZHIj",
     "mbAt": "2026-12-19T09:56:15.178Z",
-    "spotifyId": "7tm9Tuc70geXOOyKhtZHIj"
+    "spotifyId": "7tm9Tuc70geXOOyKhtZHIj",
+    "confirmed": true
   },
   "f4a92aac-995b-47ab-80a5-33218a3e7823": {
     "name": "Rohff",
@@ -14902,7 +14917,8 @@
     ],
     "mbSpotifyId": "137W8MRPWKqSmrBGDBFSop",
     "mbAt": "2026-12-19T09:56:11.180Z",
-    "spotifyId": "137W8MRPWKqSmrBGDBFSop"
+    "spotifyId": "137W8MRPWKqSmrBGDBFSop",
+    "confirmed": true
   },
   "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6": {
     "name": "Tyler, The Creator",
