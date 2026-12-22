@@ -65,6 +65,14 @@ Les 12 badges du profil sont dans `src/lib/badges.ts` (règles) et `src/componen
 déduisent de la collection : rien n'est enregistré, ni sur le téléphone ni dans Supabase. Le nombre total de
 concerts n'a pas de badge, c'est déjà le rang du pass.
 
+## Mode festival
+
+Depuis « J'ai vu cet artiste » : on touche plusieurs artistes, puis on les ajoute ensemble et on ouvre le paquet
+(la carte la plus rare en dernier). La sélection en cours est gardée dans le navigateur (`src/lib/festival.ts`) :
+on peut fermer l'appli et la compléter toute la journée. Chaque artiste est vérifié dès qu'on le touche, avec les
+mêmes règles que l'ajout simple (`checkPicked` dans `src/pages/Ajouter.tsx`). L'ouverture et le résumé sont dans
+`src/components/Booster.tsx`. « Tout annuler » remet la collection comme avant et rend la sélection.
+
 ## Catalogue des artistes (recherche rapide)
 
 `npm run catalog` remplit la table Supabase `artists` à partir des artistes de `public/rarity.json` : noms,

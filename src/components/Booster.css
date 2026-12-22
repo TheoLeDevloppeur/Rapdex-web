@@ -1,0 +1,245 @@
+/* Ouverture des cartes du mode festival. La scène (rayons, halo, carte qui se retourne) vient de Reveal.css. */
+
+/* ---------- Le paquet ---------- */
+.pack {
+  --s: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 226px;
+  height: 330px;
+  transform: translate(-50%, -50%) scale(var(--s));
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.6));
+  animation: pack-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes pack-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20%) rotate(-8deg) scale(var(--s));
+  }
+}
+
+/* Bande du haut, à arracher : soudure striée et bord cranté */
+.pack-top {
+  height: 38px;
+  background:
+    repeating-linear-gradient(90deg, rgba(11, 11, 15, 0.22) 0 2px, transparent 2px 6px),
+    var(--volt);
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 11px 100%;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 11px 100%;
+}
+
+.pack-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 292px;
+  border-top: 2px dashed rgba(11, 11, 15, 0.5);
+  background:
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 46%, transparent 54%),
+    repeating-conic-gradient(from 0deg at 50% 45%, rgba(11, 11, 15, 0.07) 0 6deg, transparent 6deg 14deg),
+    var(--volt);
+  color: var(--encre);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Logo d'une seule couleur : « DEX » en Volt ne se lirait pas sur le paquet */
+.pack-logo {
+  --mark-ink: var(--volt);
+  flex-direction: column;
+  gap: 8px;
+  font-size: 26px;
+}
+
+.pack .pack-logo,
+.pack .pack-logo * {
+  color: var(--encre);
+}
+
+.pack-logo .ticket-mark {
+  width: 58px;
+}
+
+.pack-body strong {
+  margin-top: 14px;
+  font: 400 46px/1 var(--display);
+}
+
+.pack-body > span:last-child {
+  margin-top: 10px;
+  font: 600 12px/1.3 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.booster.torn .pack-top {
+  transform: translate(120px, -150px) rotate(48deg);
+  opacity: 0;
+  transition:
+    transform 0.55s cubic-bezier(0.4, 0.1, 0.7, 0.6),
+    opacity 0.55s ease-in;
+}
+
+.booster.torn .pack-body {
+  transform: translateY(70px);
+  opacity: 0;
+  transition:
+    transform 0.32s 0.3s ease-in,
+    opacity 0.32s 0.3s;
+}
+
+/* ---------- Les cartes, une par une ---------- */
+.booster .flip {
+  animation: card-in 0.3s ease-out;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Les cartes qui restent, glissées dessous */
+.pile {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--beton);
+  border-radius: 11px;
+  background: var(--asphalte);
+  transform: translate(9px, 7px) rotate(3deg);
+}
+
+.pile + .pile {
+  transform: translate(-8px, 9px) rotate(-3deg);
+}
+
+/* Place réservée : la mise en page ne bouge pas entre le dos et la face */
+.booster .rv-copy {
+  align-content: start;
+  min-height: 92px;
+  padding-top: 8px;
+}
+
+.rv-copy .bo-rarity {
+  color: var(--g);
+  font: 600 14px/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bo-actions {
+  display: grid;
+  gap: 6px;
+}
+
+.bo-count {
+  color: var(--brume);
+  font: 500 13px/1.6 var(--mono);
+  text-align: center;
+}
+
+/* ---------- Le résumé ---------- */
+.reveal.summary {
+  padding-bottom: 0;
+}
+
+.bo-content {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: center;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.bo-content h2 {
+  font: 400 40px/1 var(--display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bo-content .rv-badges {
+  margin-top: calc(-1 * var(--space-sm));
+  color: var(--brume);
+  text-align: center;
+}
+
+.bo-content .rv-badges b {
+  color: var(--volt);
+  font: 400 20px/1.15 var(--display);
+  text-transform: uppercase;
+}
+
+.bo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bo-grid li {
+  width: calc((100% - 20px) / 3);
+}
+
+/* Une ou deux cartes : plus grandes */
+.bo-grid:not(:has(li:nth-child(3))) li {
+  width: calc((100% - 10px) / 2);
+}
+
+.bo-again {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.bo-again ul {
+  margin: 0;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--asphalte);
+  list-style: none;
+}
+
+.bo-again li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  font: 600 16px/1.3 var(--body);
+}
+
+.bo-again li + li {
+  border-top: 1px solid var(--beton);
+}
+
+.bo-again li b {
+  flex: none;
+  color: var(--volt);
+  font: 600 13px/1.6 var(--mono);
+}
+
+/* Boutons toujours visibles, même avec quinze cartes au-dessus */
+.summary .bo-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 0 -20px;
+  padding: var(--space-md) 20px calc(var(--space-sm) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--beton);
+  background: var(--encre);
+}
+
+.bo-links {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+@media (max-height: 780px) {
+  .pack {
+    --s: 0.8;
+  }
+}

@@ -73,11 +73,15 @@ export function badgesFor(cards: CardFacts[]): Badge[] {
   ]
 }
 
-/** Les badges gagnés en ajoutant ce concert : une nouvelle carte, ou un concert de plus sur une carte. */
-export function badgesWon(cards: CardFacts[], added: Omit<CardFacts, 'timesSeen'>): Badge[] {
-  const after = cards.some((c) => c.id === added.id)
-    ? cards.map((c) => (c.id === added.id ? { ...c, timesSeen: c.timesSeen + 1 } : c))
-    : [...cards, { ...added, timesSeen: 1 }]
+/** Les badges gagnés en ajoutant ces concerts : une nouvelle carte, ou un concert de plus sur une carte. */
+export function badgesWon(cards: CardFacts[], ...added: Omit<CardFacts, 'timesSeen'>[]): Badge[] {
+  const after = added.reduce<CardFacts[]>(
+    (all, artist) =>
+      all.some((c) => c.id === artist.id)
+        ? all.map((c) => (c.id === artist.id ? { ...c, timesSeen: c.timesSeen + 1 } : c))
+        : [...all, { ...artist, timesSeen: 1 }],
+    cards,
+  )
   const had = new Set(badgesFor(cards).filter((b) => b.done).map((b) => b.id))
   return badgesFor(after).filter((b) => b.done && !had.has(b.id))
 }

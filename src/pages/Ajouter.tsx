@@ -1,14 +1,29 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArtistAvatar } from '../components/ArtistAvatar'
+import { Booster, type BoosterInfo } from '../components/Booster'
+import { FestivalPicks } from '../components/FestivalPicks'
 import { Reveal, type RevealInfo } from '../components/Reveal'
 import { badgesWon } from '../lib/badges'
-import { addCard, checkDeaths, fillMissingPhotos, getStoredCard, undoAdd, type StoredCard } from '../lib/db'
+import {
+  addCard,
+  addCards,
+  checkDeaths,
+  fillMissingPhotos,
+  getStoredCard,
+  undoAdd,
+  undoAdds,
+  type Added,
+  type NewCard,
+  type StoredCard,
+} from '../lib/db'
 import { checkArtists, OLDEST_YEAR } from '../lib/eligibility'
+import { useFestival } from '../lib/festival'
 import type { Genre } from '../lib/genre'
 import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
+import { haptic } from '../lib/motion'
 import { guessGenre, type MbArtist } from '../lib/musicbrainz'
 import { findArtistInfoQuickly } from '../lib/photo'
-import { displayRarity } from '../lib/rarity'
+import { displayRarity, RARITIES } from '../lib/rarity'
 import { fold } from '../lib/searchRanking'
 import { showToast } from '../lib/toast'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
@@ -72,6 +87,113 @@ export function Ajouter() {
   const [savingId, setSavingId] = useState<string | null>(null)
   const saving = savingId !== null
 
+  const festival = useFestival()
+  const [booster, setBooster] = useState<BoosterInfo | null>(null)
+  /** De quoi annuler tout l'ajout du festival, et rendre la sélection. */
+  const [festivalUndo, setFestivalUndo] = useState<{ added: Added[]; picks: NewCard[] } | null>(null)
+  const [validating, setValidating] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
+
+  /**
+   * L'artiste à ajouter pour ce résultat touché, ou undefined s'il est refusé (un message dit pourquoi).
+   */
+  async function checkPicked(picked: Addable): Promise<Addable | undefined> {
+    // Le compte Spotify montré appartient à un autre artiste du même nom (le rappeur Future, pas le
+    // groupe italien) : la carte va à celui-là, c'est lui que la photo montre. Une carte déjà dans la
+    // collection a été vérifiée au lancement (fixSpotifyOwners) : son +1 est immédiat.
+    const artist = owned.has(picked.id) ? picked : await rightArtist(picked)
+    const before = owned.get(artist.id)
+    // Nouvelle carte : seulement un artiste de musique sur Spotify qu'on a pu voir en concert (déjà
+    // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts). Un artiste du
+    // catalogue a été vérifié par le calcul quotidien : pas besoin de recommencer.
+    if (!before && !artist.fromCatalog) {
+      const onSpotify = new Set(artist.spotifyId ? [artist.id] : [])
+      const verdict = (await checkArtists([{ id: artist.id, name: artist.name }], { onSpotify })).get(artist.id)
+      if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
+    }
+    return { ...artist, genre: before?.genre ?? artist.genre, spotifyId: before?.spotifyId ?? artist.spotifyId }
+  }
+
+  /** Mode festival : un toucher met l'artiste dans la sélection (ou l'en retire), sans rien ajouter encore. */
+  async function pick(picked: Addable) {
+    if (!cards || saving) return
+    if (festival.has(picked.id)) return festival.remove(picked.id)
+    setSavingId(picked.id)
+    try {
+      const artist = await checkPicked(picked)
+      if (!artist) return void haptic.warning()
+      const { id, name, genre, spotifyId } = artist
+      const before = owned.get(id)
+      if (festival.has(id)) showToast(`${name} est déjà dans ta sélection`)
+      else {
+        haptic.light()
+        festival.add({ id, name, genre, spotifyId, photo: before?.photo, death: before?.death })
+        // Photo et date de décès cherchées pendant que tu choisis la suite : le paquet s'ouvre sans attendre.
+        if (!before) void findArtistInfoQuickly(id).then((info) => info && festival.complete(id, info))
+      }
+      // Prêt pour l'artiste suivant (sauf si on a déjà commencé à le taper).
+      setQuery((now) => (now === query ? '' : now))
+      if (query) input.current?.focus()
+    } catch {
+      showToast("L'artiste n'a pas pu être vérifié. Réessaie dans un instant.")
+    } finally {
+      setSavingId(null)
+    }
+  }
+
+  /** Mode festival : ajoute toute la sélection, puis ouvre le paquet. */
+  async function validate() {
+    const { picks } = festival
+    if (!cards || validating || saving || picks.length === 0) return
+    setValidating(true)
+    try {
+      const added = await addCards(picks)
+      const isNew = new Set(added.filter((a) => a.result === 'new').map((a) => a.id))
+      const rarityOfPick = (p: NewCard) => owned.get(p.id)?.rarity ?? displayRarity(p.id, undefined, p.death)
+      const newCards = picks
+        .filter((p) => isNew.has(p.id))
+        .map((p, i) => ({ artist: { ...p, rarity: rarityOfPick(p) }, number: cards.length + 1 + i }))
+        // La plus rare sort en dernier.
+        .sort((a, b) => RARITIES.indexOf(a.artist.rarity) - RARITIES.indexOf(b.artist.rarity))
+      const best = newCards.at(-1)
+      if (best) setLastAdded(best.artist.id)
+      void fillMissingPhotos()
+      void checkDeaths()
+      setFestivalUndo({ added, picks })
+      setBooster({
+        cards: newCards,
+        again: picks
+          .filter((p) => !isNew.has(p.id))
+          .map((p) => ({ id: p.id, name: p.name, timesSeen: (owned.get(p.id)?.timesSeen ?? 0) + 1 })),
+        badges: badgesWon(cards, ...picks.map((p) => ({ id: p.id, genre: p.genre, rarity: rarityOfPick(p) }))),
+      })
+      festival.replace([])
+      festival.setActive(false)
+      setQuery('')
+    } catch {
+      // Stockage du téléphone indisponible : rien n'a été ajouté, la sélection reste.
+      showToast("Les cartes n'ont pas pu être ajoutées. Réessaie dans un instant.")
+    } finally {
+      setValidating(false)
+    }
+  }
+
+  /** « Tout annuler » : la collection redevient comme avant, la sélection revient pour être corrigée. */
+  async function cancelFestival() {
+    if (!festivalUndo) return
+    try {
+      await undoAdds(festivalUndo.added)
+    } catch {
+      return showToast("L'ajout n'a pas pu être annulé. Réessaie dans un instant.")
+    }
+    festivalUndo.added.forEach((a) => clearLastAdded(a.id))
+    festival.replace(festivalUndo.picks)
+    festival.setActive(true)
+    setFestivalUndo(null)
+    setBooster(null)
+    showToast('Ajout annulé, ta sélection est revenue')
+  }
+
   /**
    * Un toucher sur un résultat ajoute la carte.
    * Le genre est deviné automatiquement (voir guessGenre) ; un artiste déjà vu garde le sien.
@@ -81,21 +203,10 @@ export function Ajouter() {
     if (!cards || saving) return
     setSavingId(picked.id)
     try {
-      // Le compte Spotify montré appartient à un autre artiste du même nom (le rappeur Future, pas le
-      // groupe italien) : la carte va à celui-là, c'est lui que la photo montre. Une carte déjà dans la
-      // collection a été vérifiée au lancement (fixSpotifyOwners) : son +1 est immédiat.
-      const artist = owned.has(picked.id) ? picked : await rightArtist(picked)
+      const artist = await checkPicked(picked)
+      if (!artist) return
+      const { genre, spotifyId } = artist
       const before = owned.get(artist.id)
-      const genre = before?.genre ?? artist.genre
-      const spotifyId = before?.spotifyId ?? artist.spotifyId
-      // Nouvelle carte : seulement un artiste de musique sur Spotify qu'on a pu voir en concert (déjà
-      // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts). Un artiste du
-      // catalogue a été vérifié par le calcul quotidien : pas besoin de recommencer.
-      if (!before && !artist.fromCatalog) {
-        const onSpotify = new Set(spotifyId ? [artist.id] : [])
-        const verdict = (await checkArtists([{ id: artist.id, name: artist.name }], { onSpotify })).get(artist.id)
-        if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
-      }
       const previous = await getStoredCard(artist.id)
       // Photo Wikimedia : gardée pour le hors-ligne (la photo Spotify, elle, n'est jamais gardée).
       // Nouvelle carte : photo Wikimedia et date de décès, lues ensemble sur sa fiche Wikidata.
@@ -195,14 +306,16 @@ export function Ajouter() {
     const card = owned.get(artist.id)
     const genre = card?.genre ?? artist.genre
     const busy = savingId === artist.id
+    const picked = festival.active && festival.has(artist.id)
     return (
       <li key={artist.id}>
         <button
           type="button"
-          className="result"
-          onClick={() => add(artist)}
+          className={`result${picked ? ' picked' : ''}`}
+          onClick={() => (festival.active ? pick(artist) : add(artist))}
           disabled={saving}
           aria-busy={busy}
+          aria-pressed={festival.active ? picked : undefined}
           style={{ '--g': `var(--${genre})` } as CSSProperties}
         >
           {avatar}
@@ -210,8 +323,18 @@ export function Ajouter() {
             <span className="t-item">{artist.name}</span>
             {details}
           </span>
-          <span className={`result-action${card ? ' again' : ''}`} aria-hidden="true">
-            {busy ? <span className="spinner" /> : card ? '+1' : '+'}
+          <span className={`result-action${card ? ' again' : ''}${picked ? ' picked' : ''}`} aria-hidden="true">
+            {busy ? (
+              <span className="spinner" />
+            ) : picked ? (
+              <svg viewBox="0 0 24 24">
+                <path d="M5 13l5 5L19 7" />
+              </svg>
+            ) : card ? (
+              '+1'
+            ) : (
+              '+'
+            )}
           </span>
         </button>
       </li>
@@ -233,10 +356,24 @@ export function Ajouter() {
   }
 
   return (
-    <section className="screen add">
+    <section className={`screen add${festival.active ? ' festival' : ''}`}>
       <header className="screen-head">
-        <p className="t-label">Nouvelle carte</p>
-        <h1 className="t-title">J'ai vu cet artiste</h1>
+        {festival.active ? (
+          <>
+            <div className="fest-head">
+              <p className="t-label">Mode festival</p>
+              <button type="button" className="text-link" onClick={() => festival.setActive(false)}>
+                Quitter
+              </button>
+            </div>
+            <h1 className="t-title">J'ai vu ces artistes</h1>
+          </>
+        ) : (
+          <>
+            <p className="t-label">Nouvelle carte</p>
+            <h1 className="t-title">J'ai vu cet artiste</h1>
+          </>
+        )}
       </header>
 
       <div className="search">
@@ -248,6 +385,7 @@ export function Ajouter() {
           <path d="M20 20l-4-4" />
         </svg>
         <input
+          ref={input}
           id="search"
           type="search"
           autoComplete="off"
@@ -261,7 +399,35 @@ export function Ajouter() {
         />
       </div>
 
-      <SearchStatus state={state} query={query} onRetry={retry} />
+      {festival.active && <FestivalPicks picks={festival.picks} onRemove={festival.remove} />}
+
+      <SearchStatus
+        state={state}
+        query={query}
+        festival={festival.active}
+        started={festival.picks.length > 0}
+        onRetry={retry}
+      />
+
+      {!festival.active && state.status === 'idle' && (
+        <button type="button" className="fest-entry" onClick={() => festival.setActive(true)}>
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <g fill="currentColor" stroke="var(--encre)" strokeWidth="2">
+              <rect x="13" y="8" width="18" height="27" rx="3" transform="rotate(-20 22 38)" />
+              <rect x="13" y="8" width="18" height="27" rx="3" transform="rotate(20 22 38)" />
+              <rect x="13" y="7" width="18" height="27" rx="3" />
+            </g>
+          </svg>
+          <span>
+            <strong>Mode festival</strong>
+            <small>
+              {festival.picks.length > 0
+                ? `Reprendre ta sélection : ${festival.picks.length} artiste${festival.picks.length > 1 ? 's' : ''}`
+                : 'Plusieurs artistes vus ? Ajoute-les ensemble et ouvre le paquet.'}
+            </small>
+          </span>
+        </button>
+      )}
 
       {mine.length > 0 && (
         <section className="recent" aria-labelledby="mine-title">
@@ -283,7 +449,7 @@ export function Ajouter() {
       {state.status === 'idle' && recent.length > 0 && (
         <section className="recent" aria-labelledby="recent-title">
           <h2 id="recent-title" className="t-label">
-            Revu en concert ? +1 en un toucher
+            {festival.active ? 'Déjà dans ta collection' : 'Revu en concert ? +1 en un toucher'}
           </h2>
           <ul className="results">{recent.map(renderCard)}</ul>
         </section>
@@ -293,7 +459,11 @@ export function Ajouter() {
         <>
           <ul
             className="results"
-            aria-label="Résultats : touche un artiste pour ajouter sa carte"
+            aria-label={
+              festival.active
+                ? 'Résultats : touche un artiste pour le mettre dans ta sélection'
+                : 'Résultats : touche un artiste pour ajouter sa carte'
+            }
             aria-busy={state.refining}
           >
             {main.map((artist) => renderResult(artist))}
@@ -321,7 +491,25 @@ export function Ajouter() {
         </>
       )}
 
+      {festival.active && festival.picks.length > 0 && (
+        <div className="fest-bar">
+          <button type="button" className="btn-primary" onClick={() => void validate()} disabled={saving || validating}>
+            Ajouter {festival.picks.length} artiste{festival.picks.length > 1 ? 's' : ''}
+          </button>
+        </div>
+      )}
+
       {reveal && <Reveal info={reveal} onAnother={another} onUndo={() => void cancelAdd()} />}
+      {booster && (
+        <Booster
+          info={booster}
+          onAnother={() => {
+            setBooster(null)
+            festival.setActive(true)
+          }}
+          onUndo={() => void cancelFestival()}
+        />
+      )}
     </section>
   )
 }
@@ -329,14 +517,26 @@ export function Ajouter() {
 function SearchStatus({
   state,
   query,
+  festival,
+  started,
   onRetry,
 }: {
   state: SearchState
   query: string
+  festival: boolean
+  /** Mode festival : au moins un artiste choisi. */
+  started: boolean
   onRetry: () => void
 }) {
   let content: ReactNode = null
-  if (state.status === 'idle') {
+  if (state.status === 'idle' && festival) {
+    // Une fois la sélection commencée, le geste est compris : la place va aux artistes.
+    content = !started && (
+      <p className="t-body-small">
+        Cherche et touche chaque artiste que tu as vu. Ta sélection reste là toute la journée, même appli fermée.
+      </p>
+    )
+  } else if (state.status === 'idle') {
     content = <p className="t-body-small">Tape le nom de l'artiste que tu as vu en concert.</p>
   } else if (state.status === 'loading') {
     content = <p className="visually-hidden">Recherche…</p>
@@ -347,7 +547,13 @@ function SearchStatus({
       </p>
     )
   } else if (state.status === 'done') {
-    content = <p className="t-body-small">Touche l'artiste que tu as vu pour ajouter sa carte.</p>
+    content = (
+      <p className="t-body-small">
+        {festival
+          ? "Touche l'artiste que tu as vu pour le mettre dans ta sélection."
+          : "Touche l'artiste que tu as vu pour ajouter sa carte."}
+      </p>
+    )
   } else if (state.status === 'error') {
     content = (
       <div className="search-error">

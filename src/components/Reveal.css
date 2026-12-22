@@ -44,6 +44,8 @@
   width: 640px;
   height: 640px;
   margin: -320px 0 0 -320px;
+  /* Les coins du carré qui tourne feraient apparaître une barre de défilement (le masque les cache déjà) */
+  overflow: hidden;
   opacity: 0;
   transform: scale(0.3);
   transition:

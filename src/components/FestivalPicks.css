@@ -1,0 +1,195 @@
+/* Mode festival (écran d'ajout) : entrée, sélection en cours et bouton de validation. */
+
+/* ---------- Entrée du mode ---------- */
+.fest-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 76px;
+  padding: var(--space-md) var(--space-lg);
+  border: 1.5px solid var(--beton);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  text-align: left;
+}
+
+.fest-entry:hover {
+  background: var(--asphalte);
+}
+
+.fest-entry:active {
+  background: var(--asphalte-2);
+}
+
+/* Trois cartes en éventail */
+.fest-entry > svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--volt);
+}
+
+.fest-entry > span {
+  display: grid;
+  gap: 3px;
+}
+
+.fest-entry strong {
+  font: 400 21px/1.1 var(--display);
+  text-transform: uppercase;
+}
+
+.fest-entry small {
+  color: var(--brume);
+  font: 500 14px/1.35 var(--body);
+}
+
+.fest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fest-head .text-link {
+  margin: -16px 0;
+}
+
+/* ---------- Sélection ---------- */
+.picks {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.picks ul {
+  display: flex;
+  gap: var(--space-sm);
+  /* Défile d'un bord à l'autre de l'écran */
+  margin: 0 calc(-1 * var(--space-lg));
+  padding: 4px var(--space-lg);
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.picks ul::-webkit-scrollbar {
+  display: none;
+}
+
+.picks li {
+  flex: none;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 220px;
+  min-height: 48px;
+  padding: 5px 12px 5px 5px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--asphalte-2);
+  font: 600 15px/1.2 var(--body);
+  animation: pick-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@keyframes pick-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.reduce-motion .pick {
+  animation: none;
+}
+
+.pick > span:not(.avatar) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick .avatar {
+  width: 38px;
+  height: 38px;
+}
+
+.pick > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--brume);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Artiste choisi dans les résultats */
+.result.picked {
+  border-color: var(--volt);
+}
+
+.result .result-action.picked {
+  background: var(--volt);
+  color: var(--encre);
+  box-shadow: none;
+}
+
+.result-action.picked svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Validation : posée au-dessus de la barre de navigation ---------- */
+.fest-bar {
+  position: fixed;
+  inset: auto 0 calc(var(--nav-height) + env(safe-area-inset-bottom));
+  z-index: 5;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  background: linear-gradient(transparent, var(--encre) 40%);
+  pointer-events: none;
+}
+
+.fest-bar .btn-primary {
+  pointer-events: auto;
+}
+
+/* Le dernier résultat ne reste pas caché derrière le bouton */
+.festival:has(.fest-bar) {
+  padding-bottom: calc(var(--nav-height) + 120px + env(safe-area-inset-bottom));
+}
+
+/* Les messages passent au-dessus du bouton */
+.app:has(.fest-bar) .toast-host {
+  margin-bottom: 72px;
+}
+
+@media (min-width: 1024px) {
+  .picks ul {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 4px 0;
+  }
+
+  /* Même largeur et même place que la colonne de recherche */
+  .fest-bar {
+    left: var(--sidebar);
+    bottom: 0;
+    max-width: 760px;
+    padding: var(--space-xl) 48px;
+  }
+
+  .festival:has(.fest-bar) {
+    padding-bottom: 140px;
+  }
+}

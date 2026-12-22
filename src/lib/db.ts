@@ -147,39 +147,57 @@ const isLive = (card: StoredCard | undefined): card is StoredCard => !!card && !
  * Renvoie « new » pour une nouvelle carte, « again » pour un artiste déjà vu.
  */
 export async function addCard(artist: NewCard, now = new Date()): Promise<'new' | 'again'> {
-  const at = now.toISOString()
-  const result = await db.transaction('rw', db.cards, async () => {
-    const existing = await db.cards.get(artist.id)
-    if (isLive(existing)) {
-      await db.cards.update(artist.id, {
-        timesSeen: existing.timesSeen + 1,
-        lastSeenAt: at,
-        // Ancienne carte sans identifiant Spotify : on le garde s'il vient d'être trouvé.
-        ...(!existing.spotifyId && artist.spotifyId ? { spotifyId: artist.spotifyId } : {}),
-        ...touched(at),
-      })
-      return 'again' as const
+  const [added] = await addCards([artist], now)
+  return added.result
+}
+
+/** Un ajout qui vient d'être fait : la carte telle qu'elle était avant (rien si elle n'existait pas). */
+export type Added = { id: string; result: 'new' | 'again'; previous: StoredCard | undefined }
+
+/** Ajoute plusieurs artistes d'un coup (mode festival) : tous ou, si le téléphone refuse, aucun. */
+export async function addCards(artists: NewCard[], now = new Date()): Promise<Added[]> {
+  const added = await db.transaction('rw', db.cards, async () => {
+    const list: Added[] = []
+    for (const [i, artist] of artists.entries()) {
+      // Une milliseconde d'écart : les cartes gardent l'ordre de la sélection (numéros #0012, #0013…).
+      const at = new Date(now.getTime() + i).toISOString()
+      const previous = await db.cards.get(artist.id)
+      list.push({ id: artist.id, result: await putArtist(artist, previous, at), previous })
     }
-    // Nouvelle carte (ou carte retirée autrefois, qui repart de zéro) : on fige sa rareté du moment.
-    const rarity = knownRarity(artist.id)
-    const { photo, spotifyId, death, ...rest } = artist
-    await db.cards.put({
-      ...rest,
-      unlockedAt: at,
-      timesSeen: 1,
-      lastSeenAt: at,
-      ...(rarity ? { rarity, rarityFrozenAt: at } : {}),
-      // Photo pas trouvée à temps (undefined) : fillMissingPhotos la cherchera plus tard.
-      ...(photo !== undefined ? { photo, photoCheckedAt: at } : {}),
-      ...(spotifyId ? { spotifyId } : {}),
-      // Décès pas vérifié à temps (undefined) : checkDeaths le vérifiera plus tard.
-      ...(death !== undefined ? { death, deathCheckedAt: at } : {}),
-      ...touched(at),
-    })
-    return 'new' as const
+    return list
   })
   changed()
-  return result
+  return added
+}
+
+async function putArtist(artist: NewCard, existing: StoredCard | undefined, at: string): Promise<'new' | 'again'> {
+  if (isLive(existing)) {
+    await db.cards.update(artist.id, {
+      timesSeen: existing.timesSeen + 1,
+      lastSeenAt: at,
+      // Ancienne carte sans identifiant Spotify : on le garde s'il vient d'être trouvé.
+      ...(!existing.spotifyId && artist.spotifyId ? { spotifyId: artist.spotifyId } : {}),
+      ...touched(at),
+    })
+    return 'again'
+  }
+  // Nouvelle carte (ou carte retirée autrefois, qui repart de zéro) : on fige sa rareté du moment.
+  const rarity = knownRarity(artist.id)
+  const { photo, spotifyId, death, ...rest } = artist
+  await db.cards.put({
+    ...rest,
+    unlockedAt: at,
+    timesSeen: 1,
+    lastSeenAt: at,
+    ...(rarity ? { rarity, rarityFrozenAt: at } : {}),
+    // Photo pas trouvée à temps (undefined) : fillMissingPhotos la cherchera plus tard.
+    ...(photo !== undefined ? { photo, photoCheckedAt: at } : {}),
+    ...(spotifyId ? { spotifyId } : {}),
+    // Décès pas vérifié à temps (undefined) : checkDeaths le vérifiera plus tard.
+    ...(death !== undefined ? { death, deathCheckedAt: at } : {}),
+    ...touched(at),
+  })
+  return 'new'
 }
 
 /** La carte telle qu'elle est enregistrée (avant un ajout, pour pouvoir l'annuler). Peut être une carte retirée. */
@@ -189,9 +207,16 @@ export const getStoredCard = (id: string) => db.cards.get(id)
  * Annule un ajout fait par erreur : la carte disparaît (nouvelle carte)
  * ou retrouve son état d'avant (concert en trop sur un artiste déjà vu).
  */
-export async function undoAdd(id: string, previous: StoredCard | undefined) {
-  if (previous) await db.cards.put({ ...previous, ...touched() })
-  else await db.cards.update(id, { deletedAt: new Date().toISOString(), ...touched() })
+export const undoAdd = (id: string, previous: StoredCard | undefined) => undoAdds([{ id, previous }])
+
+/** Annule tout un ajout du mode festival. */
+export async function undoAdds(added: Pick<Added, 'id' | 'previous'>[]) {
+  await db.transaction('rw', db.cards, async () => {
+    for (const { id, previous } of added) {
+      if (previous) await db.cards.put({ ...previous, ...touched() })
+      else await db.cards.update(id, { deletedAt: new Date().toISOString(), ...touched() })
+    }
+  })
   changed()
 }
 
