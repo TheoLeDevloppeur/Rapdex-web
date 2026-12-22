@@ -5,7 +5,8 @@ import { badgesText, type Badge } from '../lib/badges'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { RARITY_LABELS } from '../lib/rarity'
 import { Card } from './Card'
-import { Logo } from './Logo'
+import { CardCover } from './CardCover'
+import { Pack } from './Pack'
 import './Reveal.css'
 import './Booster.css'
 
@@ -97,14 +98,7 @@ export function Booster(props: Props) {
         <div className="burst" />
         <div className="halo" />
         {inPack ? (
-          <div className="pack">
-            <div className="pack-top" />
-            <div className="pack-body">
-              <Logo className="pack-logo" />
-              <strong>Festival</strong>
-              <span>{plural(cards.length, 'nouvelle carte', 'nouvelles cartes')}</span>
-            </div>
-          </div>
+          <Pack label={plural(cards.length, 'nouvelle carte', 'nouvelles cartes')} />
         ) : (
           <div key={artist.id} className="flip">
             {/* Les cartes qui attendent dessous */}
@@ -113,11 +107,7 @@ export function Booster(props: Props) {
             ))}
             <div className="flip-in">
               <div className="face back">
-                <div className="card-back">
-                  <div className="back-pat" />
-                  <Logo className="back-logo" />
-                  <div className="back-sub">Va les voir. Garde la carte.</div>
-                </div>
+                <CardCover />
               </div>
               <div className="face front">
                 <Card artist={{ ...artist, unlockedAt }} number={number} />

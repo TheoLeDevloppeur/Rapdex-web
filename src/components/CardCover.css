@@ -1,0 +1,78 @@
+/*
+ * Dos de carte. Mêmes proportions que la face (Card.css) : tailles en cqi, % de la largeur de la carte.
+ * Le cadre est sur .cover-in et pas sur .cover : un élément ne peut pas se mesurer lui-même, ses cqi
+ * suivraient la largeur de la fenêtre (cadre énorme sur ordinateur).
+ */
+.cover {
+  container-type: inline-size;
+  position: absolute;
+  inset: 0;
+}
+
+.cover-in {
+  --perf: 102.5cqi;
+  --notch: 3.4cqi;
+  position: absolute;
+  inset: 0;
+  padding: 5cqi;
+  border: max(1.5px, 0.9cqi) solid var(--volt);
+  border-radius: 5cqi;
+  background: var(--encre);
+  overflow: hidden;
+  /* Encoches du billet, à gauche et à droite de la perforation */
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 var(--perf), transparent 98%, #000),
+    radial-gradient(circle var(--notch) at 100% var(--perf), transparent 98%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--perf), transparent 98%, #000),
+    radial-gradient(circle var(--notch) at 100% var(--perf), transparent 98%, #000);
+  mask-composite: intersect;
+}
+
+.cover-art {
+  display: grid;
+  place-items: center;
+  height: 90cqi;
+  border-radius: 3cqi;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--volt) 30%, transparent), transparent 62%),
+    repeating-conic-gradient(var(--asphalte-2) 0 6deg, #131318 6deg 15deg);
+}
+
+.cover-art .ticket-mark {
+  width: 52cqi;
+}
+
+.cover-perf {
+  position: absolute;
+  top: calc(var(--perf) - 1.3cqi);
+  left: 7cqi;
+  right: 7cqi;
+  border-top: 0.8cqi dashed #55555f;
+}
+
+.cover-foot {
+  position: absolute;
+  inset: 109cqi 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: 3.4cqi;
+}
+
+.cover-foot .logo {
+  font-size: 21cqi;
+}
+
+/* Le symbole est déjà en grand au-dessus */
+.cover-foot .ticket-mark {
+  display: none;
+}
+
+.cover-foot > span:last-child {
+  color: var(--brume);
+  font: 500 4.6cqi/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

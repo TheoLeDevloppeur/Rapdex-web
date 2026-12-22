@@ -4,7 +4,7 @@ import type { Artist } from '../lib/artist'
 import { badgesText, type Badge } from '../lib/badges'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { Card } from './Card'
-import { Logo } from './Logo'
+import { CardCover } from './CardCover'
 import './Reveal.css'
 
 export type RevealInfo = {
@@ -122,11 +122,7 @@ export function Reveal({ info, onAnother, onUndo }: RevealProps) {
         <div className="flip">
           <div className="flip-in">
             <div className="face back">
-              <div className="card-back">
-                <div className="back-pat" />
-                <Logo className="back-logo" />
-                <div className="back-sub">Va les voir. Garde la carte.</div>
-              </div>
+              <CardCover />
             </div>
             <div className="face front">
               <Card artist={{ ...artist, unlockedAt }} number={info.number} />

@@ -184,56 +184,6 @@
   transform: rotateY(180deg);
 }
 
-/* Dos de carte : logo ticket-carte sur fond encre (DA) */
-.card-back {
-  container-type: inline-size;
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: max(1.5px, 0.9cqi) solid var(--beton);
-  border-radius: 5cqi;
-  background: var(--encre);
-  overflow: hidden;
-  text-align: center;
-  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.85);
-}
-
-.back-pat {
-  position: absolute;
-  inset: 0;
-  background: repeating-conic-gradient(
-    from 0deg at 50% 50%,
-    var(--asphalte) 0 6deg,
-    transparent 6deg 14deg
-  );
-}
-
-.back-logo {
-  position: relative;
-  flex-direction: column;
-  gap: 4cqi;
-  font-size: 19cqi;
-}
-
-.back-logo .ticket-mark {
-  width: 34cqi;
-}
-
-.back-sub {
-  position: relative;
-  margin-top: 7cqi;
-  padding: 1cqi 2cqi;
-  background: var(--encre);
-  color: var(--brume);
-  white-space: nowrap;
-  font: 500 4.2cqi/1.4 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .flash {
   position: absolute;
   inset: 0;
@@ -478,7 +428,8 @@
 
 /* Mouvement réduit : tout apparaît d'un coup, en fondu */
 .reveal.instant *,
-.reveal.instant *::before {
+.reveal.instant *::before,
+.reveal.instant *::after {
   transition: none !important;
   animation: none !important;
 }
