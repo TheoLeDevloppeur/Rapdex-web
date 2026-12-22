@@ -1,0 +1,116 @@
+# Golden Coast 2026, tel qu'il a eu lieu. Annulés avant : Bouss (remplacé par Kalash Criminel) et Kery James
+# (remplacé par Médine). Annulés le jour même : Aya Nakamura et RnBoi, donc absents d'ici.
+# Sources : horaires par scène sur https://dijon-actualites.fr (25 août 2026) et https://festapp.io, annulations sur
+# https://www.ici.fr et https://france3-regions.franceinfo.fr (lus le 22 décembre 2026).
+# Format : voir ardentes-2026.txt.
+
+nom : Golden Coast 2026
+titre : Golden Coast
+annee : 2026
+dates : du 28 au 30 août 2026
+lieu : Dijon
+couleur : #f2b01e
+dessin : soleil
+
+== Vendredi 28
+
+-- Mothership
+Kalash Criminel | f83c5385-84ae-413c-8057-18d2f4fcac67 | rap
+Rohff | f4a92aac-995b-47ab-80a5-33218a3e7823 | rap
+Disiz | daba3096-88f2-4322-9b00-10938b0220b8 | rap
+Josman | d6f204c1-ea79-4ad0-bac3-862faad14130 | rap
+Damso | 71ff695e-896a-4043-aea4-93eadde08d09 | rap
+
+-- Zero Gravity
+2L | 76e3d888-f368-4414-bb9c-c1a797922ca3 | rap
+Eva | f3a2cc8a-7a6d-4ba4-a04a-3f6b18b64e01 | chant
+Ino Casablanca | 2b252c46-81f0-4177-9b0f-7771702b2ef2 | rap
+Fianso | 68c0d5e5-c550-4232-b6b0-8eb35404fe16 | rap
+TK | ce1d406a-5396-4be2-889f-370f3642a17f | rap
+La Rvfleuze | cb96c37d-cb64-48d2-9b67-56a0eafb1e45 | rap
+
+-- Cargo
+FRVNKL1
+PARTYOF2 | 75454e32-e184-4129-95de-61e19cfd2fef | rap
+ZKR | f6e6bdb9-78fa-4953-9396-40431d75379a | rap
+Ebony | 0fc76b14-2181-4bc8-a868-168f41b9b7e5 | chant
+Timar | 77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7 | rap
+Jeune Morty | 9b82187d-a7e9-4aab-956d-b1ec935844d2 | rap
+
+-- ANTDT Club
+Beau Caprice
+PU$HKA | 86fb9582-3a7e-47f0-944f-d659b34727e4 | rap
+Daskill
+Lil Rosy
+Zepequenai
+Andy 4000 | b0d07e9b-b464-4ecf-aa4c-3721125d8d8c | dj
+Jet Lag
+
+== Samedi 29
+
+-- Mothership
+Sniper | 88ad74d6-2dde-496f-86f3-722ff9274ea9 | rap
+Naza | 465cc0d9-9429-471d-bc35-c3def57a9320 | chant
+La Mano 1.9 | c0da285a-81ad-41a2-8d04-d4a7e6cfb90c | rap
+Busta Rhymes | 10a9ff92-9637-4498-afea-7044b2ab0dc0 | rap
+Niska | e369e789-6f07-4ce8-a70f-e136bc57bf3b | rap
+PLK | 55304866-1b79-4365-a6b1-961c95e9fc57 | rap
+
+-- Zero Gravity
+R2 | f4a81969-2fa8-4270-8143-c07c42f7338b | rap | 2D8Vb8JwQhndC6H6heA1kD
+Isha | 785498ee-99f4-4699-8caf-2c742e996559 | rap
+Limsa d'Aulnay | b789f619-d9c5-4314-a064-8cc3d72f80ed | rap
+Leto | 635e50a0-3c8f-4675-a0e6-9e3555cc4e0a | rap
+Georgio | 4020ea18-d886-483c-910f-a0e7e039c097 | rap
+Ronisia | 7713d35f-a6dd-434e-aeae-73d87a9ec68a | chant
+Gradur | ee3f3f84-e95f-4381-83b7-8165c022d760 | rap
+Nico Moreno | 82f2714c-f532-482a-859a-5b170901f9e9 | dj
+
+-- Cargo
+El Tonton Tony
+Toera | 26b3f16c-e8fd-4b00-ac32-3ee083f475de | rap
+LinLin | db16e4f0-7086-46fe-88a4-f29a802c8bee | rap
+Folie's | e132494a-9138-49b4-a64e-874974729ef1 | chant
+NeS | 894080ed-9796-4de0-ad48-263046e500fb | rap
+Lujipeka | 9389423b-8325-49d0-a273-952a561bf5ec | rap
+Shayne | 817d31bf-143e-4148-93ab-4df3b6917442 | rap
+Huntrill | 0eedac7c-83e7-4f12-acd2-3b73c5b754c0 | rap
+
+-- ANTDT Club
+Kaara
+slmvx
+Blankka Club
+Naomi
+SSSound
+Urumi | b099f5b7-395c-40c4-a1aa-58e26af6cc14 | dj
+
+== Dimanche 30
+
+-- Mothership
+Meryl | 5073c6cf-1f12-4a4d-8c3d-4318da38df63 | rap
+Le Rat Luciano | efe85b46-488f-4fbf-adf8-a9ca1cf26d0b | rap
+Guy2Bezbar | 368f3a86-e100-44e3-a65e-3f93b60a0cc1 | rap
+Macklemore | b6d7ec94-830c-44dd-b699-ce66556b7e55 | rap
+
+-- Zero Gravity
+Dakeez | 4cc56673-0e75-419d-b29c-56974c5c8986 | rap
+Miki | c582bb96-3c61-4500-885b-bd8cb55acae6 | chant
+Médine | 6287622e-28d7-4129-b141-34802042c8f0 | rap
+Bekar | f5868fbb-f2a6-43ce-be63-fd0232385a31 | rap
+
+-- Cargo
+Seven Zeno
+Le2ny
+Jeune Lion | 64eead65-6c4c-4b1c-9bc9-5192cff90361 | rap
+Zinée | f2459e43-64c8-4aab-8681-0741888f77ae | rap
+Eve La Marka | 111e4491-7189-4723-8a52-bbc2a18eb4a0 | rap | 17tjZtS3t6aWW4qGVz4DuB
+Doria | 9c3219fe-c81a-4dbd-9bc5-89cfa7421944 | rap
+Rambo Goyard | 55063b76-ad97-4c25-9ac6-b075d2c998b9 | rap
+
+-- ANTDT Club
+Louv' | 5a7bcef8-9ee4-4132-a228-7082ca13c32d | chant
+Joha Wallas | 2598ddd8-6d51-4aa2-bf39-a9bf6f247238 | rap
+Tigarah
+Swavé
+Asna | 52d620a1-7f13-4eab-b4e6-d802a3c26fc2 | dj
+Mayou Picchu

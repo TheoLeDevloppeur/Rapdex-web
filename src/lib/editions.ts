@@ -1,4 +1,6 @@
 import ardentes2026 from '../data/festivals/ardentes-2026.json'
+import goldenCoast2026 from '../data/festivals/golden-coast-2026.json'
+import yardland2026 from '../data/festivals/yardland-2026.json'
 import type { Genre } from './genre'
 import { fold } from './searchRanking'
 
@@ -21,10 +23,13 @@ export type Edition = {
   place: string
   /** Couleur du paquet. */
   color: string
+  /** Dessin du paquet (Pack.tsx). */
+  decor: 'flammes' | 'soleil' | 'ville'
+  /** Nom de scène vide : scènes inconnues, une seule liste ce jour-là. */
   days: { name: string; stages: { name: string; artists: EditionArtist[] }[] }[]
 }
 
-export const EDITIONS = [ardentes2026] as Edition[]
+export const EDITIONS = [ardentes2026, yardland2026, goldenCoast2026] as Edition[]
 
 export const editionById = (id: string | undefined) => EDITIONS.find((e) => e.id === id)
 

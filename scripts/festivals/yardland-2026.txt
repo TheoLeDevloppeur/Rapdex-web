@@ -1,0 +1,131 @@
+# Yardland 2026. Les scènes n'ont pas été trouvées : une seule liste par jour, têtes d'affiche d'abord.
+# Aucune annulation trouvée. Tiakola (invité surprise), Enny et Demae étaient là samedi.
+# Sources : https://www.sortiraparis.com et https://www.jambase.com pour le programme, https://www.mixtapemadness.com
+# pour le compte rendu (lus le 22 décembre 2026). « Alchimist » est un collectif, pas le producteur The Alchemist.
+# Format : voir ardentes-2026.txt.
+
+nom : Yardland 2026
+titre : Yardland
+annee : 2026
+dates : du 3 au 5 juillet 2026
+lieu : Paris
+couleur : #5b8cff
+dessin : ville
+
+== Vendredi 3
+
+--
+Niska | e369e789-6f07-4ce8-a70f-e136bc57bf3b | rap
+Franglish | ad29aaaf-c93b-4841-8730-380a2c85986a | chant
+ElGrandeToto | 49487c06-ec80-470d-9f97-e80649a05b90 | rap
+Guy2Bezbar | 368f3a86-e100-44e3-a65e-3f93b60a0cc1 | rap
+La Mano 1.9 | c0da285a-81ad-41a2-8d04-d4a7e6cfb90c | rap
+4Keus | 737f3cae-720c-4ba7-825d-d1274bf1b54d | rap
+Nono La Grinta | ef57061a-5919-4c3c-8905-ceb7615eb874 | rap
+Rsko | 0f3dd9b6-eb76-47c5-a350-4c4a70bfae1a | rap
+RnBoi | cbcf3a20-6178-4837-a37f-f4b6daaabd16 | chant
+XV Barbar | e295f4a9-416c-41d5-8672-f50f56fbffe0 | rap
+Zed | 751e029b-b5e3-458d-a828-9d0ca3874c0f | rap | 4reog9Hn84AuUWvGX5a2Yq
+1PLIKÉ140 | 012da0e5-f3cd-40bf-913d-25cc973d0408 | rap
+Uzi | 3199ab57-2c93-430f-be56-1b407ee6b6c5 | rap
+TVLM | 605435b2-59ee-492f-a522-eaf9d7646550 | rap | 6LNDkL0VeHXi0fMuefWS1w
+Konieur | 840a10af-137f-44ab-8253-d37e27ed8a88 | rap
+Mous-K | badb21aa-95f3-4883-bfc4-ff75737b3b6e | rap
+63OG | c585b926-bdda-4515-b4c4-8c0d436f72bd | rap
+Natoxie | 20f7dce6-a3be-41f3-b411-2ba97e26ef4c | dj
+Attachingboy | 6da32a03-7152-49aa-b45e-bbae8f615ae1 | chant
+Kany | f8dd186a-681f-454c-a6d5-c8fe6a8afe94 | chant
+Emma'a | e4535919-4afa-4d23-9b37-146610724393 | chant
+Shannon | 5d08322e-b9ab-4d45-9339-364d9d0d86e1 | chant
+Bedry | bbfda332-f0b3-4499-bb8a-4c2571999666 | rap
+13Jenaya | 66434c35-f05c-4992-9a84-f4022c8e220d | chant
+Kulturr | 0b61a3a4-6431-4284-9ea4-e5a0d79ad968 | rap
+MexikoDro | 1d587dbe-1b53-46cc-a40e-fd81a036f07a | dj
+DJ Lass
+Ziimondo
+RnB Renaissance
+Loxymore
+La Mentalité
+Alchimist
+Tay Thugger
+
+== Samedi 4
+
+--
+Jorja Smith | d62614aa-ef2c-44cd-8a7b-91292755a1d0 | chant
+Skepta | 38474d18-9204-4f60-a137-1fcc6750b869 | rap
+Leto | 635e50a0-3c8f-4675-a0e6-9e3555cc4e0a | rap
+Tiakola | 2bd0c272-dd22-4395-8381-18fa2fa59f1e | rap
+Triangle des Bermudes | 038c37b7-ba3e-4f07-8530-53e0df78cdfe | rap
+kwn | 2b6f07bc-79f0-4b30-bff0-412c2815a0f3 | chant
+Spice | 9bcbf327-72bf-4a66-a6ad-5e990565c16e | chant
+Fanny J | bb617b9e-219a-4304-a3e7-32b367acee07 | chant
+Kim | 62af0c91-16a6-4233-afc0-9594ae61ee7f | chant
+Makala | 631fbbab-7bc2-48d2-a5ae-9ddc71756806 | rap
+Loe Shimmy | ed411d15-00f4-4e56-b264-94e0d2f64ffe | rap
+1T1 | 9f35190f-0501-4f5c-b5a1-24a878aca76e | chant
+VEN1 | a65c7855-c9f4-41e7-baa8-781ad8cd3e48 | rap
+Miimii KDS | 4b2ae833-22f4-417f-ae9b-31cff4a6ea4d | chant
+LinLin | db16e4f0-7086-46fe-88a4-f29a802c8bee | rap
+Perle Lama | 3fe6cbcb-7fa3-4767-81f1-d3e424eff6cf | chant
+Lynnsha | 6be43b8b-b9e9-4063-9f2f-8762d7de0028 | chant
+Lylah | 04f5947d-fe18-4a74-850e-3101d69cacde | chant | 6rMyZCzpGGloxJODqWyYRF
+Shaydee's | 334233fb-7349-49a1-b020-4a71b89cb565 | chant
+Aknose | cb9a76f5-a8e2-4422-a3fe-ec16ccdfc93c | chant | 1Lqc2Oqyciyq6uvTSNHlwg
+Theomaa | 857a01e5-7393-46be-b6f9-21a860288191 | chant | 49j7GvUPWXDkBZf3uUwMe6
+N'Ken | 75abee54-39f3-4a9a-b847-e1aa2909f230 | chant
+Le Jèm'ss | 3a09c515-a25d-43b6-9ebc-b15292e69b2a | chant
+Fallon | 276265de-12c8-4837-b32f-0c83a098cf0f | chant | 4KnnkSpgIiaRMmXO8qq18I
+Cherry Pie | a658056d-3afa-4f43-88eb-e7c8c03271be | rap | 6CLK013UumRbFXYJIYvRnz
+La Kadrilla | d66969e7-277e-455f-8e96-bac76476a19b | rap | 1W2S0pydJJdNrJ1xrcWXg5
+Danitsa | 0426faab-8367-428f-87d4-de8af0dd0a97 | rap
+Enny | 42ac4e20-b10d-4d95-a103-b749fe386a19 | rap
+Demae | 5323e27d-ea62-4af4-883e-1c33a25f417a | chant
+Natanya | 35521d07-4346-49f6-a40e-5b04b70f871e | chant
+Nippa | 464ffa17-1a40-4330-9a27-7a73ffa178de | chant
+LuzyQV | 16f18506-1e69-43d1-80a4-e77f2cd03deb | chant
+Sleepypierre | 306c820d-90eb-4b53-b70c-2d8560d17373 | rap
+Finessekid | 01fda14b-d37a-4e70-b6e6-0df2e0a11256 | rap
+Crystallmess | ef4ab147-2530-49e6-a90c-070951f01184 | dj
+DJ Killerz | b5548412-9558-4607-bc24-196b55149599 | dj | 71X7K0slYbYStlckXMurGs
+Dcamp | cbfffeb3-c5f8-4678-9cd4-b5489d35c21e | chant
+Lewismelo | ec56255c-6bfe-4911-820a-c01ed2d8b824 | chant | 256KfGVTWcYVULdfl97En2
+TKS 2G | b1e92688-062d-4f04-9e4b-ecce38f95bde | rap | 26ZKmgHKJWQdnSKUZCVEKa
+La Flèche
+Blue Sky
+Teyma | spotify:3eGGoF2Ci63jAPBFfpMG9h | chant | 3eGGoF2Ci63jAPBFfpMG9h
+
+== Dimanche 5
+
+--
+Rema | 720c46ba-a0e4-4b58-aee2-3bd70c70901f | chant
+Shallipopi | faea091e-7b38-471f-b5a2-68ba6929cdaa | chant
+Kalash Criminel | f83c5385-84ae-413c-8057-18d2f4fcac67 | rap
+La Rvfleuze | cb96c37d-cb64-48d2-9b67-56a0eafb1e45 | rap
+Ronisia | 7713d35f-a6dd-434e-aeae-73d87a9ec68a | chant
+Logobi GT | b9958e75-41ba-4d62-9edc-2af171e562cf | chant
+Chily | 93b299a2-130d-44ee-b76e-4979fe9277e9 | rap
+Yvnnis | e98b5ad0-a69f-48aa-990b-de955cde1310 | rap
+Timar | 77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7 | rap
+Huntrill | 0eedac7c-83e7-4f12-acd2-3b73c5b754c0 | rap
+Nine Vicious | ec63abed-419c-45c8-a189-fb8e1b44f926 | rap
+Jessy Matador | 47042e2b-351e-4256-89a4-ea9bfeec86d2 | chant
+Shakalewa | 092e0ed7-4e65-4264-adc1-42eefeaf0cd6 | chant
+Hiro | fc8df64c-e669-4a79-813b-e77284e7d2e8 | chant
+Bana C4 | 42878088-969e-4b00-949b-5748028047e9 | chant | 5vhuW7hCirRXhnvSYuZODG
+La Synesia | 2bfd0f61-994a-41ea-9e7a-c76cec62a1c6 | chant | 1xAkr1syMoClC66pHMk2Eq
+Ezek | ee78a8f5-b89d-4c9d-9ce6-177c2cd63863 | rap
+Brazy | aed38b5f-b6f1-47e0-8787-b2057568a83e | chant
+Kwes E | 4aa99d30-0fd5-49ab-b7fb-9a83a1986635 | rap
+Tayron Kwidan's | ebed45a3-fb96-4c9c-b6c6-4c578ef01593 | rap | 1wlqglR1kdPF2T0Rxee11v
+Yaya D | 0ac4cdd3-dc83-4179-9273-84d52ce2312b | chant | 2eVtdRXEn3EcdkE3erNFDO
+TVLM | 605435b2-59ee-492f-a522-eaf9d7646550 | rap | 6LNDkL0VeHXi0fMuefWS1w
+Ntaba 2 London | 324608d0-0246-4eac-87b9-af9d903e62f4 | dj
+Jamso | 53c803a6-b08f-4cbd-b395-e1a8f33b665e | dj
+63KLUF | 76710148-4b13-4dd3-ab23-d487ee0f4065 | dj
+La Saomera | spotify:0TOyKV5ZNLKdiZvTFvq1Ba | chant | 0TOyKV5ZNLKdiZvTFvq1Ba
+Baby Prod
+Endrixx
+Kalyhouse
+iMullar Sound System
+K2

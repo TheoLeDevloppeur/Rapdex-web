@@ -1,9 +1,17 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { artistsOf, EDITIONS, type Edition, type EditionArtist } from '../lib/editions'
+import { EditionArt } from './Pack'
 import './FestivalProgram.css'
 
 /** Les boosters de festivals, sur l'écran d'ajout : un toucher ouvre le programme. */
-export function EditionList({ onOpen }: { onOpen: (edition: Edition) => void }) {
+export function EditionList({
+  countIn,
+  onOpen,
+}: {
+  /** Combien d'artistes déjà choisis dans ce booster. */
+  countIn: (id: string) => number
+  onOpen: (edition: Edition) => void
+}) {
   return (
     <section className="editions" aria-labelledby="editions-title">
       <h2 id="editions-title" className="t-label">
@@ -23,17 +31,20 @@ export function EditionList({ onOpen }: { onOpen: (edition: Edition) => void }) 
               d="M3 5l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3v56l-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3z"
             />
             <path className="edition-print" d="M3 11h42v44H3z" />
-            <path
-              className="edition-flame"
-              d="M25 17c2 8 11 12 11 22a12 12 0 0 1-24 0c0-6 4-9 5-14 3 2 4 4 4 7 4-4 5-9 4-15z"
-            />
+            <svg className="edition-art" x="3" y="19" width="42" height="36" viewBox="0 0 240 190" preserveAspectRatio="none">
+              <EditionArt decor={edition.decor} />
+            </svg>
           </svg>
           <span>
             <strong>{edition.name}</strong>
             <small>
               {edition.place}, {edition.dates}
             </small>
-            <small>{artistsOf(edition).length} artistes au programme</small>
+            <small>
+              {countIn(edition.id) > 0
+                ? `Reprendre ta sélection : ${countIn(edition.id)} artiste${countIn(edition.id) > 1 ? 's' : ''}`
+                : `${artistsOf(edition).length} artistes au programme`}
+            </small>
           </span>
         </button>
       ))}
@@ -75,7 +86,8 @@ export function FestivalProgram({
       </div>
       {day.stages.map((stage) => (
         <section key={stage.name} className="program-stage">
-          <h2>{stage.name}</h2>
+          {/* Festival dont on ne connaît pas les scènes : une seule liste par jour. */}
+          {stage.name && <h2>{stage.name}</h2>}
           <ul className="results">{stage.artists.map(renderArtist)}</ul>
         </section>
       ))}

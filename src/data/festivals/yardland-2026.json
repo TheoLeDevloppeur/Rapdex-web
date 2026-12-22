@@ -1,0 +1,582 @@
+{
+ "id": "yardland-2026",
+ "name": "Yardland 2026",
+ "title": "Yardland",
+ "year": "2026",
+ "dates": "du 3 au 5 juillet 2026",
+ "place": "Paris",
+ "color": "#5b8cff",
+ "decor": "ville",
+ "days": [
+  {
+   "name": "Vendredi 3",
+   "stages": [
+    {
+     "name": "",
+     "artists": [
+      {
+       "id": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
+       "name": "Niska",
+       "genre": "rap",
+       "spotifyId": "7CUFPNi1TU8RowpnFRSsZV"
+      },
+      {
+       "id": "ad29aaaf-c93b-4841-8730-380a2c85986a",
+       "name": "Franglish",
+       "genre": "chant",
+       "spotifyId": "4uJNQGa3L2frXDxwgouTIw"
+      },
+      {
+       "id": "49487c06-ec80-470d-9f97-e80649a05b90",
+       "name": "ElGrandeToto",
+       "genre": "rap",
+       "spotifyId": "4BFLElxtBEdsdwGA1kHTsx"
+      },
+      {
+       "id": "368f3a86-e100-44e3-a65e-3f93b60a0cc1",
+       "name": "Guy2Bezbar",
+       "genre": "rap",
+       "spotifyId": "07h4CCFmlXkwx0g4PL5Uuh"
+      },
+      {
+       "id": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c",
+       "name": "La Mano 1.9",
+       "genre": "rap",
+       "spotifyId": "78iJ2FMbYAFY3djO4PbWZi"
+      },
+      {
+       "id": "737f3cae-720c-4ba7-825d-d1274bf1b54d",
+       "name": "4Keus",
+       "genre": "rap",
+       "spotifyId": "2LUi4eKMEFKFM4awgurcSs"
+      },
+      {
+       "id": "ef57061a-5919-4c3c-8905-ceb7615eb874",
+       "name": "Nono La Grinta",
+       "genre": "rap",
+       "spotifyId": "4P2HohWBtvSxxwabNDdYXN"
+      },
+      {
+       "id": "0f3dd9b6-eb76-47c5-a350-4c4a70bfae1a",
+       "name": "Rsko",
+       "genre": "rap",
+       "spotifyId": "3L774tiJRvPmAS90pOLB44"
+      },
+      {
+       "id": "cbcf3a20-6178-4837-a37f-f4b6daaabd16",
+       "name": "RnBoi",
+       "genre": "chant",
+       "spotifyId": "4yPFe6ZiSjH5mgjDwiYZgc"
+      },
+      {
+       "id": "e295f4a9-416c-41d5-8672-f50f56fbffe0",
+       "name": "XV Barbar",
+       "genre": "rap",
+       "spotifyId": "0NLiJ9H2XkVIoXJXnbT4aj"
+      },
+      {
+       "id": "751e029b-b5e3-458d-a828-9d0ca3874c0f",
+       "name": "Zed",
+       "genre": "rap",
+       "spotifyId": "4reog9Hn84AuUWvGX5a2Yq"
+      },
+      {
+       "id": "012da0e5-f3cd-40bf-913d-25cc973d0408",
+       "name": "1PLIKÉ140",
+       "genre": "rap",
+       "spotifyId": "4Ue6MAZqz18NlaOQomRXLU"
+      },
+      {
+       "id": "3199ab57-2c93-430f-be56-1b407ee6b6c5",
+       "name": "Uzi",
+       "genre": "rap",
+       "spotifyId": "5U05AU34EcZ8pfohg2dicI"
+      },
+      {
+       "id": "605435b2-59ee-492f-a522-eaf9d7646550",
+       "name": "TVLM",
+       "genre": "rap",
+       "spotifyId": "6LNDkL0VeHXi0fMuefWS1w"
+      },
+      {
+       "id": "840a10af-137f-44ab-8253-d37e27ed8a88",
+       "name": "Konieur",
+       "genre": "rap",
+       "spotifyId": "3OFleM2K9wTLzf0wry6He3"
+      },
+      {
+       "id": "badb21aa-95f3-4883-bfc4-ff75737b3b6e",
+       "name": "Mous-K",
+       "genre": "rap",
+       "spotifyId": "3Gcn7eKPiTv6jwqoyIhVMO"
+      },
+      {
+       "id": "c585b926-bdda-4515-b4c4-8c0d436f72bd",
+       "name": "63OG",
+       "genre": "rap",
+       "spotifyId": "1wRx48q25O8HPDTyNOUQ2k"
+      },
+      {
+       "id": "20f7dce6-a3be-41f3-b411-2ba97e26ef4c",
+       "name": "Natoxie",
+       "genre": "dj",
+       "spotifyId": "1Wqloe5S1i29Ff7YiWg0x5"
+      },
+      {
+       "id": "6da32a03-7152-49aa-b45e-bbae8f615ae1",
+       "name": "Attachingboy",
+       "genre": "chant",
+       "spotifyId": "6tB8V9mp5QW1yla5SVorpL"
+      },
+      {
+       "id": "f8dd186a-681f-454c-a6d5-c8fe6a8afe94",
+       "name": "Kany",
+       "genre": "chant",
+       "spotifyId": "0bD7mEP1eG7KRK84O1SjkF"
+      },
+      {
+       "id": "e4535919-4afa-4d23-9b37-146610724393",
+       "name": "Emma'a",
+       "genre": "chant",
+       "spotifyId": "45icwBBgjnEtg9ETR1Nipx"
+      },
+      {
+       "id": "5d08322e-b9ab-4d45-9339-364d9d0d86e1",
+       "name": "Shannon",
+       "genre": "chant",
+       "spotifyId": "0n0XMIJ9TmRlxUjWTEUwoH"
+      },
+      {
+       "id": "bbfda332-f0b3-4499-bb8a-4c2571999666",
+       "name": "Bedry",
+       "genre": "rap",
+       "spotifyId": "4tj9yRpZ3I6ymn8QnMLJhw"
+      },
+      {
+       "id": "66434c35-f05c-4992-9a84-f4022c8e220d",
+       "name": "13Jenaya",
+       "genre": "chant",
+       "spotifyId": "21AMntIbStL00YIuiyWd2j"
+      },
+      {
+       "id": "0b61a3a4-6431-4284-9ea4-e5a0d79ad968",
+       "name": "Kulturr",
+       "genre": "rap",
+       "spotifyId": "2yTwZyGRSRDUjZNsLvIOW4"
+      },
+      {
+       "id": "1d587dbe-1b53-46cc-a40e-fd81a036f07a",
+       "name": "MexikoDro",
+       "genre": "dj",
+       "spotifyId": "6VTn4Wmhm4uD4UNFcEIkEP"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Samedi 4",
+   "stages": [
+    {
+     "name": "",
+     "artists": [
+      {
+       "id": "d62614aa-ef2c-44cd-8a7b-91292755a1d0",
+       "name": "Jorja Smith",
+       "genre": "chant",
+       "spotifyId": "1CoZyIx7UvdxT5c8UkMzHd"
+      },
+      {
+       "id": "38474d18-9204-4f60-a137-1fcc6750b869",
+       "name": "Skepta",
+       "genre": "rap",
+       "spotifyId": "2p1fiYHYiXz9qi0JJyxBzN"
+      },
+      {
+       "id": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a",
+       "name": "Leto",
+       "genre": "rap",
+       "spotifyId": "6HCBnyTBSLdb3TFn2ayulY"
+      },
+      {
+       "id": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
+       "name": "Tiakola",
+       "genre": "rap",
+       "spotifyId": "3vUMXQ9kPnZAQkMkZZ7Hfh"
+      },
+      {
+       "id": "038c37b7-ba3e-4f07-8530-53e0df78cdfe",
+       "name": "Triangle des Bermudes",
+       "genre": "rap",
+       "spotifyId": "3HmSuQk0VaGhv9hX22h10J"
+      },
+      {
+       "id": "2b6f07bc-79f0-4b30-bff0-412c2815a0f3",
+       "name": "kwn",
+       "genre": "chant",
+       "spotifyId": "2KnhnL8zuqLhIhGk601fsb"
+      },
+      {
+       "id": "9bcbf327-72bf-4a66-a6ad-5e990565c16e",
+       "name": "Spice",
+       "genre": "chant",
+       "spotifyId": "0wEvWMQRqaXcgnrZv6KtyL"
+      },
+      {
+       "id": "bb617b9e-219a-4304-a3e7-32b367acee07",
+       "name": "Fanny J",
+       "genre": "chant",
+       "spotifyId": "4UDmRorEV3n7LrvphaEKkw"
+      },
+      {
+       "id": "62af0c91-16a6-4233-afc0-9594ae61ee7f",
+       "name": "Kim",
+       "genre": "chant",
+       "spotifyId": "1bufaOa1xsdvxGxeqQJtzW"
+      },
+      {
+       "id": "631fbbab-7bc2-48d2-a5ae-9ddc71756806",
+       "name": "Makala",
+       "genre": "rap",
+       "spotifyId": "3r7t38zbphQtpfAH12UbRd"
+      },
+      {
+       "id": "ed411d15-00f4-4e56-b264-94e0d2f64ffe",
+       "name": "Loe Shimmy",
+       "genre": "rap",
+       "spotifyId": "6UIpxj5ggLdOebFVCOxVax"
+      },
+      {
+       "id": "9f35190f-0501-4f5c-b5a1-24a878aca76e",
+       "name": "1T1",
+       "genre": "chant",
+       "spotifyId": "29DEO5ubNTmLbFSEZDP2we"
+      },
+      {
+       "id": "a65c7855-c9f4-41e7-baa8-781ad8cd3e48",
+       "name": "VEN1",
+       "genre": "rap",
+       "spotifyId": "3Cz37xnWAOtQEa5jfrTUbL"
+      },
+      {
+       "id": "4b2ae833-22f4-417f-ae9b-31cff4a6ea4d",
+       "name": "Miimii KDS",
+       "genre": "chant",
+       "spotifyId": "0mpZpEH8VcL0tYoGLhR8sd"
+      },
+      {
+       "id": "db16e4f0-7086-46fe-88a4-f29a802c8bee",
+       "name": "LinLin",
+       "genre": "rap",
+       "spotifyId": "1D7nUBd4i2mrVpmLQmHI0n"
+      },
+      {
+       "id": "3fe6cbcb-7fa3-4767-81f1-d3e424eff6cf",
+       "name": "Perle Lama",
+       "genre": "chant",
+       "spotifyId": "3JCfgXnyQBwjAp61EctbQP"
+      },
+      {
+       "id": "6be43b8b-b9e9-4063-9f2f-8762d7de0028",
+       "name": "Lynnsha",
+       "genre": "chant",
+       "spotifyId": "4qcYL0Da42tSXX3GREpvFl"
+      },
+      {
+       "id": "04f5947d-fe18-4a74-850e-3101d69cacde",
+       "name": "Lylah",
+       "genre": "chant",
+       "spotifyId": "6rMyZCzpGGloxJODqWyYRF"
+      },
+      {
+       "id": "334233fb-7349-49a1-b020-4a71b89cb565",
+       "name": "Shaydee's",
+       "genre": "chant",
+       "spotifyId": "7pRuKj6sGMBmDmmem653fg"
+      },
+      {
+       "id": "cb9a76f5-a8e2-4422-a3fe-ec16ccdfc93c",
+       "name": "Aknose",
+       "genre": "chant",
+       "spotifyId": "1Lqc2Oqyciyq6uvTSNHlwg"
+      },
+      {
+       "id": "857a01e5-7393-46be-b6f9-21a860288191",
+       "name": "Theomaa",
+       "genre": "chant",
+       "spotifyId": "49j7GvUPWXDkBZf3uUwMe6"
+      },
+      {
+       "id": "75abee54-39f3-4a9a-b847-e1aa2909f230",
+       "name": "N'Ken",
+       "genre": "chant",
+       "spotifyId": "7CiDghduh4uqMn0zSkPx1p"
+      },
+      {
+       "id": "3a09c515-a25d-43b6-9ebc-b15292e69b2a",
+       "name": "Le Jèm'ss",
+       "genre": "chant",
+       "spotifyId": "4jHxx44qWURhTlbw0Dmygp"
+      },
+      {
+       "id": "276265de-12c8-4837-b32f-0c83a098cf0f",
+       "name": "Fallon",
+       "genre": "chant",
+       "spotifyId": "4KnnkSpgIiaRMmXO8qq18I"
+      },
+      {
+       "id": "a658056d-3afa-4f43-88eb-e7c8c03271be",
+       "name": "Cherry Pie",
+       "genre": "rap",
+       "spotifyId": "6CLK013UumRbFXYJIYvRnz"
+      },
+      {
+       "id": "d66969e7-277e-455f-8e96-bac76476a19b",
+       "name": "La Kadrilla",
+       "genre": "rap",
+       "spotifyId": "1W2S0pydJJdNrJ1xrcWXg5"
+      },
+      {
+       "id": "0426faab-8367-428f-87d4-de8af0dd0a97",
+       "name": "Danitsa",
+       "genre": "rap",
+       "spotifyId": "0M1Kb2aco43kS4nb66HOn2"
+      },
+      {
+       "id": "42ac4e20-b10d-4d95-a103-b749fe386a19",
+       "name": "Enny",
+       "genre": "rap",
+       "spotifyId": "3qEnCAnX23lvoxZYtBiPgL"
+      },
+      {
+       "id": "5323e27d-ea62-4af4-883e-1c33a25f417a",
+       "name": "Demae",
+       "genre": "chant",
+       "spotifyId": "1HkWfjmOohAg7lS9bv1QcL"
+      },
+      {
+       "id": "35521d07-4346-49f6-a40e-5b04b70f871e",
+       "name": "Natanya",
+       "genre": "chant",
+       "spotifyId": "4QlEFh3gBGqmboPVc7AwUp"
+      },
+      {
+       "id": "464ffa17-1a40-4330-9a27-7a73ffa178de",
+       "name": "Nippa",
+       "genre": "chant",
+       "spotifyId": "4EnRRIOfqBmNcsTj4tReXq"
+      },
+      {
+       "id": "16f18506-1e69-43d1-80a4-e77f2cd03deb",
+       "name": "LuzyQV",
+       "genre": "chant",
+       "spotifyId": "3GYNJkUcMPkHNBDwZZh1Yb"
+      },
+      {
+       "id": "306c820d-90eb-4b53-b70c-2d8560d17373",
+       "name": "Sleepypierre",
+       "genre": "rap",
+       "spotifyId": "0TAxLQ3NNRtFzkg5ZDOmpN"
+      },
+      {
+       "id": "01fda14b-d37a-4e70-b6e6-0df2e0a11256",
+       "name": "Finessekid",
+       "genre": "rap",
+       "spotifyId": "3V0BdWlUGoiNckM4Ivt8HL"
+      },
+      {
+       "id": "b5548412-9558-4607-bc24-196b55149599",
+       "name": "DJ Killerz",
+       "genre": "dj",
+       "spotifyId": "71X7K0slYbYStlckXMurGs"
+      },
+      {
+       "id": "cbfffeb3-c5f8-4678-9cd4-b5489d35c21e",
+       "name": "Dcamp",
+       "genre": "chant",
+       "spotifyId": "0EBLKsDlJJByOW4vjFJ9bw"
+      },
+      {
+       "id": "ec56255c-6bfe-4911-820a-c01ed2d8b824",
+       "name": "Lewismelo",
+       "genre": "chant",
+       "spotifyId": "256KfGVTWcYVULdfl97En2"
+      },
+      {
+       "id": "b1e92688-062d-4f04-9e4b-ecce38f95bde",
+       "name": "TKS 2G",
+       "genre": "rap",
+       "spotifyId": "26ZKmgHKJWQdnSKUZCVEKa"
+      },
+      {
+       "id": "spotify:3eGGoF2Ci63jAPBFfpMG9h",
+       "name": "Teyma",
+       "genre": "chant",
+       "spotifyId": "3eGGoF2Ci63jAPBFfpMG9h"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dimanche 5",
+   "stages": [
+    {
+     "name": "",
+     "artists": [
+      {
+       "id": "720c46ba-a0e4-4b58-aee2-3bd70c70901f",
+       "name": "Rema",
+       "genre": "chant",
+       "spotifyId": "46pWGuE3dSwY3bMMXGBvVS"
+      },
+      {
+       "id": "faea091e-7b38-471f-b5a2-68ba6929cdaa",
+       "name": "Shallipopi",
+       "genre": "chant",
+       "spotifyId": "4TKhxSkqClXrdtUWgKqHVU"
+      },
+      {
+       "id": "f83c5385-84ae-413c-8057-18d2f4fcac67",
+       "name": "Kalash Criminel",
+       "genre": "rap",
+       "spotifyId": "6ytOHdKh4xt4YvF7tz8Zcv"
+      },
+      {
+       "id": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
+       "name": "La Rvfleuze",
+       "genre": "rap",
+       "spotifyId": "6k9F0oaxCXxbdTFDTdZihN"
+      },
+      {
+       "id": "7713d35f-a6dd-434e-aeae-73d87a9ec68a",
+       "name": "Ronisia",
+       "genre": "chant",
+       "spotifyId": "4krMq8pXkLVTGplpYgHlnV"
+      },
+      {
+       "id": "b9958e75-41ba-4d62-9edc-2af171e562cf",
+       "name": "Logobi GT",
+       "genre": "chant",
+       "spotifyId": "5biR6qJnO0BP9sfwqZWfCP"
+      },
+      {
+       "id": "93b299a2-130d-44ee-b76e-4979fe9277e9",
+       "name": "Chily",
+       "genre": "rap",
+       "spotifyId": "0mnNM5o7vtxo3ivC7Tmoah"
+      },
+      {
+       "id": "e98b5ad0-a69f-48aa-990b-de955cde1310",
+       "name": "Yvnnis",
+       "genre": "rap",
+       "spotifyId": "2Av0IgTSSDYLJNajJrQwyb"
+      },
+      {
+       "id": "77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7",
+       "name": "Timar",
+       "genre": "rap",
+       "spotifyId": "4BUeuxQIWI69tEYuvzbv6D"
+      },
+      {
+       "id": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0",
+       "name": "Huntrill",
+       "genre": "rap",
+       "spotifyId": "1Nm9adUt6D5iuhRgirlgF2"
+      },
+      {
+       "id": "ec63abed-419c-45c8-a189-fb8e1b44f926",
+       "name": "Nine Vicious",
+       "genre": "rap",
+       "spotifyId": "6Rs7Ufqb4h0FTuVg6wlqOy"
+      },
+      {
+       "id": "47042e2b-351e-4256-89a4-ea9bfeec86d2",
+       "name": "Jessy Matador",
+       "genre": "chant",
+       "spotifyId": "7kg2IelllVmw7WcnSFtlXR"
+      },
+      {
+       "id": "092e0ed7-4e65-4264-adc1-42eefeaf0cd6",
+       "name": "Shakalewa",
+       "genre": "chant",
+       "spotifyId": "2IWQLdHLlgpIHdmHGGWGEI"
+      },
+      {
+       "id": "fc8df64c-e669-4a79-813b-e77284e7d2e8",
+       "name": "Hiro",
+       "genre": "chant",
+       "spotifyId": "64XqdWjtYhfMJeQB7wtAwS"
+      },
+      {
+       "id": "42878088-969e-4b00-949b-5748028047e9",
+       "name": "Bana C4",
+       "genre": "chant",
+       "spotifyId": "5vhuW7hCirRXhnvSYuZODG"
+      },
+      {
+       "id": "2bfd0f61-994a-41ea-9e7a-c76cec62a1c6",
+       "name": "La Synesia",
+       "genre": "chant",
+       "spotifyId": "1xAkr1syMoClC66pHMk2Eq"
+      },
+      {
+       "id": "aed38b5f-b6f1-47e0-8787-b2057568a83e",
+       "name": "Brazy",
+       "genre": "chant",
+       "spotifyId": "5qdXUxsjbP0UAig0CtqO5b"
+      },
+      {
+       "id": "4aa99d30-0fd5-49ab-b7fb-9a83a1986635",
+       "name": "Kwes E",
+       "genre": "rap",
+       "spotifyId": "6bfEL2kyoh9XtiYtpVNozy"
+      },
+      {
+       "id": "ebed45a3-fb96-4c9c-b6c6-4c578ef01593",
+       "name": "Tayron Kwidan's",
+       "genre": "rap",
+       "spotifyId": "1wlqglR1kdPF2T0Rxee11v"
+      },
+      {
+       "id": "0ac4cdd3-dc83-4179-9273-84d52ce2312b",
+       "name": "Yaya D",
+       "genre": "chant",
+       "spotifyId": "2eVtdRXEn3EcdkE3erNFDO"
+      },
+      {
+       "id": "605435b2-59ee-492f-a522-eaf9d7646550",
+       "name": "TVLM",
+       "genre": "rap",
+       "spotifyId": "6LNDkL0VeHXi0fMuefWS1w"
+      },
+      {
+       "id": "324608d0-0246-4eac-87b9-af9d903e62f4",
+       "name": "Ntaba 2 London",
+       "genre": "dj",
+       "spotifyId": "0J1OPojYoKeyRGscpWrwPy"
+      },
+      {
+       "id": "53c803a6-b08f-4cbd-b395-e1a8f33b665e",
+       "name": "Jamso",
+       "genre": "dj",
+       "spotifyId": "42ATKPvmj81n9JDOunFpqr"
+      },
+      {
+       "id": "76710148-4b13-4dd3-ab23-d487ee0f4065",
+       "name": "63KLUF",
+       "genre": "dj",
+       "spotifyId": "7xGuMt9pie2FtwwcauiUKj"
+      },
+      {
+       "id": "spotify:0TOyKV5ZNLKdiZvTFvq1Ba",
+       "name": "La Saomera",
+       "genre": "chant",
+       "spotifyId": "0TOyKV5ZNLKdiZvTFvq1Ba"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

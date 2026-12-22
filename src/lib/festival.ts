@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { NewCard } from './db'
+import { editionById } from './editions'
 import { GENRES } from './genre'
 
 /**
@@ -15,6 +16,8 @@ type Festival = {
   edition?: string
   /** Dans l'ordre où ils ont été touchés. */
   picks: NewCard[]
+  /** Les sélections commencées ailleurs, une par booster ('' : sélection libre). */
+  others: Record<string, NewCard[]>
 }
 
 const isPick = (value: unknown): value is NewCard => {
@@ -26,13 +29,30 @@ function load(): Festival {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<Festival> | null
     if (saved && Array.isArray(saved.picks)) {
-      const edition = typeof saved.edition === 'string' ? saved.edition : undefined
-      return { active: saved.active === true, edition, picks: saved.picks.filter(isPick) }
+      // Booster retiré depuis : ses artistes restent, en sélection libre.
+      const edition = editionById(saved.edition)?.id
+      const others = Object.fromEntries(
+        Object.entries(saved.others ?? {}).flatMap(([id, picks]) => (Array.isArray(picks) ? [[id, picks.filter(isPick)]] : [])),
+      )
+      return { active: saved.active === true, edition, picks: saved.picks.filter(isPick), others }
     }
   } catch {
     // Valeur abîmée : on repart d'une sélection vide.
   }
-  return { active: false, picks: [] }
+  return { active: false, picks: [], others: {} }
+}
+
+/** Passe à un autre booster (ou à la sélection libre) : la sélection en cours est mise de côté, l'autre revient. */
+function switchTo(f: Festival, edition: string | undefined): Festival {
+  if (edition === f.edition) return { ...f, active: true }
+  const { [edition ?? '']: saved = [], ...others } = f.others
+  // Sélection libre ouverte à l'écran, puis un booster : ce qui vient d'être choisi suit.
+  if (f.active && !f.edition) {
+    const isNew = (p: NewCard) => !saved.some((s) => s.id === p.id)
+    return { active: true, edition, picks: [...saved, ...f.picks.filter(isNew)], others }
+  }
+  if (f.picks.length > 0) others[f.edition ?? ''] = f.picks
+  return { active: true, edition, picks: saved, others }
 }
 
 export function useFestival() {
@@ -40,7 +60,8 @@ export function useFestival() {
 
   useEffect(() => {
     try {
-      if (festival.active || festival.picks.length > 0) localStorage.setItem(KEY, JSON.stringify(festival))
+      if (festival.active || festival.picks.length > 0 || Object.keys(festival.others).length > 0)
+        localStorage.setItem(KEY, JSON.stringify(festival))
       else localStorage.removeItem(KEY)
     } catch {
       // Stockage indisponible : la sélection vit le temps de la visite.
@@ -51,8 +72,11 @@ export function useFestival() {
     ...festival,
     has: (id: string) => festival.picks.some((p) => p.id === id),
     setActive: (active: boolean) => setFestival((f) => ({ ...f, active })),
-    /** Ouvre le mode, avec le programme d'un festival ou sans (sélection libre). La sélection en cours reste. */
-    open: (edition?: string) => setFestival((f) => ({ ...f, active: true, edition })),
+    /** Combien d'artistes déjà choisis dans ce booster (sans lui : en sélection libre). */
+    countIn: (edition?: string) =>
+      (edition === festival.edition ? festival.picks : (festival.others[edition ?? ''] ?? [])).length,
+    /** Ouvre le mode, avec le programme d'un festival ou sans (sélection libre). Chacun garde sa sélection. */
+    open: (edition?: string) => setFestival((f) => switchTo(f, edition)),
     add: (pick: NewCard) =>
       setFestival((f) => (f.picks.some((p) => p.id === pick.id) ? f : { ...f, picks: [...f.picks, pick] })),
     /** Photo ou décès trouvés après coup. */

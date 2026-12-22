@@ -1,0 +1,383 @@
+{
+ "id": "golden-coast-2026",
+ "name": "Golden Coast 2026",
+ "title": "Golden Coast",
+ "year": "2026",
+ "dates": "du 28 au 30 août 2026",
+ "place": "Dijon",
+ "color": "#f2b01e",
+ "decor": "soleil",
+ "days": [
+  {
+   "name": "Vendredi 28",
+   "stages": [
+    {
+     "name": "Mothership",
+     "artists": [
+      {
+       "id": "f83c5385-84ae-413c-8057-18d2f4fcac67",
+       "name": "Kalash Criminel",
+       "genre": "rap",
+       "spotifyId": "6ytOHdKh4xt4YvF7tz8Zcv"
+      },
+      {
+       "id": "f4a92aac-995b-47ab-80a5-33218a3e7823",
+       "name": "Rohff",
+       "genre": "rap",
+       "spotifyId": "32UhRcgdXO6LdLhOpfIdxp"
+      },
+      {
+       "id": "daba3096-88f2-4322-9b00-10938b0220b8",
+       "name": "Disiz",
+       "genre": "rap",
+       "spotifyId": "7rz6ZZErn5YFDteXKhyf3g"
+      },
+      {
+       "id": "d6f204c1-ea79-4ad0-bac3-862faad14130",
+       "name": "Josman",
+       "genre": "rap",
+       "spotifyId": "6dbdXbyAWk2qx8Qttw0knR"
+      },
+      {
+       "id": "71ff695e-896a-4043-aea4-93eadde08d09",
+       "name": "Damso",
+       "genre": "rap",
+       "spotifyId": "2UwqpfQtNuhBwviIC0f2ie"
+      }
+     ]
+    },
+    {
+     "name": "Zero Gravity",
+     "artists": [
+      {
+       "id": "76e3d888-f368-4414-bb9c-c1a797922ca3",
+       "name": "2L",
+       "genre": "rap",
+       "spotifyId": "2N6RfSP8wXKS6cTraTbqKj"
+      },
+      {
+       "id": "f3a2cc8a-7a6d-4ba4-a04a-3f6b18b64e01",
+       "name": "Eva",
+       "genre": "chant",
+       "spotifyId": "5nH2klYTzn8CNvUv1GOGQO"
+      },
+      {
+       "id": "2b252c46-81f0-4177-9b0f-7771702b2ef2",
+       "name": "Ino Casablanca",
+       "genre": "rap",
+       "spotifyId": "5blvB6N3OACeH0gJL9BRqf"
+      },
+      {
+       "id": "68c0d5e5-c550-4232-b6b0-8eb35404fe16",
+       "name": "Fianso",
+       "genre": "rap",
+       "spotifyId": "6qFt3TjvxMt77YGsktWG8Z"
+      },
+      {
+       "id": "ce1d406a-5396-4be2-889f-370f3642a17f",
+       "name": "TK",
+       "genre": "rap",
+       "spotifyId": "5vnUF9uAL0ly7qw25ERLuC"
+      },
+      {
+       "id": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
+       "name": "La Rvfleuze",
+       "genre": "rap",
+       "spotifyId": "6k9F0oaxCXxbdTFDTdZihN"
+      }
+     ]
+    },
+    {
+     "name": "Cargo",
+     "artists": [
+      {
+       "id": "75454e32-e184-4129-95de-61e19cfd2fef",
+       "name": "PARTYOF2",
+       "genre": "rap",
+       "spotifyId": "70KxgbZNsd9xOttXW67mh3"
+      },
+      {
+       "id": "f6e6bdb9-78fa-4953-9396-40431d75379a",
+       "name": "ZKR",
+       "genre": "rap",
+       "spotifyId": "2yJ6lsLqG06r9bckSTQRt4"
+      },
+      {
+       "id": "0fc76b14-2181-4bc8-a868-168f41b9b7e5",
+       "name": "Ebony",
+       "genre": "chant",
+       "spotifyId": "0NCfVJ4NDxaKUW8yV4lUlQ"
+      },
+      {
+       "id": "77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7",
+       "name": "Timar",
+       "genre": "rap",
+       "spotifyId": "4BUeuxQIWI69tEYuvzbv6D"
+      },
+      {
+       "id": "9b82187d-a7e9-4aab-956d-b1ec935844d2",
+       "name": "Jeune Morty",
+       "genre": "rap",
+       "spotifyId": "0j88iwyJrnRpKBhiJtG0je"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Samedi 29",
+   "stages": [
+    {
+     "name": "Mothership",
+     "artists": [
+      {
+       "id": "88ad74d6-2dde-496f-86f3-722ff9274ea9",
+       "name": "Sniper",
+       "genre": "rap",
+       "spotifyId": "1nTVNdaDAzXB1AbP30cGk6"
+      },
+      {
+       "id": "465cc0d9-9429-471d-bc35-c3def57a9320",
+       "name": "Naza",
+       "genre": "chant",
+       "spotifyId": "7xNYY1Zkb1vks5m9ATlJok"
+      },
+      {
+       "id": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c",
+       "name": "La Mano 1.9",
+       "genre": "rap",
+       "spotifyId": "78iJ2FMbYAFY3djO4PbWZi"
+      },
+      {
+       "id": "10a9ff92-9637-4498-afea-7044b2ab0dc0",
+       "name": "Busta Rhymes",
+       "genre": "rap",
+       "spotifyId": "1YfEcTuGvBQ8xSD1f53UnK"
+      },
+      {
+       "id": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
+       "name": "Niska",
+       "genre": "rap",
+       "spotifyId": "7CUFPNi1TU8RowpnFRSsZV"
+      },
+      {
+       "id": "55304866-1b79-4365-a6b1-961c95e9fc57",
+       "name": "PLK",
+       "genre": "rap",
+       "spotifyId": "3DCWeG2J1fZeu0Oe6i5Q6m"
+      }
+     ]
+    },
+    {
+     "name": "Zero Gravity",
+     "artists": [
+      {
+       "id": "f4a81969-2fa8-4270-8143-c07c42f7338b",
+       "name": "R2",
+       "genre": "rap",
+       "spotifyId": "2D8Vb8JwQhndC6H6heA1kD"
+      },
+      {
+       "id": "785498ee-99f4-4699-8caf-2c742e996559",
+       "name": "Isha",
+       "genre": "rap",
+       "spotifyId": "0dSh0CIa0HPd9kJmJSmGQo"
+      },
+      {
+       "id": "b789f619-d9c5-4314-a064-8cc3d72f80ed",
+       "name": "Limsa d'Aulnay",
+       "genre": "rap",
+       "spotifyId": "7l6m2BySHwnjJuw22SXwh5"
+      },
+      {
+       "id": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a",
+       "name": "Leto",
+       "genre": "rap",
+       "spotifyId": "6HCBnyTBSLdb3TFn2ayulY"
+      },
+      {
+       "id": "4020ea18-d886-483c-910f-a0e7e039c097",
+       "name": "Georgio",
+       "genre": "rap",
+       "spotifyId": "6Xc0KDqzw5u6EQLgdfeoKO"
+      },
+      {
+       "id": "7713d35f-a6dd-434e-aeae-73d87a9ec68a",
+       "name": "Ronisia",
+       "genre": "chant",
+       "spotifyId": "4krMq8pXkLVTGplpYgHlnV"
+      },
+      {
+       "id": "ee3f3f84-e95f-4381-83b7-8165c022d760",
+       "name": "Gradur",
+       "genre": "rap",
+       "spotifyId": "2tcoLkA9Hexz70Kuc1NTUl"
+      },
+      {
+       "id": "82f2714c-f532-482a-859a-5b170901f9e9",
+       "name": "Nico Moreno",
+       "genre": "dj",
+       "spotifyId": "6fjhNhp9IoeiZpEXq9AT2S"
+      }
+     ]
+    },
+    {
+     "name": "Cargo",
+     "artists": [
+      {
+       "id": "26b3f16c-e8fd-4b00-ac32-3ee083f475de",
+       "name": "Toera",
+       "genre": "rap",
+       "spotifyId": "6BKbcG9l20NTPZftjAIjT4"
+      },
+      {
+       "id": "db16e4f0-7086-46fe-88a4-f29a802c8bee",
+       "name": "LinLin",
+       "genre": "rap",
+       "spotifyId": "1D7nUBd4i2mrVpmLQmHI0n"
+      },
+      {
+       "id": "e132494a-9138-49b4-a64e-874974729ef1",
+       "name": "Folie's",
+       "genre": "chant",
+       "spotifyId": "0pyhWJCYRgIoXusQQuMO4c"
+      },
+      {
+       "id": "894080ed-9796-4de0-ad48-263046e500fb",
+       "name": "NeS",
+       "genre": "rap",
+       "spotifyId": "2MbFuUcFSJlVAbvORsuYM9"
+      },
+      {
+       "id": "9389423b-8325-49d0-a273-952a561bf5ec",
+       "name": "Lujipeka",
+       "genre": "rap",
+       "spotifyId": "1eTRyiHsWMoWKPD6s4Kiqt"
+      },
+      {
+       "id": "817d31bf-143e-4148-93ab-4df3b6917442",
+       "name": "Shayne",
+       "genre": "rap",
+       "spotifyId": "1DX6FDD9VMN2eJCmeFVbHi"
+      },
+      {
+       "id": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0",
+       "name": "Huntrill",
+       "genre": "rap",
+       "spotifyId": "1Nm9adUt6D5iuhRgirlgF2"
+      }
+     ]
+    },
+    {
+     "name": "ANTDT Club",
+     "artists": [
+      {
+       "id": "b099f5b7-395c-40c4-a1aa-58e26af6cc14",
+       "name": "Urumi",
+       "genre": "dj",
+       "spotifyId": "6OY49yYVyrfA74zEAFrcYJ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dimanche 30",
+   "stages": [
+    {
+     "name": "Mothership",
+     "artists": [
+      {
+       "id": "5073c6cf-1f12-4a4d-8c3d-4318da38df63",
+       "name": "Meryl",
+       "genre": "rap",
+       "spotifyId": "1AT8NKdQOU0EVPu6ehN4NA"
+      },
+      {
+       "id": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b",
+       "name": "Le Rat Luciano",
+       "genre": "rap",
+       "spotifyId": "5QuZ9HdvnXcX8kEG782Phv"
+      },
+      {
+       "id": "368f3a86-e100-44e3-a65e-3f93b60a0cc1",
+       "name": "Guy2Bezbar",
+       "genre": "rap",
+       "spotifyId": "07h4CCFmlXkwx0g4PL5Uuh"
+      },
+      {
+       "id": "b6d7ec94-830c-44dd-b699-ce66556b7e55",
+       "name": "Macklemore",
+       "genre": "rap",
+       "spotifyId": "3JhNCzhSMTxs9WLGJJxWOY"
+      }
+     ]
+    },
+    {
+     "name": "Zero Gravity",
+     "artists": [
+      {
+       "id": "4cc56673-0e75-419d-b29c-56974c5c8986",
+       "name": "Dakeez",
+       "genre": "rap",
+       "spotifyId": "63TYAXPLsZ7A3AFeGiGGGu"
+      },
+      {
+       "id": "c582bb96-3c61-4500-885b-bd8cb55acae6",
+       "name": "Miki",
+       "genre": "chant",
+       "spotifyId": "55Dacc2jL4tgb6Af23NlF6"
+      },
+      {
+       "id": "6287622e-28d7-4129-b141-34802042c8f0",
+       "name": "Médine",
+       "genre": "rap",
+       "spotifyId": "1afjj7vSBkpIjkiJdSV6bV"
+      },
+      {
+       "id": "f5868fbb-f2a6-43ce-be63-fd0232385a31",
+       "name": "Bekar",
+       "genre": "rap",
+       "spotifyId": "6wjkiUBMMYSIx5UBTp7eKC"
+      }
+     ]
+    },
+    {
+     "name": "Cargo",
+     "artists": [
+      {
+       "id": "64eead65-6c4c-4b1c-9bc9-5192cff90361",
+       "name": "Jeune Lion",
+       "genre": "rap",
+       "spotifyId": "4tTvRdLVGAsJyk9lEEx3Xb"
+      },
+      {
+       "id": "f2459e43-64c8-4aab-8681-0741888f77ae",
+       "name": "Zinée",
+       "genre": "rap",
+       "spotifyId": "6LAeGs6PiBDev5KdMdbRY3"
+      },
+      {
+       "id": "111e4491-7189-4723-8a52-bbc2a18eb4a0",
+       "name": "Eve La Marka",
+       "genre": "rap",
+       "spotifyId": "17tjZtS3t6aWW4qGVz4DuB"
+      },
+      {
+       "id": "9c3219fe-c81a-4dbd-9bc5-89cfa7421944",
+       "name": "Doria",
+       "genre": "rap",
+       "spotifyId": "4ddqz1AzqYMRKYTslXO839"
+      },
+      {
+       "id": "55063b76-ad97-4c25-9ac6-b075d2c998b9",
+       "name": "Rambo Goyard",
+       "genre": "rap",
+       "spotifyId": "0RRp1XbMoTmW8zSWC1synA"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

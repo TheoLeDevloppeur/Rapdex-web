@@ -32,8 +32,7 @@
   rotate: -6deg;
 }
 
-.edition-foil,
-.edition-flame {
+.edition-foil {
   fill: var(--pk);
 }
 

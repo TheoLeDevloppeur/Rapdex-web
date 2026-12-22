@@ -466,8 +466,7 @@ export function Ajouter() {
         <button
           type="button"
           className="fest-entry"
-          // Une sélection commencée se reprend là où elle était (booster de festival compris).
-          onClick={() => festival.open(festival.picks.length > 0 ? festival.edition : undefined)}
+          onClick={() => festival.open()}
         >
           <svg viewBox="0 0 44 44" aria-hidden="true">
             <g fill="currentColor" stroke="var(--encre)" strokeWidth="2">
@@ -479,8 +478,8 @@ export function Ajouter() {
           <span>
             <strong>Mode festival</strong>
             <small>
-              {festival.picks.length > 0
-                ? `Reprendre ta sélection : ${festival.picks.length} artiste${festival.picks.length > 1 ? 's' : ''}`
+              {festival.countIn() > 0
+                ? `Reprendre ta sélection : ${festival.countIn()} artiste${festival.countIn() > 1 ? 's' : ''}`
                 : 'Plusieurs artistes vus ? Ajoute-les ensemble et ouvre le paquet.'}
             </small>
           </span>
@@ -489,6 +488,7 @@ export function Ajouter() {
 
       {!edition && idle && (
         <EditionList
+          countIn={festival.countIn}
           onOpen={({ id }) => {
             festival.open(id)
             // Le clavier du téléphone cacherait le programme.

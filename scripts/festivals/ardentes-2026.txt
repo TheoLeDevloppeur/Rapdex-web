@@ -6,6 +6,7 @@
 # Format, lu par scripts/festivals.mjs (npm run festivals) :
 #   == Jour    -- Scène    puis un artiste par ligne : Nom | identifiant | genre | identifiant Spotify
 #   identifiant : MBID (adresse de sa page musicbrainz.org), ou « spotify:… ». Genre : rap, chant ou dj.
+#   dessin (sur le paquet) : flammes, soleil ou ville. Scènes inconnues : « -- » seul, une liste par jour.
 #   Les deux derniers sont facultatifs. Sans identifiant (homonymes, artiste inconnu) : pas dans le booster.
 
 nom : Ardentes 2026
@@ -14,6 +15,7 @@ annee : 2026
 dates : du 2 au 5 juillet 2026
 lieu : Liège
 couleur : #ff5a1f
+dessin : flammes
 
 == Jeudi 2
 

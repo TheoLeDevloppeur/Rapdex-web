@@ -31,8 +31,9 @@ const key = (s) =>
     .replace(/[^a-z0-9]/g, '')
 
 async function getJson(url, gapMs) {
-  for (let attempt = 0; attempt < 6; attempt++) {
-    await sleep(gapMs * (1 + attempt * 2))
+  // MusicBrainz refuse souvent quatre demandes sur cinq (503, « réessayez dans 1 s ») : on insiste, sans aller plus vite.
+  for (let attempt = 0; attempt < 25; attempt++) {
+    await sleep(attempt === 0 ? gapMs : Math.max(gapMs, 1100))
     const response = await fetch(url, {
       headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
       signal: AbortSignal.timeout(15_000),
@@ -168,6 +169,7 @@ for (const file of (await readdir(SOURCE_DIR)).filter((f) => f.endsWith('.txt'))
     dates: info.dates,
     place: info.lieu,
     color: info.couleur,
+    decor: info.dessin,
     days,
   }
   await writeFile(output, JSON.stringify(edition, null, 1) + '\n')

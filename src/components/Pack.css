@@ -129,7 +129,7 @@
   letter-spacing: 0.02em;
 }
 
-/* ---------- Booster d'un festival (editions.ts) : sa couleur, son année, des flammes derrière la foule ---------- */
+/* ---------- Booster d'un festival (editions.ts) : sa couleur, son année, son dessin derrière la foule ---------- */
 .pack-edition {
   --pk-dark: color-mix(in srgb, var(--pk) 42%, var(--encre));
 }
@@ -157,22 +157,44 @@
   font: 400 60px/1 var(--display);
 }
 
-.pack-flames {
+/* Titre en plusieurs mots : un par ligne, et l'année suit en plus petit */
+.pack-body .pack-words {
+  max-width: min-content;
+  font-size: 50px;
+}
+
+.pack-words + .pack-year {
+  font-size: 40px;
+}
+
+/* « Yardland » est plus large qu'« Ardentes » : il toucherait les bords */
+.pack-ville .pack-body strong {
+  font-size: 58px;
+}
+
+/* Année sur un dessin de sa couleur : en clair pour rester lisible */
+.pack-soleil .pack-year,
+.pack-ville .pack-year {
+  color: var(--papier);
+}
+
+.pack-art {
   position: absolute;
   inset: auto 0 0;
   width: 100%;
   height: 190px;
 }
 
-.pack-flames path:nth-child(1) {
+/* Le dessin, aussi sur la tuile du booster (FestivalProgram.tsx) */
+.art-back {
   fill: color-mix(in srgb, var(--pk) 60%, var(--encre));
 }
 
-.pack-flames path:nth-child(2) {
+.art-main {
   fill: var(--pk);
 }
 
-.pack-flames path:nth-child(3) {
+.art-light {
   fill: #ffb02e;
 }
 
