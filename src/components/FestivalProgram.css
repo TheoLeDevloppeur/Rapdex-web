@@ -1,0 +1,125 @@
+/* Boosters de festivals (écran d'ajout) : le choix du booster, puis le programme par jour. --pk : couleur du festival. */
+.editions {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.edition {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pk) 34%, var(--asphalte)), var(--asphalte) 70%);
+  text-align: left;
+}
+
+.edition:hover {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pk) 42%, var(--asphalte)), var(--asphalte-2) 80%);
+}
+
+.edition:active {
+  transform: scale(0.985);
+}
+
+/* Le petit paquet */
+.edition > svg {
+  flex: none;
+  width: 48px;
+  height: 66px;
+  rotate: -6deg;
+}
+
+.edition-foil,
+.edition-flame {
+  fill: var(--pk);
+}
+
+.edition-print {
+  fill: var(--encre);
+}
+
+.edition > span {
+  display: grid;
+  gap: 2px;
+}
+
+.edition strong {
+  margin-bottom: 2px;
+  font: 400 25px/1.1 var(--display);
+  text-transform: uppercase;
+}
+
+.edition small {
+  color: #c9c9d0;
+  font: 500 14px/1.35 var(--body);
+}
+
+/* ---------- Programme ---------- */
+.program {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* Les jours restent en haut de l'écran pendant qu'on fait défiler */
+.program-days {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 6px;
+  margin: 0 calc(-1 * var(--space-lg));
+  padding: calc(var(--space-sm) + env(safe-area-inset-top)) var(--space-lg) var(--space-sm);
+  background: var(--encre);
+}
+
+.program-days button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--asphalte);
+  color: var(--papier);
+  font: 600 15px/1 var(--body);
+  white-space: nowrap;
+}
+
+.program-days button[aria-pressed='true'] {
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.program-days b {
+  min-width: 20px;
+  padding: 4px 5px;
+  border-radius: var(--radius-pill);
+  background: var(--volt);
+  color: var(--encre);
+  font: 700 12px/1 var(--mono);
+  text-align: center;
+}
+
+.program-stage {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.program-stage h2 {
+  font: 400 24px/1.1 var(--display);
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .program-days {
+    margin: 0;
+    padding: var(--space-md) 0;
+  }
+}

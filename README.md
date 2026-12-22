@@ -73,6 +73,23 @@ on peut fermer l'appli et la compléter toute la journée. Chaque artiste est v�
 mêmes règles que l'ajout simple (`checkPicked` dans `src/pages/Ajouter.tsx`). L'ouverture et le résumé sont dans
 `src/components/Booster.tsx`. « Tout annuler » remet la collection comme avant et rend la sélection.
 
+### Boosters de festivals
+
+Un booster donne le programme d'un festival, jour par jour (« Ardentes 2025 ») : on touche les artistes qu'on a
+vus, sans rien taper, puis on ouvre un paquet à ses couleurs. Seuls les artistes choisis donnent une carte.
+
+Pour en ajouter un :
+
+1. écrire son programme dans `scripts/festivals/<festival>.txt` (format en haut de `ardentes-2025.txt`), avec
+   l'identifiant de chaque artiste. En cas de doute sur un homonyme, le laisser sans identifiant ;
+2. `npm run festivals` : vérifie chaque artiste (compte Spotify, fans Deezer), écrit
+   `src/data/festivals/<festival>.json` et liste les absents. MusicBrainz refuse souvent : relancer complète ;
+3. ajouter ce fichier à `EDITIONS` dans `src/lib/editions.ts`.
+
+Le calcul du matin suit aussi ces artistes : 50 nouvelles raretés et 40 appels Spotify par jour au plus, donc
+quelques jours pour tout remplir. D'ici là, une carte est « commune » sans être figée. Le programme n'affiche que
+les photos du catalogue : il n'appelle jamais le relais Spotify.
+
 ## Catalogue des artistes (recherche rapide)
 
 `npm run catalog` remplit la table Supabase `artists` à partir des artistes de `public/rarity.json` : noms,

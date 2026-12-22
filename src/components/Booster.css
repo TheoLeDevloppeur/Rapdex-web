@@ -69,6 +69,12 @@
   text-transform: uppercase;
 }
 
+/* Nom du festival, juste au-dessus du titre */
+.bo-edition {
+  margin-bottom: calc(-1 * var(--space-md));
+  text-align: center;
+}
+
 .bo-content .rv-badges {
   margin-top: calc(-1 * var(--space-sm));
   color: var(--brume);

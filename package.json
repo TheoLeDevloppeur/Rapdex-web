@@ -10,6 +10,7 @@
     "icons": "pwa-assets-generator",
     "rarity": "node --env-file-if-exists=.env.local scripts/rarity.mjs",
     "catalog": "node --env-file-if-exists=.env.local scripts/catalog.mjs",
+    "festivals": "node scripts/festivals.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

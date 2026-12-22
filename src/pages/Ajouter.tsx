@@ -2,6 +2,7 @@ import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArtistAvatar } from '../components/ArtistAvatar'
 import { Booster, type BoosterInfo } from '../components/Booster'
 import { FestivalPicks } from '../components/FestivalPicks'
+import { EditionList, FestivalProgram } from '../components/FestivalProgram'
 import { Reveal, type RevealInfo } from '../components/Reveal'
 import { badgesWon } from '../lib/badges'
 import {
@@ -16,6 +17,7 @@ import {
   type NewCard,
   type StoredCard,
 } from '../lib/db'
+import { editionById, searchEdition, type EditionArtist } from '../lib/editions'
 import { checkArtists, OLDEST_YEAR } from '../lib/eligibility'
 import { useFestival } from '../lib/festival'
 import type { Genre } from '../lib/genre'
@@ -48,7 +50,15 @@ const REFUSED = {
 }
 
 /** Ce qu'il faut pour ajouter une carte : un résultat de recherche ou une carte déjà dans la collection. */
-type Addable = { id: string; name: string; genre: Genre; spotifyId?: string; fromCatalog?: boolean }
+type Addable = {
+  id: string
+  name: string
+  genre: Genre
+  spotifyId?: string
+  fromCatalog?: boolean
+  /** Au programme d'un booster de festival : déjà vérifié à la main, rien à redemander. */
+  inEdition?: boolean
+}
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 
@@ -76,7 +86,12 @@ async function rightArtist(picked: Addable): Promise<Addable> {
 
 export function Ajouter() {
   const [query, setQuery] = useState('')
-  const { state, retry, searchEverywhere } = useArtistSearch(query)
+  const festival = useFestival()
+  /** Booster de festival ouvert : son programme s'affiche, et la recherche y cherche d'abord. */
+  const edition = festival.active ? editionById(festival.edition) : undefined
+  const [beyondFor, setBeyondFor] = useState<string | null>(null)
+  const inEdition = edition && beyondFor !== query ? searchEdition(edition, query) : []
+  const { state, retry, searchEverywhere } = useArtistSearch(inEdition.length > 0 ? '' : query)
   const cards = useCards()
   const owned = new Map(cards?.map((c) => [c.id, c]))
 
@@ -87,7 +102,6 @@ export function Ajouter() {
   const [savingId, setSavingId] = useState<string | null>(null)
   const saving = savingId !== null
 
-  const festival = useFestival()
   const [booster, setBooster] = useState<BoosterInfo | null>(null)
   /** De quoi annuler tout l'ajout du festival, et rendre la sélection. */
   const [festivalUndo, setFestivalUndo] = useState<{ added: Added[]; picks: NewCard[] } | null>(null)
@@ -101,12 +115,13 @@ export function Ajouter() {
     // Le compte Spotify montré appartient à un autre artiste du même nom (le rappeur Future, pas le
     // groupe italien) : la carte va à celui-là, c'est lui que la photo montre. Une carte déjà dans la
     // collection a été vérifiée au lancement (fixSpotifyOwners) : son +1 est immédiat.
-    const artist = owned.has(picked.id) ? picked : await rightArtist(picked)
+    const artist = owned.has(picked.id) || picked.inEdition ? picked : await rightArtist(picked)
     const before = owned.get(artist.id)
     // Nouvelle carte : seulement un artiste de musique sur Spotify qu'on a pu voir en concert (déjà
     // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts). Un artiste du
-    // catalogue a été vérifié par le calcul quotidien : pas besoin de recommencer.
-    if (!before && !artist.fromCatalog) {
+    // catalogue a été vérifié par le calcul quotidien, un artiste d'un booster par scripts/festivals.mjs :
+    // pas besoin de recommencer.
+    if (!before && !artist.fromCatalog && !artist.inEdition) {
       const onSpotify = new Set(artist.spotifyId ? [artist.id] : [])
       const verdict = (await checkArtists([{ id: artist.id, name: artist.name }], { onSpotify })).get(artist.id)
       if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
@@ -161,6 +176,7 @@ export function Ajouter() {
       void checkDeaths()
       setFestivalUndo({ added, picks })
       setBooster({
+        edition,
         cards: newCards,
         again: picks
           .filter((p) => !isNew.has(p.id))
@@ -290,7 +306,7 @@ export function Ajouter() {
     return renderRow(
       card,
       <span className="result-details">
-        Vu {card.timesSeen}× · dernier concert le {shortDate(card.lastSeenAt)}
+        Vu {card.timesSeen}× · dernier ajout le {shortDate(card.lastSeenAt)}
       </span>,
       // Ta photo du concert d'abord, sinon Spotify, sinon la photo Wikimedia.
       <ArtistAvatar
@@ -355,13 +371,31 @@ export function Ajouter() {
     )
   }
 
+  /** Un artiste au programme du festival. Photos du catalogue seulement : la liste est longue. */
+  function renderEditionArtist({ id, name, genre, spotifyId }: EditionArtist) {
+    const card = owned.get(id)
+    return renderRow(
+      { id, name, genre, spotifyId, inEdition: true },
+      card && <span className="result-owned">Dans ta collection · vu {card.timesSeen}×</span>,
+      <ArtistAvatar
+        name={name}
+        genre={card?.genre ?? genre}
+        lookup={card?.ownPhoto ? undefined : { id, spotifyId, catalogOnly: true }}
+        fallback={card?.ownPhoto ?? card?.photo?.url}
+      />,
+    )
+  }
+
+  /** Rien de cherché : ni recherche en cours, ni artiste trouvé au programme. */
+  const idle = state.status === 'idle' && inEdition.length === 0
+
   return (
     <section className={`screen add${festival.active ? ' festival' : ''}`}>
       <header className="screen-head">
         {festival.active ? (
           <>
             <div className="fest-head">
-              <p className="t-label">Mode festival</p>
+              <p className="t-label">{edition ? `Booster ${edition.name}` : 'Mode festival'}</p>
               <button type="button" className="text-link" onClick={() => festival.setActive(false)}>
                 Quitter
               </button>
@@ -394,23 +428,47 @@ export function Ajouter() {
           enterKeyHint="search"
           placeholder="Rappeur, chanteuse, DJ…"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setBeyondFor(null)
+          }}
           autoFocus
         />
       </div>
 
       {festival.active && <FestivalPicks picks={festival.picks} onRemove={festival.remove} />}
 
+      {inEdition.length > 0 && (
+        <>
+          <ul className="results" aria-label={`Au programme de ${edition?.name}`}>
+            {inEdition.map(renderEditionArtist)}
+          </ul>
+          <button type="button" className="more-results" onClick={() => setBeyondFor(query)}>
+            Quelqu'un d'autre ? Chercher partout
+          </button>
+        </>
+      )}
+
       <SearchStatus
         state={state}
         query={query}
         festival={festival.active}
-        started={festival.picks.length > 0}
+        edition={edition !== undefined}
+        started={festival.picks.length > 0 || inEdition.length > 0}
         onRetry={retry}
       />
 
-      {!festival.active && state.status === 'idle' && (
-        <button type="button" className="fest-entry" onClick={() => festival.setActive(true)}>
+      {edition && idle && (
+        <FestivalProgram key={edition.id} edition={edition} isPicked={festival.has} renderArtist={renderEditionArtist} />
+      )}
+
+      {!festival.active && idle && (
+        <button
+          type="button"
+          className="fest-entry"
+          // Une sélection commencée se reprend là où elle était (booster de festival compris).
+          onClick={() => festival.open(festival.picks.length > 0 ? festival.edition : undefined)}
+        >
           <svg viewBox="0 0 44 44" aria-hidden="true">
             <g fill="currentColor" stroke="var(--encre)" strokeWidth="2">
               <rect x="13" y="8" width="18" height="27" rx="3" transform="rotate(-20 22 38)" />
@@ -427,6 +485,17 @@ export function Ajouter() {
             </small>
           </span>
         </button>
+      )}
+
+      {!edition && idle && (
+        <EditionList
+          onOpen={({ id }) => {
+            festival.open(id)
+            // Le clavier du téléphone cacherait le programme.
+            input.current?.blur()
+            window.scrollTo(0, 0)
+          }}
+        />
       )}
 
       {mine.length > 0 && (
@@ -446,7 +515,7 @@ export function Ajouter() {
         </ul>
       )}
 
-      {state.status === 'idle' && recent.length > 0 && (
+      {!edition && idle && recent.length > 0 && (
         <section className="recent" aria-labelledby="recent-title">
           <h2 id="recent-title" className="t-label">
             {festival.active ? 'Déjà dans ta collection' : 'Revu en concert ? +1 en un toucher'}
@@ -518,13 +587,16 @@ function SearchStatus({
   state,
   query,
   festival,
+  edition,
   started,
   onRetry,
 }: {
   state: SearchState
   query: string
   festival: boolean
-  /** Mode festival : au moins un artiste choisi. */
+  /** Un booster de festival est ouvert, avec son programme. */
+  edition: boolean
+  /** Mode festival : au moins un artiste choisi (ou trouvé au programme). */
   started: boolean
   onRetry: () => void
 }) {
@@ -533,7 +605,9 @@ function SearchStatus({
     // Une fois la sélection commencée, le geste est compris : la place va aux artistes.
     content = !started && (
       <p className="t-body-small">
-        Cherche et touche chaque artiste que tu as vu. Ta sélection reste là toute la journée, même appli fermée.
+        {edition
+          ? "Touche chaque artiste que tu as vu, jour par jour. Il manque quelqu'un ? Cherche son nom."
+          : 'Cherche et touche chaque artiste que tu as vu. Ta sélection reste là toute la journée, même appli fermée.'}
       </p>
     )
   } else if (state.status === 'idle') {

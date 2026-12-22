@@ -269,21 +269,23 @@ export function useCatalogArtist(id: string | undefined, wanted: boolean): Spoti
 
 /**
  * La photo Spotify d'une carte : d'abord la base (catalogue), sinon le relais Spotify (par identifiant
- * Spotify, ou par nom si `byName`). undefined : réponse en attente.
+ * Spotify, ou par nom si `byName`), sauf si `relay` est faux (longue liste : le relais a un petit quota).
+ * undefined : réponse en attente.
  */
 export function useCardSpotify(
   artist: { id?: string; name: string; spotifyId?: string },
   wanted: boolean,
   byName = true,
+  relay = true,
 ): SpotifyArtist | null | undefined {
   const fromCatalog = useCatalogArtist(artist.id, wanted)
   const hasPhoto = !!fromCatalog?.images.length
   // Identifiant Spotify : celui de la carte, sinon celui que la base connaît.
   const spotifyId = artist.spotifyId ?? fromCatalog?.id
-  const relayWanted = wanted && fromCatalog !== undefined && !hasPhoto && (byName || spotifyId !== undefined)
+  const relayWanted = relay && wanted && fromCatalog !== undefined && !hasPhoto && (byName || spotifyId !== undefined)
   const fromRelay = useSpotifyArtist(artist.name, spotifyId, relayWanted)
   if (!wanted) return null
   if (fromCatalog === undefined) return undefined
-  if (hasPhoto) return fromCatalog
+  if (hasPhoto || !relay) return fromCatalog
   return fromRelay
 }

@@ -61,7 +61,7 @@
  *                       le classement avant qu'il ne se fige dans les cartes)
  *   --limit=N           ne traiter que les N premiers artistes (pour tester)
  */
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readdir, readFile, rename, writeFile } from 'node:fs/promises'
 
 const SEED_FILE = 'scripts/seed-artists.txt'
 const SPECIAL_FILE = 'scripts/special-artists.txt'
@@ -110,6 +110,7 @@ const SAME_CALC_SINCE = 2
  */
 const MAX_NEW_FROM_SEARCH = 50
 const CATALOG_FILE = 'scripts/catalog.json'
+const FESTIVALS_DIR = 'src/data/festivals'
 
 const args = process.argv.slice(2)
 const resolveOnly = args.includes('--resolve-only')
@@ -485,6 +486,20 @@ async function collectedArtists() {
   }
 }
 
+/** Les artistes des boosters de festivals (src/data/festivals, voir scripts/festivals.mjs), une fois chacun. */
+async function readFestivalArtists() {
+  const artists = new Map()
+  try {
+    for (const file of (await readdir(FESTIVALS_DIR)).filter((f) => f.endsWith('.json'))) {
+      const { days } = JSON.parse(await readText(`${FESTIVALS_DIR}/${file}`))
+      for (const artist of days.flatMap((d) => d.stages.flatMap((s) => s.artists))) artists.set(artist.id, artist)
+    }
+  } catch (err) {
+    console.log(`  ! Boosters de festivals : ${err.message}`)
+  }
+  return [...artists.values()]
+}
+
 // ---------- Programme principal ----------
 
 /**
@@ -624,6 +639,25 @@ async function main() {
       fromSearch++
     }
     if (fromSearch) console.log(`Venus des recherches de l'appli (catalogue) : ${fromSearch} artistes suivis.`)
+
+    // Artistes au programme des boosters de festivals : suivis de la même façon (MAX_NEW_FROM_SEARCH
+    // nouveaux par calcul), pour que leurs cartes aient une vraie rareté.
+    const festivalArtists = await readFestivalArtists()
+    for (const { id, name } of festivalArtists) {
+      if (id.startsWith('spotify:')) {
+        spotifyOnly.add(id)
+        continue
+      }
+      if (!mbidOf.test(id) || removedIds.has(id)) continue
+      let key = byMbid.get(id)
+      if (!key) {
+        key = cache[name] ? `${name} [${id.slice(0, 8)}]` : name
+        cache[key] = { mbid: id, mbName: name, fromSearch: true }
+        byMbid.set(id, key)
+      }
+      followed.add(key)
+    }
+    if (festivalArtists.length) console.log(`Boosters de festivals : ${festivalArtists.length} artistes suivis.`)
   }
   let artists = [...followed]
   await saveCache()

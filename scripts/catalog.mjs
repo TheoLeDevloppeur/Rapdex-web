@@ -32,11 +32,12 @@
  * Options :
  *   --dry-run   tout calculer et remplir catalog.json, sans écrire dans Supabase
  */
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readdir, readFile, rename, writeFile } from 'node:fs/promises'
 
 const RARITY_FILE = 'public/rarity.json'
 const ARTISTS_FILE = 'scripts/artists.json'
 const CACHE_FILE = 'scripts/catalog.json'
+const FESTIVALS_DIR = 'src/data/festivals'
 
 /** Même seuil que src/lib/eligibility.ts (MIN_FANS). */
 const MIN_FANS = 30
@@ -305,6 +306,30 @@ async function spotifyOwners(spotifyIds) {
 }
 
 /**
+ * Le compte Spotify de ces MBID d'après Wikidata (un seul : sinon pas d'avis). MusicBrainz en liste parfois
+ * plusieurs, et le premier peut être un compte presque vide (Gazo, Migos, Beyoncé en décembre 2026).
+ */
+async function wikidataAccounts(mbids) {
+  const accounts = new Map()
+  try {
+    for (let i = 0; i < mbids.length; i += 80) {
+      const chunk = mbids.slice(i, i + 80)
+      const rows = await sparql(`SELECT ?mbid (GROUP_CONCAT(DISTINCT ?sp) AS ?sps) WHERE {
+        VALUES ?mbid { ${chunk.map((m) => `"${m}"`).join(' ')} }
+        ?item wdt:P434 ?mbid; wdt:P1902 ?sp.
+      } GROUP BY ?mbid`)
+      for (const row of rows) {
+        const sps = row.sps.value.split(' ').filter(Boolean)
+        if (sps.length === 1) accounts.set(row.mbid.value, sps[0])
+      }
+    }
+  } catch (err) {
+    console.log(`  ! Wikidata (comptes Spotify) : ${err.message}`)
+  }
+  return accounts
+}
+
+/**
  * Vérifie les artistes proposés par l'appli et ajoute les bons au catalogue (cache[id].requested).
  * Même règles que l'appli : musicien, sur scène depuis 2000, compte Spotify qui est le sien (pas celui
  * d'un homonyme), au moins MIN_FANS fans Deezer. Une source muette : on réessaie au prochain calcul.
@@ -402,6 +427,20 @@ async function takeRequests(cache, known) {
   console.log(`Artistes proposés par l’appli : ${requests.length} (${summary || 'pas encore vérifiés'}).`)
 }
 
+/** Les artistes des boosters de festivals : identifiant → { name, genre, spotifyId }. */
+async function festivalArtists() {
+  const artists = new Map()
+  try {
+    for (const file of (await readdir(FESTIVALS_DIR)).filter((f) => f.endsWith('.json'))) {
+      const { days } = JSON.parse(await readText(`${FESTIVALS_DIR}/${file}`))
+      for (const artist of days.flatMap((d) => d.stages.flatMap((s) => s.artists))) artists.set(artist.id, artist)
+    }
+  } catch (err) {
+    console.log(`  ! Boosters de festivals : ${err.message}`)
+  }
+  return artists
+}
+
 /** Efface ces artistes du catalogue. */
 async function remove(ids) {
   const list = ids.map((id) => `"${id.replace(/"/g, '')}"`).join(',')
@@ -453,12 +492,16 @@ async function main() {
       console.log(`  ! Artistes proposés : ${err.message}`)
     }
   }
-  const ids = [...new Set([...rated, ...Object.keys(cache).filter((id) => cache[id].requested)])]
+  // Artistes des boosters de festivals (scripts/festivals.mjs) : déjà vérifiés, avec leur compte Spotify.
+  const festivals = await festivalArtists()
+  for (const [id, { name }] of festivals) (cache[id] ??= {}).name ??= name
+  const ids = [...new Set([...rated, ...Object.keys(cache).filter((id) => cache[id].requested), ...festivals.keys()])]
 
   console.log(
     `Catalogue : ${rated.length} artistes dans ${RARITY_FILE}, ${ids.length - rated.length} venus des recherches, ` +
       `${players.size} dans les collections.`,
   )
+  const accounts = await wikidataAccounts(ids.filter(isMbid))
   let spotifyDown = false
   let mbFailures = 0
   /** Venus des recherches dont le compte Spotify n'est pas prouvé : retirés du catalogue. */
@@ -506,8 +549,17 @@ async function main() {
       }
     }
 
-    // 2. Identifiant Spotify : fiche MusicBrainz, carte d'un joueur, sinon le même nom sur Spotify
-    entry.spotifyId ??= entry.mbSpotifyId ?? entry.playerSpotifyId ?? entry.requestSpotifyId
+    // 2. Identifiant Spotify : Wikidata, fiche MusicBrainz, carte d'un joueur, sinon le même nom sur Spotify
+    const account = accounts.get(id)
+    if (account && entry.spotifyId !== account && (!entry.spotifyId || entry.spotifyId === entry.mbSpotifyId)) {
+      if (entry.spotifyId) console.log(`  ${entry.name} : compte Spotify corrigé d'après Wikidata.`)
+      // Photos de l'autre compte : relues sur le bon.
+      Object.assign(entry, { spotifyId: account, images: [] })
+      delete entry.imagesAt
+      delete entry.spotifyUrl
+    }
+    entry.spotifyId ??=
+      festivals.get(id)?.spotifyId ?? entry.mbSpotifyId ?? entry.playerSpotifyId ?? entry.requestSpotifyId
     if (!entry.spotifyId && !entry.spotifyByNameAt && !spotifyDown && PROXY) {
       try {
         const found = await relay(`/artist?name=${encodeURIComponent(entry.name)}`)
@@ -551,7 +603,7 @@ async function main() {
       search: keys.join(' '),
       disambiguation: e.disambiguation?.slice(0, 300) ?? null,
       country: e.country ?? null,
-      genre: e.playerGenre ?? (id.startsWith('spotify:') && !e.disambiguation ? (/^dj\b/i.test(e.name) ? 'dj' : 'rap') : guessGenre(e)),
+      genre: e.playerGenre ?? festivals.get(id)?.genre ?? (id.startsWith('spotify:') && !e.disambiguation ? (/^dj\b/i.test(e.name) ? 'dj' : 'rap') : guessGenre(e)),
       spotify_id: e.spotifyId,
       spotify_url: e.spotifyUrl ?? `https://open.spotify.com/artist/${e.spotifyId}`,
       images: e.images ?? [],
@@ -572,7 +624,8 @@ async function main() {
   const dropped = new Set()
   for (const [spotifyId, same] of bySpotify) {
     if (same.length < 2) continue
-    const linked = (row) => cache[row.id].mbSpotifyId === spotifyId || row.id === `spotify:${spotifyId}`
+    const linked = (row) =>
+      accounts.get(row.id) === spotifyId || cache[row.id].mbSpotifyId === spotifyId || row.id === `spotify:${spotifyId}`
     const [keep] = [...same].sort((a, b) => Number(linked(b)) - Number(linked(a)) || (b.fans ?? 0) - (a.fans ?? 0))
     for (const row of same) if (row !== keep) dropped.add(row.id)
     console.log(`  Compte Spotify ${spotifyId} : gardé pour ${keep.name} [${keep.id.slice(0, 8)}], retiré de ${same.length - 1} homonyme(s).`)

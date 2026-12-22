@@ -11,6 +11,8 @@ const KEY = 'rapdex-festival'
 type Festival = {
   /** Le mode est ouvert sur l'écran d'ajout. On peut le quitter sans perdre sa sélection. */
   active: boolean
+  /** Booster de festival ouvert (editions.ts) ; absent : sélection libre. */
+  edition?: string
   /** Dans l'ordre où ils ont été touchés. */
   picks: NewCard[]
 }
@@ -23,7 +25,10 @@ const isPick = (value: unknown): value is NewCard => {
 function load(): Festival {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<Festival> | null
-    if (saved && Array.isArray(saved.picks)) return { active: saved.active === true, picks: saved.picks.filter(isPick) }
+    if (saved && Array.isArray(saved.picks)) {
+      const edition = typeof saved.edition === 'string' ? saved.edition : undefined
+      return { active: saved.active === true, edition, picks: saved.picks.filter(isPick) }
+    }
   } catch {
     // Valeur abîmée : on repart d'une sélection vide.
   }
@@ -46,6 +51,8 @@ export function useFestival() {
     ...festival,
     has: (id: string) => festival.picks.some((p) => p.id === id),
     setActive: (active: boolean) => setFestival((f) => ({ ...f, active })),
+    /** Ouvre le mode, avec le programme d'un festival ou sans (sélection libre). La sélection en cours reste. */
+    open: (edition?: string) => setFestival((f) => ({ ...f, active: true, edition })),
     add: (pick: NewCard) =>
       setFestival((f) => (f.picks.some((p) => p.id === pick.id) ? f : { ...f, picks: [...f.picks, pick] })),
     /** Photo ou décès trouvés après coup. */

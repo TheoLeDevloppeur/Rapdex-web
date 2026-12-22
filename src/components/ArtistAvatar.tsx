@@ -9,8 +9,8 @@ type Props = {
   genre: Genre
   /** L'artiste Spotify déjà connu (résultat de recherche). */
   spotify?: SpotifyArtist
-  /** Sinon, sa photo dans la base (carte de la collection), à défaut sur Spotify. */
-  lookup?: { id: string; spotifyId?: string }
+  /** Sinon, sa photo dans la base (carte de la collection), à défaut sur Spotify (sauf `catalogOnly`). */
+  lookup?: { id: string; spotifyId?: string; catalogOnly?: boolean }
   /** Photo de secours (ta photo du concert, photo Wikimedia). */
   fallback?: string
 }
@@ -21,7 +21,12 @@ type Props = {
  * en petite pastille de couleur.
  */
 export function ArtistAvatar({ name, genre, spotify, lookup, fallback }: Props) {
-  const found = useCardSpotify({ id: lookup?.id, name, spotifyId: lookup?.spotifyId }, !spotify && lookup !== undefined)
+  const found = useCardSpotify(
+    { id: lookup?.id, name, spotifyId: lookup?.spotifyId },
+    !spotify && lookup !== undefined,
+    true,
+    !lookup?.catalogOnly,
+  )
   const artist = spotify ?? found ?? undefined
   const src = (artist && spotifyThumb(artist)) || fallback
   return (

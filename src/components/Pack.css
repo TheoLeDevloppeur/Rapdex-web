@@ -1,6 +1,9 @@
 /* Paquet du mode festival (Pack.tsx) : un sachet soudé en haut et en bas, imprimé d'une scène de concert. */
 .pack {
   --s: 1;
+  /* Couleur du sachet, et sa version sombre (foule du fond) */
+  --pk: var(--volt);
+  --pk-dark: #4b5420;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -22,7 +25,7 @@
   content: '';
   position: absolute;
   inset: -70px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--volt) 24%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pk) 24%, transparent), transparent);
 }
 
 /* ---------- Soudures : striées, bord cranté ---------- */
@@ -31,7 +34,7 @@
   height: 26px;
   background:
     repeating-linear-gradient(90deg, rgba(11, 11, 15, 0.28) 0 1.5px, transparent 1.5px 5px),
-    linear-gradient(rgba(255, 255, 255, 0.4), transparent 40%, rgba(0, 0, 0, 0.2)), var(--volt);
+    linear-gradient(rgba(255, 255, 255, 0.4), transparent 40%, rgba(0, 0, 0, 0.2)), var(--pk);
 }
 
 .pack-top {
@@ -52,7 +55,7 @@
   align-items: center;
   height: 300px;
   padding-top: 16px;
-  background: linear-gradient(#0d0d14, #1b1c22 50%, #4b5420 72%, var(--volt) 90%);
+  background: linear-gradient(#0d0d14, #1b1c22 50%, var(--pk-dark) 72%, var(--pk) 90%);
   color: var(--papier);
   overflow: hidden;
   text-align: center;
@@ -107,8 +110,8 @@
 }
 
 .pack-far {
-  fill: #4b5420;
-  stroke: #4b5420;
+  fill: var(--pk-dark);
+  stroke: var(--pk-dark);
   stroke-width: 0;
 }
 
@@ -121,9 +124,56 @@
 .pack-count {
   position: absolute;
   inset: auto 0 11px;
-  color: var(--volt);
+  color: var(--pk);
   font: 700 13px/1 var(--mono);
   letter-spacing: 0.02em;
+}
+
+/* ---------- Booster d'un festival (editions.ts) : sa couleur, son année, des flammes derrière la foule ---------- */
+.pack-edition {
+  --pk-dark: color-mix(in srgb, var(--pk) 42%, var(--encre));
+}
+
+.pack-edition .pack-body {
+  background: linear-gradient(#0d0d14, #1c1416 55%, var(--pk-dark));
+}
+
+.pack-edition .pack-lights {
+  background:
+    conic-gradient(from 180deg at 12% -6%, transparent 314deg, color-mix(in srgb, var(--pk) 70%, transparent) 318deg 325deg, transparent 330deg),
+    conic-gradient(from 180deg at 88% -6%, transparent 30deg, color-mix(in srgb, var(--pk) 70%, transparent) 35deg 42deg, transparent 46deg),
+    conic-gradient(from 180deg at 50% -10%, transparent 340deg, rgba(255, 205, 90, 0.6) 345deg 351deg, transparent 356deg),
+    conic-gradient(from 180deg at 50% -10%, transparent 4deg, rgba(255, 205, 90, 0.6) 9deg 15deg, transparent 20deg);
+}
+
+.pack-edition .pack-far {
+  --pk-dark: color-mix(in srgb, var(--pk) 26%, var(--encre));
+}
+
+.pack-year {
+  position: relative;
+  margin-top: 2px;
+  color: #ffd35c;
+  font: 400 60px/1 var(--display);
+}
+
+.pack-flames {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 190px;
+}
+
+.pack-flames path:nth-child(1) {
+  fill: color-mix(in srgb, var(--pk) 60%, var(--encre));
+}
+
+.pack-flames path:nth-child(2) {
+  fill: var(--pk);
+}
+
+.pack-flames path:nth-child(3) {
+  fill: #ffb02e;
 }
 
 /* ---------- Le plastique : bords bombés, plis, et un reflet qui passe ---------- */

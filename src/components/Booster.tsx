@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import type { Artist } from '../lib/artist'
 import { badgesText, type Badge } from '../lib/badges'
+import type { Edition } from '../lib/editions'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { RARITY_LABELS } from '../lib/rarity'
 import { Card } from './Card'
@@ -16,6 +17,8 @@ export type BoosterInfo = {
   /** Artistes déjà dans la collection : un concert de plus, pas de carte dans le paquet. */
   again: { id: string; name: string; timesSeen: number }[]
   badges: Badge[]
+  /** Booster d'un festival : le paquet est à ses couleurs. */
+  edition?: Edition
 }
 
 type Props = {
@@ -38,7 +41,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : 
  * directement le résumé. Reprend la scène de Reveal (rayons, halo, carte qui se retourne).
  */
 export function Booster(props: Props) {
-  const { cards } = props.info
+  const { cards, edition } = props.info
   const [reduced] = useState(prefersReducedMotion)
   const [unlockedAt] = useState(() => new Date().toISOString())
   const [step, setStep] = useState<'pack' | 'torn' | 'cards' | 'summary'>(cards.length > 0 ? 'pack' : 'summary')
@@ -91,14 +94,14 @@ export function Booster(props: Props) {
       role="dialog"
       aria-modal="true"
       aria-label="Ouverture de tes cartes"
-      style={{ '--g': inPack ? 'var(--volt)' : `var(--${artist.rarity})` } as CSSProperties}
+      style={{ '--g': inPack ? (edition?.color ?? 'var(--volt)') : `var(--${artist.rarity})` } as CSSProperties}
       onClick={advance}
     >
       <div className="rv-stage" aria-hidden="true">
         <div className="burst" />
         <div className="halo" />
         {inPack ? (
-          <Pack label={plural(cards.length, 'nouvelle carte', 'nouvelles cartes')} />
+          <Pack label={plural(cards.length, 'nouvelle carte', 'nouvelles cartes')} edition={edition} />
         ) : (
           <div key={artist.id} className="flip">
             {/* Les cartes qui attendent dessous */}
@@ -161,6 +164,7 @@ function Summary({ info, unlockedAt, onAnother, onUndo }: Props & { unlockedAt: 
   return (
     <div className="reveal booster summary" role="dialog" aria-modal="true" aria-labelledby="summary-title">
       <div className="bo-content">
+        {info.edition && <p className="t-label bo-edition">{info.edition.name}</p>}
         <h2 id="summary-title">
           {cards.length > 0
             ? plural(cards.length, 'nouvelle carte', 'nouvelles cartes')
