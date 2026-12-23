@@ -1,4 +1,28 @@
 {
+  "13Jenaya": {
+    "mbid": "66434c35-f05c-4992-9a84-f4022c8e220d",
+    "mbName": "13Jenaya",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "1PLIKÉ140": {
+    "mbid": "012da0e5-f3cd-40bf-913d-25cc973d0408",
+    "mbName": "1PLIKÉ140",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "1T1": {
+    "mbid": "9f35190f-0501-4f5c-b5a1-24a878aca76e",
+    "mbName": "1T1",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "21 Savage": {
     "mbid": "37b2cb82-ef79-4d46-a184-a549450aa231",
     "mbName": "21 Savage",
@@ -40,6 +64,33 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "47Ter": {
+    "mbid": "d3812f13-0962-42a8-bbcd-0e64c873b2eb",
+    "mbName": "47Ter",
+    "fromSearch": true,
+    "deezerId": 11933635,
+    "deezerName": "47ter",
+    "fans": 317035,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:17.285Z",
+    "concerts": [
+      4,
+      0,
+      7
+    ],
+    "measuredAt": "2026-12-23T11:16:17.461Z",
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "4Keus": {
+    "mbid": "737f3cae-720c-4ba7-825d-d1274bf1b54d",
+    "mbName": "4Keus",
+    "fromSearch": true,
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "50 Cent": {
     "mbid": "8e68819d-71be-4e7d-b41d-f1df81b01d3f",
     "mbName": "50 Cent",
@@ -61,6 +112,14 @@
     "wikipedias": 112,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "63KLUF": {
+    "mbid": "76710148-4b13-4dd3-ab23-d487ee0f4065",
+    "mbName": "63KLUF",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "63OG": {
     "mbid": "c585b926-bdda-4515-b4c4-8c0d436f72bd",
@@ -104,6 +163,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Absolem": {
+    "mbid": "730b5039-9b4e-4326-a1f7-12af7ea8a5bd",
+    "mbName": "Absolem",
+    "fromSearch": true,
+    "deezerId": 11047402,
+    "deezerName": "Absolem",
+    "fans": 4786,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:02.041Z",
+    "concerts": [
+      2,
+      1,
+      3
+    ],
+    "measuredAt": "2026-12-23T11:17:02.222Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Addison Rae": {
     "mbid": "610b71d9-fa78-47d6-9073-083922e73840",
     "mbName": "Addison Rae",
@@ -121,7 +199,7 @@
     "measuredAt": "2026-12-22T11:04:03.713Z",
     "wikipedias": 42,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Adele": {
     "mbid": "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493",
@@ -140,7 +218,26 @@
     "measuredAt": "2026-12-22T11:04:05.521Z",
     "wikipedias": 138,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Adés The Planet": {
+    "mbid": "060775b7-375c-45f0-8a50-27847708d61d",
+    "mbName": "Adés The Planet",
+    "fromPlayers": true,
+    "deezerId": 222154085,
+    "deezerName": "ADÉS THE PLANET",
+    "fans": 6826,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:14:48.629Z",
+    "concerts": [
+      2,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:14:48.749Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Agoria": {
     "mbid": "90ba97be-5daf-4365-8704-9a74b780591b",
@@ -181,7 +278,34 @@
     "measuredAt": "2026-12-22T11:04:06.052Z",
     "wikipedias": 1,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Aknose": {
+    "mbid": "cb9a76f5-a8e2-4422-a3fe-ec16ccdfc93c",
+    "mbName": "Aknose",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Al-Walid": {
+    "mbid": "6f5f7155-1ec5-42c2-b885-6597778e97ec",
+    "mbName": "Al-Walid",
+    "fromSearch": true,
+    "deezerId": 265449832,
+    "deezerName": "Al-Walid",
+    "fans": 4670,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:44.544Z",
+    "concerts": [
+      2,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:17:44.634Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Alpha Wann": {
     "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680",
@@ -312,6 +436,41 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Ascendant Vierge": {
+    "mbid": "526ae1b5-6a34-4603-9f75-493c904c9478",
+    "mbName": "Ascendant Vierge",
+    "fromSearch": true,
+    "deezerId": 69814182,
+    "deezerName": "ascendant vierge",
+    "fans": 28547,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:37.680Z",
+    "concerts": [
+      4,
+      2,
+      6
+    ],
+    "measuredAt": "2026-12-23T11:15:37.817Z",
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Asdek": {
+    "mbid": "8936dcce-3cab-4934-b1c8-307ae1b9ddd6",
+    "mbName": "Asdek",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Attachingboy": {
+    "mbid": "6da32a03-7152-49aa-b45e-bbae8f615ae1",
+    "mbName": "Attachingboy",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Avenged Sevenfold": {
     "mbid": "24e1b53c-3085-4581-8472-0b0088d2508c",
     "mbName": "Avenged Sevenfold",
@@ -375,6 +534,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Azyr": {
+    "mbid": "beed85a2-8c83-4557-bdd8-3e91074a1c70",
+    "mbName": "Azyr",
+    "fromSearch": true,
+    "deezerId": 124492192,
+    "deezerName": "Azyr",
+    "fans": 2284,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:44.706Z",
+    "concerts": [
+      8,
+      10,
+      15
+    ],
+    "measuredAt": "2026-12-23T11:15:45.413Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Bad Bunny": {
     "mbid": "89aa5ecb-59ad-46f5-b3eb-2d424e941f19",
     "mbName": "Bad Bunny",
@@ -397,6 +575,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Bana C4": {
+    "mbid": "42878088-969e-4b00-949b-5748028047e9",
+    "mbName": "Bana C4",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Beats by Luca": {
     "mbid": "66d8b82b-6c11-48c6-bee4-d7c0130a6750",
     "mbName": "Beats by Luca",
@@ -414,7 +600,23 @@
     "measuredAt": "2026-12-22T11:04:06.647Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Bedry": {
+    "mbid": "bbfda332-f0b3-4499-bb8a-4c2571999666",
+    "mbName": "Bedry",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Bekar": {
+    "mbid": "f5868fbb-f2a6-43ce-be63-fd0232385a31",
+    "mbName": "Bekar",
+    "fromSearch": true,
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Beyoncé": {
     "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8",
@@ -543,7 +745,26 @@
     "measuredAt": "2026-12-22T11:04:07.274Z",
     "wikipedias": 15,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Bloody$anji": {
+    "mbid": "916aa2c6-81ed-48d6-a57c-9591fc381949",
+    "mbName": "Bloody$anji",
+    "fromPlayers": true,
+    "deezerId": 61187702,
+    "deezerName": "BLOODY$ANJI",
+    "fans": 8204,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:20.362Z",
+    "concerts": [
+      1,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:20.473Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Bob Sinclar": {
     "mbid": "f9ab44f1-7b19-4ecb-830c-403abcf36cd1",
@@ -633,6 +854,22 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Boutcha Bwa": {
+    "mbid": "97124f9e-5d07-45c0-9845-5dcae4dd8b5c",
+    "mbName": "Boutcha Bwa",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Brazy": {
+    "mbid": "aed38b5f-b6f1-47e0-8787-b2057568a83e",
+    "mbName": "Brazy",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Bruno Mars": {
     "mbid": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
     "mbName": "Bruno Mars",
@@ -696,6 +933,33 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Busta Rhymes": {
+    "mbid": "10a9ff92-9637-4498-afea-7044b2ab0dc0",
+    "mbName": "Busta Rhymes",
+    "fromSearch": true,
+    "wikipedias": 54,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Byørn": {
+    "mbid": "7ee479ba-543a-4a18-b42e-7bef0f249c18",
+    "mbName": "Byørn",
+    "fromSearch": true,
+    "deezerId": 198632607,
+    "deezerName": "BYØRN",
+    "fans": 1472,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:32.431Z",
+    "concerts": [
+      34,
+      43,
+      4
+    ],
+    "measuredAt": "2026-12-23T11:17:34.922Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Caballero & JeanJass": {
     "mbid": "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b",
     "mbName": "Caballero & JeanJass",
@@ -739,6 +1003,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Camille Yembe": {
+    "mbid": "69105e65-6adc-4364-bf61-bcb3fbd1256a",
+    "mbName": "Camille Yembe",
+    "fromSearch": true,
+    "deezerId": 9538248,
+    "deezerName": "Camille Yembe",
+    "fans": 12131,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:18:18.311Z",
+    "concerts": [
+      17,
+      14,
+      3
+    ],
+    "measuredAt": "2026-12-23T11:18:19.001Z",
+    "wikipedias": 4,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Captaine Roshi": {
     "mbid": "28dd4e98-4b84-4497-ab08-02a54740ccc1",
     "wikidata": "Q111021409",
@@ -759,6 +1042,25 @@
     "wikipedias": 2,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Carbonne": {
+    "mbid": "4bcc2994-795c-4100-b64d-4e6d701b0e33",
+    "mbName": "Carbonne",
+    "fromSearch": true,
+    "deezerId": 98775702,
+    "deezerName": "Carbonne",
+    "fans": 146916,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:19.545Z",
+    "concerts": [
+      1,
+      7,
+      4
+    ],
+    "measuredAt": "2026-12-23T11:18:19.653Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Cardi B": {
     "mbid": "2f3c4d70-0462-40da-bba3-0aec5772c556",
@@ -821,7 +1123,7 @@
     "measuredAt": "2026-12-22T11:04:08.529Z",
     "wikipedias": 163,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Central Cee": {
     "mbid": "b0337af1-8d93-4671-b6c9-ba306bf942bf",
@@ -845,6 +1147,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Changeline": {
+    "mbid": "7d4c99fa-e3c5-4ac5-aa66-d5a9b74de041",
+    "mbName": "Changeline",
+    "fromSearch": true,
+    "deezerId": 156785852,
+    "deezerName": "Changeline",
+    "fans": 7605,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:47.010Z",
+    "concerts": [
+      8,
+      4,
+      2
+    ],
+    "measuredAt": "2026-12-23T11:15:47.092Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Charlotte de Witte": {
     "mbid": "1de4e373-e597-4087-bf3d-256ec597749e",
     "mbName": "Charlotte de Witte",
@@ -866,6 +1187,22 @@
     "wikipedias": 16,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Cherry Pie": {
+    "mbid": "a658056d-3afa-4f43-88eb-e7c8c03271be",
+    "mbName": "Cherry Pie",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Chily": {
+    "mbid": "93b299a2-130d-44ee-b76e-4979fe9277e9",
+    "mbName": "Chily",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Chris Lorenzo": {
     "mbid": "f491ebd7-5e18-4961-aaaf-e6210f387f1f",
@@ -914,15 +1251,15 @@
     "fromPlayers": true,
     "deezerId": 11907,
     "deezerName": "Christophe Maé",
-    "fans": 1117160,
+    "fans": 1118627,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:18.444Z",
+    "fansAt": "2026-12-23T11:14:06.376Z",
     "concerts": [
       18,
       1,
       15
     ],
-    "measuredAt": "2026-12-17T10:49:19.339Z",
+    "measuredAt": "2026-12-23T11:14:07.083Z",
     "wikipedias": 18,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
@@ -933,15 +1270,15 @@
     "fromPlayers": true,
     "deezerId": 9568982,
     "deezerName": "Cigarettes After Sex",
-    "fans": 924482,
+    "fans": 925818,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:15.715Z",
+    "fansAt": "2026-12-23T11:14:07.300Z",
     "concerts": [
       0,
       24,
       45
     ],
-    "measuredAt": "2026-12-17T10:49:17.788Z",
+    "measuredAt": "2026-12-23T11:14:09.491Z",
     "wikipedias": 36,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
@@ -985,7 +1322,7 @@
     "measuredAt": "2026-12-22T11:04:09.082Z",
     "wikipedias": 63,
     "death": "2022-09-28",
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Craig Craig": {
     "mbid": "1762233c-5cbb-4c36-9ae2-398d479aa2a6",
@@ -1004,7 +1341,26 @@
     "measuredAt": "2026-12-22T11:04:09.667Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Creeds": {
+    "mbid": "8ed48170-3745-4ef5-9f3a-8c6245a626ae",
+    "mbName": "Creeds",
+    "fromSearch": true,
+    "deezerId": 6280970,
+    "deezerName": "Creeds",
+    "fans": 21780,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:49.731Z",
+    "concerts": [
+      6,
+      7,
+      14
+    ],
+    "measuredAt": "2026-12-23T11:17:50.429Z",
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "D-Frek": {
     "mbid": "1d6be11c-ac83-43ca-b4b6-e0d1f9529bb4",
@@ -1023,7 +1379,7 @@
     "measuredAt": "2026-12-22T11:04:10.273Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "D‐Block & S‐te‐Fan": {
     "mbid": "c81fd471-e2bd-4c7e-9b0a-fd893e74e523",
@@ -1042,7 +1398,7 @@
     "measuredAt": "2026-12-22T11:04:10.885Z",
     "wikipedias": 11,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Dadju": {
     "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe",
@@ -1065,6 +1421,25 @@
     "wikipedias": 12,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Dakeez": {
+    "mbid": "4cc56673-0e75-419d-b29c-56974c5c8986",
+    "mbName": "Dakeez",
+    "fromSearch": true,
+    "deezerId": 53565962,
+    "deezerName": "DAKEEZ",
+    "fans": 17213,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:43.397Z",
+    "concerts": [
+      2,
+      2,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:17:43.518Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Damso": {
     "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
@@ -1110,6 +1485,33 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Danitsa": {
+    "mbid": "0426faab-8367-428f-87d4-de8af0dd0a97",
+    "mbName": "Danitsa",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Darlingchouchou": {
+    "mbid": "b73088a1-70c5-4dc7-9299-000770c07e21",
+    "mbName": "Darlingchouchou",
+    "fromSearch": true,
+    "deezerId": 213788957,
+    "deezerName": "Darlingchouchou",
+    "fans": 4508,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:50.973Z",
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:17:51.083Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Dave": {
     "mbid": "f93bac9e-b20a-403e-abc9-06a2fc151df1",
     "wikidata": "Q27909736",
@@ -1148,7 +1550,7 @@
     "measuredAt": "2026-12-22T11:04:11.515Z",
     "wikipedias": 136,
     "death": "2016-01-10",
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "David Guetta": {
     "mbid": "302bd7b9-d012-4360-897a-93b00c855680",
@@ -1171,6 +1573,22 @@
     "wikipedias": 91,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Dcamp": {
+    "mbid": "cbfffeb3-c5f8-4678-9cd4-b5489d35c21e",
+    "mbName": "Dcamp",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Demae": {
+    "mbid": "5323e27d-ea62-4af4-883e-1c33a25f417a",
+    "mbName": "Demae",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Denzel Curry": {
     "mbid": "5f95440d-7737-4a36-9bcf-c05337f7129b",
@@ -1316,9 +1734,9 @@
       0
     ],
     "measuredAt": "2026-12-22T11:04:12.064Z",
-    "wikipedias": 79,
+    "wikipedias": 81,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Disiz": {
     "mbid": "daba3096-88f2-4322-9b00-10938b0220b8",
@@ -1341,6 +1759,14 @@
     "wikipedias": 8,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "DJ Killerz": {
+    "mbid": "b5548412-9558-4607-bc24-196b55149599",
+    "mbName": "DJ Killerz",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "DJ Snake": {
     "mbid": "31445b1e-96f3-4c7f-84ec-dd02e647e690",
@@ -1387,6 +1813,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Django": {
+    "mbid": "30af2286-6617-4029-b623-345eae2fc801",
+    "mbName": "Django",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Doechii": {
     "mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
     "mbName": "Doechii",
@@ -1431,6 +1865,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Doria": {
+    "mbid": "9c3219fe-c81a-4dbd-9bc5-89cfa7421944",
+    "mbName": "Doria",
+    "fromSearch": true,
+    "deezerId": 1155427,
+    "deezerName": "Doria",
+    "fans": 34936,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:54.122Z",
+    "concerts": [
+      0,
+      0,
+      3
+    ],
+    "measuredAt": "2026-12-23T11:15:54.264Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Döria": {
     "mbid": "1ac853d2-f97d-42fa-9206-5fbbeaf0cf0a",
     "mbName": "Döria",
@@ -1467,7 +1920,7 @@
     "measuredAt": "2026-12-22T11:04:12.715Z",
     "wikipedias": 7,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Drake": {
     "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
@@ -1512,6 +1965,44 @@
     "wikipedias": 116,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Ebony": {
+    "mbid": "0fc76b14-2181-4bc8-a868-168f41b9b7e5",
+    "mbName": "Ebony",
+    "fromSearch": true,
+    "deezerId": 202251867,
+    "deezerName": "Ebony Cham",
+    "fans": 342,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:20.740Z",
+    "concerts": [
+      15,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:18:20.832Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Ego8": {
+    "mbid": "62526c12-37f6-4ea9-ba35-9569014b5bdf",
+    "mbName": "Ego8",
+    "fromSearch": true,
+    "deezerId": 159028522,
+    "deezerName": "ego8",
+    "fans": 70,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:10.461Z",
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:18:10.529Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Electric Callboy": {
     "mbid": "cf075492-d880-4afc-b87b-d6b03e33dacc",
@@ -1570,6 +2061,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "ElGrandeToto": {
+    "mbid": "49487c06-ec80-470d-9f97-e80649a05b90",
+    "mbName": "ElGrandeToto",
+    "fromSearch": true,
+    "deezerId": 52463032,
+    "deezerName": "ElGrandeToto",
+    "fans": 574064,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:30.982Z",
+    "concerts": [
+      2,
+      2,
+      3
+    ],
+    "measuredAt": "2026-12-23T11:15:31.045Z",
+    "wikipedias": 7,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Eminem": {
     "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
     "mbName": "Eminem",
@@ -1591,6 +2101,41 @@
     "wikipedias": 175,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Emma'a": {
+    "mbid": "e4535919-4afa-4d23-9b37-146610724393",
+    "mbName": "Emma'a",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Encore Une Autre": {
+    "mbid": "2d4bbae8-2e9a-455c-87ba-089cf844891d",
+    "mbName": "Encore Une Autre",
+    "fromSearch": true,
+    "deezerId": 309692451,
+    "deezerName": "encore une autre",
+    "fans": 370,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:09.385Z",
+    "concerts": [
+      2,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:18:09.475Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Enny": {
+    "mbid": "42ac4e20-b10d-4d95-a103-b749fe386a19",
+    "mbName": "Enny",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "EsDeeKid": {
     "mbid": "3d253cbd-fb66-4752-a8d1-f9b0db75bcea",
@@ -1667,6 +2212,49 @@
     "death": null,
     "wikiAt": "2026-12-20T09:59:58.413Z"
   },
+  "Eva": {
+    "mbid": "f3a2cc8a-7a6d-4ba4-a04a-3f6b18b64e01",
+    "mbName": "Eva",
+    "fromSearch": true,
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Eve La Marka": {
+    "mbid": "111e4491-7189-4723-8a52-bbc2a18eb4a0",
+    "mbName": "Eve La Marka",
+    "fromSearch": true,
+    "deezerId": 327301041,
+    "deezerName": "Eve La Marka",
+    "fans": 10424,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:16:23.972Z",
+    "concerts": [
+      4,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:16:24.061Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Fallon": {
+    "mbid": "276265de-12c8-4837-b32f-0c83a098cf0f",
+    "mbName": "Fallon",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Fanny J": {
+    "mbid": "bb617b9e-219a-4304-a3e7-32b367acee07",
+    "mbName": "Fanny J",
+    "fromSearch": true,
+    "wikipedias": 4,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Fatal Bazooka": {
     "mbid": "9b1caaca-7617-4b6c-beb9-5470457fa765",
     "mbName": "Fatal Bazooka",
@@ -1708,6 +2296,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Finessekid": {
+    "mbid": "01fda14b-d37a-4e70-b6e6-0df2e0a11256",
+    "mbName": "Finessekid",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Folamour": {
     "mbid": "6aa08af3-d00b-4de9-afa0-96aa1decad9e",
     "mbName": "Folamour",
@@ -1726,6 +2322,33 @@
     "wikipedias": 0,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Folie's": {
+    "mbid": "e132494a-9138-49b4-a64e-874974729ef1",
+    "mbName": "Folie's",
+    "fromSearch": true,
+    "deezerId": 133155862,
+    "deezerName": "Folie's",
+    "fans": 30316,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:16:30.130Z",
+    "concerts": [
+      7,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:16:30.253Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Franglish": {
+    "mbid": "ad29aaaf-c93b-4841-8730-380a2c85986a",
+    "mbName": "Franglish",
+    "fromSearch": true,
+    "wikipedias": 5,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Frank Ocean": {
     "mbid": "e520459c-dff4-491d-a6e4-c97be35e0044",
@@ -1792,6 +2415,25 @@
     "wikipedias": 8,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Fresh laDouille": {
+    "mbid": "28209158-9ec6-4395-801a-259447857ea8",
+    "mbName": "Fresh laDouille",
+    "fromSearch": true,
+    "deezerId": 101739872,
+    "deezerName": "Fresh laDouille",
+    "fans": 473073,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:32.358Z",
+    "concerts": [
+      0,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-23T11:18:32.472Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Future": {
     "mbid": "48262e82-db9f-4a92-b650-dfef979b73ec",
@@ -1957,7 +2599,15 @@
     "measuredAt": "2026-12-22T11:04:13.264Z",
     "wikipedias": 1,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Gradur": {
+    "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760",
+    "mbName": "Gradur",
+    "fromSearch": true,
+    "wikipedias": 8,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Green Montana": {
     "mbid": "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c",
@@ -2050,15 +2700,15 @@
     "fromPlayers": true,
     "deezerId": 12422192,
     "deezerName": "Hatik",
-    "fans": 751355,
+    "fans": 751779,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:31.721Z",
+    "fansAt": "2026-12-23T11:14:09.638Z",
     "concerts": [
       1,
       1,
       1
     ],
-    "measuredAt": "2026-12-17T10:49:31.969Z",
+    "measuredAt": "2026-12-23T11:14:10.069Z",
     "wikipedias": 7,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
@@ -2084,6 +2734,14 @@
     "wikipedias": 6,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Hiro": {
+    "mbid": "fc8df64c-e669-4a79-813b-e77284e7d2e8",
+    "mbName": "Hiro",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Holy Priest": {
     "mbid": "64cb417c-d902-41c4-a9c0-6bac865738bf",
@@ -2147,6 +2805,52 @@
     "wikipedias": 0,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Huntrill": {
+    "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0",
+    "mbName": "Huntrill",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Hysta": {
+    "mbid": "8aad4574-7d51-4deb-a451-3caecff8d07b",
+    "mbName": "Hysta",
+    "fromSearch": true,
+    "deezerId": 62217332,
+    "deezerName": "Hysta",
+    "fans": 9550,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:37.297Z",
+    "concerts": [
+      5,
+      3,
+      5
+    ],
+    "measuredAt": "2026-12-23T11:17:37.403Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "I Hate Models": {
+    "mbid": "f9a4de7f-d3c6-4de8-8892-7aca52610edd",
+    "mbName": "I Hate Models",
+    "fromSearch": true,
+    "deezerId": 11199104,
+    "deezerName": "I Hate Models",
+    "fans": 28561,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:18.801Z",
+    "concerts": [
+      30,
+      33,
+      84
+    ],
+    "measuredAt": "2026-12-23T11:16:23.101Z",
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "IAM": {
     "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05",
@@ -2275,6 +2979,22 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Ino Casablanca": {
+    "mbid": "2b252c46-81f0-4177-9b0f-7771702b2ef2",
+    "mbName": "Ino Casablanca",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Isha": {
+    "mbid": "785498ee-99f4-4699-8caf-2c742e996559",
+    "mbName": "Isha",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "J. Cole": {
     "mbid": "875203e1-8e58-4b86-8dcb-7190faf411c5",
     "mbName": "J. Cole",
@@ -2297,6 +3017,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Jacidorex": {
+    "mbid": "997998ba-fc70-4f6b-9900-f1ac6d34b4bc",
+    "mbName": "Jacidorex",
+    "fromSearch": true,
+    "deezerId": 7727098,
+    "deezerName": "Jacidorex",
+    "fans": 5866,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:03.388Z",
+    "concerts": [
+      3,
+      4,
+      3
+    ],
+    "measuredAt": "2026-12-23T11:16:03.481Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Jamso": {
     "mbid": "53c803a6-b08f-4cbd-b395-e1a8f33b665e",
     "mbName": "Jamso",
@@ -2314,7 +3053,7 @@
     "measuredAt": "2026-12-22T11:04:13.897Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Jay-Z": {
     "mbid": "f82bcf78-5b69-4622-a5ef-73800768d9ac",
@@ -2344,15 +3083,15 @@
     "fromPlayers": true,
     "deezerId": 2236,
     "deezerName": "Jean-Louis Aubert",
-    "fans": 544124,
+    "fans": 544831,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:38.430Z",
+    "fansAt": "2026-12-23T11:14:10.210Z",
     "concerts": [
       9,
       52,
       1
     ],
-    "measuredAt": "2026-12-17T10:49:40.498Z",
+    "measuredAt": "2026-12-23T11:14:12.506Z",
     "wikipedias": 11,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
@@ -2363,18 +3102,42 @@
     "fromPlayers": true,
     "deezerId": 985109,
     "deezerName": "Jessie J",
-    "fans": 5099763,
+    "fans": 5100027,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:32.885Z",
+    "fansAt": "2026-12-23T11:14:12.718Z",
     "concerts": [
-      48,
-      20,
+      47,
+      21,
       18
     ],
-    "measuredAt": "2026-12-17T10:49:35.542Z",
+    "measuredAt": "2026-12-23T11:14:15.481Z",
     "wikipedias": 68,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
+  "Jessy Matador": {
+    "mbid": "47042e2b-351e-4256-89a4-ea9bfeec86d2",
+    "mbName": "Jessy Matador",
+    "fromSearch": true,
+    "wikipedias": 38,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Jeune Lion": {
+    "mbid": "64eead65-6c4c-4b1c-9bc9-5192cff90361",
+    "mbName": "Jeune Lion",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Jeune Morty": {
+    "mbid": "9b82187d-a7e9-4aab-956d-b1ec935844d2",
+    "mbName": "Jeune Morty",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Jimmy Cliff": {
     "mbid": "2caa54a7-b08c-41da-b892-3a41abe778be",
@@ -2393,7 +3156,7 @@
     "measuredAt": "2026-12-22T11:04:14.486Z",
     "wikipedias": 47,
     "death": "2025-11-24",
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Joé Dwèt Filé": {
     "mbid": "2c907ae4-162f-4b02-b86a-0aa8fec45c49",
@@ -2613,6 +3376,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Kaaz": {
+    "mbid": "cf832b73-c188-4f8c-a7d7-86effb8c38c3",
+    "mbName": "Kaaz",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Kalash Criminel": {
     "mbid": "f83c5385-84ae-413c-8057-18d2f4fcac67",
     "mbName": "Kalash Criminel",
@@ -2634,6 +3405,14 @@
     "wikipedias": 9,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Kany": {
+    "mbid": "f8dd186a-681f-454c-a6d5-c8fe6a8afe94",
+    "mbName": "Kany",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Kavinsky": {
     "mbid": "eb6de5f6-98f8-4b5a-bfdc-f87fa4936baa",
@@ -2802,6 +3581,14 @@
     ],
     "measuredAt": "2026-12-21T11:34:26.100Z"
   },
+  "Kim": {
+    "mbid": "62af0c91-16a6-4233-afc0-9594ae61ee7f",
+    "mbName": "Kim",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "King Von": {
     "mbid": "a542a08c-9434-4028-8da5-3120c4fdd3fb",
     "mbName": "King Von",
@@ -2819,7 +3606,7 @@
     "measuredAt": "2026-12-22T11:04:15.078Z",
     "wikipedias": 35,
     "death": "2020-11-06",
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Koba LaD": {
     "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1",
@@ -2843,6 +3630,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Konieur": {
+    "mbid": "840a10af-137f-44ab-8253-d37e27ed8a88",
+    "mbName": "Konieur",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Krill": {
     "mbid": "6f150bd2-d256-4438-b25f-91eba511ae83",
     "mbName": "Krill",
@@ -2851,16 +3646,24 @@
     "deezerName": "Krill",
     "fans": 493,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:19.713Z",
+    "fansAt": "2026-12-23T11:14:15.629Z",
     "concerts": [
       3,
       1,
       0
     ],
-    "measuredAt": "2026-12-17T10:49:19.977Z",
+    "measuredAt": "2026-12-23T11:14:16.078Z",
     "wikipedias": 1,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
+  "Kulturr": {
+    "mbid": "0b61a3a4-6431-4284-9ea4-e5a0d79ad968",
+    "mbName": "Kulturr",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Kungs": {
     "mbid": "a125cd83-a379-4935-a7ec-beaa778bad70",
@@ -2883,6 +3686,41 @@
     "wikipedias": 19,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Kwes E": {
+    "mbid": "4aa99d30-0fd5-49ab-b7fb-9a83a1986635",
+    "mbName": "Kwes E",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "kwn": {
+    "mbid": "2b6f07bc-79f0-4b30-bff0-412c2815a0f3",
+    "mbName": "kwn",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Kybba": {
+    "mbid": "1ce21562-47bc-43fa-9a4f-cebc18a56adf",
+    "mbName": "Kybba",
+    "fromSearch": true,
+    "deezerId": 10957698,
+    "deezerName": "Kybba",
+    "fans": 22207,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:47.910Z",
+    "concerts": [
+      10,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:16:48.007Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "L2B": {
     "mbid": "71359a06-8384-4f14-80df-833763af18a6",
@@ -2945,6 +3783,33 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "La Hasba22": {
+    "mbid": "9e03546b-6005-4350-aa84-ef2b58e937ac",
+    "mbName": "La Hasba22",
+    "fromPlayers": true,
+    "deezerId": 179187387,
+    "deezerName": "La Hasba22",
+    "fans": 149751,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:15:21.101Z",
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:21.192Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "La Kadrilla": {
+    "mbid": "d66969e7-277e-455f-8e96-bac76476a19b",
+    "mbName": "La Kadrilla",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "La Mano 1.9": {
     "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c",
     "mbName": "La Mano 1.9",
@@ -2974,15 +3839,15 @@
     "fromPlayers": true,
     "deezerId": 102357622,
     "deezerName": "La Rioule des Compagnons du Monde",
-    "fans": 3803,
+    "fans": 3834,
     "deezerVia": "nom",
-    "fansAt": "2026-12-17T10:49:14.965Z",
+    "fansAt": "2026-12-23T11:14:16.259Z",
     "concerts": [
       0,
       0,
       0
     ],
-    "measuredAt": "2026-12-17T10:49:15.214Z",
+    "measuredAt": "2026-12-23T11:14:16.663Z",
     "wikipedias": 0,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
@@ -3006,6 +3871,14 @@
     "wikipedias": 2,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "La Synesia": {
+    "mbid": "2bfd0f61-994a-41ea-9e7a-c76cec62a1c6",
+    "mbName": "La Synesia",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Lacrim": {
     "mbid": "10df38da-1292-4881-bd96-c6dfead3934b",
@@ -3118,6 +3991,49 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "LB aka Labat": {
+    "mbid": "11dceca3-6c90-449b-92d8-ab466ab045bc",
+    "mbName": "LB aka Labat",
+    "fromSearch": true,
+    "deezerId": 9935588,
+    "deezerName": "LB aka LABAT",
+    "fans": 2584,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:18:00.125Z",
+    "concerts": [
+      3,
+      10,
+      5
+    ],
+    "measuredAt": "2026-12-23T11:18:00.229Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Le Crime": {
+    "mbid": "f12513a6-e659-4ee6-9713-f214fdf87c1e",
+    "mbName": "Le Crime",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Le Jèm'ss": {
+    "mbid": "3a09c515-a25d-43b6-9ebc-b15292e69b2a",
+    "mbName": "Le Jèm'ss",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Le Rat Luciano": {
+    "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b",
+    "mbName": "Le Rat Luciano",
+    "fromSearch": true,
+    "wikipedias": 6,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Lefa": {
     "mbid": "04dd304d-9d27-4d64-85c5-4f9707fb8cac",
     "mbName": "Lefa",
@@ -3161,6 +4077,14 @@
     "wikipedias": 5,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Lewismelo": {
+    "mbid": "ec56255c-6bfe-4911-820a-c01ed2d8b824",
+    "mbName": "Lewismelo",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Lil Baby": {
     "mbid": "d42a5768-ada1-4fb6-85fd-f61aba6264e0",
@@ -3206,6 +4130,22 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Limsa d'Aulnay": {
+    "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed",
+    "mbName": "Limsa d'Aulnay",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "LinLin": {
+    "mbid": "db16e4f0-7086-46fe-88a4-f29a802c8bee",
+    "mbName": "LinLin",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Little Simz": {
     "mbid": "3cdb40fe-a63e-4bb9-b40d-17cda5f50979",
     "mbName": "Little Simz",
@@ -3227,6 +4167,22 @@
     "wikipedias": 30,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Loe Shimmy": {
+    "mbid": "ed411d15-00f4-4e56-b264-94e0d2f64ffe",
+    "mbName": "Loe Shimmy",
+    "fromSearch": true,
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Logobi GT": {
+    "mbid": "b9958e75-41ba-4d62-9edc-2af171e562cf",
+    "mbName": "Logobi GT",
+    "fromSearch": true,
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Lomepal": {
     "mbid": "5386511f-b7bd-4058-9b5e-2c5dc426e1c9",
@@ -3395,7 +4351,7 @@
     "measuredAt": "2026-12-22T11:04:15.685Z",
     "wikipedias": 6,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Lujipeka": {
     "mbid": "9389423b-8325-49d0-a273-952a561bf5ec",
@@ -3419,6 +4375,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Lushe": {
+    "mbid": "aaa50b0c-237f-445a-aba4-f08bd045c83e",
+    "mbName": "Lushe",
+    "fromSearch": true,
+    "deezerId": 264878232,
+    "deezerName": "Lushe",
+    "fans": 34749,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:26.451Z",
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:18:26.529Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Luv Resval": {
     "mbid": "324bc359-f062-46d9-a31a-9530b0483fe7",
     "mbName": "Luv Resval",
@@ -3440,6 +4415,38 @@
     "wikipedias": 5,
     "death": "2022-10-21",
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "LuzyQV": {
+    "mbid": "16f18506-1e69-43d1-80a4-e77f2cd03deb",
+    "mbName": "LuzyQV",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Lylah": {
+    "mbid": "04f5947d-fe18-4a74-850e-3101d69cacde",
+    "mbName": "Lylah",
+    "fromSearch": true,
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Lynnsha": {
+    "mbid": "6be43b8b-b9e9-4063-9f2f-8762d7de0028",
+    "mbName": "Lynnsha",
+    "fromSearch": true,
+    "wikipedias": 5,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Macklemore": {
+    "mbid": "b6d7ec94-830c-44dd-b699-ce66556b7e55",
+    "mbName": "Macklemore",
+    "fromSearch": true,
+    "wikipedias": 52,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Madeon": {
     "mbid": "fa1de503-aba7-41fa-a1ed-371b3e87a717",
@@ -3485,6 +4492,33 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Makala": {
+    "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806",
+    "mbName": "Makala",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Malaa": {
+    "mbid": "a0d47559-6ffc-464a-a4d6-30777e5c76f7",
+    "mbName": "Malaa",
+    "fromSearch": true,
+    "deezerId": 7871806,
+    "deezerName": "Malaa",
+    "fans": 35815,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:48.123Z",
+    "concerts": [
+      5,
+      7,
+      13
+    ],
+    "measuredAt": "2026-12-23T11:17:48.962Z",
+    "wikipedias": 4,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Marco Polo": {
     "mbid": "6de430ed-ccfe-49b4-be6e-5a5d300bf231",
     "mbName": "Marco Polo",
@@ -3502,7 +4536,7 @@
     "measuredAt": "2026-12-22T11:04:16.287Z",
     "wikipedias": 8,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Martin Garrix": {
     "mbid": "3e1f2ee4-16be-4406-bf18-6173840cf2b1",
@@ -3547,6 +4581,25 @@
     "wikipedias": 28,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Matrakk": {
+    "mbid": "f797ca2d-ebcd-4547-8f67-c7c1bff0b35a",
+    "mbName": "Matrakk",
+    "fromSearch": true,
+    "deezerId": 88068322,
+    "deezerName": "Matrakk",
+    "fans": 4643,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:17:58.106Z",
+    "concerts": [
+      2,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:17:58.220Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "MC Solaar": {
     "mbid": "bbbd2644-b4cb-4bb5-a442-315310f68a0b",
@@ -3653,6 +4706,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "MexikoDro": {
+    "mbid": "1d587dbe-1b53-46cc-a40e-fd81a036f07a",
+    "mbName": "MexikoDro",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Michael Jackson": {
     "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
     "deezerId": 259,
@@ -3689,24 +4750,51 @@
     "death": null,
     "wikiAt": "2026-12-21T11:35:05.220Z"
   },
+  "Miimii KDS": {
+    "mbid": "4b2ae833-22f4-417f-ae9b-31cff4a6ea4d",
+    "mbName": "Miimii KDS",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "MIKA": {
     "mbid": "8a9ac1cb-faae-434e-8d60-b139a3707dfc",
     "mbName": "MIKA",
     "fromPlayers": true,
     "deezerId": 6603,
     "deezerName": "MIKA",
-    "fans": 1080756,
+    "fans": 1081321,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:21.217Z",
+    "fansAt": "2026-12-23T11:14:16.817Z",
     "concerts": [
       64,
       20,
       54
     ],
-    "measuredAt": "2026-12-17T10:49:25.114Z",
+    "measuredAt": "2026-12-23T11:14:20.873Z",
     "wikipedias": 60,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
+  },
+  "Miki": {
+    "mbid": "c582bb96-3c61-4500-885b-bd8cb55acae6",
+    "mbName": "Miki",
+    "fromSearch": true,
+    "deezerId": 219251825,
+    "deezerName": "miki",
+    "fans": 59250,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:22.115Z",
+    "concerts": [
+      41,
+      23,
+      2
+    ],
+    "measuredAt": "2026-12-23T11:18:24.004Z",
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Mitsi Studio": {
     "mbid": "a9d675ee-be78-4160-b7a5-8fd94b75540a",
@@ -3725,7 +4813,7 @@
     "measuredAt": "2026-12-22T11:04:16.864Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Mochakk": {
     "mbid": "35321b91-98ca-4a78-b34f-cb113722eab9",
@@ -3748,6 +4836,41 @@
     "wikipedias": 4,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Monsieur Nov": {
+    "mbid": "39b9f98b-0cde-4aee-9f9f-72098ae2e6e3",
+    "mbName": "Monsieur Nov",
+    "fromPlayers": true,
+    "deezerId": 69800,
+    "deezerName": "Monsieur Nov",
+    "fans": 80269,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:14:57.853Z",
+    "concerts": [
+      1,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-23T11:14:57.944Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Mous-K": {
+    "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e",
+    "mbName": "Mous-K",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "N'Ken": {
+    "mbid": "75abee54-39f3-4a9a-b847-e1aa2909f230",
+    "mbName": "N'Ken",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Naps": {
     "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814",
@@ -3792,6 +4915,30 @@
     "wikipedias": 56,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Natanya": {
+    "mbid": "35521d07-4346-49f6-a40e-5b04b70f871e",
+    "mbName": "Natanya",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Natoxie": {
+    "mbid": "20f7dce6-a3be-41f3-b411-2ba97e26ef4c",
+    "mbName": "Natoxie",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Natte Visstick": {
+    "mbid": "174b89b6-01a1-4a2c-8dca-63707a82f68b",
+    "mbName": "Natte Visstick",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Naza": {
     "mbid": "465cc0d9-9429-471d-bc35-c3def57a9320",
@@ -3838,6 +4985,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "NeS": {
+    "mbid": "894080ed-9796-4de0-ad48-263046e500fb",
+    "mbName": "NeS",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Nicki Minaj": {
     "mbid": "1036b808-f58c-4a3e-b461-a2c4492ecf1b",
     "mbName": "Nicki Minaj",
@@ -3859,6 +5014,25 @@
     "wikipedias": 116,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Nico Moreno": {
+    "mbid": "82f2714c-f532-482a-859a-5b170901f9e9",
+    "mbName": "Nico Moreno",
+    "fromSearch": true,
+    "deezerId": 10201844,
+    "deezerName": "Nico Moreno",
+    "fans": 28516,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:15.001Z",
+    "concerts": [
+      13,
+      15,
+      34
+    ],
+    "measuredAt": "2026-12-23T11:18:17.028Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Nina Kraviz": {
     "mbid": "5dd3cf5b-474d-465a-a539-456d7e125ebc",
@@ -3882,6 +5056,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Nine Vicious": {
+    "mbid": "ec63abed-419c-45c8-a189-fb8e1b44f926",
+    "mbName": "Nine Vicious",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Ninho": {
     "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
     "mbName": "Ninho",
@@ -3903,6 +5085,14 @@
     "wikipedias": 8,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Nippa": {
+    "mbid": "464ffa17-1a40-4330-9a27-7a73ffa178de",
+    "mbName": "Nippa",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Niska": {
     "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
@@ -3926,6 +5116,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "NØNAME": {
+    "mbid": "19c8b59b-72aa-4589-9035-e356d574f642",
+    "mbName": "NØNAME",
+    "fromSearch": true,
+    "deezerId": 179637367,
+    "deezerName": "NØNAME",
+    "fans": 2249,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:01.081Z",
+    "concerts": [
+      4,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:16:01.196Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Nono La Grinta": {
     "mbid": "ef57061a-5919-4c3c-8905-ceb7615eb874",
     "mbName": "Nono La Grinta",
@@ -3945,6 +5154,52 @@
     "wikipedias": 2,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Notinbed": {
+    "mbid": "1854fd8e-445c-43fa-a9a8-2c19908210f6",
+    "mbName": "Notinbed",
+    "fromSearch": true,
+    "deezerId": 13909369,
+    "deezerName": "notinbed",
+    "fans": 5696,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:18:11.139Z",
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:18:11.224Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Novah": {
+    "mbid": "6b05b452-df0f-4742-bf88-c33f6df718e0",
+    "mbName": "Novah",
+    "fromSearch": true,
+    "deezerId": 1520778,
+    "deezerName": "Novah",
+    "fans": 1037,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:12.720Z",
+    "concerts": [
+      23,
+      29,
+      26
+    ],
+    "measuredAt": "2026-12-23T11:18:14.612Z",
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Ntaba 2 London": {
+    "mbid": "324608d0-0246-4eac-87b9-af9d903e62f4",
+    "mbName": "Ntaba 2 London",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Ofenbach": {
     "mbid": "1d81a1be-1b66-427d-9335-c777a259eadb",
@@ -3967,6 +5222,25 @@
     "wikipedias": 13,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Omaks": {
+    "mbid": "7f73438a-974f-4df7-aef2-be0898b055e8",
+    "mbName": "Omaks",
+    "fromSearch": true,
+    "deezerId": 98275262,
+    "deezerName": "Omaks",
+    "fans": 3252,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:36.097Z",
+    "concerts": [
+      3,
+      4,
+      5
+    ],
+    "measuredAt": "2026-12-23T11:17:36.199Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Orelsan": {
     "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
@@ -4007,7 +5281,7 @@
     "measuredAt": "2026-12-22T11:04:17.467Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Oxmo Puccino": {
     "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5",
@@ -4048,7 +5322,53 @@
     "measuredAt": "2026-12-22T11:04:18.065Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Panteros666": {
+    "mbid": "e5eec9a6-9193-4096-875a-bcbc47bc8fe9",
+    "mbName": "Panteros666",
+    "fromSearch": true,
+    "deezerId": 1028124,
+    "deezerName": "Panteros666",
+    "fans": 17216,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:01.920Z",
+    "concerts": [
+      4,
+      6,
+      4
+    ],
+    "measuredAt": "2026-12-23T11:18:02.020Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Part Time Killer": {
+    "mbid": "00eea55a-59f7-4f80-bb36-3a11dac0fa63",
+    "mbName": "Part Time Killer",
+    "fromSearch": true,
+    "deezerId": 470001,
+    "deezerName": "Part Time Killer",
+    "fans": 1778,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:58.699Z",
+    "concerts": [
+      3,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:17:58.761Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "PARTYOF2": {
+    "mbid": "75454e32-e184-4129-95de-61e19cfd2fef",
+    "mbName": "PARTYOF2",
+    "fromSearch": true,
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Paul Dinletir": {
     "mbid": "2d8ef80b-e23c-48d1-9894-be8bd7ac0cee",
@@ -4067,7 +5387,26 @@
     "measuredAt": "2026-12-22T11:04:18.665Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Paul Seul": {
+    "mbid": "9fab03c5-37fa-4f9c-9008-4f89d2b5426c",
+    "mbName": "Paul Seul",
+    "fromSearch": true,
+    "deezerId": 4317851,
+    "deezerName": "Paul Seul",
+    "fans": 1658,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:17:15.286Z",
+    "concerts": [
+      1,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-23T11:17:15.400Z",
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Peggy Gou": {
     "mbid": "4c41d78d-9dd5-430d-81ea-286052158293",
@@ -4090,6 +5429,14 @@
     "wikipedias": 19,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Perle Lama": {
+    "mbid": "3fe6cbcb-7fa3-4767-81f1-d3e424eff6cf",
+    "mbName": "Perle Lama",
+    "fromSearch": true,
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Petit Biscuit": {
     "mbid": "30ae6581-15ec-407b-b192-5f7b7ea214b2",
@@ -4130,7 +5477,7 @@
     "measuredAt": "2026-12-22T11:04:19.271Z",
     "wikipedias": 4,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Playboi Carti": {
     "mbid": "2baf3276-ed6a-4349-8d2e-f4601e7b2167",
@@ -4303,6 +5650,63 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "R2 [f4a81969]": {
+    "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b",
+    "mbName": "R2",
+    "fromPlayers": true,
+    "deezerId": 1103840,
+    "deezerName": "R2",
+    "fans": 4015,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:28.576Z",
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:28.689Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Rambo Goyard": {
+    "mbid": "55063b76-ad97-4c25-9ac6-b075d2c998b9",
+    "mbName": "Rambo Goyard",
+    "fromPlayers": true,
+    "deezerId": 127192072,
+    "deezerName": "Rambo goyard",
+    "fans": 21767,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:15:04.320Z",
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:04.440Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Rappeuses en Liberté": {
+    "mbid": "00b830b1-478a-436e-bc91-6db78c568f24",
+    "mbName": "Rappeuses en Liberté",
+    "fromSearch": true,
+    "deezerId": 149569902,
+    "deezerName": "Rappeuses en Liberté",
+    "fans": 356,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:15:38.849Z",
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:38.909Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Rema": {
     "mbid": "720c46ba-a0e4-4b58-aee2-3bd70c70901f",
     "mbName": "Rema",
@@ -4342,7 +5746,7 @@
     "measuredAt": "2026-12-22T11:04:20.502Z",
     "wikipedias": 33,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Renoi Sans Eau": {
     "mbid": "eebd953b-0316-4330-956f-339cf74b1d13",
@@ -4361,7 +5765,26 @@
     "measuredAt": "2026-12-22T11:04:21.068Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Richie Beats": {
+    "mbid": "5637439d-3aec-4bfc-8679-044aa30ae27b",
+    "mbName": "Richie Beats",
+    "fromSearch": true,
+    "deezerId": 301825091,
+    "deezerName": "Richie Beats",
+    "fans": 9,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:09.781Z",
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:16:09.903Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Rihanna": {
     "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
@@ -4446,7 +5869,15 @@
     "measuredAt": "2026-12-22T11:04:21.651Z",
     "wikipedias": 4,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "RnBoi": {
+    "mbid": "cbcf3a20-6178-4837-a37f-f4b6daaabd16",
+    "mbName": "RnBoi",
+    "fromSearch": true,
+    "wikipedias": 3,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Rohff": {
     "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823",
@@ -4536,6 +5967,44 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Rsko": {
+    "mbid": "0f3dd9b6-eb76-47c5-a350-4c4a70bfae1a",
+    "mbName": "Rsko",
+    "fromPlayers": true,
+    "deezerId": 9976422,
+    "deezerName": "Rsko",
+    "fans": 299121,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:14:49.900Z",
+    "concerts": [
+      2,
+      1,
+      2
+    ],
+    "measuredAt": "2026-12-23T11:14:49.994Z",
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Samuel Moriero": {
+    "mbid": "e63187de-c288-41db-86a2-d4d37e00e598",
+    "mbName": "Samuel Moriero",
+    "fromSearch": true,
+    "deezerId": 116832452,
+    "deezerName": "Samuel Moriero",
+    "fans": 2002,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:02.165Z",
+    "concerts": [
+      5,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:16:02.256Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Sasso": {
     "mbid": "610946f7-08db-4f4b-b603-c9956cda9a3f",
     "mbName": "Sasso",
@@ -4617,7 +6086,7 @@
     "measuredAt": "2026-12-22T11:04:22.281Z",
     "wikipedias": 5,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Sex Pistols": {
     "mbid": "e5db18cb-4b1f-496d-a308-548b611090d3",
@@ -4637,6 +6106,41 @@
     "wikipedias": 83,
     "death": null,
     "wikiAt": "2026-12-18T10:23:11.093Z"
+  },
+  "Shakalewa": {
+    "mbid": "092e0ed7-4e65-4264-adc1-42eefeaf0cd6",
+    "mbName": "Shakalewa",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Shallipopi": {
+    "mbid": "faea091e-7b38-471f-b5a2-68ba6929cdaa",
+    "mbName": "Shallipopi",
+    "fromSearch": true,
+    "wikipedias": 9,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Shannon": {
+    "mbid": "5d08322e-b9ab-4d45-9339-364d9d0d86e1",
+    "mbName": "Shannon",
+    "fromPlayers": true,
+    "deezerId": 207863077,
+    "deezerName": "Shannon",
+    "fans": 20398,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:15:05.906Z",
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:05.993Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Shay": {
     "mbid": "20b36b99-c141-4ff6-8dfd-c6d2d26bb424",
@@ -4660,6 +6164,33 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Shaydee's": {
+    "mbid": "334233fb-7349-49a1-b020-4a71b89cb565",
+    "mbName": "Shaydee's",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Shayne": {
+    "mbid": "817d31bf-143e-4148-93ab-4df3b6917442",
+    "mbName": "Shayne",
+    "fromPlayers": true,
+    "deezerId": 1247851,
+    "deezerName": "Shayne",
+    "fans": 7757,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:15:14.190Z",
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:14.270Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Sherifflazone": {
     "mbid": "4846d110-7a9d-473b-99ef-cbdf63212c69",
     "mbName": "Sherifflazone",
@@ -4678,6 +6209,25 @@
     "wikipedias": 0,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Sinik": {
+    "mbid": "023d37f7-4350-4bdb-863c-92af6bacbac7",
+    "mbName": "Sinik",
+    "fromSearch": true,
+    "deezerId": 751,
+    "deezerName": "Sinik",
+    "fans": 349547,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:11.568Z",
+    "concerts": [
+      2,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-23T11:16:11.657Z",
+    "wikipedias": 17,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Skepta": {
     "mbid": "38474d18-9204-4f60-a137-1fcc6750b869",
@@ -4723,6 +6273,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Sleepypierre": {
+    "mbid": "306c820d-90eb-4b53-b70c-2d8560d17373",
+    "mbName": "Sleepypierre",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Slimane": {
     "mbid": "26358518-6dac-4c5c-94d3-de849206097b",
     "mbName": "Slimane",
@@ -4764,6 +6322,44 @@
     "death": null,
     "wikiAt": "2026-12-18T10:23:11.093Z"
   },
+  "Smokedope2016": {
+    "mbid": "c1456889-98fb-4be6-9580-88dc6667fed2",
+    "mbName": "Smokedope2016",
+    "fromSearch": true,
+    "deezerId": 177866027,
+    "deezerName": "SMOKEDOPE2016",
+    "fans": 2807,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:45.856Z",
+    "concerts": [
+      27,
+      39,
+      4
+    ],
+    "measuredAt": "2026-12-23T11:17:47.783Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Sniper": {
+    "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9",
+    "mbName": "Sniper",
+    "fromSearch": true,
+    "deezerId": 460,
+    "deezerName": "Sniper",
+    "fans": 526856,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:16:46.593Z",
+    "concerts": [
+      2,
+      0,
+      1
+    ],
+    "measuredAt": "2026-12-23T11:16:46.715Z",
+    "wikipedias": 11,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Snoop Dogg": {
     "mbid": "f90e8b26-9e52-4669-a5c9-e28529c47894",
     "mbName": "Snoop Dogg",
@@ -4803,7 +6399,7 @@
     "measuredAt": "2026-12-22T11:04:22.881Z",
     "wikipedias": 1,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "So La Lune": {
     "mbid": "142b484a-599e-4009-a17d-f6107ab9b860",
@@ -4853,15 +6449,15 @@
     "fromPlayers": true,
     "deezerId": 5335252,
     "deezerName": "Sofiane Pamart",
-    "fans": 235307,
+    "fans": 235802,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:06.739Z",
+    "fansAt": "2026-12-23T11:14:21.121Z",
     "concerts": [
-      20,
-      29,
+      16,
+      33,
       23
     ],
-    "measuredAt": "2026-12-17T10:49:08.793Z",
+    "measuredAt": "2026-12-23T11:14:23.279Z",
     "wikipedias": 6,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
@@ -4909,6 +6505,14 @@
     "wikipedias": 17,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Spice": {
+    "mbid": "9bcbf327-72bf-4a66-a6ad-5e990565c16e",
+    "mbName": "Spice",
+    "fromSearch": true,
+    "wikipedias": 16,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Stormzy": {
     "mbid": "67fd5116-7a49-4abf-a34f-b08774128a7a",
@@ -5020,6 +6624,33 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Tayron Kwidan's": {
+    "mbid": "ebed45a3-fb96-4c9c-b6c6-4c578ef01593",
+    "mbName": "Tayron Kwidan's",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "TDJ": {
+    "mbid": "55c3f15a-8e17-434c-a442-b923a2906b34",
+    "mbName": "TDJ",
+    "fromSearch": true,
+    "deezerId": 3072021,
+    "deezerName": "TDJ",
+    "fans": 1298,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:07.676Z",
+    "concerts": [
+      4,
+      8,
+      6
+    ],
+    "measuredAt": "2026-12-23T11:18:07.800Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "TECHNO N TEQUILLA": {
     "mbid": "3094823d-d818-42cf-b475-e7c70cf4eebb",
     "mbName": "TECHNO N TEQUILLA",
@@ -5037,7 +6668,7 @@
     "measuredAt": "2026-12-22T11:04:23.446Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Tems": {
     "mbid": "5b2a8faa-ffee-4706-a1a8-58f109bc8ca2",
@@ -5061,6 +6692,17 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "TH": {
+    "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31",
+    "mbName": "TH",
+    "fromPlayers": true,
+    "deezerId": null,
+    "fans": 0,
+    "fansAt": "2026-12-23T11:14:56.041Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "The Jackson 5": {
     "mbid": "e5257dc5-1edd-4fca-b7e6-1158e00522c8",
     "mbName": "The Jackson 5",
@@ -5069,13 +6711,13 @@
     "deezerName": "The Jackson 5ive",
     "fans": 5307,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:36.308Z",
+    "fansAt": "2026-12-23T11:14:23.437Z",
     "concerts": [
       17,
       16,
-      23
+      22
     ],
-    "measuredAt": "2026-12-17T10:49:37.761Z",
+    "measuredAt": "2026-12-23T11:14:25.096Z",
     "wikipedias": 58,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
@@ -5119,7 +6761,7 @@
     "measuredAt": "2026-12-22T11:04:24.090Z",
     "wikipedias": 7,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Theodora": {
     "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46",
@@ -5142,6 +6784,14 @@
     "wikipedias": 6,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Theomaa": {
+    "mbid": "857a01e5-7393-46be-b6f9-21a860288191",
+    "mbName": "Theomaa",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Tiakola": {
     "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
@@ -5207,6 +6857,33 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "TK": {
+    "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f",
+    "mbName": "TK",
+    "fromPlayers": true,
+    "deezerId": 261065,
+    "deezerName": "TK",
+    "fans": 1365222,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:22.573Z",
+    "concerts": [
+      2,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:22.664Z",
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "TKS 2G": {
+    "mbid": "b1e92688-062d-4f04-9e4b-ecce38f95bde",
+    "mbName": "TKS 2G",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Todiefor": {
     "mbid": "7c8e4f6b-0c29-4427-aa19-d7795fa13a52",
     "mbName": "Todiefor",
@@ -5230,6 +6907,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Toera": {
+    "mbid": "26b3f16c-e8fd-4b00-ac32-3ee083f475de",
+    "mbName": "Toera",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Tom Cruise": {
     "mbid": "05701f26-2083-41fa-9549-22ef7714b0c3",
     "mbName": "Tom Cruise",
@@ -5247,7 +6932,7 @@
     "measuredAt": "2026-12-22T11:04:24.667Z",
     "wikipedias": 129,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Tom Hanks": {
     "mbid": "065d44ce-48cf-4b1c-85ad-555d0345ba6e",
@@ -5266,7 +6951,7 @@
     "measuredAt": "2026-12-22T11:04:25.275Z",
     "wikipedias": 137,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Travis Scott": {
     "mbid": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
@@ -5289,6 +6974,60 @@
     "wikipedias": 58,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Triangle des Bermudes": {
+    "mbid": "038c37b7-ba3e-4f07-8530-53e0df78cdfe",
+    "mbName": "Triangle des Bermudes",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Tribal Kush": {
+    "mbid": "38766ba2-4ad5-4392-9103-ef7970c8fa82",
+    "mbName": "Tribal Kush",
+    "fromSearch": true,
+    "deezerId": 13260801,
+    "deezerName": "Tribal Kush",
+    "fans": 9219,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:17:08.953Z",
+    "concerts": [
+      3,
+      1,
+      3
+    ],
+    "measuredAt": "2026-12-23T11:17:09.158Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Trinix": {
+    "mbid": "5a691568-a34e-4fd8-b031-01e4c9e36070",
+    "mbName": "Trinix",
+    "fromSearch": true,
+    "deezerId": 5355382,
+    "deezerName": "Trinix",
+    "fans": 97077,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:18:25.388Z",
+    "concerts": [
+      7,
+      4,
+      4
+    ],
+    "measuredAt": "2026-12-23T11:18:25.482Z",
+    "wikipedias": 2,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "TVLM": {
+    "mbid": "605435b2-59ee-492f-a522-eaf9d7646550",
+    "mbName": "TVLM",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Tyla": {
     "mbid": "45425c84-9092-4e2c-b732-e1d0280b580a",
@@ -5350,7 +7089,23 @@
     "measuredAt": "2026-12-22T11:04:25.876Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Urumi": {
+    "mbid": "b099f5b7-395c-40c4-a1aa-58e26af6cc14",
+    "mbName": "Urumi",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Uzi": {
+    "mbid": "3199ab57-2c93-430f-be56-1b407ee6b6c5",
+    "mbName": "Uzi",
+    "fromSearch": true,
+    "wikipedias": 4,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Vald": {
     "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859",
@@ -5393,6 +7148,14 @@
     "wikipedias": 0,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "VEN1": {
+    "mbid": "a65c7855-c9f4-41e7-baa8-781ad8cd3e48",
+    "mbName": "VEN1",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Vianney": {
     "mbid": "6270c326-e810-476a-bc90-8ab0ba5de61d",
@@ -5444,15 +7207,15 @@
     "fromPlayers": true,
     "deezerId": 11971,
     "deezerName": "Vitaa",
-    "fans": 1907322,
+    "fans": 1908622,
     "deezerVia": "musicbrainz",
-    "fansAt": "2026-12-17T10:49:30.938Z",
+    "fansAt": "2026-12-23T11:14:25.235Z",
     "concerts": [
       0,
-      6,
-      7
+      5,
+      8
     ],
-    "measuredAt": "2026-12-17T10:49:31.202Z",
+    "measuredAt": "2026-12-23T11:14:25.677Z",
     "wikipedias": 20,
     "death": null,
     "wikiAt": "2026-12-17T10:49:40.632Z"
@@ -5479,6 +7242,52 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Von Bikräv": {
+    "mbid": "68a77a31-a669-4513-b8a5-0a9ca149e22c",
+    "mbName": "Von Bikräv",
+    "fromSearch": true,
+    "deezerId": 11674147,
+    "deezerName": "Von Bikräv",
+    "fans": 6339,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:45.917Z",
+    "concerts": [
+      3,
+      3,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:45.990Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Vortek's": {
+    "mbid": "c99cc3ce-5126-4997-8efa-010ec6c96901",
+    "mbName": "Vortek's",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Waïv": {
+    "mbid": "93a605a1-46fd-4b54-8612-be27b2e69db9",
+    "mbName": "Waïv",
+    "fromSearch": true,
+    "deezerId": 87107512,
+    "deezerName": "Waïv",
+    "fans": 25353,
+    "deezerVia": "nom",
+    "fansAt": "2026-12-23T11:16:54.184Z",
+    "concerts": [
+      1,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:16:54.292Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "War": {
     "mbid": "3e6bbdb8-66c8-439c-a3d9-87391ce88740",
     "mbName": "War",
@@ -5496,7 +7305,7 @@
     "measuredAt": "2026-12-22T11:04:28.901Z",
     "wikipedias": 16,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Wejdene": {
     "mbid": "0052c396-de2c-4fca-8bd8-d30f73cc92d7",
@@ -5559,7 +7368,26 @@
     "measuredAt": "2026-12-22T11:04:29.460Z",
     "wikipedias": 0,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "William Luck": {
+    "mbid": "593b59d1-1fb6-4e1c-acf7-fae3c94bb88d",
+    "mbName": "William Luck",
+    "fromSearch": true,
+    "deezerId": 72898062,
+    "deezerName": "William Luck",
+    "fans": 1549,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:55.041Z",
+    "concerts": [
+      3,
+      1,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:55.130Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Wind Rose": {
     "mbid": "592b488d-dd42-4d9a-a343-d7ca4f69d0bb",
@@ -5578,7 +7406,7 @@
     "measuredAt": "2026-12-22T11:04:33.707Z",
     "wikipedias": 14,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Wiz Khalifa": {
     "mbid": "f5dfa020-ad69-41cd-b3d4-fd7af0414e94",
@@ -5662,6 +7490,14 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Yaya D": {
+    "mbid": "0ac4cdd3-dc83-4179-9273-84d52ce2312b",
+    "mbName": "Yaya D",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Youssoupha": {
     "mbid": "6fabf3aa-1822-49f2-b6c7-57560464696f",
     "mbName": "Youssoupha",
@@ -5683,6 +7519,33 @@
     "wikipedias": 15,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Yuki Chiba": {
+    "mbid": "780269c0-a66f-4970-9c75-27f7f948fbff",
+    "mbName": "Yuki Chiba",
+    "fromSearch": true,
+    "deezerId": 1337238,
+    "deezerName": "Yuki Chiba",
+    "fans": 2284,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:17:00.928Z",
+    "concerts": [
+      18,
+      4,
+      3
+    ],
+    "measuredAt": "2026-12-23T11:17:01.596Z",
+    "wikipedias": 16,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "Yvnnis": {
+    "mbid": "e98b5ad0-a69f-48aa-990b-de955cde1310",
+    "mbName": "Yvnnis",
+    "fromSearch": true,
+    "wikipedias": 1,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Zaho de Sagazan": {
     "mbid": "87685458-1aef-49b7-945b-03a892d9c482",
@@ -5728,6 +7591,25 @@
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
   },
+  "Zed [751e029b]": {
+    "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f",
+    "mbName": "Zed",
+    "fromPlayers": true,
+    "deezerId": 2957,
+    "deezerName": "Zed",
+    "fans": 241259,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:12.418Z",
+    "concerts": [
+      0,
+      0,
+      0
+    ],
+    "measuredAt": "2026-12-23T11:15:12.568Z",
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
   "Zed [8ad166a1]": {
     "mbid": "8ad166a1-b218-4fff-8f54-50315d2437b4",
     "mbName": "Zed",
@@ -5768,7 +7650,7 @@
     "measuredAt": "2026-12-22T11:04:34.243Z",
     "wikipedias": 8,
     "death": null,
-    "wikiAt": "2026-12-16T00:07:26.333Z"
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Ziak": {
     "mbid": "51e4cbfd-4484-4e15-933c-f89ae74cb962",
@@ -5791,6 +7673,33 @@
     "wikipedias": 4,
     "death": null,
     "wikiAt": "2026-12-22T11:04:47.825Z"
+  },
+  "Zinée": {
+    "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae",
+    "mbName": "Zinée",
+    "fromSearch": true,
+    "wikipedias": 0,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
+  },
+  "ZKR": {
+    "mbid": "f6e6bdb9-78fa-4953-9396-40431d75379a",
+    "mbName": "ZKR",
+    "fromPlayers": true,
+    "deezerId": 14240131,
+    "deezerName": "Zkr",
+    "fans": 780870,
+    "deezerVia": "musicbrainz",
+    "fansAt": "2026-12-23T11:15:29.640Z",
+    "concerts": [
+      1,
+      1,
+      1
+    ],
+    "measuredAt": "2026-12-23T11:15:29.727Z",
+    "wikipedias": 4,
+    "death": null,
+    "wikiAt": "2026-12-23T11:19:22.464Z"
   },
   "Zola": {
     "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba",

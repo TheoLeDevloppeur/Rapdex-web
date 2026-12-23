@@ -36,6 +36,79 @@
     ],
     "imagesAt": "2026-12-15T18:32:34.340Z"
   },
+  "00b830b1-478a-436e-bc91-6db78c568f24": {
+    "name": "Rappeuses en Liberté",
+    "fans": 356,
+    "mbName": "Rappeuses en Liberté",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "3QnvGU7pmdxETJKMBZZVot",
+    "mbAt": "2026-12-23T11:19:40.042Z",
+    "spotifyId": "3QnvGU7pmdxETJKMBZZVot",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb7267521b4fabdbd846b1b542",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051747267521b4fabdbd846b1b542",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1787267521b4fabdbd846b1b542",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/3QnvGU7pmdxETJKMBZZVot",
+    "imagesAt": "2026-12-23T11:19:40.694Z"
+  },
+  "00eea55a-59f7-4f80-bb36-3a11dac0fa63": {
+    "name": "Part Time Killer",
+    "fans": 1778,
+    "mbName": "Part Time Killer",
+    "aliases": [],
+    "disambiguation": "german bouncy, trancey techno with an melancholic touch",
+    "country": "DE",
+    "tags": [],
+    "mbSpotifyId": "0LAMskg8u2rGlNDYvlRZdq",
+    "mbAt": "2026-12-23T11:19:41.077Z",
+    "spotifyId": "0LAMskg8u2rGlNDYvlRZdq",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb429ccca979af3d2868213b98",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174429ccca979af3d2868213b98",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178429ccca979af3d2868213b98",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/0LAMskg8u2rGlNDYvlRZdq",
+    "imagesAt": "2026-12-23T11:19:43.209Z"
+  },
+  "012da0e5-f3cd-40bf-913d-25cc973d0408": {
+    "name": "1PLIKÉ140",
+    "spotifyId": "4Ue6MAZqz18NlaOQomRXLU",
+    "images": []
+  },
+  "01fda14b-d37a-4e70-b6e6-0df2e0a11256": {
+    "name": "Finessekid",
+    "mbName": "Finessekid",
+    "aliases": [],
+    "disambiguation": "uk rap group",
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "3V0BdWlUGoiNckM4Ivt8HL",
+    "mbAt": "2026-12-23T11:34:58.639Z",
+    "spotifyId": "3V0BdWlUGoiNckM4Ivt8HL",
+    "images": []
+  },
   "0221734a-35a8-40f7-b5c5-2f61a200bc7c": {
     "name": "Migos",
     "fans": 2932356,
@@ -64,14 +137,114 @@
     ],
     "mbSpotifyId": "0UA3DS6MF4O2KjaaSfsRpN",
     "mbAt": "2026-12-21T11:35:14.439Z",
-    "spotifyId": "0UA3DS6MF4O2KjaaSfsRpN",
-    "spotifyUrl": "https://open.spotify.com/artist/0UA3DS6MF4O2KjaaSfsRpN",
-    "images": [],
-    "imagesAt": "2026-12-21T11:35:15.165Z"
+    "spotifyId": "6oMuImdp5ZcFhWP0ESe6mG",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebf4593f7b778219838d858c34",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174f4593f7b778219838d858c34",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178f4593f7b778219838d858c34",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/6oMuImdp5ZcFhWP0ESe6mG",
+    "imagesAt": "2026-12-23T11:19:46.173Z"
+  },
+  "023d37f7-4350-4bdb-863c-92af6bacbac7": {
+    "name": "Sinik",
+    "fans": 349547,
+    "mbName": "Sinik",
+    "aliases": [
+      "L'Assassin",
+      "Malsain",
+      "S.I.N.I.K.",
+      "Sinyk",
+      "Thomas Gérard Idir"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "1ONnyhQBTnkvg4QmI97hJg",
+    "mbAt": "2026-12-23T11:19:46.570Z",
+    "spotifyId": "1ONnyhQBTnkvg4QmI97hJg",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebe85d865a103b40ce75c4853e",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174e85d865a103b40ce75c4853e",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178e85d865a103b40ce75c4853e",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/1ONnyhQBTnkvg4QmI97hJg",
+    "imagesAt": "2026-12-23T11:19:49.244Z"
+  },
+  "038c37b7-ba3e-4f07-8530-53e0df78cdfe": {
+    "name": "Triangle des Bermudes",
+    "mbName": "TRIANGLE DES BERMUDES",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "3HmSuQk0VaGhv9hX22h10J",
+    "mbAt": "2026-12-23T11:30:41.900Z",
+    "spotifyId": "3HmSuQk0VaGhv9hX22h10J",
+    "images": []
+  },
+  "0426faab-8367-428f-87d4-de8af0dd0a97": {
+    "name": "Danitsa",
+    "mbName": "Danitsa",
+    "aliases": [
+      "Danista",
+      "Shanna Nurkic"
+    ],
+    "disambiguation": "Genève based hip-hop/rap/soul/reggae vocalist",
+    "country": "CH",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "r&b",
+        "count": 1
+      },
+      {
+        "name": "rap",
+        "count": 1
+      },
+      {
+        "name": "reggae",
+        "count": 2
+      },
+      {
+        "name": "soul",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "0M1Kb2aco43kS4nb66HOn2",
+    "mbAt": "2026-12-23T11:34:06.082Z",
+    "spotifyId": "0M1Kb2aco43kS4nb66HOn2",
+    "images": []
   },
   "04896676-1b8f-4457-9fa6-458c346bc1ae": {
     "name": "Sofiane Pamart",
-    "fans": 235307,
+    "fans": 235802,
     "playerGenre": "rap",
     "playerSpotifyId": "4RB2EEsmLhQTOSVQQpDzNg",
     "mbName": "Sofiane Pamart",
@@ -152,6 +325,18 @@
       }
     ],
     "imagesAt": "2026-12-15T18:32:34.991Z"
+  },
+  "04f5947d-fe18-4a74-850e-3101d69cacde": {
+    "name": "Lylah",
+    "mbName": "Lylah",
+    "aliases": [],
+    "disambiguation": "French singer",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:32:48.090Z",
+    "spotifyId": "6rMyZCzpGGloxJODqWyYRF",
+    "images": []
   },
   "05701f26-2083-41fa-9549-22ef7714b0c3": {
     "name": "Tom Cruise",
@@ -239,6 +424,43 @@
     ],
     "imagesAt": "2026-12-16T14:09:23.278Z",
     "playerSpotifyId": "3NoAERCAeMG0EOGpbpdYLm"
+  },
+  "060775b7-375c-45f0-8a50-27847708d61d": {
+    "name": "Adés The Planet",
+    "fans": 6826,
+    "playerGenre": "rap",
+    "playerSpotifyId": "3o7vOXPu0DxO9TB84CoIgE",
+    "mbName": "ADÉS THE PLANET",
+    "aliases": [
+      "Adès the Planet"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "rap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "3o7vOXPu0DxO9TB84CoIgE",
+    "mbAt": "2026-12-23T11:19:55.684Z",
+    "spotifyId": "3o7vOXPu0DxO9TB84CoIgE",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebcb75bdb0a519f78c7314f236",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174cb75bdb0a519f78c7314f236",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178cb75bdb0a519f78c7314f236",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/3o7vOXPu0DxO9TB84CoIgE",
+    "imagesAt": "2026-12-23T11:19:56.073Z"
   },
   "062ab94e-b7a5-47a9-b3f4-cc1750c3f859": {
     "name": "Vald",
@@ -536,6 +758,18 @@
     "playerGenre": "rap",
     "playerSpotifyId": "0E9vzecg75Thz2ekrGIaF6"
   },
+  "092e0ed7-4e65-4264-adc1-42eefeaf0cd6": {
+    "name": "Shakalewa",
+    "mbName": "Shakalewa",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "CD",
+    "tags": [],
+    "mbSpotifyId": "2IWQLdHLlgpIHdmHGGWGEI",
+    "mbAt": "2026-12-23T11:36:40.959Z",
+    "spotifyId": "2IWQLdHLlgpIHdmHGGWGEI",
+    "images": []
+  },
   "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b": {
     "name": "Caballero & JeanJass",
     "fans": 178431,
@@ -570,7 +804,7 @@
     "imagesAt": "2026-12-15T18:33:02.246Z"
   },
   "0a8d3e94-ff62-446e-86f5-19d2a5f5dfb1": {
-    "name": "Menace Santana",
+    "name": "menace Santana",
     "fans": 426001,
     "mbName": "menace Santana",
     "aliases": [],
@@ -598,6 +832,32 @@
     "imagesAt": "2026-12-15T18:33:08.950Z",
     "playerGenre": "chant",
     "playerSpotifyId": "5Y5EJ20jDQkkB213zwuDXR"
+  },
+  "0ac4cdd3-dc83-4179-9273-84d52ce2312b": {
+    "name": "Yaya D",
+    "spotifyId": "2eVtdRXEn3EcdkE3erNFDO",
+    "images": []
+  },
+  "0b61a3a4-6431-4284-9ea4-e5a0d79ad968": {
+    "name": "Kulturr",
+    "mbName": "kulturr",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "afrobeats",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "2yTwZyGRSRDUjZNsLvIOW4",
+    "mbAt": "2026-12-23T11:30:35.479Z",
+    "spotifyId": "2yTwZyGRSRDUjZNsLvIOW4",
+    "images": []
   },
   "0c502791-4ee9-4c5f-9696-0602b721ff3b": {
     "name": "Electric Light Orchestra",
@@ -756,6 +1016,97 @@
     "imagesAt": "2026-12-16T14:09:35.273Z",
     "playerSpotifyId": "2kQ4uyd7WPQI9xcmeZbI0G"
   },
+  "0eedac7c-83e7-4f12-acd2-3b73c5b754c0": {
+    "name": "Huntrill",
+    "mbName": "Huntrill",
+    "aliases": [
+      "Andy Malunda",
+      "Huntril"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "1Nm9adUt6D5iuhRgirlgF2",
+    "mbAt": "2026-12-23T11:28:19.347Z",
+    "spotifyId": "1Nm9adUt6D5iuhRgirlgF2",
+    "images": []
+  },
+  "0f3dd9b6-eb76-47c5-a350-4c4a70bfae1a": {
+    "name": "Rsko",
+    "fans": 299121,
+    "playerGenre": "rap",
+    "playerSpotifyId": "3L774tiJRvPmAS90pOLB44",
+    "mbName": "Rsko",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "3L774tiJRvPmAS90pOLB44",
+    "mbAt": "2026-12-23T11:19:56.985Z",
+    "spotifyId": "3L774tiJRvPmAS90pOLB44",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb279f497d86314c4daa0d4ffa",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174279f497d86314c4daa0d4ffa",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178279f497d86314c4daa0d4ffa",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/3L774tiJRvPmAS90pOLB44",
+    "imagesAt": "2026-12-23T11:19:58.891Z"
+  },
+  "0fc76b14-2181-4bc8-a868-168f41b9b7e5": {
+    "name": "Ebony",
+    "fans": 342,
+    "mbName": "Ebony",
+    "aliases": [
+      "Ebony Cham",
+      "Ebony Mélanie Makeda Queen-Sheba Cham"
+    ],
+    "disambiguation": "Star Academy 2024",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "pop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0NCfVJ4NDxaKUW8yV4lUlQ",
+    "mbAt": "2026-12-23T11:19:59.249Z",
+    "spotifyId": "0NCfVJ4NDxaKUW8yV4lUlQ",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebdbf986b8f01bae85e31d70bd",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174dbf986b8f01bae85e31d70bd",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178dbf986b8f01bae85e31d70bd",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/0NCfVJ4NDxaKUW8yV4lUlQ",
+    "imagesAt": "2026-12-23T11:20:01.825Z"
+  },
   "100616d1-c61c-4de8-8e99-9ea2e19578db": {
     "name": "Bu$hi",
     "fans": 169881,
@@ -905,6 +1256,72 @@
     ],
     "imagesAt": "2026-12-15T18:33:17.336Z"
   },
+  "10a9ff92-9637-4498-afea-7044b2ab0dc0": {
+    "name": "Busta Rhymes",
+    "mbName": "Busta Rhymes",
+    "aliases": [
+      "Busta Rhymes",
+      "Busta Rhymez",
+      "Bustah Rymes",
+      "Buster Rhymes",
+      "T. Smith",
+      "Trevor George Smith, Jr.",
+      "Trevor Smith",
+      "Trevor Tahiem Smith, Jr."
+    ],
+    "disambiguation": null,
+    "country": "US",
+    "tags": [
+      {
+        "name": "2008 universal fire victim",
+        "count": 1
+      },
+      {
+        "name": "east coast hip hop",
+        "count": 3
+      },
+      {
+        "name": "hardcore hip hop",
+        "count": 3
+      },
+      {
+        "name": "hip hop",
+        "count": 9
+      },
+      {
+        "name": "hip hop soul",
+        "count": 1
+      },
+      {
+        "name": "new york shit",
+        "count": 1
+      },
+      {
+        "name": "rap",
+        "count": 1
+      },
+      {
+        "name": "sxsw",
+        "count": 1
+      },
+      {
+        "name": "top 10",
+        "count": 1
+      },
+      {
+        "name": "top 100",
+        "count": 1
+      },
+      {
+        "name": "underground hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "1YfEcTuGvBQ8xSD1f53UnK",
+    "mbAt": "2026-12-23T11:27:26.055Z",
+    "spotifyId": "1YfEcTuGvBQ8xSD1f53UnK",
+    "images": []
+  },
   "10df38da-1292-4881-bd96-c6dfead3934b": {
     "name": "Lacrim",
     "fans": 3834097,
@@ -935,6 +1352,62 @@
       }
     ],
     "imagesAt": "2026-12-15T18:33:17.888Z"
+  },
+  "111e4491-7189-4723-8a52-bbc2a18eb4a0": {
+    "name": "Eve La Marka",
+    "fans": 10424,
+    "mbName": "Eve La Marka",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:20:07.525Z",
+    "spotifyId": "17tjZtS3t6aWW4qGVz4DuB",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebaf7b52322d81d15ee03930f8",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174af7b52322d81d15ee03930f8",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178af7b52322d81d15ee03930f8",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/17tjZtS3t6aWW4qGVz4DuB",
+    "imagesAt": "2026-12-23T11:20:07.658Z"
+  },
+  "11dceca3-6c90-449b-92d8-ab466ab045bc": {
+    "name": "LB aka Labat",
+    "fans": 2584,
+    "mbName": "LB aka LABAT",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "02fHczhlgEBCCjzjsNvJAh",
+    "mbAt": "2026-12-23T11:20:09.211Z",
+    "spotifyId": "02fHczhlgEBCCjzjsNvJAh",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb3b7ef1e3de8b4a8cf4a9bdba",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051743b7ef1e3de8b4a8cf4a9bdba",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1783b7ef1e3de8b4a8cf4a9bdba",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/02fHczhlgEBCCjzjsNvJAh",
+    "imagesAt": "2026-12-23T11:20:10.672Z"
   },
   "12fb2839-52b8-47e8-8265-886b5b613763": {
     "name": "Lorenzo",
@@ -1048,6 +1521,30 @@
     ],
     "imagesAt": "2026-12-15T18:33:31.410Z"
   },
+  "16f18506-1e69-43d1-80a4-e77f2cd03deb": {
+    "name": "LuzyQV",
+    "mbName": "Luzyqv",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "3GYNJkUcMPkHNBDwZZh1Yb",
+    "mbAt": "2026-12-23T11:34:45.900Z",
+    "spotifyId": "3GYNJkUcMPkHNBDwZZh1Yb",
+    "images": []
+  },
+  "174b89b6-01a1-4a2c-8dca-63707a82f68b": {
+    "name": "Natte Visstick",
+    "mbName": "Natte Visstick",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "NL",
+    "tags": [],
+    "mbSpotifyId": "5hUbXqyif2dZ3ArU1v9Rli",
+    "mbAt": "2026-12-23T11:26:19.215Z",
+    "spotifyId": "5hUbXqyif2dZ3ArU1v9Rli",
+    "images": []
+  },
   "1762233c-5cbb-4c36-9ae2-398d479aa2a6": {
     "name": "Craig Craig",
     "fans": 49,
@@ -1079,6 +1576,34 @@
     "imagesAt": "2026-12-16T14:09:38.459Z",
     "playerSpotifyId": "2rz7YGaeA6Dq4j4UXZ6UGo"
   },
+  "1854fd8e-445c-43fa-a9a8-2c19908210f6": {
+    "name": "Notinbed",
+    "fans": 5696,
+    "mbName": "notinbed",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "0e7T2sPaxQSpePLh4AhMg8",
+    "mbAt": "2026-12-23T11:20:10.953Z",
+    "spotifyId": "0e7T2sPaxQSpePLh4AhMg8",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb0db18124c6fcb5d89cadb6ac",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051740db18124c6fcb5d89cadb6ac",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1780db18124c6fcb5d89cadb6ac",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/0e7T2sPaxQSpePLh4AhMg8",
+    "imagesAt": "2026-12-23T11:20:13.735Z"
+  },
   "1964ed35-f6c9-4e00-ad56-160aefb633ce": {
     "name": "Zed",
     "fans": 28,
@@ -1108,6 +1633,34 @@
     "imagesAt": "2026-12-15T18:33:33.142Z",
     "playerGenre": "chant",
     "playerSpotifyId": "4reog9Hn84AuUWvGX5a2Yq"
+  },
+  "19c8b59b-72aa-4589-9035-e356d574f642": {
+    "name": "NØNAME",
+    "fans": 2249,
+    "mbName": "NØNAME",
+    "aliases": [],
+    "disambiguation": "German techno",
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "3Xyn7o6TEZLpA086eLQWNf",
+    "mbAt": "2026-12-23T11:20:19.792Z",
+    "spotifyId": "3Xyn7o6TEZLpA086eLQWNf",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb427a4b181e22c7fa3ad1122f",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174427a4b181e22c7fa3ad1122f",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178427a4b181e22c7fa3ad1122f",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/3Xyn7o6TEZLpA086eLQWNf",
+    "imagesAt": "2026-12-23T11:20:19.923Z"
   },
   "1ac853d2-f97d-42fa-9206-5fbbeaf0cf0a": {
     "name": "Döria",
@@ -1168,6 +1721,53 @@
     ],
     "mbSpotifyId": null,
     "mbAt": "2026-12-16T14:09:38.906Z"
+  },
+  "1ce21562-47bc-43fa-9a4f-cebc18a56adf": {
+    "name": "Kybba",
+    "fans": 22207,
+    "mbName": "Kybba",
+    "aliases": [],
+    "disambiguation": "Amsterdam based dancehall / urban, DJ",
+    "country": "NL",
+    "tags": [
+      {
+        "name": "dancehall",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "5I8OAPN5jY1wvHwpnsRRsA",
+    "mbAt": "2026-12-23T11:20:21.127Z",
+    "spotifyId": "5I8OAPN5jY1wvHwpnsRRsA",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb2f620848510915d42653a312",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051742f620848510915d42653a312",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1782f620848510915d42653a312",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/5I8OAPN5jY1wvHwpnsRRsA",
+    "imagesAt": "2026-12-23T11:20:22.952Z"
+  },
+  "1d587dbe-1b53-46cc-a40e-fd81a036f07a": {
+    "name": "MexikoDro",
+    "mbName": "MexikoDro",
+    "aliases": [
+      "Cameron James Pitts"
+    ],
+    "disambiguation": "producer",
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "6VTn4Wmhm4uD4UNFcEIkEP",
+    "mbAt": "2026-12-23T11:30:35.910Z",
+    "spotifyId": "6VTn4Wmhm4uD4UNFcEIkEP",
+    "images": []
   },
   "1d6be11c-ac83-43ca-b4b6-e0d1f9529bb4": {
     "name": "D-Frek",
@@ -1397,6 +1997,39 @@
       }
     ],
     "imagesAt": "2026-12-15T18:35:30.260Z"
+  },
+  "20f7dce6-a3be-41f3-b411-2ba97e26ef4c": {
+    "name": "Natoxie",
+    "mbName": "Natoxie",
+    "aliases": [],
+    "disambiguation": "Shatta music producer",
+    "country": "MQ",
+    "tags": [
+      {
+        "name": "dancehall",
+        "count": 2
+      },
+      {
+        "name": "kompa",
+        "count": 1
+      },
+      {
+        "name": "modern dancehall",
+        "count": 1
+      },
+      {
+        "name": "shatta",
+        "count": 2
+      },
+      {
+        "name": "zouk",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "1Wqloe5S1i29Ff7YiWg0x5",
+    "mbAt": "2026-12-23T11:30:16.338Z",
+    "spotifyId": "1Wqloe5S1i29Ff7YiWg0x5",
+    "images": []
   },
   "24e1b53c-3085-4581-8472-0b0088d2508c": {
     "name": "Avenged Sevenfold",
@@ -1698,6 +2331,18 @@
     "playerGenre": "chant",
     "playerSpotifyId": "4OV6uYSnHxSYkjDYuBVBUz"
   },
+  "26b3f16c-e8fd-4b00-ac32-3ee083f475de": {
+    "name": "Toera",
+    "mbName": "Toera",
+    "aliases": [],
+    "disambiguation": "Rap fr",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "6BKbcG9l20NTPZftjAIjT4",
+    "mbAt": "2026-12-23T11:28:16.923Z",
+    "spotifyId": "6BKbcG9l20NTPZftjAIjT4",
+    "images": []
+  },
   "272989c8-5535-492d-a25c-9f58803e027f": {
     "name": "SZA",
     "fans": 1360264,
@@ -1782,6 +2427,44 @@
     ],
     "mbSpotifyId": "7tYKF4w9nC0nq9CsPZTHyP",
     "mbAt": "2026-12-16T14:10:03.154Z"
+  },
+  "276265de-12c8-4837-b32f-0c83a098cf0f": {
+    "name": "Fallon",
+    "spotifyId": "4KnnkSpgIiaRMmXO8qq18I",
+    "images": []
+  },
+  "28209158-9ec6-4395-801a-259447857ea8": {
+    "name": "Fresh laDouille",
+    "fans": 473073,
+    "mbName": "Fresh LaDouille",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "1ssrFpfMmM0vRx85eO2XKL",
+    "mbAt": "2026-12-23T11:20:23.504Z",
+    "spotifyId": "1ssrFpfMmM0vRx85eO2XKL",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb840911cc3b6f136a1e3ac19d",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174840911cc3b6f136a1e3ac19d",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178840911cc3b6f136a1e3ac19d",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/1ssrFpfMmM0vRx85eO2XKL",
+    "imagesAt": "2026-12-23T11:20:25.919Z"
   },
   "28737730-ec70-4da5-89c5-77ac13c5c34d": {
     "name": "Khalid",
@@ -1950,6 +2633,36 @@
     ],
     "imagesAt": "2026-12-15T18:39:09.035Z"
   },
+  "2b252c46-81f0-4177-9b0f-7771702b2ef2": {
+    "name": "Ino Casablanca",
+    "mbName": "Ino Casablanca",
+    "aliases": [],
+    "disambiguation": "French rap",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "french rap",
+        "count": 2
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "rap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "5blvB6N3OACeH0gJL9BRqf",
+    "mbAt": "2026-12-23T11:26:41.431Z",
+    "spotifyId": "5blvB6N3OACeH0gJL9BRqf",
+    "images": []
+  },
+  "2b6f07bc-79f0-4b30-bff0-412c2815a0f3": {
+    "name": "kwn",
+    "spotifyId": "2KnhnL8zuqLhIhGk601fsb",
+    "images": []
+  },
   "2baf3276-ed6a-4349-8d2e-f4601e7b2167": {
     "name": "Playboi Carti",
     "fans": 854935,
@@ -2005,25 +2718,25 @@
     ],
     "mbSpotifyId": "3smcVHodk7fAFdgLMzjo2Y",
     "mbAt": "2026-12-15T18:39:15.326Z",
-    "spotifyId": "3smcVHodk7fAFdgLMzjo2Y",
-    "spotifyUrl": "https://open.spotify.com/artist/3smcVHodk7fAFdgLMzjo2Y",
+    "spotifyId": "699OTQXzgjhIYAHMy9RyPD",
     "images": [
       {
-        "url": "https://i.scdn.co/image/ab6761610000e5eb5d9dfe7da940d2b168def39d",
+        "url": "https://i.scdn.co/image/ab6761610000e5ebba50ca67ffc3097f6ea1710a",
         "width": 640
       },
       {
-        "url": "https://i.scdn.co/image/ab676161000051745d9dfe7da940d2b168def39d",
+        "url": "https://i.scdn.co/image/ab67616100005174ba50ca67ffc3097f6ea1710a",
         "width": 320
       },
       {
-        "url": "https://i.scdn.co/image/ab6761610000f1785d9dfe7da940d2b168def39d",
+        "url": "https://i.scdn.co/image/ab6761610000f178ba50ca67ffc3097f6ea1710a",
         "width": 160
       }
     ],
-    "imagesAt": "2026-12-15T18:39:15.996Z",
     "playerGenre": "rap",
-    "playerSpotifyId": "699OTQXzgjhIYAHMy9RyPD"
+    "playerSpotifyId": "699OTQXzgjhIYAHMy9RyPD",
+    "spotifyUrl": "https://open.spotify.com/artist/699OTQXzgjhIYAHMy9RyPD",
+    "imagesAt": "2026-12-23T11:20:28.906Z"
   },
   "2bd0c272-dd22-4395-8381-18fa2fa59f1e": {
     "name": "Tiakola",
@@ -2069,6 +2782,18 @@
     "imagesAt": "2026-12-15T18:39:17.275Z",
     "playerGenre": "rap",
     "playerSpotifyId": "3vUMXQ9kPnZAQkMkZZ7Hfh"
+  },
+  "2bfd0f61-994a-41ea-9e7a-c76cec62a1c6": {
+    "name": "La Synesia",
+    "mbName": "La Synesia",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:36:44.893Z",
+    "spotifyId": "1xAkr1syMoClC66pHMk2Eq",
+    "images": []
   },
   "2c3e5285-e6a0-4e4d-903e-dca79770a9f0": {
     "name": "Euphoria",
@@ -2217,6 +2942,45 @@
     ],
     "imagesAt": "2026-12-16T14:10:04.292Z",
     "playerSpotifyId": "3rJ3m1tM6vUgiWLjfV8sRf"
+  },
+  "2d4bbae8-2e9a-455c-87ba-089cf844891d": {
+    "name": "Encore Une Autre",
+    "fans": 370,
+    "mbName": "encore une autre",
+    "aliases": [
+      "encore un autre"
+    ],
+    "disambiguation": "French DJ",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "turntablism",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "2VViYNmut3TmULwNvnA1J9",
+    "mbAt": "2026-12-23T11:20:29.501Z",
+    "spotifyId": "2VViYNmut3TmULwNvnA1J9",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebc80c30d1b08cf02f622619ad",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174c80c30d1b08cf02f622619ad",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178c80c30d1b08cf02f622619ad",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/2VViYNmut3TmULwNvnA1J9",
+    "imagesAt": "2026-12-23T11:20:31.913Z"
   },
   "2d73aa1e-d8b1-4b8e-ab0d-96aed173336c": {
     "name": "R2",
@@ -2377,8 +3141,7 @@
     ],
     "mbSpotifyId": "4A91BvIz3g7H9yrBiVBUkx",
     "mbAt": "2026-12-15T18:39:25.772Z",
-    "spotifyId": "4A91BvIz3g7H9yrBiVBUkx",
-    "spotifyUrl": "https://open.spotify.com/artist/4kYSro6naA4h99UJvo89HB",
+    "spotifyId": "4kYSro6naA4h99UJvo89HB",
     "images": [
       {
         "url": "https://i.scdn.co/image/ab6761610000e5eba23286f24edd4a7dbdc6311d",
@@ -2393,7 +3156,8 @@
         "width": 160
       }
     ],
-    "imagesAt": "2026-12-15T18:39:26.010Z"
+    "spotifyUrl": "https://open.spotify.com/artist/4kYSro6naA4h99UJvo89HB",
+    "imagesAt": "2026-12-23T11:20:34.907Z"
   },
   "302bd7b9-d012-4360-897a-93b00c855680": {
     "name": "David Guetta",
@@ -2502,6 +3266,23 @@
     ],
     "imagesAt": "2026-12-15T18:39:26.964Z"
   },
+  "306c820d-90eb-4b53-b70c-2d8560d17373": {
+    "name": "Sleepypierre",
+    "mbName": "sleepypierre",
+    "aliases": [],
+    "disambiguation": "french rap",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0TAxLQ3NNRtFzkg5ZDOmpN",
+    "mbAt": "2026-12-23T11:34:52.434Z",
+    "spotifyId": "0TAxLQ3NNRtFzkg5ZDOmpN",
+    "images": []
+  },
   "3094823d-d818-42cf-b475-e7c70cf4eebb": {
     "name": "TECHNO N TEQUILLA",
     "fans": 2642,
@@ -2606,6 +3387,26 @@
       }
     ],
     "imagesAt": "2026-12-15T18:39:34.585Z"
+  },
+  "30af2286-6617-4029-b623-345eae2fc801": {
+    "name": "Django",
+    "mbName": "Django",
+    "aliases": [
+      "Django",
+      "Lazar Vachter"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "5gU8eqolA1bziWv6e3Wjp3",
+    "mbAt": "2026-12-23T11:26:10.029Z",
+    "spotifyId": "5gU8eqolA1bziWv6e3Wjp3",
+    "images": []
   },
   "3134d99c-a372-424a-9f65-d2dacfdccaba": {
     "name": "Zola",
@@ -2754,6 +3555,35 @@
     "playerGenre": "dj",
     "playerSpotifyId": "540vIaP2JwjQb9dm3aArA4"
   },
+  "3199ab57-2c93-430f-be56-1b407ee6b6c5": {
+    "name": "Uzi",
+    "mbName": "UZI",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "5U05AU34EcZ8pfohg2dicI",
+    "mbAt": "2026-12-23T11:29:21.702Z",
+    "spotifyId": "5U05AU34EcZ8pfohg2dicI",
+    "images": []
+  },
+  "324608d0-0246-4eac-87b9-af9d903e62f4": {
+    "name": "Ntaba 2 London",
+    "mbName": "Ntaba 2 London",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "0J1OPojYoKeyRGscpWrwPy",
+    "mbAt": "2026-12-23T11:37:29.630Z",
+    "spotifyId": "0J1OPojYoKeyRGscpWrwPy",
+    "images": []
+  },
   "324bc359-f062-46d9-a31a-9530b0483fe7": {
     "name": "Luv Resval",
     "fans": 321294,
@@ -2858,9 +3688,60 @@
     ],
     "imagesAt": "2026-12-15T18:41:05.175Z"
   },
+  "3282ae38-928c-4c57-8e8e-26de565c2d31": {
+    "name": "TH",
+    "fans": 0,
+    "playerGenre": "rap",
+    "playerSpotifyId": "4k0UwfZq3WOpZiZosq3vQC",
+    "mbName": "TH",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "experimental hip hop",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4k0UwfZq3WOpZiZosq3vQC",
+    "mbAt": "2026-12-23T11:20:35.448Z",
+    "spotifyId": "4k0UwfZq3WOpZiZosq3vQC",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb3485ada0c02dd839ddf13442",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051743485ada0c02dd839ddf13442",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1783485ada0c02dd839ddf13442",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/4k0UwfZq3WOpZiZosq3vQC",
+    "imagesAt": "2026-12-23T11:20:37.920Z"
+  },
+  "334233fb-7349-49a1-b020-4a71b89cb565": {
+    "name": "Shaydee's",
+    "mbName": "Shaydee's",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "MQ",
+    "tags": [],
+    "mbSpotifyId": "7pRuKj6sGMBmDmmem653fg",
+    "mbAt": "2026-12-23T11:32:54.146Z",
+    "spotifyId": "7pRuKj6sGMBmDmmem653fg",
+    "images": []
+  },
   "33c1bc2a-0074-4d3b-ab2a-447f6b1d0f6d": {
     "name": "La Rioule des Compagnons du Monde",
-    "fans": 3803,
+    "fans": 3834,
     "playerGenre": "chant",
     "playerSpotifyId": "4UtfZSLcw7JSoYKtw8RStn",
     "mbAt": "2026-12-17T10:49:48.143Z",
@@ -2884,7 +3765,7 @@
   },
   "34557d8f-ee4a-44ab-ae6e-49bb8ac604d0": {
     "name": "Cigarettes After Sex",
-    "fans": 924482,
+    "fans": 925818,
     "playerGenre": "chant",
     "playerSpotifyId": "1QAJqy2dA3ihHBFIHRphZj",
     "mbName": "Cigarettes After Sex",
@@ -2976,6 +3857,23 @@
       }
     ],
     "imagesAt": "2026-12-15T18:41:11.064Z"
+  },
+  "35521d07-4346-49f6-a40e-5b04b70f871e": {
+    "name": "Natanya",
+    "mbName": "Natanya",
+    "aliases": [],
+    "disambiguation": "London-based singer",
+    "country": "GB",
+    "tags": [
+      {
+        "name": "contemporary r&b",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4QlEFh3gBGqmboPVc7AwUp",
+    "mbAt": "2026-12-23T11:34:37.591Z",
+    "spotifyId": "4QlEFh3gBGqmboPVc7AwUp",
+    "images": []
   },
   "368f3a86-e100-44e3-a65e-3f93b60a0cc1": {
     "name": "Guy2Bezbar",
@@ -3270,6 +4168,114 @@
       }
     ],
     "imagesAt": "2026-12-16T14:10:22.363Z"
+  },
+  "38766ba2-4ad5-4392-9103-ef7970c8fa82": {
+    "name": "Tribal Kush",
+    "fans": 9219,
+    "mbName": "Tribal Kush",
+    "aliases": [],
+    "disambiguation": "Dutch tropical bass DJ duo",
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "7fr6F0dEvfSoZW3fJ5fvUD",
+    "mbAt": "2026-12-23T11:20:43.966Z",
+    "spotifyId": "7fr6F0dEvfSoZW3fJ5fvUD",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb165b1723d430d1fcdce894c6",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174165b1723d430d1fcdce894c6",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178165b1723d430d1fcdce894c6",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/7fr6F0dEvfSoZW3fJ5fvUD",
+    "imagesAt": "2026-12-23T11:20:44.096Z"
+  },
+  "39b9f98b-0cde-4aee-9f9f-72098ae2e6e3": {
+    "name": "Monsieur Nov",
+    "fans": 80269,
+    "playerGenre": "chant",
+    "playerSpotifyId": "6dCubgboW2yqxg5cnveToX",
+    "mbName": "Monsieur Nov",
+    "aliases": [
+      "Chinois Chauve",
+      "Monsieur New Original Vibe",
+      "Mr Nov",
+      "Mr. Nov",
+      "MrNov",
+      "NOV",
+      "Quoc Bao Le",
+      "Quốc Bảo Lê"
+    ],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "contemporary r&b",
+        "count": 1
+      },
+      {
+        "name": "funk",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "hip hop soul",
+        "count": 1
+      },
+      {
+        "name": "neo soul",
+        "count": 1
+      },
+      {
+        "name": "r&b",
+        "count": 1
+      },
+      {
+        "name": "soul",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "1JHz3Z3pN02kRPOWCmsKX0",
+    "mbAt": "2026-12-23T11:20:45.323Z",
+    "spotifyId": "6dCubgboW2yqxg5cnveToX",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb299f139a664362080101edc6",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174299f139a664362080101edc6",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178299f139a664362080101edc6",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/6dCubgboW2yqxg5cnveToX",
+    "imagesAt": "2026-12-23T11:20:47.060Z"
+  },
+  "3a09c515-a25d-43b6-9ebc-b15292e69b2a": {
+    "name": "Le Jèm'ss",
+    "mbName": "Le Jèm'ss",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "MQ",
+    "tags": [],
+    "mbSpotifyId": "4jHxx44qWURhTlbw0Dmygp",
+    "mbAt": "2026-12-23T11:33:07.719Z",
+    "spotifyId": "4jHxx44qWURhTlbw0Dmygp",
+    "images": []
   },
   "3cdb40fe-a63e-4bb9-b40d-17cda5f50979": {
     "name": "Little Simz",
@@ -3612,6 +4618,11 @@
     ],
     "imagesAt": "2026-12-21T11:35:24.173Z"
   },
+  "3fe6cbcb-7fa3-4767-81f1-d3e424eff6cf": {
+    "name": "Perle Lama",
+    "spotifyId": "3JCfgXnyQBwjAp61EctbQP",
+    "images": []
+  },
   "4020ea18-d886-483c-910f-a0e7e039c097": {
     "name": "Georgio",
     "fans": 310320,
@@ -3697,6 +4708,23 @@
     ],
     "imagesAt": "2026-12-16T14:10:46.161Z"
   },
+  "42878088-969e-4b00-949b-5748028047e9": {
+    "name": "Bana C4",
+    "mbName": "Bana C4",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:36:42.848Z",
+    "spotifyId": "5vhuW7hCirRXhnvSYuZODG",
+    "images": []
+  },
+  "42ac4e20-b10d-4d95-a103-b749fe386a19": {
+    "name": "Enny",
+    "spotifyId": "3qEnCAnX23lvoxZYtBiPgL",
+    "images": []
+  },
   "45425c84-9092-4e2c-b732-e1d0280b580a": {
     "name": "Tyla",
     "fans": 202762,
@@ -3757,6 +4785,18 @@
     ],
     "imagesAt": "2026-12-16T14:10:49.145Z"
   },
+  "464ffa17-1a40-4330-9a27-7a73ffa178de": {
+    "name": "Nippa",
+    "mbName": "Nippa",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "GB",
+    "tags": [],
+    "mbSpotifyId": "4EnRRIOfqBmNcsTj4tReXq",
+    "mbAt": "2026-12-23T11:34:45.640Z",
+    "spotifyId": "4EnRRIOfqBmNcsTj4tReXq",
+    "images": []
+  },
   "465cc0d9-9429-471d-bc35-c3def57a9320": {
     "name": "Naza",
     "fans": 1085299,
@@ -3799,6 +4839,25 @@
       }
     ],
     "imagesAt": "2026-12-16T14:10:52.150Z"
+  },
+  "47042e2b-351e-4256-89a4-ea9bfeec86d2": {
+    "name": "Jessy Matador",
+    "mbName": "Jessy Matador",
+    "aliases": [
+      "Jessy Kimbangi"
+    ],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "francophone",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "7kg2IelllVmw7WcnSFtlXR",
+    "mbAt": "2026-12-23T11:36:34.438Z",
+    "spotifyId": "7kg2IelllVmw7WcnSFtlXR",
+    "images": []
   },
   "48262e82-db9f-4a92-b650-dfef979b73ec": {
     "name": "Future",
@@ -3875,7 +4934,7 @@
   },
   "48292311-c32c-41b6-af08-b7f61efd2f68": {
     "name": "Christophe Maé",
-    "fans": 1117160,
+    "fans": 1118627,
     "playerGenre": "chant",
     "playerSpotifyId": "7jgnJBnpZTiGnCF2Wvka2Z",
     "mbName": "Christophe Maé",
@@ -3940,6 +4999,96 @@
     ],
     "imagesAt": "2026-12-16T14:10:58.224Z"
   },
+  "49487c06-ec80-470d-9f97-e80649a05b90": {
+    "name": "ElGrandeToto",
+    "fans": 574064,
+    "mbName": "ElGrandeToto",
+    "aliases": [
+      "ElGrande Toto",
+      "Taha Fahssi",
+      "Toto",
+      "طه فحصي"
+    ],
+    "disambiguation": "Moroccan rapper",
+    "country": "MA",
+    "tags": [],
+    "mbSpotifyId": "4BFLElxtBEdsdwGA1kHTsx",
+    "mbAt": "2026-12-23T11:20:52.924Z",
+    "spotifyId": "4BFLElxtBEdsdwGA1kHTsx",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebfc371298a0d2073432938e60",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174fc371298a0d2073432938e60",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178fc371298a0d2073432938e60",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/4BFLElxtBEdsdwGA1kHTsx",
+    "imagesAt": "2026-12-23T11:20:53.104Z"
+  },
+  "4aa99d30-0fd5-49ab-b7fb-9a83a1986635": {
+    "name": "Kwes E",
+    "mbName": "kwes e",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "6bfEL2kyoh9XtiYtpVNozy",
+    "mbAt": "2026-12-23T11:37:10.986Z",
+    "spotifyId": "6bfEL2kyoh9XtiYtpVNozy",
+    "images": []
+  },
+  "4b2ae833-22f4-417f-ae9b-31cff4a6ea4d": {
+    "name": "Miimii KDS",
+    "mbName": "Miimii KDS",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "0mpZpEH8VcL0tYoGLhR8sd",
+    "mbAt": "2026-12-23T11:31:49.919Z",
+    "spotifyId": "0mpZpEH8VcL0tYoGLhR8sd",
+    "images": []
+  },
+  "4bcc2994-795c-4100-b64d-4e6d701b0e33": {
+    "name": "Carbonne",
+    "fans": 146916,
+    "mbName": "Carbonne",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "2t0frJEIdex2PTwuLlGxDD",
+    "mbAt": "2026-12-23T11:20:53.767Z",
+    "spotifyId": "2t0frJEIdex2PTwuLlGxDD",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb922c49956ac99925d5454ba9",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174922c49956ac99925d5454ba9",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178922c49956ac99925d5454ba9",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/2t0frJEIdex2PTwuLlGxDD",
+    "imagesAt": "2026-12-23T11:20:56.044Z"
+  },
   "4c41d78d-9dd5-430d-81ea-286052158293": {
     "name": "Peggy Gou",
     "fans": 204581,
@@ -3991,6 +5140,42 @@
       }
     ],
     "imagesAt": "2026-12-16T14:11:01.180Z"
+  },
+  "4cc56673-0e75-419d-b29c-56974c5c8986": {
+    "name": "Dakeez",
+    "fans": 17213,
+    "mbName": "DAKEEZ",
+    "aliases": [
+      "Lorenzo Marguin",
+      "Lorenzo Marguin-Mosa"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "63TYAXPLsZ7A3AFeGiGGGu",
+    "mbAt": "2026-12-23T11:20:56.317Z",
+    "spotifyId": "63TYAXPLsZ7A3AFeGiGGGu",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebce2aa8f09f95a199a257ffe6",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174ce2aa8f09f95a199a257ffe6",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178ce2aa8f09f95a199a257ffe6",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/63TYAXPLsZ7A3AFeGiGGGu",
+    "imagesAt": "2026-12-23T11:20:59.016Z"
   },
   "4db8aeae-90bc-4613-94d4-3dabe6e08a9e": {
     "name": "Euphoria",
@@ -4149,6 +5334,34 @@
     ],
     "imagesAt": "2026-12-16T14:11:10.141Z"
   },
+  "526ae1b5-6a34-4603-9f75-493c904c9478": {
+    "name": "Ascendant Vierge",
+    "fans": 28547,
+    "mbName": "Ascendant Vierge",
+    "aliases": [],
+    "disambiguation": "French/Brussels duo",
+    "country": "BE",
+    "tags": [],
+    "mbSpotifyId": "3IMOGrM63og03I4jMYo35G",
+    "mbAt": "2026-12-23T11:21:04.469Z",
+    "spotifyId": "3IMOGrM63og03I4jMYo35G",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb10029462b63c817f1e8567b9",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517410029462b63c817f1e8567b9",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17810029462b63c817f1e8567b9",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/3IMOGrM63og03I4jMYo35G",
+    "imagesAt": "2026-12-23T11:21:04.644Z"
+  },
   "530a9937-4229-4d7e-8457-4853d7d5dd7a": {
     "name": "Soolking",
     "fans": 1906040,
@@ -4196,6 +5409,11 @@
       }
     ],
     "imagesAt": "2026-12-16T14:11:13.198Z"
+  },
+  "5323e27d-ea62-4af4-883e-1c33a25f417a": {
+    "name": "Demae",
+    "spotifyId": "1HkWfjmOohAg7lS9bv1QcL",
+    "images": []
   },
   "5386511f-b7bd-4058-9b5e-2c5dc426e1c9": {
     "name": "Lomepal",
@@ -4422,6 +5640,36 @@
     ],
     "imagesAt": "2026-12-16T14:11:27.768Z"
   },
+  "55063b76-ad97-4c25-9ac6-b075d2c998b9": {
+    "name": "Rambo Goyard",
+    "fans": 21767,
+    "playerGenre": "rap",
+    "playerSpotifyId": "0RRp1XbMoTmW8zSWC1synA",
+    "mbName": "Rambo goyard",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "0RRp1XbMoTmW8zSWC1synA",
+    "mbAt": "2026-12-23T11:21:06.314Z",
+    "spotifyId": "0RRp1XbMoTmW8zSWC1synA",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebf9115631245316639a47f61c",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174f9115631245316639a47f61c",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178f9115631245316639a47f61c",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/0RRp1XbMoTmW8zSWC1synA",
+    "imagesAt": "2026-12-23T11:21:07.607Z"
+  },
   "55304866-1b79-4365-a6b1-961c95e9fc57": {
     "name": "PLK",
     "fans": 2468885,
@@ -4468,6 +5716,78 @@
     ],
     "imagesAt": "2026-12-16T14:11:30.758Z"
   },
+  "55c3f15a-8e17-434c-a442-b923a2906b34": {
+    "name": "TDJ",
+    "fans": 1298,
+    "mbName": "TDJ",
+    "aliases": [],
+    "disambiguation": "electronic artist from Montreal",
+    "country": "CA",
+    "tags": [
+      {
+        "name": "trance",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "540RtWfpQokIlaRgMDjU9v",
+    "mbAt": "2026-12-23T11:21:08.499Z",
+    "spotifyId": "540RtWfpQokIlaRgMDjU9v",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebd1e2ef636449d9074fae305d",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174d1e2ef636449d9074fae305d",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178d1e2ef636449d9074fae305d",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/540RtWfpQokIlaRgMDjU9v",
+    "imagesAt": "2026-12-23T11:21:10.605Z"
+  },
+  "5637439d-3aec-4bfc-8679-044aa30ae27b": {
+    "name": "Richie Beats",
+    "fans": 9,
+    "mbName": "Richie Beats",
+    "aliases": [
+      "Richi Beats",
+      "Richie Beatz",
+      "RichieBeats",
+      "Rytchi Pronzola",
+      "Rytchi Steve Pronzola"
+    ],
+    "disambiguation": "French producer and writer",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "2wYp4hDPC6rDgn3SCvgqpB",
+    "mbAt": "2026-12-23T11:21:16.376Z",
+    "spotifyId": "2wYp4hDPC6rDgn3SCvgqpB",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb819a0703032ef270ef693263",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174819a0703032ef270ef693263",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178819a0703032ef270ef693263",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/2wYp4hDPC6rDgn3SCvgqpB",
+    "imagesAt": "2026-12-23T11:21:16.512Z"
+  },
   "592b488d-dd42-4d9a-a343-d7ca4f69d0bb": {
     "name": "Wind Rose",
     "fans": 55537,
@@ -4510,6 +5830,67 @@
     ],
     "imagesAt": "2026-12-16T14:11:33.752Z",
     "playerSpotifyId": "67ps5pbKVO7V9Fcb4lTIXz"
+  },
+  "593b59d1-1fb6-4e1c-acf7-fae3c94bb88d": {
+    "name": "William Luck",
+    "fans": 1549,
+    "mbName": "William Luck",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "57tccTXvNWq70Xz3DJmNVX",
+    "mbAt": "2026-12-23T11:21:17.541Z",
+    "spotifyId": "57tccTXvNWq70Xz3DJmNVX",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb9bd8862104a27ef72687cbe2",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051749bd8862104a27ef72687cbe2",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1789bd8862104a27ef72687cbe2",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/57tccTXvNWq70Xz3DJmNVX",
+    "imagesAt": "2026-12-23T11:21:19.497Z"
+  },
+  "5a691568-a34e-4fd8-b031-01e4c9e36070": {
+    "name": "Trinix",
+    "fans": 97077,
+    "mbName": "Trinix",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "electronic",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "3HqP3nd8WI0VfHRhApPlan",
+    "mbAt": "2026-12-23T11:21:25.656Z",
+    "spotifyId": "3HqP3nd8WI0VfHRhApPlan",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb497a81cdc9c49a1c118539b3",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174497a81cdc9c49a1c118539b3",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178497a81cdc9c49a1c118539b3",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/3HqP3nd8WI0VfHRhApPlan",
+    "imagesAt": "2026-12-23T11:21:25.782Z"
   },
   "5b172ba5-ca5b-4404-b911-6d7a2ddcee0b": {
     "name": "ICO",
@@ -4613,6 +5994,53 @@
       }
     ],
     "imagesAt": "2026-12-16T14:11:36.722Z"
+  },
+  "5d08322e-b9ab-4d45-9339-364d9d0d86e1": {
+    "name": "Shannon",
+    "fans": 20398,
+    "playerGenre": "chant",
+    "playerSpotifyId": "0n0XMIJ9TmRlxUjWTEUwoH",
+    "mbName": "Shannon",
+    "aliases": [],
+    "disambiguation": "Martinique French dancehall/zouk/shatta artist",
+    "country": "MQ",
+    "tags": [
+      {
+        "name": "dancehall",
+        "count": 1
+      },
+      {
+        "name": "reggae",
+        "count": 1
+      },
+      {
+        "name": "shatta",
+        "count": 1
+      },
+      {
+        "name": "zouk",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0n0XMIJ9TmRlxUjWTEUwoH",
+    "mbAt": "2026-12-23T11:21:26.547Z",
+    "spotifyId": "0n0XMIJ9TmRlxUjWTEUwoH",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebc56e507bedac3749eb6d0527",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174c56e507bedac3749eb6d0527",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178c56e507bedac3749eb6d0527",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/0n0XMIJ9TmRlxUjWTEUwoH",
+    "imagesAt": "2026-12-23T11:21:28.781Z"
   },
   "5dd3cf5b-474d-465a-a539-456d7e125ebc": {
     "name": "Nina Kraviz",
@@ -4815,6 +6243,11 @@
     ],
     "imagesAt": "2026-12-16T14:11:45.725Z"
   },
+  "605435b2-59ee-492f-a522-eaf9d7646550": {
+    "name": "TVLM",
+    "spotifyId": "6LNDkL0VeHXi0fMuefWS1w",
+    "images": []
+  },
   "609a9087-2c79-4a1f-bf5b-9927f5173911": {
     "name": "Genezio",
     "fans": 186939,
@@ -4982,6 +6415,36 @@
     "imagesAt": "2026-12-16T15:08:43.431Z",
     "playerSpotifyId": "4gvjmrtzydbMpyJaXUtwvP"
   },
+  "62526c12-37f6-4ea9-ba35-9569014b5bdf": {
+    "name": "Ego8",
+    "fans": 70,
+    "mbName": "ego8",
+    "aliases": [
+      "Gaspard Renier"
+    ],
+    "disambiguation": null,
+    "country": "BE",
+    "tags": [],
+    "mbSpotifyId": "0jB24JptB7pEIbbRjA5vgc",
+    "mbAt": "2026-12-23T11:21:29.204Z",
+    "spotifyId": "0jB24JptB7pEIbbRjA5vgc",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebe6a92a8edebc29e0e891c0f5",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174e6a92a8edebc29e0e891c0f5",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178e6a92a8edebc29e0e891c0f5",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/0jB24JptB7pEIbbRjA5vgc",
+    "imagesAt": "2026-12-23T11:21:31.797Z"
+  },
   "6270c326-e810-476a-bc90-8ab0ba5de61d": {
     "name": "Vianney",
     "fans": 2051348,
@@ -5077,6 +6540,54 @@
     ],
     "imagesAt": "2026-12-16T15:08:49.378Z"
   },
+  "62af0c91-16a6-4233-afc0-9594ae61ee7f": {
+    "name": "Kim",
+    "mbName": "Kim",
+    "aliases": [],
+    "disambiguation": "zouk singer",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "1bufaOa1xsdvxGxeqQJtzW",
+    "mbAt": "2026-12-23T11:31:26.577Z",
+    "spotifyId": "1bufaOa1xsdvxGxeqQJtzW",
+    "images": []
+  },
+  "631fbbab-7bc2-48d2-a5ae-9ddc71756806": {
+    "name": "Makala",
+    "mbName": "Makala",
+    "aliases": [
+      "Jordy Makala",
+      "Mondia-Jordy Makala"
+    ],
+    "disambiguation": "Swiss rapper",
+    "country": "CH",
+    "tags": [
+      {
+        "name": "alternative hip hop",
+        "count": 1
+      },
+      {
+        "name": "experimental hip hop",
+        "count": 1
+      },
+      {
+        "name": "french rap",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "rap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "3r7t38zbphQtpfAH12UbRd",
+    "mbAt": "2026-12-23T11:31:27.740Z",
+    "spotifyId": "3r7t38zbphQtpfAH12UbRd",
+    "images": []
+  },
   "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a": {
     "name": "Leto",
     "fans": 1998,
@@ -5145,6 +6656,23 @@
       }
     ],
     "imagesAt": "2026-12-16T15:08:55.431Z"
+  },
+  "64eead65-6c4c-4b1c-9bc9-5192cff90361": {
+    "name": "Jeune Lion",
+    "mbName": "Jeune Lion",
+    "aliases": [],
+    "disambiguation": "rapper franco-ivoirien",
+    "country": "CI",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4tTvRdLVGAsJyk9lEEx3Xb",
+    "mbAt": "2026-12-23T11:28:45.255Z",
+    "spotifyId": "4tTvRdLVGAsJyk9lEEx3Xb",
+    "images": []
   },
   "650e7db6-b795-4eb5-a702-5ea2fc46c848": {
     "name": "Lady Gaga",
@@ -5277,6 +6805,18 @@
       }
     ],
     "imagesAt": "2026-12-16T15:08:58.388Z"
+  },
+  "66434c35-f05c-4992-9a84-f4022c8e220d": {
+    "name": "13Jenaya",
+    "mbName": "13Jenaya",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "21AMntIbStL00YIuiyWd2j",
+    "mbAt": "2026-12-23T11:30:21.821Z",
+    "spotifyId": "21AMntIbStL00YIuiyWd2j",
+    "images": []
   },
   "66d8b82b-6c11-48c6-bee4-d7c0130a6750": {
     "name": "Beats by Luca",
@@ -5421,6 +6961,34 @@
     ],
     "imagesAt": "2026-12-16T15:09:07.400Z"
   },
+  "68a77a31-a669-4513-b8a5-0a9ca149e22c": {
+    "name": "Von Bikräv",
+    "fans": 6339,
+    "mbName": "Von Bikräv",
+    "aliases": [],
+    "disambiguation": "V. Biquerave",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "3NsYmxtbHWptYqVu2c365M",
+    "mbAt": "2026-12-23T11:21:32.174Z",
+    "spotifyId": "3NsYmxtbHWptYqVu2c365M",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb94bfcb1e3c38805d8c00290d",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000517494bfcb1e3c38805d8c00290d",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f17894bfcb1e3c38805d8c00290d",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/3NsYmxtbHWptYqVu2c365M",
+    "imagesAt": "2026-12-23T11:21:34.756Z"
+  },
   "68c0d5e5-c550-4232-b6b0-8eb35404fe16": {
     "name": "Sofiane",
     "fans": 16,
@@ -5476,6 +7044,34 @@
       }
     ],
     "imagesAt": "2026-12-16T15:09:10.404Z"
+  },
+  "69105e65-6adc-4364-bf61-bcb3fbd1256a": {
+    "name": "Camille Yembe",
+    "fans": 12131,
+    "mbName": "Camille Yembe",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "BE",
+    "tags": [],
+    "mbSpotifyId": "1SRVawVdGv7lue3kE6Ajl9",
+    "mbAt": "2026-12-23T11:21:35.149Z",
+    "spotifyId": "1SRVawVdGv7lue3kE6Ajl9",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb9c4e0dbdb03c693cb6310a2c",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051749c4e0dbdb03c693cb6310a2c",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1789c4e0dbdb03c693cb6310a2c",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/1SRVawVdGv7lue3kE6Ajl9",
+    "imagesAt": "2026-12-23T11:21:37.797Z"
   },
   "6a2244c9-3122-454e-b83d-b23e2968884e": {
     "name": "Hamza",
@@ -5559,6 +7155,39 @@
     ],
     "imagesAt": "2026-12-16T15:09:16.432Z"
   },
+  "6b05b452-df0f-4742-bf88-c33f6df718e0": {
+    "name": "Novah",
+    "fans": 1037,
+    "mbName": "NOVAH",
+    "aliases": [],
+    "disambiguation": "Belgian female techno DJ & producer",
+    "country": "BE",
+    "tags": [
+      {
+        "name": "electro",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "7qvjUtp2ccRD9AiDnukyFF",
+    "mbAt": "2026-12-23T11:21:38.361Z",
+    "spotifyId": "7qvjUtp2ccRD9AiDnukyFF",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebe203d1a3ef038576b47bf3df",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174e203d1a3ef038576b47bf3df",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178e203d1a3ef038576b47bf3df",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/7qvjUtp2ccRD9AiDnukyFF",
+    "imagesAt": "2026-12-23T11:21:41.057Z"
+  },
   "6b8f917c-7582-42c0-8a9e-751bf173e63f": {
     "name": "Airbus",
     "fans": 233,
@@ -5594,6 +7223,11 @@
     ],
     "imagesAt": "2026-12-16T15:09:19.583Z",
     "playerSpotifyId": "38WImecqw9DH5L6CK6iLtk"
+  },
+  "6be43b8b-b9e9-4063-9f2f-8762d7de0028": {
+    "name": "Lynnsha",
+    "spotifyId": "4qcYL0Da42tSXX3GREpvFl",
+    "images": []
   },
   "6cad3ce5-6380-4594-a8da-ae7d273b683d": {
     "name": "Orelsan",
@@ -5794,6 +7428,35 @@
     ],
     "imagesAt": "2026-12-16T15:09:25.355Z",
     "playerSpotifyId": "4RbUYWWjEBb4umwqakOEd3"
+  },
+  "6da32a03-7152-49aa-b45e-bbae8f615ae1": {
+    "name": "Attachingboy",
+    "mbName": "Attachingboy",
+    "aliases": [
+      "Attaching Boy",
+      "Gaël Bodo Nouma",
+      "Gaël Nouma"
+    ],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "ragga",
+        "count": 1
+      },
+      {
+        "name": "shatta",
+        "count": 1
+      },
+      {
+        "name": "zouk",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "6tB8V9mp5QW1yla5SVorpL",
+    "mbAt": "2026-12-23T11:30:17.516Z",
+    "spotifyId": "6tB8V9mp5QW1yla5SVorpL",
+    "images": []
   },
   "6de430ed-ccfe-49b4-be6e-5a5d300bf231": {
     "name": "Marco Polo",
@@ -6025,6 +7688,42 @@
       }
     ],
     "imagesAt": "2026-12-16T15:09:34.555Z"
+  },
+  "6f5f7155-1ec5-42c2-b885-6597778e97ec": {
+    "name": "Al-Walid",
+    "fans": 4670,
+    "mbName": "Al-Walid",
+    "aliases": [
+      "Al Walid",
+      "AlWalid"
+    ],
+    "disambiguation": "Swiss rapper",
+    "country": "CH",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "28hC3HVLmeSdFSDuvn6tkv",
+    "mbAt": "2026-12-23T11:21:41.828Z",
+    "spotifyId": "28hC3HVLmeSdFSDuvn6tkv",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebc64d1458408cd925c1163b0f",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174c64d1458408cd925c1163b0f",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178c64d1458408cd925c1163b0f",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/28hC3HVLmeSdFSDuvn6tkv",
+    "imagesAt": "2026-12-23T11:21:43.745Z"
   },
   "6fabf3aa-1822-49f2-b6c7-57560464696f": {
     "name": "Youssoupha",
@@ -6313,6 +8012,53 @@
     ],
     "imagesAt": "2026-12-16T15:09:52.394Z"
   },
+  "730b5039-9b4e-4326-a1f7-12af7ea8a5bd": {
+    "name": "Absolem",
+    "fans": 4786,
+    "mbName": "Absolem",
+    "aliases": [
+      "François Stassart"
+    ],
+    "disambiguation": "Belgian rapper",
+    "country": "BE",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4jELC7j0cRWJVQ8QkpDcvU",
+    "mbAt": "2026-12-23T11:21:49.252Z",
+    "spotifyId": "4jELC7j0cRWJVQ8QkpDcvU",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb9320564a5196f5e5fe8e511e",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051749320564a5196f5e5fe8e511e",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1789320564a5196f5e5fe8e511e",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/4jELC7j0cRWJVQ8QkpDcvU",
+    "imagesAt": "2026-12-23T11:21:49.409Z"
+  },
+  "737f3cae-720c-4ba7-825d-d1274bf1b54d": {
+    "name": "4Keus",
+    "mbName": "4Keus",
+    "aliases": [],
+    "disambiguation": "French rap",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "2LUi4eKMEFKFM4awgurcSs",
+    "mbAt": "2026-12-23T11:29:03.959Z",
+    "spotifyId": "2LUi4eKMEFKFM4awgurcSs",
+    "images": []
+  },
   "73e5e69d-3554-40d8-8516-00cb38737a1c": {
     "name": "Rihanna",
     "fans": 18254656,
@@ -6477,6 +8223,179 @@
     ],
     "imagesAt": "2026-12-16T15:09:58.479Z"
   },
+  "751e029b-b5e3-458d-a828-9d0ca3874c0f": {
+    "name": "Zed",
+    "fans": 241259,
+    "playerGenre": "rap",
+    "playerSpotifyId": "4reog9Hn84AuUWvGX5a2Yq",
+    "mbName": "Zed",
+    "aliases": [
+      "François Malcolm Botomba"
+    ],
+    "disambiguation": "French rapper, 13 Block",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "pop rap",
+        "count": 1
+      },
+      {
+        "name": "trap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0mmk05vTtGGG2jYwLxRHwy",
+    "mbAt": "2026-12-23T11:21:50.997Z",
+    "spotifyId": "4reog9Hn84AuUWvGX5a2Yq",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebf12a283660c6f9babe00d588",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174f12a283660c6f9babe00d588",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178f12a283660c6f9babe00d588",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/4reog9Hn84AuUWvGX5a2Yq",
+    "imagesAt": "2026-12-23T11:21:52.395Z"
+  },
+  "75454e32-e184-4129-95de-61e19cfd2fef": {
+    "name": "PARTYOF2",
+    "mbName": "PARTYOF2",
+    "aliases": [],
+    "disambiguation": "Jadagrace & SWIM",
+    "country": "GB",
+    "tags": [],
+    "mbSpotifyId": "70KxgbZNsd9xOttXW67mh3",
+    "mbAt": "2026-12-23T11:26:48.158Z",
+    "spotifyId": "70KxgbZNsd9xOttXW67mh3",
+    "images": []
+  },
+  "75abee54-39f3-4a9a-b847-e1aa2909f230": {
+    "name": "N'Ken",
+    "mbName": "N'Ken",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "MQ",
+    "tags": [],
+    "mbSpotifyId": "7CiDghduh4uqMn0zSkPx1p",
+    "mbAt": "2026-12-23T11:33:06.610Z",
+    "spotifyId": "7CiDghduh4uqMn0zSkPx1p",
+    "images": []
+  },
+  "75be165a-ad83-4d12-bd28-f589a15c479f": {
+    "name": "Major Lazer",
+    "requested": true,
+    "confirmed": true,
+    "requestedAt": "2026-12-23T11:19:25.732Z",
+    "fans": 7659572,
+    "spotifyId": "738wLrAtLtCtFOLvQBXOXp",
+    "requestSpotifyId": "738wLrAtLtCtFOLvQBXOXp",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebab312009266614f4d3185229",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174ab312009266614f4d3185229",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178ab312009266614f4d3185229",
+        "width": 160
+      }
+    ],
+    "imagesAt": "2026-12-23T11:19:25.732Z",
+    "mbName": "Major Lazer",
+    "aliases": [
+      "Major Laser",
+      "Major Lazor",
+      "メジャー・レイザー"
+    ],
+    "disambiguation": null,
+    "country": "JM",
+    "tags": [
+      {
+        "name": "art pop",
+        "count": 1
+      },
+      {
+        "name": "dance",
+        "count": 1
+      },
+      {
+        "name": "dance-pop",
+        "count": 1
+      },
+      {
+        "name": "dancehall",
+        "count": 5
+      },
+      {
+        "name": "dub",
+        "count": 1
+      },
+      {
+        "name": "edm",
+        "count": 2
+      },
+      {
+        "name": "electro",
+        "count": 1
+      },
+      {
+        "name": "electronic",
+        "count": 4
+      },
+      {
+        "name": "electropop",
+        "count": 3
+      },
+      {
+        "name": "jungle terror",
+        "count": 1
+      },
+      {
+        "name": "moombahton",
+        "count": 2
+      },
+      {
+        "name": "pop reggae",
+        "count": 1
+      },
+      {
+        "name": "ragga",
+        "count": 1
+      },
+      {
+        "name": "reggae",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "738wLrAtLtCtFOLvQBXOXp",
+    "mbAt": "2026-12-23T11:26:03.257Z"
+  },
+  "76710148-4b13-4dd3-ab23-d487ee0f4065": {
+    "name": "63KLUF",
+    "mbName": "63KLUF",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "7xGuMt9pie2FtwwcauiUKj",
+    "mbAt": "2026-12-23T11:37:31.460Z",
+    "spotifyId": "7xGuMt9pie2FtwwcauiUKj",
+    "images": []
+  },
   "76e3d888-f368-4414-bb9c-c1a797922ca3": {
     "name": "2L",
     "fans": 26856,
@@ -6595,6 +8514,71 @@
       }
     ],
     "imagesAt": "2026-12-16T15:10:07.391Z"
+  },
+  "780269c0-a66f-4970-9c75-27f7f948fbff": {
+    "name": "Yuki Chiba",
+    "fans": 2284,
+    "mbName": "千葉雄喜",
+    "aliases": [
+      "Yuki Chiba"
+    ],
+    "disambiguation": null,
+    "country": "JP",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "trap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "6Qhgat07PNOdnJSnCXJigu",
+    "mbAt": "2026-12-23T11:21:52.892Z",
+    "spotifyId": "6Qhgat07PNOdnJSnCXJigu",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebe8c0020d345bbdc10c33bd79",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174e8c0020d345bbdc10c33bd79",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178e8c0020d345bbdc10c33bd79",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/6Qhgat07PNOdnJSnCXJigu",
+    "imagesAt": "2026-12-23T11:21:55.379Z"
+  },
+  "785498ee-99f4-4699-8caf-2c742e996559": {
+    "name": "Isha",
+    "mbName": "ISHA",
+    "aliases": [
+      "Isha Pili Pili",
+      "Isha PiliPili",
+      "P.Smaker",
+      "Psmaker"
+    ],
+    "disambiguation": "Belgian rapper / fka Psamaker",
+    "country": "BE",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 2
+      },
+      {
+        "name": "rap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0dSh0CIa0HPd9kJmJSmGQo",
+    "mbAt": "2026-12-23T11:27:31.964Z",
+    "spotifyId": "0dSh0CIa0HPd9kJmJSmGQo",
+    "images": []
   },
   "785c0e9c-89f6-4bf4-8296-443a46632d62": {
     "name": "Booba",
@@ -6894,23 +8878,23 @@
     "tags": [],
     "mbSpotifyId": "08Qt8R18CSCSUxC3woCpsR",
     "mbAt": "2026-12-16T14:11:52.562Z",
-    "spotifyId": "08Qt8R18CSCSUxC3woCpsR",
-    "spotifyUrl": "https://open.spotify.com/artist/08Qt8R18CSCSUxC3woCpsR",
+    "spotifyId": "2s7fZ34RK8RUJQ2ewsh6I5",
     "images": [
       {
-        "url": "https://i.scdn.co/image/ab67616d0000b273ed22ae82a48c8b0cf0d62bdc",
+        "url": "https://i.scdn.co/image/ab6761610000e5eb964990a86a5e09cc7691f1f4",
         "width": 640
       },
       {
-        "url": "https://i.scdn.co/image/ab67616d00001e02ed22ae82a48c8b0cf0d62bdc",
-        "width": 300
+        "url": "https://i.scdn.co/image/ab67616100005174964990a86a5e09cc7691f1f4",
+        "width": 320
       },
       {
-        "url": "https://i.scdn.co/image/ab67616d00004851ed22ae82a48c8b0cf0d62bdc",
-        "width": 64
+        "url": "https://i.scdn.co/image/ab6761610000f178964990a86a5e09cc7691f1f4",
+        "width": 160
       }
     ],
-    "imagesAt": "2026-12-16T15:10:25.380Z"
+    "spotifyUrl": "https://open.spotify.com/artist/2s7fZ34RK8RUJQ2ewsh6I5",
+    "imagesAt": "2026-12-23T11:21:58.354Z"
   },
   "7c8e4f6b-0c29-4427-aa19-d7795fa13a52": {
     "name": "Todiefor",
@@ -6945,6 +8929,88 @@
       }
     ],
     "imagesAt": "2026-12-16T15:10:28.362Z"
+  },
+  "7d4c99fa-e3c5-4ac5-aa66-d5a9b74de041": {
+    "name": "Changeline",
+    "fans": 7605,
+    "mbName": "Changeline",
+    "aliases": [],
+    "disambiguation": "Queer artist",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "experimental",
+        "count": 2
+      },
+      {
+        "name": "experimental hip hop",
+        "count": 2
+      },
+      {
+        "name": "hyperpop",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "6y4WxCw3Pu2MnjqSBtoxSJ",
+    "mbAt": "2026-12-23T11:22:03.950Z",
+    "spotifyId": "6y4WxCw3Pu2MnjqSBtoxSJ",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5ebbc56d7c5402f4df0422b8b4b",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616100005174bc56d7c5402f4df0422b8b4b",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f178bc56d7c5402f4df0422b8b4b",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/6y4WxCw3Pu2MnjqSBtoxSJ",
+    "imagesAt": "2026-12-23T11:22:04.075Z"
+  },
+  "7ee479ba-543a-4a18-b42e-7bef0f249c18": {
+    "name": "Byørn",
+    "fans": 1472,
+    "mbName": "BYØRN",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "6PNduxfJ9CVW1bVXUR16AD",
+    "mbAt": "2026-12-23T11:22:11.053Z",
+    "spotifyId": "6PNduxfJ9CVW1bVXUR16AD",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab6761610000e5eb9bc6b85c36fb9f7e26b379ac",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab676161000051749bc6b85c36fb9f7e26b379ac",
+        "width": 320
+      },
+      {
+        "url": "https://i.scdn.co/image/ab6761610000f1789bc6b85c36fb9f7e26b379ac",
+        "width": 160
+      }
+    ],
+    "spotifyUrl": "https://open.spotify.com/artist/6PNduxfJ9CVW1bVXUR16AD",
+    "imagesAt": "2026-12-23T11:22:11.169Z"
+  },
+  "7f73438a-974f-4df7-aef2-be0898b055e8": {
+    "name": "Omaks",
+    "fans": 3252,
+    "mbName": "OMAKS",
+    "aliases": [],
+    "disambiguation": "techno",
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "41GRjz5PGO2O66R6aHLVhm",
+    "mbAt": "2026-12-23T11:22:27.319Z",
+    "spotifyId": "41GRjz5PGO2O66R6aHLVhm",
+    "images": []
   },
   "7f7e87b2-7680-42f5-8ad0-d0af6555212e": {
     "name": "Jok’Air",
@@ -7042,23 +9108,23 @@
     ],
     "mbSpotifyId": "3FtwBKVaAz21h1yMj46kt7",
     "mbAt": "2026-12-15T18:51:43.249Z",
-    "spotifyId": "3FtwBKVaAz21h1yMj46kt7",
-    "spotifyUrl": "https://open.spotify.com/artist/3FtwBKVaAz21h1yMj46kt7",
-    "images": [
-      {
-        "url": "https://i.scdn.co/image/ab67616d0000b27321129095794671f70b1789a4",
-        "width": 640
-      },
-      {
-        "url": "https://i.scdn.co/image/ab67616d00001e0221129095794671f70b1789a4",
-        "width": 300
-      },
-      {
-        "url": "https://i.scdn.co/image/ab67616d0000485121129095794671f70b1789a4",
-        "width": 64
-      }
-    ],
-    "imagesAt": "2026-12-16T15:10:34.432Z"
+    "spotifyId": "6wMr4zKPrrR0UVz08WtUWc",
+    "images": []
+  },
+  "817d31bf-143e-4148-93ab-4df3b6917442": {
+    "name": "Shayne",
+    "fans": 7757,
+    "playerGenre": "rap",
+    "playerSpotifyId": "1DX6FDD9VMN2eJCmeFVbHi",
+    "mbName": "Shayne",
+    "aliases": [],
+    "disambiguation": "French rapper, Winner of the Netflix show \"Nouvelle Ecole\"",
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "1DX6FDD9VMN2eJCmeFVbHi",
+    "mbAt": "2026-12-23T11:22:28.077Z",
+    "spotifyId": "1DX6FDD9VMN2eJCmeFVbHi",
+    "images": []
   },
   "81920682-bb79-4b62-afa8-fe8dece0227c": {
     "name": "Kaaris",
@@ -7108,6 +9174,45 @@
       }
     ],
     "imagesAt": "2026-12-17T10:50:07.065Z"
+  },
+  "82f2714c-f532-482a-859a-5b170901f9e9": {
+    "name": "Nico Moreno",
+    "fans": 28516,
+    "mbName": "Nico Moreno",
+    "aliases": [],
+    "disambiguation": "French DJ",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "industrial techno",
+        "count": 1
+      },
+      {
+        "name": "techno",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "6fjhNhp9IoeiZpEXq9AT2S",
+    "mbAt": "2026-12-23T11:22:34.837Z",
+    "spotifyId": "6fjhNhp9IoeiZpEXq9AT2S",
+    "images": []
+  },
+  "840a10af-137f-44ab-8253-d37e27ed8a88": {
+    "name": "Konieur",
+    "mbName": "Konieur",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "3OFleM2K9wTLzf0wry6He3",
+    "mbAt": "2026-12-23T11:29:37.965Z",
+    "spotifyId": "3OFleM2K9wTLzf0wry6He3",
+    "images": []
   },
   "8422168a-9c9d-4352-b02a-39b6e736920b": {
     "name": "Heuss L’enfoiré",
@@ -7232,6 +9337,18 @@
     ],
     "imagesAt": "2026-12-17T10:50:13.050Z"
   },
+  "857a01e5-7393-46be-b6f9-21a860288191": {
+    "name": "Theomaa",
+    "mbName": "Theomaa",
+    "aliases": [],
+    "disambiguation": "Guadeloupean bouyon singer, New Bouyon Wave",
+    "country": "GP",
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:33:06.427Z",
+    "spotifyId": "49j7GvUPWXDkBZf3uUwMe6",
+    "images": []
+  },
   "859d0860-d480-4efd-970c-c05d5f1776b8": {
     "name": "Beyoncé",
     "fans": 12918229,
@@ -7337,10 +9454,8 @@
     ],
     "mbSpotifyId": "6HOb77B9Vyl7bdKj8YSfDS",
     "mbAt": "2026-12-15T18:52:01.884Z",
-    "spotifyId": "6HOb77B9Vyl7bdKj8YSfDS",
-    "spotifyUrl": "https://open.spotify.com/artist/6HOb77B9Vyl7bdKj8YSfDS",
-    "images": [],
-    "imagesAt": "2026-12-17T10:50:16.059Z"
+    "spotifyId": "6vWDO969PvNqNYHIOW5v0m",
+    "images": []
   },
   "860b2707-6153-4e3a-aa57-74d2b42c55b5": {
     "name": "Justice",
@@ -7645,6 +9760,68 @@
     ],
     "imagesAt": "2026-12-17T10:50:28.151Z"
   },
+  "88ad74d6-2dde-496f-86f3-722ff9274ea9": {
+    "name": "Sniper",
+    "fans": 526856,
+    "mbName": "Sniper",
+    "aliases": [],
+    "disambiguation": "French Hip Hop crew",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "conscious hip hop",
+        "count": 1
+      },
+      {
+        "name": "french rap",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 2
+      },
+      {
+        "name": "paris",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "1nTVNdaDAzXB1AbP30cGk6",
+    "mbAt": "2026-12-23T11:22:35.805Z",
+    "spotifyId": "1nTVNdaDAzXB1AbP30cGk6",
+    "images": []
+  },
+  "8936dcce-3cab-4934-b1c8-307ae1b9ddd6": {
+    "name": "Asdek",
+    "mbName": "Asdek",
+    "aliases": [
+      "ASDEK",
+      "Thomas Romeuf"
+    ],
+    "disambiguation": "French electronic music producer & hip-hop beatmaker",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "2rxubOde1svVDYAVDy7PDS",
+    "mbAt": "2026-12-23T11:26:15.948Z",
+    "spotifyId": "2rxubOde1svVDYAVDy7PDS",
+    "images": []
+  },
+  "894080ed-9796-4de0-ad48-263046e500fb": {
+    "name": "NeS",
+    "mbName": "NeS",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "2MbFuUcFSJlVAbvORsuYM9",
+    "mbAt": "2026-12-23T11:28:18.265Z",
+    "spotifyId": "2MbFuUcFSJlVAbvORsuYM9",
+    "images": []
+  },
   "89aa5ecb-59ad-46f5-b3eb-2d424e941f19": {
     "name": "Bad Bunny",
     "fans": 8131103,
@@ -7698,7 +9875,7 @@
   },
   "8a9ac1cb-faae-434e-8d60-b139a3707dfc": {
     "name": "MIKA",
-    "fans": 1080756,
+    "fans": 1081321,
     "playerGenre": "dj",
     "playerSpotifyId": "5MmVJVhhYKQ86izuGHzJYA",
     "mbName": "MIKA",
@@ -7781,6 +9958,40 @@
       }
     ],
     "imagesAt": "2026-12-17T10:50:37.717Z"
+  },
+  "8aad4574-7d51-4deb-a451-3caecff8d07b": {
+    "name": "Hysta",
+    "fans": 9550,
+    "mbName": "Hysta",
+    "aliases": [
+      "Thaïs Morel",
+      "Thaïs Pascale Alain Morel",
+      "Thaïs Relmo"
+    ],
+    "disambiguation": "Thaïs Morel Frenchcore",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "frenchcore",
+        "count": 2
+      },
+      {
+        "name": "gabber",
+        "count": 1
+      },
+      {
+        "name": "hardcore techno",
+        "count": 1
+      },
+      {
+        "name": "uptempo hardcore",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "5b4R0928g89y6qmOgtEN1O",
+    "mbAt": "2026-12-23T11:22:36.749Z",
+    "spotifyId": "5b4R0928g89y6qmOgtEN1O",
+    "images": []
   },
   "8ad166a1-b218-4fff-8f54-50315d2437b4": {
     "name": "Zed",
@@ -8177,6 +10388,21 @@
     ],
     "imagesAt": "2026-12-17T10:50:52.675Z"
   },
+  "8ed48170-3745-4ef5-9f3a-8c6245a626ae": {
+    "name": "Creeds",
+    "fans": 21780,
+    "mbName": "Creeds",
+    "aliases": [
+      "Willy Taconné"
+    ],
+    "disambiguation": "psy‐trance / trance / hardpsy / hardcore project",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "2gW0M5fn2r7Lo4Hn1r8HZ5",
+    "mbAt": "2026-12-23T11:22:44.362Z",
+    "spotifyId": "2gW0M5fn2r7Lo4Hn1r8HZ5",
+    "images": []
+  },
   "8eedc669-1461-4175-bfa5-99e0b49da603": {
     "name": "Kerchak",
     "fans": 411406,
@@ -8438,6 +10664,26 @@
     ],
     "imagesAt": "2026-12-17T10:51:04.720Z"
   },
+  "916aa2c6-81ed-48d6-a57c-9591fc381949": {
+    "name": "Bloody$anji",
+    "fans": 8204,
+    "playerGenre": "rap",
+    "playerSpotifyId": "4386Bn2Yxk2MGb3jz8sjRQ",
+    "mbName": "BLOODY$ANJI",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4386Bn2Yxk2MGb3jz8sjRQ",
+    "mbAt": "2026-12-23T11:22:44.597Z",
+    "spotifyId": "4386Bn2Yxk2MGb3jz8sjRQ",
+    "images": []
+  },
   "9389423b-8325-49d0-a273-952a561bf5ec": {
     "name": "Lujipeka",
     "fans": 225820,
@@ -8622,6 +10868,58 @@
     ],
     "imagesAt": "2026-12-17T10:51:13.687Z"
   },
+  "93a605a1-46fd-4b54-8612-be27b2e69db9": {
+    "name": "Waïv",
+    "fans": 25353,
+    "mbName": "Waïv",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "7tauqq4m9yTjOSAed9kHux",
+    "mbAt": "2026-12-23T11:22:51.075Z",
+    "spotifyId": "7tauqq4m9yTjOSAed9kHux",
+    "images": []
+  },
+  "93b299a2-130d-44ee-b76e-4979fe9277e9": {
+    "name": "Chily",
+    "mbName": "Chily",
+    "aliases": [
+      "Chil Hitek",
+      "Chil. Hitek (Amétiss)",
+      "Chili",
+      "Chili Hi-Tek",
+      "Chily Jazz"
+    ],
+    "disambiguation": "French rapper from Chevilly-Larue (94550)",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "instrumental hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0mnNM5o7vtxo3ivC7Tmoah",
+    "mbAt": "2026-12-23T11:35:30.730Z",
+    "spotifyId": "0mnNM5o7vtxo3ivC7Tmoah",
+    "images": []
+  },
+  "97124f9e-5d07-45c0-9845-5dcae4dd8b5c": {
+    "name": "Boutcha Bwa",
+    "mbName": "Boutcha Bwa",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "6SPv1UbTVISm2fedWtpFje",
+    "mbAt": "2026-12-23T11:26:25.702Z",
+    "spotifyId": "6SPv1UbTVISm2fedWtpFje",
+    "images": []
+  },
   "9746cc74-449a-433a-90cd-d85a96bd799a": {
     "name": "Yamê",
     "fans": 148239,
@@ -8794,6 +11092,37 @@
       }
     ],
     "imagesAt": "2026-12-17T10:51:25.796Z"
+  },
+  "997998ba-fc70-4f6b-9900-f1ac6d34b4bc": {
+    "name": "Jacidorex",
+    "fans": 5866,
+    "mbName": "Jacidorex",
+    "aliases": [
+      "J. Rex",
+      "J.Rex",
+      "Jacid0rex",
+      "Simon Jadot"
+    ],
+    "disambiguation": "Belgian techno producer, aka ‘J. Rex’",
+    "country": "BE",
+    "tags": [
+      {
+        "name": "acid techno",
+        "count": 1
+      },
+      {
+        "name": "hard techno",
+        "count": 1
+      },
+      {
+        "name": "techno",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0XSNxwt21dxcFTxaYtQjwe",
+    "mbAt": "2026-12-23T11:23:08.411Z",
+    "spotifyId": "0XSNxwt21dxcFTxaYtQjwe",
+    "images": []
   },
   "998f1ece-a2b0-47d2-93df-17553430ab73": {
     "name": "La Fouine",
@@ -8969,6 +11298,94 @@
     ],
     "imagesAt": "2026-12-17T10:51:37.731Z"
   },
+  "9b82187d-a7e9-4aab-956d-b1ec935844d2": {
+    "name": "Jeune Morty",
+    "mbName": "Jeune Morty",
+    "aliases": [
+      "Abdoul Tamela"
+    ],
+    "disambiguation": "Rap Alternative",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "alternative hip hop",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0j88iwyJrnRpKBhiJtG0je",
+    "mbAt": "2026-12-23T11:26:54.105Z",
+    "spotifyId": "0j88iwyJrnRpKBhiJtG0je",
+    "images": []
+  },
+  "9bcbf327-72bf-4a66-a6ad-5e990565c16e": {
+    "name": "Spice",
+    "mbName": "Spice",
+    "aliases": [
+      "Grace Latoya Hamilton"
+    ],
+    "disambiguation": "Jamaican dancehall / reggae artist",
+    "country": "JM",
+    "tags": [
+      {
+        "name": "dancehall",
+        "count": 1
+      },
+      {
+        "name": "jamaica",
+        "count": 1
+      },
+      {
+        "name": "queen of dancehall",
+        "count": 1
+      },
+      {
+        "name": "reggae",
+        "count": 2
+      },
+      {
+        "name": "reggae fusion",
+        "count": 2
+      },
+      {
+        "name": "spice",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "0cUoiebFWyBIhnBzxiXyki",
+    "mbAt": "2026-12-23T11:31:24.622Z",
+    "spotifyId": "0wEvWMQRqaXcgnrZv6KtyL",
+    "images": []
+  },
+  "9c3219fe-c81a-4dbd-9bc5-89cfa7421944": {
+    "name": "Doria",
+    "fans": 34936,
+    "mbName": "Doria",
+    "aliases": [],
+    "disambiguation": "French",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "french rap",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "moroccan rap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4ddqz1AzqYMRKYTslXO839",
+    "mbAt": "2026-12-23T11:23:08.941Z",
+    "spotifyId": "4ddqz1AzqYMRKYTslXO839",
+    "images": []
+  },
   "9c90ffbf-b137-4dee-bfcc-b8010787840d": {
     "name": "Christine and the Queens",
     "fans": 686302,
@@ -9063,6 +11480,35 @@
     ],
     "imagesAt": "2026-12-17T10:51:40.798Z"
   },
+  "9e03546b-6005-4350-aa84-ef2b58e937ac": {
+    "name": "La Hasba22",
+    "fans": 149751,
+    "playerGenre": "rap",
+    "playerSpotifyId": "4lb9cT2fdVU8h1YDoBPy1o",
+    "mbName": "La Hasba22",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "4lb9cT2fdVU8h1YDoBPy1o",
+    "mbAt": "2026-12-23T11:23:15.128Z",
+    "spotifyId": "4lb9cT2fdVU8h1YDoBPy1o",
+    "images": []
+  },
+  "9f35190f-0501-4f5c-b5a1-24a878aca76e": {
+    "name": "1T1",
+    "mbName": "1T1",
+    "aliases": [
+      "1t1"
+    ],
+    "disambiguation": "bouyon artist, New Bouyon Wave",
+    "country": "GP",
+    "tags": [],
+    "mbSpotifyId": "29DEO5ubNTmLbFSEZDP2we",
+    "mbAt": "2026-12-23T11:31:43.346Z",
+    "spotifyId": "29DEO5ubNTmLbFSEZDP2we",
+    "images": []
+  },
   "9f75277c-b283-4846-ac8c-f932255cd0ac": {
     "name": "Doechii",
     "fans": 161089,
@@ -9135,6 +11581,21 @@
       }
     ],
     "imagesAt": "2026-12-17T10:51:43.724Z"
+  },
+  "9fab03c5-37fa-4f9c-9008-4f89d2b5426c": {
+    "name": "Paul Seul",
+    "fans": 1658,
+    "mbName": "Paul Seul",
+    "aliases": [
+      "Paul Philippe Orzoni"
+    ],
+    "disambiguation": "DJ & producer Paul Orzoni from Paris, France.",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "1sSdOYlIBpjKaysZ7BVVdi",
+    "mbAt": "2026-12-23T11:23:21.438Z",
+    "spotifyId": "1sSdOYlIBpjKaysZ7BVVdi",
+    "images": []
   },
   "9fff2f8a-21e6-47de-a2b8-7f449929d43f": {
     "name": "Drake",
@@ -9246,6 +11707,28 @@
       }
     ],
     "imagesAt": "2026-12-17T10:51:46.680Z"
+  },
+  "a0d47559-6ffc-464a-a4d6-30777e5c76f7": {
+    "name": "Malaa",
+    "fans": 35815,
+    "mbName": "Malaa",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "electronic",
+        "count": 1
+      },
+      {
+        "name": "house",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "1b9YRtamilD4d1ybUqwE9o",
+    "mbAt": "2026-12-23T11:23:27.978Z",
+    "spotifyId": "7w1eTNePApzDk8XtgykCPS",
+    "images": []
   },
   "a0fc7a10-ddbe-4371-91cf-604bc448e123": {
     "name": "Lorenzo",
@@ -9677,6 +12160,30 @@
     ],
     "imagesAt": "2026-12-18T10:23:24.762Z"
   },
+  "a658056d-3afa-4f43-88eb-e7c8c03271be": {
+    "name": "Cherry Pie",
+    "mbName": "Cherry Pie",
+    "aliases": [],
+    "disambiguation": "French Rap",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:33:51.547Z",
+    "spotifyId": "6CLK013UumRbFXYJIYvRnz",
+    "images": []
+  },
+  "a65c7855-c9f4-41e7-baa8-781ad8cd3e48": {
+    "name": "VEN1",
+    "mbName": "VEN1",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "3Cz37xnWAOtQEa5jfrTUbL",
+    "mbAt": "2026-12-23T11:31:44.571Z",
+    "spotifyId": "3Cz37xnWAOtQEa5jfrTUbL",
+    "images": []
+  },
   "a9d675ee-be78-4160-b7a5-8fd94b75540a": {
     "name": "Mitsi Studio",
     "fans": 164,
@@ -9706,6 +12213,19 @@
       }
     ],
     "imagesAt": "2026-12-18T10:23:27.708Z"
+  },
+  "aaa50b0c-237f-445a-aba4-f08bd045c83e": {
+    "name": "Lushe",
+    "fans": 34749,
+    "mbName": "Lushe",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "5zCMyo4rRc63lqoXLKIcgv",
+    "mbAt": "2026-12-23T11:24:06.587Z",
+    "spotifyId": "5zCMyo4rRc63lqoXLKIcgv",
+    "images": []
   },
   "aabb1d9f-be12-45b3-a84d-a1fc3e8181fd": {
     "name": "Tiësto",
@@ -9822,7 +12342,7 @@
   },
   "aad54e51-0619-4b21-a69b-d0901d2ef7e0": {
     "name": "Vitaa",
-    "fans": 1907322,
+    "fans": 1908622,
     "playerGenre": "chant",
     "playerSpotifyId": "0Ntl0oWMPWfBOoi9Qcr9ht",
     "mbName": "Vitaa",
@@ -9961,6 +12481,35 @@
       }
     ],
     "imagesAt": "2026-12-18T10:23:39.792Z"
+  },
+  "ad29aaaf-c93b-4841-8730-380a2c85986a": {
+    "name": "Franglish",
+    "mbName": "Franglish",
+    "aliases": [
+      "Gezzy",
+      "Gezzy The Mask",
+      "Gédéon Mundele Ngolo Nzinga Nzala",
+      "Mr Franglish",
+      "Mr. Franglish",
+      "Mr.Franglish",
+      "MrFranglish"
+    ],
+    "disambiguation": "French-Congolese rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "contemporary r&b",
+        "count": 2
+      },
+      {
+        "name": "hip hop",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "4uJNQGa3L2frXDxwgouTIw",
+    "mbAt": "2026-12-23T11:28:58.103Z",
+    "spotifyId": "4uJNQGa3L2frXDxwgouTIw",
+    "images": []
   },
   "ae002c5d-aac6-490b-a39a-30aa9e2edf2b": {
     "name": "Skrillex",
@@ -10250,6 +12799,11 @@
     ],
     "imagesAt": "2026-12-18T10:23:48.707Z"
   },
+  "aed38b5f-b6f1-47e0-8787-b2057568a83e": {
+    "name": "Brazy",
+    "spotifyId": "5qdXUxsjbP0UAig0CtqO5b",
+    "images": []
+  },
   "af27e3ff-480c-43fc-b261-5efa387f56d0": {
     "name": "Zed",
     "fans": 0,
@@ -10464,6 +13018,18 @@
     ],
     "imagesAt": "2026-12-18T10:24:00.712Z"
   },
+  "b099f5b7-395c-40c4-a1aa-58e26af6cc14": {
+    "name": "Urumi",
+    "mbName": "Urumi",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "6OY49yYVyrfA74zEAFrcYJ",
+    "mbAt": "2026-12-23T11:28:25.560Z",
+    "spotifyId": "6OY49yYVyrfA74zEAFrcYJ",
+    "images": []
+  },
   "b0c29120-f45b-43f2-bf3f-9865aaa07acb": {
     "name": "Louis XIV",
     "fans": 4803,
@@ -10599,6 +13165,27 @@
     ],
     "imagesAt": "2026-12-18T10:24:06.728Z"
   },
+  "b1e92688-062d-4f04-9e4b-ecce38f95bde": {
+    "name": "TKS 2G",
+    "mbName": "TKS 2G",
+    "aliases": [],
+    "disambiguation": "French rapper with Caribbean influences",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "zouk",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "26ZKmgHKJWQdnSKUZCVEKa",
+    "mbAt": "2026-12-23T11:35:16.853Z",
+    "spotifyId": "26ZKmgHKJWQdnSKUZCVEKa",
+    "images": []
+  },
   "b2fbd053-4380-412c-95d2-35c6da8f1011": {
     "name": "GIMS",
     "fans": 691,
@@ -10711,7 +13298,7 @@
   },
   "b436035e-1cc0-488d-8122-58ecc6c706f1": {
     "name": "Hatik",
-    "fans": 751355,
+    "fans": 751779,
     "playerGenre": "rap",
     "playerSpotifyId": "05hirnMeVIzCrcUxbrysZU",
     "mbName": "Hatik",
@@ -10910,6 +13497,18 @@
     ],
     "imagesAt": "2026-12-18T10:24:24.738Z"
   },
+  "b5548412-9558-4607-bc24-196b55149599": {
+    "name": "DJ Killerz",
+    "mbName": "DJ Killerz",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:35:04.848Z",
+    "spotifyId": "71X7K0slYbYStlckXMurGs",
+    "images": []
+  },
   "b5c72510-11b4-45ce-afed-f8c54570cc84": {
     "name": "Khali",
     "requested": true,
@@ -10950,6 +13549,64 @@
     "spotifyId": "0rqQfmTWtmxzlrNmnruQXS",
     "confirmed": true
   },
+  "b6d7ec94-830c-44dd-b699-ce66556b7e55": {
+    "name": "Macklemore",
+    "mbName": "Macklemore",
+    "aliases": [
+      "Ben Haggerty",
+      "Benjamin Hammond Haggerty",
+      "Macklemore",
+      "Professor Macklemore"
+    ],
+    "disambiguation": null,
+    "country": "US",
+    "tags": [
+      {
+        "name": "alternative hip hop",
+        "count": 1
+      },
+      {
+        "name": "comedy hip hop",
+        "count": 1
+      },
+      {
+        "name": "comedy rap",
+        "count": 1
+      },
+      {
+        "name": "conscious hip hop",
+        "count": 2
+      },
+      {
+        "name": "contemporary rap",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 5
+      },
+      {
+        "name": "hipster hop",
+        "count": 1
+      },
+      {
+        "name": "pop",
+        "count": 1
+      },
+      {
+        "name": "pop rap",
+        "count": 3
+      },
+      {
+        "name": "west coast hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "3JhNCzhSMTxs9WLGJJxWOY",
+    "mbAt": "2026-12-23T11:28:38.269Z",
+    "spotifyId": "3JhNCzhSMTxs9WLGJJxWOY",
+    "images": []
+  },
   "b6e08f19-dca8-4009-aefe-9feb9f1aa1f2": {
     "name": "Roméo Elvis",
     "fans": 518262,
@@ -10986,6 +13643,12 @@
       }
     ],
     "imagesAt": "2026-12-18T10:24:27.705Z"
+  },
+  "b73088a1-70c5-4dc7-9299-000770c07e21": {
+    "name": "Darlingchouchou",
+    "fans": 4508,
+    "spotifyId": "7yqZQGO6ZBlWdjPjjbJOgL",
+    "images": []
   },
   "b7539c32-53e7-4908-bda3-81449c367da6": {
     "name": "Lana Del Rey",
@@ -11117,6 +13780,36 @@
     ],
     "imagesAt": "2026-12-18T10:24:30.727Z"
   },
+  "b789f619-d9c5-4314-a064-8cc3d72f80ed": {
+    "name": "Limsa d'Aulnay",
+    "mbName": "Limsa d’Aulnay",
+    "aliases": [
+      "Limsa",
+      "Limsa d Aulnay",
+      "Limsa dAulnay",
+      "Salim Ghebache"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "conscious hip hop",
+        "count": 2
+      },
+      {
+        "name": "hip hop",
+        "count": 2
+      },
+      {
+        "name": "rap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "7l6m2BySHwnjJuw22SXwh5",
+    "mbAt": "2026-12-23T11:28:05.278Z",
+    "spotifyId": "7l6m2BySHwnjJuw22SXwh5",
+    "images": []
+  },
   "b95ce3ff-3d05-4e87-9e01-c97b66af13d4": {
     "name": "Eminem",
     "fans": 19238007,
@@ -11242,6 +13935,18 @@
     ],
     "imagesAt": "2026-12-18T10:24:33.700Z"
   },
+  "b9958e75-41ba-4d62-9edc-2af171e562cf": {
+    "name": "Logobi GT",
+    "mbName": "Logobi GT",
+    "aliases": [],
+    "disambiguation": "French musical act in Logobi genre/style",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "5biR6qJnO0BP9sfwqZWfCP",
+    "mbAt": "2026-12-23T11:35:24.260Z",
+    "spotifyId": "5biR6qJnO0BP9sfwqZWfCP",
+    "images": []
+  },
   "ba223e4c-fcb0-4e4f-834b-177ce94f6841": {
     "name": "Zuukou Mayzie",
     "fans": 66440,
@@ -11280,6 +13985,47 @@
       }
     ],
     "imagesAt": "2026-12-18T10:24:36.735Z"
+  },
+  "badb21aa-95f3-4883-bfc4-ff75737b3b6e": {
+    "name": "Mous-K",
+    "mbName": "Mous-K",
+    "aliases": [],
+    "disambiguation": "fr rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "3Gcn7eKPiTv6jwqoyIhVMO",
+    "mbAt": "2026-12-23T11:30:10.309Z",
+    "spotifyId": "3Gcn7eKPiTv6jwqoyIhVMO",
+    "images": []
+  },
+  "bb617b9e-219a-4304-a3e7-32b367acee07": {
+    "name": "Fanny J",
+    "mbName": "Fanny J",
+    "aliases": [
+      "Fanny",
+      "Fanny Jacques-André-Coquin"
+    ],
+    "disambiguation": "Guyanese female singer",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "contemporary r&b",
+        "count": 1
+      },
+      {
+        "name": "zouk",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4UDmRorEV3n7LrvphaEKkw",
+    "mbAt": "2026-12-23T11:31:25.370Z",
+    "spotifyId": "4UDmRorEV3n7LrvphaEKkw",
+    "images": []
   },
   "bbbd2644-b4cb-4bb5-a442-315310f68a0b": {
     "name": "MC Solaar",
@@ -11328,6 +14074,18 @@
       }
     ],
     "imagesAt": "2026-12-18T10:24:39.694Z"
+  },
+  "bbfda332-f0b3-4499-bb8a-4c2571999666": {
+    "name": "Bedry",
+    "mbName": "Bedry",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "4tj9yRpZ3I6ymn8QnMLJhw",
+    "mbAt": "2026-12-23T11:30:20.690Z",
+    "spotifyId": "4tj9yRpZ3I6ymn8QnMLJhw",
+    "images": []
   },
   "bca46a0c-25c9-42ca-98c2-e64c8a5e337e": {
     "name": "Fred again..",
@@ -11441,6 +14199,19 @@
       }
     ],
     "imagesAt": "2026-12-18T10:24:42.712Z"
+  },
+  "beed85a2-8c83-4557-bdd8-3e91074a1c70": {
+    "name": "Azyr",
+    "fans": 2284,
+    "mbName": "AZYR",
+    "aliases": [],
+    "disambiguation": "English techno DJ & producer",
+    "country": "GB",
+    "tags": [],
+    "mbSpotifyId": "1Ujj9Jh1Z4tDJ4j6qGRml8",
+    "mbAt": "2026-12-23T11:25:03.947Z",
+    "spotifyId": "1Ujj9Jh1Z4tDJ4j6qGRml8",
+    "images": []
   },
   "bfc041af-595d-4a0d-9026-8bce9aab3e53": {
     "name": "Juliette Armanet",
@@ -11566,6 +14337,28 @@
     ],
     "imagesAt": "2026-12-18T10:24:51.716Z"
   },
+  "c1456889-98fb-4be6-9580-88dc6667fed2": {
+    "name": "Smokedope2016",
+    "fans": 2807,
+    "mbName": "smokedope2016",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "US",
+    "tags": [
+      {
+        "name": "cloud rap",
+        "count": 2
+      },
+      {
+        "name": "trap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "3hGJ4nHdF99Vs0gQdXz5Nw",
+    "mbAt": "2026-12-23T11:25:10.006Z",
+    "spotifyId": "3hGJ4nHdF99Vs0gQdXz5Nw",
+    "images": []
+  },
   "c1fba7ff-e49f-4910-91c0-2e091bc667b8": {
     "name": "Lorenzo",
     "requested": true,
@@ -11647,6 +14440,31 @@
       }
     ],
     "imagesAt": "2026-12-18T10:24:54.689Z"
+  },
+  "c582bb96-3c61-4500-885b-bd8cb55acae6": {
+    "name": "Miki",
+    "fans": 59250,
+    "mbName": "miki",
+    "aliases": [
+      "Mikaela Helena Duplay",
+      "Miki Duplay"
+    ],
+    "disambiguation": "Mikaela Duplay",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "indie pop",
+        "count": 1
+      },
+      {
+        "name": "pop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "55Dacc2jL4tgb6Af23NlF6",
+    "mbAt": "2026-12-23T11:25:11.181Z",
+    "spotifyId": "55Dacc2jL4tgb6Af23NlF6",
+    "images": []
   },
   "c585b926-bdda-4515-b4c4-8c0d436f72bd": {
     "name": "63OG",
@@ -11880,23 +14698,8 @@
     ],
     "mbSpotifyId": "1BoEwjMurwYEQLgx9ocuf1",
     "mbAt": "2026-12-15T19:01:58.424Z",
-    "spotifyId": "1BoEwjMurwYEQLgx9ocuf1",
-    "spotifyUrl": "https://open.spotify.com/artist/1BoEwjMurwYEQLgx9ocuf1",
-    "images": [
-      {
-        "url": "https://i.scdn.co/image/ab67616d0000b2738c405313f0676e1a8a5b1131",
-        "width": 640
-      },
-      {
-        "url": "https://i.scdn.co/image/ab67616d00001e02ef97ab122a4b3fa91e413288",
-        "width": 300
-      },
-      {
-        "url": "https://i.scdn.co/image/ab67616d00004851ef97ab122a4b3fa91e413288",
-        "width": 64
-      }
-    ],
-    "imagesAt": "2026-12-18T10:25:06.691Z"
+    "spotifyId": "6e3pZKXUxrPfnUPJ960Hd9",
+    "images": []
   },
   "c81fd471-e2bd-4c7e-9b0a-fd893e74e523": {
     "name": "D‐Block & S‐te‐Fan",
@@ -12054,6 +14857,31 @@
     ],
     "imagesAt": "2026-12-19T09:54:06.897Z"
   },
+  "c99cc3ce-5126-4997-8efa-010ec6c96901": {
+    "name": "Vortek's",
+    "mbName": "Vortek's",
+    "aliases": [],
+    "disambiguation": "French DJ",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hard techno",
+        "count": 1
+      },
+      {
+        "name": "industrial techno",
+        "count": 1
+      },
+      {
+        "name": "techno",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "6Ztv937rk7iQxBObBW9ye0",
+    "mbAt": "2026-12-23T11:26:18.129Z",
+    "spotifyId": "6Ztv937rk7iQxBObBW9ye0",
+    "images": []
+  },
   "cb96c37d-cb64-48d2-9b67-56a0eafb1e45": {
     "name": "La Rvfleuze",
     "fans": 349265,
@@ -12089,6 +14917,43 @@
     ],
     "imagesAt": "2026-12-19T09:54:09.383Z"
   },
+  "cb9a76f5-a8e2-4422-a3fe-ec16ccdfc93c": {
+    "name": "Aknose",
+    "mbName": "Aknose",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:33:00.480Z",
+    "spotifyId": "1Lqc2Oqyciyq6uvTSNHlwg",
+    "images": []
+  },
+  "cbcf3a20-6178-4837-a37f-f4b6daaabd16": {
+    "name": "RnBoi",
+    "mbName": "RnBoi",
+    "aliases": [],
+    "disambiguation": null,
+    "country": "FR",
+    "tags": [
+      {
+        "name": "contemporary r&b",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      },
+      {
+        "name": "r&b",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "4yPFe6ZiSjH5mgjDwiYZgc",
+    "mbAt": "2026-12-23T11:29:10.166Z",
+    "spotifyId": "4yPFe6ZiSjH5mgjDwiYZgc",
+    "images": []
+  },
   "cbff1646-1480-46e5-958f-a3ea372ff94a": {
     "name": "Anyme023",
     "fans": 106463,
@@ -12118,6 +14983,11 @@
       }
     ],
     "imagesAt": "2026-12-19T09:54:12.333Z"
+  },
+  "cbfffeb3-c5f8-4678-9cd4-b5489d35c21e": {
+    "name": "Dcamp",
+    "spotifyId": "0EBLKsDlJJByOW4vjFJ9bw",
+    "images": []
   },
   "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493": {
     "name": "Adele",
@@ -12242,10 +15112,8 @@
     ],
     "mbSpotifyId": "2OQlSTIRZLeKCjI7Ln3i2b",
     "mbAt": "2026-12-16T14:12:45.402Z",
-    "spotifyId": "2OQlSTIRZLeKCjI7Ln3i2b",
-    "spotifyUrl": "https://open.spotify.com/artist/2OQlSTIRZLeKCjI7Ln3i2b",
-    "images": [],
-    "imagesAt": "2026-12-19T09:54:18.357Z"
+    "spotifyId": "3y24n3XhZ96wgwRXjvS17T",
+    "images": []
   },
   "cc3e537d-ff34-423f-8cd6-635a80f4dba7": {
     "name": "Gesaffelstein",
@@ -12342,6 +15210,28 @@
       }
     ],
     "imagesAt": "2026-12-19T09:54:24.407Z"
+  },
+  "ce1d406a-5396-4be2-889f-370f3642a17f": {
+    "name": "TK",
+    "fans": 1365222,
+    "playerGenre": "rap",
+    "playerSpotifyId": "5vnUF9uAL0ly7qw25ERLuC",
+    "mbName": "TK",
+    "aliases": [
+      "Mehdi Benafa"
+    ],
+    "disambiguation": "French rapper from Marseille",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "5vnUF9uAL0ly7qw25ERLuC",
+    "mbAt": "2026-12-23T11:25:12.096Z",
+    "spotifyId": "5vnUF9uAL0ly7qw25ERLuC",
+    "images": []
   },
   "cf075492-d880-4afc-b87b-d6b03e33dacc": {
     "name": "Electric Callboy",
@@ -12480,6 +15370,18 @@
     ],
     "imagesAt": "2026-12-19T09:54:30.409Z"
   },
+  "cf832b73-c188-4f8c-a7d7-86effb8c38c3": {
+    "name": "Kaaz",
+    "mbName": "KAAZ",
+    "aliases": [],
+    "disambiguation": "French producer",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "5ogizAygVn4jZ4qMNYvnmC",
+    "mbAt": "2026-12-23T11:26:17.011Z",
+    "spotifyId": "5ogizAygVn4jZ4qMNYvnmC",
+    "images": []
+  },
   "cfbc0924-0035-4d6c-8197-f024653af823": {
     "name": "Nas",
     "fans": 1222207,
@@ -12600,7 +15502,7 @@
   },
   "d24fb461-dee8-41fc-bb15-2f13bb2644a6": {
     "name": "Jessie J",
-    "fans": 5099763,
+    "fans": 5100027,
     "playerGenre": "chant",
     "playerSpotifyId": "2gsggkzM5R49q6jpPvazou",
     "mbName": "Jessie J",
@@ -12652,6 +15554,28 @@
       }
     ],
     "imagesAt": "2026-12-19T09:54:36.327Z"
+  },
+  "d3812f13-0962-42a8-bbcd-0e64c873b2eb": {
+    "name": "47Ter",
+    "fans": 317035,
+    "mbName": "47ter",
+    "aliases": [],
+    "disambiguation": "French rap",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 3
+      },
+      {
+        "name": "pop rap",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "0aXaZj4wB5jLF2E2d8WEVi",
+    "mbAt": "2026-12-23T11:25:14.382Z",
+    "spotifyId": "0aXaZj4wB5jLF2E2d8WEVi",
+    "images": []
   },
   "d42a5768-ada1-4fb6-85fd-f61aba6264e0": {
     "name": "Lil Baby",
@@ -12874,6 +15798,18 @@
     ],
     "imagesAt": "2026-12-19T09:54:48.323Z"
   },
+  "d66969e7-277e-455f-8e96-bac76476a19b": {
+    "name": "La Kadrilla",
+    "mbName": "La Kadrilla",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:33:52.316Z",
+    "spotifyId": "1W2S0pydJJdNrJ1xrcWXg5",
+    "images": []
+  },
   "d6f204c1-ea79-4ad0-bac3-862faad14130": {
     "name": "Josman",
     "fans": 1107063,
@@ -13083,10 +16019,8 @@
     ],
     "mbSpotifyId": "6jm2hpJU6Rw24QZWDY4Fgi",
     "mbAt": "2026-12-15T19:03:10.519Z",
-    "spotifyId": "6jm2hpJU6Rw24QZWDY4Fgi",
-    "spotifyUrl": "https://open.spotify.com/artist/6jm2hpJU6Rw24QZWDY4Fgi",
-    "images": [],
-    "imagesAt": "2026-12-19T09:55:00.483Z"
+    "spotifyId": "7rz6ZZErn5YFDteXKhyf3g",
+    "images": []
   },
   "dae7d996-38fe-4578-bf75-1e2510f522bb": {
     "name": "Gazo",
@@ -13122,12 +16056,39 @@
     ],
     "mbSpotifyId": "1bfIl1O9BgTaeL47gKrIgn",
     "mbAt": "2026-12-15T19:03:16.640Z",
-    "spotifyId": "1bfIl1O9BgTaeL47gKrIgn",
+    "spotifyId": "5gqmbbfjcikQBzPB5Hv13I",
     "playerGenre": "rap",
     "playerSpotifyId": "5gqmbbfjcikQBzPB5Hv13I",
-    "spotifyUrl": "https://open.spotify.com/artist/1bfIl1O9BgTaeL47gKrIgn",
-    "images": [],
-    "imagesAt": "2026-12-19T09:55:03.356Z"
+    "images": []
+  },
+  "db16e4f0-7086-46fe-88a4-f29a802c8bee": {
+    "name": "LinLin",
+    "mbName": "LinLin",
+    "aliases": [
+      "Djienaba Soumaré",
+      "Lin Lin",
+      "Mercury Lady"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "alternative hip hop",
+        "count": 1
+      },
+      {
+        "name": "alternative pop",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "1D7nUBd4i2mrVpmLQmHI0n",
+    "mbAt": "2026-12-23T11:28:17.128Z",
+    "spotifyId": "1D7nUBd4i2mrVpmLQmHI0n",
+    "images": []
   },
   "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0": {
     "name": "Imen Es",
@@ -13350,6 +16311,19 @@
     ],
     "imagesAt": "2026-12-19T09:55:18.360Z"
   },
+  "e132494a-9138-49b4-a64e-874974729ef1": {
+    "name": "Folie's",
+    "fans": 30316,
+    "mbName": "Folie's",
+    "aliases": [],
+    "disambiguation": "French Parisian r&b artist",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "0pyhWJCYRgIoXusQQuMO4c",
+    "mbAt": "2026-12-23T11:25:30.267Z",
+    "spotifyId": "0pyhWJCYRgIoXusQQuMO4c",
+    "images": []
+  },
   "e295f4a9-416c-41d5-8672-f50f56fbffe0": {
     "name": "XVBARBAR",
     "fans": 27798,
@@ -13448,6 +16422,18 @@
       }
     ],
     "imagesAt": "2026-12-19T09:55:27.338Z"
+  },
+  "e4535919-4afa-4d23-9b37-146610724393": {
+    "name": "Emma'a",
+    "mbName": "Emma’a",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "45icwBBgjnEtg9ETR1Nipx",
+    "mbAt": "2026-12-23T11:30:19.589Z",
+    "spotifyId": "45icwBBgjnEtg9ETR1Nipx",
+    "images": []
   },
   "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6": {
     "name": "Travis Scott",
@@ -13855,6 +16841,84 @@
     ],
     "imagesAt": "2026-12-19T09:55:42.322Z"
   },
+  "e5eec9a6-9193-4096-875a-bcbc47bc8fe9": {
+    "name": "Panteros666",
+    "fans": 17216,
+    "mbName": "Panteros666",
+    "aliases": [
+      "Victor Thieffry‐Watel"
+    ],
+    "disambiguation": "French electronic DJ and producer",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "bounce",
+        "count": 1
+      },
+      {
+        "name": "dance",
+        "count": 1
+      },
+      {
+        "name": "electronic",
+        "count": 1
+      },
+      {
+        "name": "eurodance",
+        "count": 2
+      },
+      {
+        "name": "hard house",
+        "count": 1
+      },
+      {
+        "name": "hypertechno",
+        "count": 1
+      },
+      {
+        "name": "techno",
+        "count": 1
+      },
+      {
+        "name": "trance",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "7DYEJjAIWCn1DNttRqVomt",
+    "mbAt": "2026-12-23T11:25:31.078Z",
+    "spotifyId": "7DYEJjAIWCn1DNttRqVomt",
+    "images": []
+  },
+  "e63187de-c288-41db-86a2-d4d37e00e598": {
+    "name": "Samuel Moriero",
+    "fans": 2002,
+    "mbName": "Samuel Moriero",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "1c0DczTIcjLtkHHWNuXxdI",
+    "mbAt": "2026-12-23T11:25:35.104Z",
+    "spotifyId": "1c0DczTIcjLtkHHWNuXxdI",
+    "images": []
+  },
+  "e98b5ad0-a69f-48aa-990b-de955cde1310": {
+    "name": "Yvnnis",
+    "mbName": "Yvnnis",
+    "aliases": [],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "2Av0IgTSSDYLJNajJrQwyb",
+    "mbAt": "2026-12-23T11:35:36.688Z",
+    "spotifyId": "2Av0IgTSSDYLJNajJrQwyb",
+    "images": []
+  },
   "ea7260de-e1b1-43f1-bb11-f78274a36308": {
     "name": "Lost Frequencies",
     "fans": 962194,
@@ -13980,6 +17044,27 @@
     ],
     "imagesAt": "2026-12-19T09:55:48.400Z"
   },
+  "ebed45a3-fb96-4c9c-b6c6-4c578ef01593": {
+    "name": "Tayron Kwidan's",
+    "mbName": "Tayron Kwidan’s",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [
+      {
+        "name": "contemporary r&b",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": null,
+    "mbAt": "2026-12-23T11:37:12.809Z",
+    "spotifyId": "1wlqglR1kdPF2T0Rxee11v",
+    "images": []
+  },
   "ec477866-bfaa-48e0-affd-1c151ef61b7b": {
     "name": "Laurent Garnier",
     "fans": 108942,
@@ -14036,6 +17121,23 @@
     ],
     "imagesAt": "2026-12-19T09:55:51.345Z"
   },
+  "ec56255c-6bfe-4911-820a-c01ed2d8b824": {
+    "name": "Lewismelo",
+    "mbName": "Lewismelo",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "256KfGVTWcYVULdfl97En2",
+    "mbAt": "2026-12-23T11:35:15.857Z",
+    "spotifyId": "256KfGVTWcYVULdfl97En2",
+    "images": []
+  },
+  "ec63abed-419c-45c8-a189-fb8e1b44f926": {
+    "name": "Nine Vicious",
+    "spotifyId": "6Rs7Ufqb4h0FTuVg6wlqOy",
+    "images": []
+  },
   "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe": {
     "name": "Dadju",
     "fans": 3339498,
@@ -14061,12 +17163,33 @@
     ],
     "mbSpotifyId": "3sLuCi7ODMKXTv2XgWApTU",
     "mbAt": "2026-12-15T19:04:10.448Z",
-    "spotifyId": "3sLuCi7ODMKXTv2XgWApTU",
+    "spotifyId": "4sbXXFzEWJY2zsZjelerjX",
     "playerGenre": "rap",
     "playerSpotifyId": "3sLuCi7ODMKXTv2XgWApTU",
-    "spotifyUrl": "https://open.spotify.com/artist/3sLuCi7ODMKXTv2XgWApTU",
-    "images": [],
-    "imagesAt": "2026-12-19T09:55:54.340Z"
+    "images": []
+  },
+  "ed411d15-00f4-4e56-b264-94e0d2f64ffe": {
+    "name": "Loe Shimmy",
+    "mbName": "Loe Shimmy",
+    "aliases": [
+      "L.O.E. Shimmy"
+    ],
+    "disambiguation": null,
+    "country": "US",
+    "tags": [
+      {
+        "name": "southern hip hop",
+        "count": 1
+      },
+      {
+        "name": "trap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "6UIpxj5ggLdOebFVCOxVax",
+    "mbAt": "2026-12-23T11:31:33.885Z",
+    "spotifyId": "6UIpxj5ggLdOebFVCOxVax",
+    "images": []
   },
   "ee06dfb2-f604-4cd7-a434-d7bb11af851f": {
     "name": "Discord",
@@ -14165,6 +17288,37 @@
       }
     ],
     "imagesAt": "2026-12-19T09:56:00.430Z"
+  },
+  "ee3f3f84-e95f-4381-83b7-8165c022d760": {
+    "name": "Gradur",
+    "mbName": "Gradur",
+    "aliases": [
+      "Wanani Mariadi"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "drill",
+        "count": 1
+      },
+      {
+        "name": "hardcore hip hop",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 2
+      },
+      {
+        "name": "trap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "2tcoLkA9Hexz70Kuc1NTUl",
+    "mbAt": "2026-12-23T11:28:05.504Z",
+    "spotifyId": "2tcoLkA9Hexz70Kuc1NTUl",
+    "images": []
   },
   "ee5acbd5-d291-4fe1-a06a-88060b131b77": {
     "name": "SDM",
@@ -14323,7 +17477,7 @@
     "imagesAt": "2026-12-20T10:00:12.812Z"
   },
   "ef57061a-5919-4c3c-8905-ceb7615eb874": {
-    "name": "Nono La Grinta",
+    "name": "Nono la Grinta",
     "fans": 320124,
     "mbName": "Nono La Grinta",
     "aliases": [],
@@ -14451,6 +17605,60 @@
       }
     ],
     "imagesAt": "2026-12-20T10:00:21.816Z"
+  },
+  "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b": {
+    "name": "Le Rat Luciano",
+    "mbName": "Le Rat Luciano",
+    "aliases": [
+      "Christophe Carmona",
+      "Luch",
+      "Rat Luciano"
+    ],
+    "disambiguation": "French rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "conscious hip hop",
+        "count": 1
+      },
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "5QuZ9HdvnXcX8kEG782Phv",
+    "mbAt": "2026-12-23T11:28:32.000Z",
+    "spotifyId": "5QuZ9HdvnXcX8kEG782Phv",
+    "images": []
+  },
+  "f12513a6-e659-4ee6-9713-f214fdf87c1e": {
+    "name": "Le Crime",
+    "mbName": "Le Crime",
+    "aliases": [],
+    "disambiguation": "rap fr",
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "00edlcHg3ILdHtrYL54bxX",
+    "mbAt": "2026-12-23T11:26:03.510Z",
+    "spotifyId": "00edlcHg3ILdHtrYL54bxX",
+    "images": []
+  },
+  "f2459e43-64c8-4aab-8681-0741888f77ae": {
+    "name": "Zinée",
+    "mbName": "Zinée",
+    "aliases": [],
+    "disambiguation": "French rapper, 75e Session",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "6LAeGs6PiBDev5KdMdbRY3",
+    "mbAt": "2026-12-23T11:28:51.775Z",
+    "spotifyId": "6LAeGs6PiBDev5KdMdbRY3",
+    "images": []
   },
   "f27ec8db-af05-4f36-916e-3d57f91ecf5e": {
     "name": "Michael Jackson",
@@ -14605,6 +17813,20 @@
     ],
     "imagesAt": "2026-12-20T10:00:27.814Z"
   },
+  "f3a2cc8a-7a6d-4ba4-a04a-3f6b18b64e01": {
+    "name": "Eva",
+    "mbName": "Eva",
+    "aliases": [
+      "Eva Garnier"
+    ],
+    "disambiguation": "French R&B/soul singer Eva Garnier",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "5nH2klYTzn8CNvUv1GOGQO",
+    "mbAt": "2026-12-23T11:26:36.075Z",
+    "spotifyId": "5nH2klYTzn8CNvUv1GOGQO",
+    "images": []
+  },
   "f4824366-d97b-4929-a970-a94845306f4a": {
     "name": "Bigflo & Oli",
     "fans": 1519176,
@@ -14630,12 +17852,10 @@
     ],
     "mbSpotifyId": "4tHqpp7POQ6QerYu3q9PPF",
     "mbAt": "2026-12-15T19:04:57.073Z",
-    "spotifyId": "4tHqpp7POQ6QerYu3q9PPF",
+    "spotifyId": "5mmEMfYChd6MImBagU7zCs",
     "playerGenre": "rap",
     "playerSpotifyId": "5mmEMfYChd6MImBagU7zCs",
-    "spotifyUrl": "https://open.spotify.com/artist/4tHqpp7POQ6QerYu3q9PPF",
-    "images": [],
-    "imagesAt": "2026-12-20T10:00:30.824Z"
+    "images": []
   },
   "f491ebd7-5e18-4961-aaaf-e6210f387f1f": {
     "name": "Chris Lorenzo",
@@ -14676,6 +17896,26 @@
     "mbAt": "2026-12-19T09:56:15.178Z",
     "spotifyId": "7tm9Tuc70geXOOyKhtZHIj",
     "confirmed": true
+  },
+  "f4a81969-2fa8-4270-8143-c07c42f7338b": {
+    "name": "R2",
+    "fans": 4015,
+    "playerGenre": "rap",
+    "playerSpotifyId": "2D8Vb8JwQhndC6H6heA1kD",
+    "mbName": "R2",
+    "aliases": [],
+    "disambiguation": "French hip-hop",
+    "country": null,
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 2
+      }
+    ],
+    "mbSpotifyId": "2D8Vb8JwQhndC6H6heA1kD",
+    "mbAt": "2026-12-23T11:25:36.566Z",
+    "spotifyId": "2D8Vb8JwQhndC6H6heA1kD",
+    "images": []
   },
   "f4a92aac-995b-47ab-80a5-33218a3e7823": {
     "name": "Rohff",
@@ -14858,6 +18098,31 @@
     ],
     "imagesAt": "2026-12-20T10:00:36.823Z"
   },
+  "f5868fbb-f2a6-43ce-be63-fd0232385a31": {
+    "name": "Bekar",
+    "mbName": "Bekar",
+    "aliases": [],
+    "disambiguation": "French Rapper",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "cloud rap",
+        "count": 2
+      },
+      {
+        "name": "hip hop",
+        "count": 2
+      },
+      {
+        "name": "rap",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "6wjkiUBMMYSIx5UBTp7eKC",
+    "mbAt": "2026-12-23T11:28:44.207Z",
+    "spotifyId": "6wjkiUBMMYSIx5UBTp7eKC",
+    "images": []
+  },
   "f5dfa020-ad69-41cd-b3d4-fd7af0414e94": {
     "name": "Wiz Khalifa",
     "requested": true,
@@ -15017,6 +18282,39 @@
     ],
     "imagesAt": "2026-12-20T10:00:39.841Z"
   },
+  "f6e6bdb9-78fa-4953-9396-40431d75379a": {
+    "name": "ZKR",
+    "fans": 780870,
+    "playerGenre": "rap",
+    "playerSpotifyId": "2yJ6lsLqG06r9bckSTQRt4",
+    "mbName": "ZKR",
+    "aliases": [],
+    "disambiguation": "Rap FR",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "hip hop",
+        "count": 1
+      }
+    ],
+    "mbSpotifyId": "2yJ6lsLqG06r9bckSTQRt4",
+    "mbAt": "2026-12-23T11:25:41.906Z",
+    "spotifyId": "2yJ6lsLqG06r9bckSTQRt4",
+    "images": []
+  },
+  "f797ca2d-ebcd-4547-8f67-c7c1bff0b35a": {
+    "name": "Matrakk",
+    "fans": 4643,
+    "mbName": "MATRAKK",
+    "aliases": [],
+    "disambiguation": "French Techno Producer",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "5YJQDXCY8nFTf6BuHcYvJn",
+    "mbAt": "2026-12-23T11:25:42.998Z",
+    "spotifyId": "5YJQDXCY8nFTf6BuHcYvJn",
+    "images": []
+  },
   "f82bcf78-5b69-4622-a5ef-73800768d9ac": {
     "name": "JAŸ-Z",
     "fans": 3591084,
@@ -15140,9 +18438,21 @@
     ],
     "imagesAt": "2026-12-20T10:00:45.827Z"
   },
+  "f8dd186a-681f-454c-a6d5-c8fe6a8afe94": {
+    "name": "Kany",
+    "mbName": "Kany",
+    "aliases": [],
+    "disambiguation": null,
+    "country": null,
+    "tags": [],
+    "mbSpotifyId": "0bD7mEP1eG7KRK84O1SjkF",
+    "mbAt": "2026-12-23T11:30:18.497Z",
+    "spotifyId": "0bD7mEP1eG7KRK84O1SjkF",
+    "images": []
+  },
   "f8e2ddaf-f556-4e1f-8ab2-f111bc6410ee": {
     "name": "Jean‐Louis Aubert",
-    "fans": 544124,
+    "fans": 544831,
     "playerGenre": "chant",
     "playerSpotifyId": "1NCrHXp9R3ogv8ezWWHFNs",
     "mbName": "Jean‐Louis Aubert",
@@ -15345,6 +18655,26 @@
     ],
     "imagesAt": "2026-12-20T10:00:54.858Z"
   },
+  "f9a4de7f-d3c6-4de8-8892-7aca52610edd": {
+    "name": "I Hate Models",
+    "fans": 28561,
+    "mbName": "I Hate Models",
+    "aliases": [
+      "Guillaume Labadie"
+    ],
+    "disambiguation": "techno producer",
+    "country": "FR",
+    "tags": [
+      {
+        "name": "techno",
+        "count": 3
+      }
+    ],
+    "mbSpotifyId": "0KqSULB80ft2H3aFg6kJmN",
+    "mbAt": "2026-12-23T11:25:56.681Z",
+    "spotifyId": "0KqSULB80ft2H3aFg6kJmN",
+    "images": []
+  },
   "f9ab44f1-7b19-4ecb-830c-403abcf36cd1": {
     "name": "Bob Sinclar",
     "fans": 1924451,
@@ -15536,6 +18866,21 @@
     ],
     "imagesAt": "2026-12-20T10:01:03.837Z"
   },
+  "faea091e-7b38-471f-b5a2-68ba6929cdaa": {
+    "name": "Shallipopi",
+    "mbName": "Shallipopi",
+    "aliases": [
+      "Crown Uzama",
+      "Shallipopi"
+    ],
+    "disambiguation": "Afrobeat Artist from Nigeria",
+    "country": "NG",
+    "tags": [],
+    "mbSpotifyId": "4TKhxSkqClXrdtUWgKqHVU",
+    "mbAt": "2026-12-23T11:35:18.135Z",
+    "spotifyId": "4TKhxSkqClXrdtUWgKqHVU",
+    "images": []
+  },
   "faf5d956-ba11-4e01-9634-2f1c9ec92df5": {
     "name": "Oxmo Puccino",
     "fans": 343398,
@@ -15640,6 +18985,22 @@
     ],
     "imagesAt": "2026-12-20T10:01:09.883Z"
   },
+  "fc8df64c-e669-4a79-813b-e77284e7d2e8": {
+    "name": "Hiro",
+    "mbName": "Hiro",
+    "aliases": [],
+    "disambiguation": "French rapper Dimitri Nganda",
+    "country": "FR",
+    "tags": [],
+    "mbSpotifyId": "64XqdWjtYhfMJeQB7wtAwS",
+    "mbAt": "2026-12-23T11:36:41.794Z",
+    "spotifyId": "64XqdWjtYhfMJeQB7wtAwS",
+    "images": []
+  },
+  "spotify:0TOyKV5ZNLKdiZvTFvq1Ba": {
+    "name": "La Saomera",
+    "spotifyId": "0TOyKV5ZNLKdiZvTFvq1Ba"
+  },
   "spotify:2hbidzLIu57qb0VsUDXDrX": {
     "name": "HARDSTYLE.exe",
     "playerGenre": "rap",
@@ -15661,6 +19022,34 @@
       }
     ],
     "imagesAt": "2026-12-20T10:01:12.848Z"
+  },
+  "spotify:3eGGoF2Ci63jAPBFfpMG9h": {
+    "name": "Teyma",
+    "spotifyId": "3eGGoF2Ci63jAPBFfpMG9h"
+  },
+  "spotify:3eRbNqNzzpDm3uFis5V1fX": {
+    "name": "Major Lazer Tribute Band",
+    "requested": true,
+    "confirmed": true,
+    "requestedAt": "2026-12-23T11:19:25.732Z",
+    "fans": 77,
+    "spotifyId": "3eRbNqNzzpDm3uFis5V1fX",
+    "requestSpotifyId": "3eRbNqNzzpDm3uFis5V1fX",
+    "images": [
+      {
+        "url": "https://i.scdn.co/image/ab67616d0000b2731fa461f726eeeb0cf829d4b2",
+        "width": 640
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616d00001e021fa461f726eeeb0cf829d4b2",
+        "width": 300
+      },
+      {
+        "url": "https://i.scdn.co/image/ab67616d000048511fa461f726eeeb0cf829d4b2",
+        "width": 64
+      }
+    ],
+    "imagesAt": "2026-12-23T11:19:25.732Z"
   },
   "spotify:6379rD5bSEwInazkKhZ9DM": {
     "name": "Diam's",
