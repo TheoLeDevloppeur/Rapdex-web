@@ -1,5 +1,5 @@
 import { GENRES } from './genre'
-import { RARITIES, rarityOf, type Rarity } from './rarity'
+import { RARITIES, type Rarity } from './rarity'
 import type { CollectionCard } from './useCards'
 
 /**
@@ -35,16 +35,14 @@ export type Badge = {
   done: boolean
 }
 
-type CardFacts = Pick<CollectionCard, 'id' | 'genre' | 'rarity' | 'timesSeen'>
-
-/** Une carte devenue Éternel compte pour la rareté de son artiste : un décès ne retire pas un badge. */
-const baseRarity = (card: CardFacts): Rarity => (card.rarity === 'eternel' ? rarityOf(card.id) : card.rarity)
+/** baseRarity : une carte Éternel compte pour la rareté de son artiste, un décès ne retire pas un badge. */
+type CardFacts = Pick<CollectionCard, 'id' | 'genre' | 'baseRarity' | 'timesSeen'>
 
 /** Les raretés à réunir pour le « Grand chelem » (Icône et Éternel sont hors classement). */
 const SLAM: Rarity[] = ['commune', 'rare', 'epique', 'legendaire']
 
 export function badgesFor(cards: CardFacts[]): Badge[] {
-  const rarities = cards.map(baseRarity)
+  const rarities = cards.map((c) => c.baseRarity)
   const atLeast = (r: Rarity) => rarities.filter((x) => RARITIES.indexOf(x) >= RARITIES.indexOf(r)).length
   const mostSeen = Math.max(0, ...cards.map((c) => c.timesSeen))
 

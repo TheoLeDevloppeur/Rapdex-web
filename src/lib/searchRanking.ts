@@ -74,8 +74,8 @@ export const isArtist = (a: MbCandidate) =>
   !(a.tags ?? []).some((t) => NOT_ARTIST.test(t.name))
 
 /**
- * Description d'une personne qui n'est pas dans la musique (règle 7). Aussi pour le nettoyage des
- * cartes (eligibility.ts) et le calcul de rareté (scripts/rarity.mjs : même liste, à garder pareille).
+ * Description d'une personne qui n'est pas dans la musique (règle 7). Aussi pour eligibility.ts
+ * et le script de nuit (scripts/sources.mjs).
  */
 const NOT_MUSIC =
   /\b(actor|actress|acteur|actrice|comedian|humou?rist|humoriste|politician|president|minister|king|queen|prince|princess|footballer|soccer|basketball|tennis|athlete|boxer|wrestler|racing driver|author|writer|novelist|poet|journalist|presenter|television|tv host|radio host|youtuber|vlogger|streamer|influencer|film director|filmmaker|screenwriter|painter|designer|philosopher|scientist|physicist|chef|model|businessman|businesswoman|entrepreneur|narrator|voice actor|activist|religious|priest|pope)\b/i

@@ -30,27 +30,15 @@
  */
 
 import { sleep, waitForSlot } from './mbSlot'
+import { isMbid, MIN_FANS, MUSIC_CLAUSE, OLDEST_YEAR } from './rules'
 import { describedAsNotMusic } from './searchRanking'
 import { fetchArtistSize } from './spotify'
-
-/**
- * Moins de fans Deezer que ça : pas de carte. Seulement les comptes quasi vides : les rappeurs
- * underground restent (mesuré le 2026-12-15 : Louca Le Franc Comtois, le plus petit de l'Index, 570 ;
- * Lyele 2 024 ; Bedry 7 419 ; le compte « Larry Page » 2).
- */
-export const MIN_FANS = 30
 
 /**
  * Au moins autant de fans Deezer : le contrôle par le nom ne compte plus (vrai artiste qui porte le nom
  * d'une marque ou d'une personne connue). Les marques en ont bien moins : Nespresso 143, Google 1 130.
  */
 const NAME_OVERRIDE_FANS = 5000
-
-/**
- * Mort (ou groupe séparé) avant cette année : le public de RapDex (20-30 ans) n'a pas pu le voir en
- * concert. Même valeur dans scripts/rarity.mjs.
- */
-export const OLDEST_YEAR = 2000
 
 /** `unchecked` : peut-être bon, mais pas vérifié (vérifications limitées par l'appelant). */
 export type Verdict = 'ok' | 'not-music' | 'too-old' | 'not-spotify' | 'too-small' | 'no-release' | 'unchecked'
@@ -69,7 +57,6 @@ const KEEP_MS = 30 * 24 * 3600 * 1000
 const CHUNK = 60
 const NAME_CHUNK = 30
 
-const isMbid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
 const spotifyIdOf = (id: string) => (id.startsWith('spotify:') ? id.slice('spotify:'.length) : undefined)
 const checkable = (id: string) => isMbid(id) || spotifyIdOf(id) !== undefined
 
@@ -300,14 +287,6 @@ async function spotifyLinkOnMusicBrainz(mbid: string, signal: AbortSignal | unde
   }
   return null
 }
-
-/** Musicien ou groupe de musique, sur 3 niveaux de sous-classes au plus (P279* prenait des secondes). */
-const MUSIC_CLAUSE = `BIND(EXISTS {
-      { ?item wdt:P106/wdt:P279?/wdt:P279?/wdt:P279? ?root.
-        VALUES ?root { wd:Q639669 wd:Q177220 wd:Q36834 wd:Q130857 wd:Q183945 wd:Q753110 wd:Q2252262
-                       wd:Q488205 wd:Q822146 wd:Q158852 wd:Q1278335 } }
-      UNION { ?item wdt:P31/wdt:P279?/wdt:P279?/wdt:P279? ?group. VALUES ?group { wd:Q2088357 wd:Q215380 } }
-    } AS ?music)`
 
 const yes = (b?: { value: string }) => b?.value === 'true' || b?.value === '1'
 

@@ -39,7 +39,7 @@ export const ownerOf = (linked: SpotifyLinked | undefined) => (linked?.mbids.len
 /**
  * Métiers (P106) et natures (P31) Wikidata qui font d'une fiche un artiste musical.
  * Sans ce filtre, n'importe quelle célébrité qui a un MBID passait devant (Michael Schumacher pour
- * « michael », il a enregistré un disque). Liste vérifiée sur les 165 artistes de scripts/artists.json :
+ * « michael », il a enregistré un disque). Liste vérifiée sur les 165 premiers artistes de RapDex :
  * tous reconnus. Une fiche sans aucun métier renseigné (SDM) garde le bénéfice du doute.
  */
 const MUSIC_CODES = new Set([
@@ -87,11 +87,6 @@ export type SpotifyLinked = { mbid?: string; mbids: string[]; name?: string; des
  * Renvoie une table identifiant Spotify → infos ; vide si Wikidata ne répond pas (on fait sans).
  */
 export async function findBySpotifyIds(ids: string[], signal?: AbortSignal): Promise<Map<string, SpotifyLinked>> {
-  return (await askBySpotifyIds(ids, signal)) ?? new Map()
-}
-
-/** Comme findBySpotifyIds, mais null si Wikidata n'a pas répondu (rien à conclure). */
-export async function askBySpotifyIds(ids: string[], signal?: AbortSignal): Promise<Map<string, SpotifyLinked> | null> {
   const found = new Map<string, SpotifyLinked>()
   const safe = ids.filter((id) => /^[A-Za-z0-9]+$/.test(id))
   if (safe.length === 0) return found
@@ -111,7 +106,7 @@ export async function askBySpotifyIds(ids: string[], signal?: AbortSignal): Prom
       headers: { Accept: 'application/sparql-results+json' },
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     })
-    if (!response.ok) return null
+    if (!response.ok) return found
     const data = await response.json()
     type Row = Partial<Record<'sid' | 'mb' | 'description' | 'country' | 'frLabel' | 'enLabel', { value: string }>>
     for (const row of (data.results?.bindings ?? []) as Row[]) {
@@ -128,7 +123,7 @@ export async function askBySpotifyIds(ids: string[], signal?: AbortSignal): Prom
     return found
   } catch (err) {
     if (signal?.aborted) throw err
-    return null
+    return found
   }
 }
 

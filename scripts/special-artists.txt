@@ -1,4 +1,4 @@
-# Raretés spéciales RapDex (lu chaque jour par scripts/rarity.mjs). Une règle par ligne.
+# Raretés spéciales RapDex (lu chaque jour par scripts/artists.mjs). Une règle par ligne.
 #
 # Icône = au-dessus de Légendaire. Automatique pour les artistes dont parlent au moins
 # 150 Wikipédia (Michael Jackson, Beyoncé, Rihanna, Eminem…). Ici, tu peux en ajouter ou en retirer :

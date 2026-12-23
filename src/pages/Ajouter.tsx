@@ -5,31 +5,20 @@ import { FestivalPicks } from '../components/FestivalPicks'
 import { EditionList, FestivalProgram } from '../components/FestivalProgram'
 import { Reveal, type RevealInfo } from '../components/Reveal'
 import { badgesWon } from '../lib/badges'
-import {
-  addCard,
-  addCards,
-  checkDeaths,
-  fillMissingPhotos,
-  getStoredCard,
-  undoAdd,
-  undoAdds,
-  type Added,
-  type NewCard,
-  type StoredCard,
-} from '../lib/db'
+import { findListed } from '../lib/artists'
+import { addCard, addCards, db, getStoredCard, undoAdd, undoAdds, type Added, type NewCard, type StoredCard } from '../lib/db'
 import { editionById, searchEdition, type EditionArtist } from '../lib/editions'
-import { checkArtists, OLDEST_YEAR } from '../lib/eligibility'
+import { checkArtists } from '../lib/eligibility'
 import { useFestival } from '../lib/festival'
-import type { Genre } from '../lib/genre'
 import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
 import { haptic } from '../lib/motion'
-import { guessGenre, type MbArtist } from '../lib/musicbrainz'
-import { findArtistInfoQuickly } from '../lib/photo'
+import type { MbArtist } from '../lib/musicbrainz'
 import { displayRarity, RARITIES } from '../lib/rarity'
+import { guessGenre, isMbid, OLDEST_YEAR } from '../lib/rules'
 import { fold } from '../lib/searchRanking'
 import { showToast } from '../lib/toast'
 import { useArtistSearch, type SearchState } from '../lib/useArtistSearch'
-import { useCards } from '../lib/useCards'
+import { useCards, useIndex, type CollectionCard } from '../lib/useCards'
 import { findBySpotifyIds, ownerOf } from '../lib/wikidataFame'
 import './Ajouter.css'
 
@@ -50,19 +39,14 @@ const REFUSED = {
 }
 
 /** Ce qu'il faut pour ajouter une carte : un résultat de recherche ou une carte déjà dans la collection. */
-type Addable = {
-  id: string
-  name: string
-  genre: Genre
-  spotifyId?: string
-  fromCatalog?: boolean
+type Addable = NewCard & {
+  /** Vient de la base : déjà vérifié par le script de nuit. */
+  fromIndex?: boolean
   /** Au programme d'un booster de festival : déjà vérifié à la main, rien à redemander. */
   inEdition?: boolean
 }
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
-
-const isMbid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
 
 /**
  * L'artiste à qui appartient vraiment le compte Spotify du résultat touché, d'après Wikidata.
@@ -80,7 +64,7 @@ async function rightArtist(picked: Addable): Promise<Addable> {
     id: owner,
     name: linked?.name ?? picked.name,
     genre: linked?.description ? guessGenre({ name: picked.name, disambiguation: linked.description }) : picked.genre,
-    fromCatalog: false,
+    fromIndex: false,
   }
 }
 
@@ -94,6 +78,7 @@ export function Ajouter() {
   const { state, retry, searchEverywhere } = useArtistSearch(inEdition.length > 0 ? '' : query)
   const cards = useCards()
   const owned = new Map(cards?.map((c) => [c.id, c]))
+  const index = useIndex()
 
   const [reveal, setReveal] = useState<RevealInfo | null>(null)
   /** De quoi annuler le dernier ajout : la carte telle qu'elle était avant (rien si elle était nouvelle). */
@@ -112,21 +97,17 @@ export function Ajouter() {
    * L'artiste à ajouter pour ce résultat touché, ou undefined s'il est refusé (un message dit pourquoi).
    */
   async function checkPicked(picked: Addable): Promise<Addable | undefined> {
+    // Dans la base, au programme d'un festival ou déjà en carte : vérifié, l'ajout est immédiat.
+    if (owned.has(picked.id) || picked.inEdition || picked.fromIndex) return picked
     // Le compte Spotify montré appartient à un autre artiste du même nom (le rappeur Future, pas le
-    // groupe italien) : la carte va à celui-là, c'est lui que la photo montre. Une carte déjà dans la
-    // collection a été vérifiée au lancement (fixSpotifyOwners) : son +1 est immédiat.
-    const artist = owned.has(picked.id) || picked.inEdition ? picked : await rightArtist(picked)
-    const before = owned.get(artist.id)
-    // Nouvelle carte : seulement un artiste de musique sur Spotify qu'on a pu voir en concert (déjà
-    // vérifié par la recherche, d'où une réponse immédiate ; voir eligibility.ts). Un artiste du
-    // catalogue a été vérifié par le calcul quotidien, un artiste d'un booster par scripts/festivals.mjs :
-    // pas besoin de recommencer.
-    if (!before && !artist.fromCatalog && !artist.inEdition) {
-      const onSpotify = new Set(artist.spotifyId ? [artist.id] : [])
-      const verdict = (await checkArtists([{ id: artist.id, name: artist.name }], { onSpotify })).get(artist.id)
-      if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
-    }
-    return { ...artist, genre: before?.genre ?? artist.genre, spotifyId: before?.spotifyId ?? artist.spotifyId }
+    // groupe italien) : la carte va à celui-là, c'est lui que la photo montre.
+    const artist = await rightArtist(picked)
+    if (owned.has(artist.id) || (await findListed(artist.id))) return artist
+    // Seulement un artiste de musique sur Spotify qu'on a pu voir en concert (voir eligibility.ts).
+    const onSpotify = new Set(artist.spotifyId ? [artist.id] : [])
+    const verdict = (await checkArtists([{ id: artist.id, name: artist.name }], { onSpotify })).get(artist.id)
+    if (verdict && verdict !== 'ok') return void showToast(REFUSED[verdict](artist.name))
+    return artist
   }
 
   /** Mode festival : un toucher met l'artiste dans la sélection (ou l'en retire), sans rien ajouter encore. */
@@ -137,14 +118,13 @@ export function Ajouter() {
     try {
       const artist = await checkPicked(picked)
       if (!artist) return void haptic.warning()
-      const { id, name, genre, spotifyId } = artist
-      const before = owned.get(id)
+      const { id, name, genre, spotifyId, images } = artist
       if (festival.has(id)) showToast(`${name} est déjà dans ta sélection`)
       else {
         haptic.light()
-        festival.add({ id, name, genre, spotifyId, photo: before?.photo, death: before?.death })
-        // Photo et date de décès cherchées pendant que tu choisis la suite : le paquet s'ouvre sans attendre.
-        if (!before) void findArtistInfoQuickly(id).then((info) => info && festival.complete(id, info))
+        festival.add({ id, name, genre, spotifyId, images })
+        // Sa rareté est demandée à la base pendant que tu choisis la suite : le paquet s'ouvre sans attendre.
+        void findListed(id)
       }
       // Prêt pour l'artiste suivant (sauf si on a déjà commencé à le taper).
       setQuery((now) => (now === query ? '' : now))
@@ -164,16 +144,15 @@ export function Ajouter() {
     try {
       const added = await addCards(picks)
       const isNew = new Set(added.filter((a) => a.result === 'new').map((a) => a.id))
-      const rarityOfPick = (p: NewCard) => owned.get(p.id)?.rarity ?? displayRarity(p.id, undefined, p.death)
-      const newCards = picks
-        .filter((p) => isNew.has(p.id))
-        .map((p, i) => ({ artist: { ...p, rarity: rarityOfPick(p) }, number: cards.length + 1 + i }))
+      const stored = await db.artists.bulkGet(picks.map((p) => p.id))
+      const artists = picks.map((p, i) => ({ ...p, ...stored[i], rarity: displayRarity(stored[i] ?? {}) }))
+      const newCards = artists
+        .filter((a) => isNew.has(a.id))
+        .map((artist, i) => ({ artist, number: cards.length + 1 + i }))
         // La plus rare sort en dernier.
         .sort((a, b) => RARITIES.indexOf(a.artist.rarity) - RARITIES.indexOf(b.artist.rarity))
       const best = newCards.at(-1)
       if (best) setLastAdded(best.artist.id)
-      void fillMissingPhotos()
-      void checkDeaths()
       setFestivalUndo({ added, picks })
       setBooster({
         edition,
@@ -181,7 +160,7 @@ export function Ajouter() {
         again: picks
           .filter((p) => !isNew.has(p.id))
           .map((p) => ({ id: p.id, name: p.name, timesSeen: (owned.get(p.id)?.timesSeen ?? 0) + 1 })),
-        badges: badgesWon(cards, ...picks.map((p) => ({ id: p.id, genre: p.genre, rarity: rarityOfPick(p) }))),
+        badges: badgesWon(cards, ...artists.map((a, i) => ({ id: a.id, genre: a.genre, baseRarity: stored[i]?.rarity ?? 'commune' }))),
       })
       festival.replace([])
       festival.setActive(false)
@@ -212,8 +191,8 @@ export function Ajouter() {
 
   /**
    * Un toucher sur un résultat ajoute la carte.
-   * Le genre est deviné automatiquement (voir guessGenre) ; un artiste déjà vu garde le sien.
-   * Nouvelle carte : on cherche d'abord sa photo Wikimedia (4 s au plus) pour que la révélation l'affiche.
+   * Nouvelle carte : sa rareté et ses photos viennent de la base ; s'il n'y est pas encore, il est
+   * « commune » en attendant que le script de nuit le vérifie.
    */
   async function add(picked: Addable) {
     if (!cards || saving) return
@@ -221,40 +200,22 @@ export function Ajouter() {
     try {
       const artist = await checkPicked(picked)
       if (!artist) return
-      const { genre, spotifyId } = artist
       const before = owned.get(artist.id)
       const previous = await getStoredCard(artist.id)
-      // Photo Wikimedia : gardée pour le hors-ligne (la photo Spotify, elle, n'est jamais gardée).
-      // Nouvelle carte : photo Wikimedia et date de décès, lues ensemble sur sa fiche Wikidata.
-      const info = before ? undefined : await findArtistInfoQuickly(artist.id)
-      const photo = before ? before.photo : info?.photo
-      const death = before ? before.death : info?.death
-      const result = await addCard({ id: artist.id, name: artist.name, genre, photo, spotifyId, death })
+      if (!before) await findListed(artist.id)
+      const result = await addCard(artist)
       // Une nouvelle carte « atterrira » dans la collection, avec l'étiquette NEW.
       if (result === 'new') setLastAdded(artist.id)
-      // Photo pas trouvée à temps : on la cherche en arrière-plan.
-      if (photo === undefined) void fillMissingPhotos()
-      if (death === undefined) void checkDeaths()
       setUndo({ id: artist.id, previous })
-      const rarity = before?.rarity ?? displayRarity(artist.id, undefined, death)
+      const stored = { ...artist, ...(await db.artists.get(artist.id)) }
       setReveal({
-        // Artiste déjà vu : sa carte garde la rareté figée à l'obtention, et ses photos.
-        artist: {
-          id: artist.id,
-          name: artist.name,
-          genre,
-          rarity,
-          photo,
-          ownPhoto: before?.ownPhoto,
-          spotifyId,
-          death,
-        },
+        artist: { ...stored, rarity: displayRarity(stored), ownPhoto: before?.ownPhoto },
         number: before?.number ?? cards.length + 1,
         result,
         timesSeen: (before?.timesSeen ?? 0) + 1,
         total: result === 'new' ? cards.length + 1 : cards.length,
         unlockedAt: before?.unlockedAt,
-        badges: badgesWon(cards, { id: artist.id, genre, rarity }),
+        badges: badgesWon(cards, { id: artist.id, genre: stored.genre, baseRarity: stored.rarity ?? 'commune' }),
       })
     } catch {
       // Stockage du téléphone indisponible (navigation privée, plein…) : rien n'a été ajouté.
@@ -302,19 +263,13 @@ export function Ajouter() {
           .slice(0, 3)
       : []
 
-  function renderCard(card: StoredCard) {
+  function renderCard(card: CollectionCard) {
     return renderRow(
       card,
       <span className="result-details">
         Vu {card.timesSeen}× · dernier ajout le {shortDate(card.lastSeenAt)}
       </span>,
-      // Ta photo du concert d'abord, sinon Spotify, sinon la photo Wikimedia.
-      <ArtistAvatar
-        name={card.name}
-        genre={card.genre}
-        lookup={card.ownPhoto ? undefined : { id: card.id, spotifyId: card.spotifyId }}
-        fallback={card.ownPhoto ?? card.photo?.url}
-      />,
+      <ArtistAvatar genre={card.genre} images={card.images} fallback={card.photo?.url} own={card.ownPhoto} />,
     )
   }
 
@@ -362,27 +317,23 @@ export function Ajouter() {
     // Seulement le pays de l'artiste : FR, US, UK… ou rien (MusicBrainz écrit GB pour le Royaume-Uni)
     const country = artist.country === 'GB' ? 'UK' : artist.country
     return renderRow(
-      { ...artist, spotifyId: artist.spotify?.id },
+      { ...artist, spotifyId: artist.spotify?.id, images: artist.spotify?.images },
       <>
         {country && <span className="result-details">{country}</span>}
         {card && <span className="result-owned">Dans ta collection · vu {card.timesSeen}×</span>}
       </>,
-      <ArtistAvatar name={artist.name} genre={card?.genre ?? artist.genre} spotify={artist.spotify} />,
+      <ArtistAvatar genre={card?.genre ?? artist.genre} images={artist.spotify?.images} />,
     )
   }
 
-  /** Un artiste au programme du festival. Photos du catalogue seulement : la liste est longue. */
+  /** Un artiste au programme du festival. */
   function renderEditionArtist({ id, name, genre, spotifyId }: EditionArtist) {
     const card = owned.get(id)
+    const known = index?.get(id)
     return renderRow(
-      { id, name, genre, spotifyId, inEdition: true },
+      { id, name, genre, spotifyId, images: known?.images, inEdition: true },
       card && <span className="result-owned">Dans ta collection · vu {card.timesSeen}×</span>,
-      <ArtistAvatar
-        name={name}
-        genre={card?.genre ?? genre}
-        lookup={card?.ownPhoto ? undefined : { id, spotifyId, catalogOnly: true }}
-        fallback={card?.ownPhoto ?? card?.photo?.url}
-      />,
+      <ArtistAvatar genre={card?.genre ?? genre} images={known?.images} fallback={known?.photo?.url} own={card?.ownPhoto} />,
     )
   }
 
@@ -538,7 +489,7 @@ export function Ajouter() {
             {main.map((artist) => renderResult(artist))}
           </ul>
 
-          {state.source === 'catalog' && !state.refining && (
+          {state.source === 'index' && !state.refining && (
             <button type="button" className="more-results" onClick={searchEverywhere}>
               Ce n'est pas lui ? Chercher partout
             </button>

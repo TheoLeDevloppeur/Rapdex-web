@@ -1,175 +1,136 @@
--- Base de données des comptes RapDex (Supabase).
--- À coller une fois dans Supabase : SQL Editor → New query → Run. Relançable sans risque.
+-- Base de données de RapDex (Supabase).
+-- À coller dans Supabase : SQL Editor → New query → Run. Relançable sans risque.
 --
--- Une ligne = une carte d'un joueur. Le téléphone reste la référence (Dexie) : cette table sert de
--- sauvegarde et de synchro entre appareils (voir src/lib/sync.ts).
-
-create table if not exists public.cards (
-  user_id          uuid        not null references auth.users (id) on delete cascade,
-  -- MBID MusicBrainz, ou « spotify:… » pour un artiste que seul Spotify connaît
-  artist_id        text        not null check (char_length(artist_id) between 1 and 100),
-  name             text        not null check (char_length(name) between 1 and 200),
-  genre            text        not null check (genre in ('rap', 'chant', 'dj')),
-  unlocked_at      timestamptz not null,
-  times_seen       integer     not null check (times_seen between 1 and 10000),
-  last_seen_at     timestamptz not null,
-  rarity           text        check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone')),
-  rarity_frozen_at timestamptz,
-  -- Photo Wikimedia : { url, author, license, page } ; null = l'artiste n'en a pas
-  photo            jsonb,
-  spotify_id       text        check (char_length(spotify_id) <= 64),
-  note             text        check (char_length(note) <= 2000),
-  -- Dernière modification sur un téléphone (sert à départager deux téléphones)
-  updated_at       timestamptz not null,
-  -- Carte retirée : on garde une trace pour que le retrait arrive aussi sur les autres téléphones
-  deleted_at       timestamptz,
-  -- Heure d'arrivée sur le serveur (posée par le serveur) : sert à ne récupérer que les nouveautés
-  synced_at        timestamptz not null default now(),
-  primary key (user_id, artist_id)
-);
-
-create index if not exists cards_user_synced on public.cards (user_id, synced_at);
-
--- Rareté « icone » (décembre 2026) : la table existait déjà avant, on met à jour sa règle.
-alter table public.cards drop constraint if exists cards_rarity_check;
-alter table public.cards
-  add constraint cards_rarity_check check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone'));
-
--- Date de décès trouvée par un téléphone (Wikidata) : la carte devient « Éternel » partout, chez tes
--- amis aussi. Un téléphone qui ne la connaît pas encore ne l'efface pas (voir cards_before_write).
-alter table public.cards add column if not exists death date;
-
--- Accès à la table : joueurs connectés seulement (les projets récents ne le donnent plus par défaut).
--- Les visiteurs non connectés (anon) n'ont aucun accès.
-revoke all on public.cards from anon;
-grant select, insert, update on public.cards to authenticated;
-
--- Chaque joueur ne voit et ne modifie que ses cartes.
-alter table public.cards enable row level security;
-
-drop policy if exists "Mes cartes : lecture" on public.cards;
-drop policy if exists "Mes cartes : ajout" on public.cards;
-drop policy if exists "Mes cartes : modification" on public.cards;
-create policy "Mes cartes : lecture" on public.cards
-  for select to authenticated using (user_id = (select auth.uid()));
-create policy "Mes cartes : ajout" on public.cards
-  for insert to authenticated with check (user_id = (select auth.uid()));
-create policy "Mes cartes : modification" on public.cards
-  for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
--- Pas de suppression directe : une carte retirée garde deleted_at (voir plus haut).
-
--- Le serveur pose l'heure d'arrivée, et refuse d'écraser une carte par une version plus ancienne
--- (un téléphone resté hors ligne qui renvoie de vieilles données).
-create or replace function public.cards_before_write() returns trigger
-language plpgsql set search_path = '' as $$
-begin
-  if tg_op = 'UPDATE' and new.updated_at < old.updated_at then
-    return null; -- version plus ancienne : ignorée
-  end if;
-  -- Décès déjà connu : un téléphone qui ne l'a pas encore vérifié ne l'efface pas.
-  if tg_op = 'UPDATE' and new.death is null then
-    new.death := old.death;
-  end if;
-  new.synced_at := now();
-  return new;
-end;
-$$;
-
-drop trigger if exists cards_before_write on public.cards;
-create trigger cards_before_write before insert or update on public.cards
-  for each row execute function public.cards_before_write();
-
--- Artistes collectionnés par les joueurs (sans dire qui les a), pour le calcul de rareté
--- (scripts/rarity.mjs) et le catalogue (scripts/catalog.mjs) : un artiste ajouté par un joueur reçoit
--- sa rareté et entre dans le catalogue au calcul suivant.
--- Seulement l'artiste (identifiant, nom, genre, identifiant Spotify) : aucune donnée sur les joueurs.
--- (drop : la liste des colonnes a changé avec genre et spotify_id, create or replace ne suffit pas)
-drop function if exists public.collected_artists();
-create function public.collected_artists()
-returns table (artist_id text, name text, genre text, spotify_id text)
-language sql stable security definer set search_path = '' as $$
-  select c.artist_id,
-         (array_agg(c.name order by c.updated_at desc))[1],
-         mode() within group (order by c.genre),
-         (array_agg(c.spotify_id order by c.updated_at desc) filter (where c.spotify_id is not null))[1]
-  from public.cards c
-  where c.deleted_at is null
-  group by c.artist_id;
-$$;
-
-revoke all on function public.collected_artists() from public;
-grant execute on function public.collected_artists() to anon, authenticated;
-
--- =====================================================================================================
--- Catalogue des artistes (décembre 2026) : tous les artistes qui peuvent avoir une carte, avec leur
--- photo Spotify. Rempli chaque jour par scripts/catalog.mjs (clé secrète Supabase, jamais dans le site).
--- La recherche de l'appli le consulte d'abord (search_catalog) : réponse immédiate, sans MusicBrainz ni
--- Wikidata ; les cartes y prennent leur photo Spotify (catalog_photos).
--- Lecture publique (comme rarity.json), seulement par les fonctions plus bas ; personne n'y écrit depuis
--- le site.
--- =====================================================================================================
+-- artists          LA liste des artistes : l'Index, la recherche, les raretés, les photos. Une ligne = une
+--                  carte de l'Index. Remplie chaque nuit par scripts/artists.mjs, personne d'autre n'y écrit.
+-- artist_requests  les artistes qui n'y sont pas : à vérifier cette nuit (verdict vide), ou refusés.
+-- cards            les cartes des joueurs : seulement ce qui est à eux (quand, combien de fois, note).
+-- profiles, friendships, friend_requests, friend_attempts : les amis (plus bas).
 
 create extension if not exists pg_trgm with schema extensions;
 
+-- =====================================================================================================
+-- Artistes
+-- =====================================================================================================
+
 create table if not exists public.artists (
   -- MBID MusicBrainz, ou « spotify:… » pour un artiste que seul Spotify connaît (comme cards.artist_id)
-  id             text        primary key check (char_length(id) between 1 and 100),
-  name           text        not null check (char_length(name) between 1 and 200),
-  -- Noms simplifiés (minuscules, sans accents, lettres et chiffres seulement : « Fred again.. » →
-  -- « fredagain »), le nom de scène et les autres noms connus ; search : les mêmes, bout à bout
-  keys           text[]      not null default '{}',
-  search         text        not null default '',
+  id               text        primary key check (char_length(id) between 1 and 100),
+  name             text        not null check (char_length(name) between 1 and 200),
+  -- Noms simplifiés (minuscules, sans accents, lettres et chiffres : « Fred again.. » → « fredagain ») :
+  -- le nom de scène et les autres noms ; search : les mêmes, bout à bout (posé par artists_before_write)
+  keys             text[]      not null default '{}',
+  search           text        not null default '',
   -- Précision pour distinguer les homonymes (« French rapper ») et pays (FR, US…)
-  disambiguation text        check (char_length(disambiguation) <= 300),
-  country        text        check (char_length(country) <= 10),
-  genre          text        not null check (genre in ('rap', 'chant', 'dj')),
-  spotify_id     text        check (char_length(spotify_id) <= 64),
-  spotify_url    text        check (char_length(spotify_url) <= 300),
+  disambiguation   text        check (char_length(disambiguation) <= 300),
+  country          text        check (char_length(country) <= 10),
+  -- Deviné une fois ; peut être corrigé ici à la main, le script n'y touche plus
+  genre            text        not null check (genre in ('rap', 'chant', 'dj')),
+  spotify_id       text        check (char_length(spotify_id) <= 64),
   -- Photos Spotify : [{ url, width }], de la plus grande à la plus petite
-  images         jsonb       not null default '[]',
-  -- Fans Deezer : départage deux résultats aussi proches de ce qui est tapé
-  fans           integer,
-  -- Dernière fois que le calcul quotidien l'a vu éligible : au-delà de 10 jours, il n'apparaît plus
-  seen_at        timestamptz not null default now()
+  images           jsonb       not null default '[]',
+  -- Fans Deezer (la demande)
+  fans             integer,
+  rarity           text        check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone')),
+  -- Quand la rareté a été figée. Vide : « commune » faute de mesure, elle changera dès qu'il sera mesuré
+  rarity_frozen_at timestamptz
 );
 
+-- Photo Wikimedia ({ url, author, license, page }), décès (carte « Éternel »), et ce qui sert au calcul :
+-- compte Deezer, concerts des 3 dernières années [0-12, 12-24, 24-36 mois], nombre de Wikipédia.
+alter table public.artists add column if not exists photo jsonb;
+alter table public.artists add column if not exists death date;
+alter table public.artists add column if not exists deezer_id bigint;
+alter table public.artists add column if not exists concerts integer[];
+alter table public.artists add column if not exists wikipedias integer;
+-- Carnet du script de nuit : dates des dernières vérifications, mots-clés, autres noms
+alter table public.artists add column if not exists notes jsonb not null default '{}';
+-- Dernier changement visible dans l'appli : les téléphones ne redemandent que ce qui a changé
+alter table public.artists add column if not exists updated_at timestamptz not null default now();
+
 create index if not exists artists_search on public.artists using gin (search extensions.gin_trgm_ops);
+create index if not exists artists_updated on public.artists (updated_at);
 
--- Rareté de l'artiste (décembre 2026), copiée de public/rarity.json par scripts/catalog.mjs. Figée : la
--- première rareté donnée à un artiste ne change plus (sauf s'il devient icône), tout le monde a la même
--- pour le même artiste. La règle est tenue ici aussi (artists_keep_rarity), pas seulement par le calcul.
-alter table public.artists add column if not exists rarity text
-  check (rarity in ('commune', 'rare', 'epique', 'legendaire', 'icone'));
-alter table public.artists add column if not exists rarity_frozen_at timestamptz;
-
--- Exception : « commune » sans date (rarity_frozen_at null) = commune faute de mesure, pas figée ; l'artiste
--- reçoit sa vraie rareté dès qu'il est mesuré.
-create or replace function public.artists_keep_rarity() returns trigger
+create or replace function public.artists_before_write() returns trigger
 language plpgsql set search_path = '' as $$
 begin
-  if new.rarity = 'commune' and new.rarity_frozen_at is null then
-    return new; -- pas mesurable : jamais figée
-  end if;
-  if old.rarity is not null and old.rarity_frozen_at is not null
-     and (new.rarity is null or (new.rarity is distinct from old.rarity and new.rarity <> 'icone')) then
-    new.rarity := old.rarity;
-    new.rarity_frozen_at := old.rarity_frozen_at;
-  elsif new.rarity is not distinct from old.rarity then
-    new.rarity_frozen_at := old.rarity_frozen_at;
+  new.search := array_to_string(new.keys, ' ');
+  if tg_op = 'INSERT'
+     or (new.name, new.genre, new.country, new.spotify_id, new.images, new.photo, new.death, new.rarity)
+        is distinct from
+        (old.name, old.genre, old.country, old.spotify_id, old.images, old.photo, old.death, old.rarity) then
+    new.updated_at := now();
+  else
+    new.updated_at := old.updated_at;
   end if;
   return new;
 end;
 $$;
 
+drop trigger if exists artists_before_write on public.artists;
+create trigger artists_before_write before insert or update on public.artists
+  for each row execute function public.artists_before_write();
+-- Ancienne règle de rareté figée : c'est scripts/artists.mjs qui la tient, à un seul endroit.
 drop trigger if exists artists_keep_rarity on public.artists;
-create trigger artists_keep_rarity before update on public.artists
-  for each row execute function public.artists_keep_rarity();
+drop function if exists public.artists_keep_rarity();
 
-revoke all on public.artists from anon, authenticated;
-grant all on public.artists to service_role;
+create table if not exists public.artist_requests (
+  id         text        primary key
+             check (id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' or id ~ '^spotify:[A-Za-z0-9]{10,40}$'),
+  name       text        not null check (char_length(name) between 1 and 200),
+  spotify_id text        check (spotify_id ~ '^[A-Za-z0-9]{10,40}$'),
+  -- Photos Spotify vues par l'appli : [{ url, width }] (i.scdn.co seulement)
+  images     jsonb       not null default '[]',
+  asks       integer     not null default 1,
+  asked_at   timestamptz not null default now(),
+  -- Vide : à vérifier. Sinon la raison du refus (reproposable au bout de 30 jours). Accepté : la ligne
+  -- disparaît d'ici et entre dans artists.
+  verdict    text        check (char_length(verdict) <= 30),
+  checked_at timestamptz
+);
+alter table public.artist_requests add column if not exists genre text check (genre in ('rap', 'chant', 'dj'));
+
+create index if not exists artist_requests_todo on public.artist_requests (asks desc, asked_at) where verdict is null;
+
+-- Personne ne lit ni n'écrit ces tables depuis le site : tout passe par les fonctions plus bas.
+revoke all on public.artists, public.artist_requests from anon, authenticated;
+grant all on public.artists, public.artist_requests to service_role;
 alter table public.artists enable row level security;
+alter table public.artist_requests enable row level security;
 
--- Recherche dans le catalogue. `q` : ce qui est tapé, simplifié comme `keys` (fait aussi ici).
+-- Ce que l'appli montre d'un artiste, dans l'Index (listed) ou pas encore. Sert aux fonctions plus bas.
+create or replace view public.artist_facts with (security_invoker = true) as
+  select a.id, a.name, a.genre, a.country, a.rarity, a.death, a.spotify_id, a.images, a.photo, true as listed
+  from public.artists a
+  union all
+  select r.id, r.name, coalesce(r.genre, 'chant'), null, null, null, r.spotify_id, r.images, null, false
+  from public.artist_requests r
+  where not exists (select 1 from public.artists a where a.id = r.id);
+
+revoke all on public.artist_facts from anon, authenticated;
+
+-- L'Index : tous les artistes, ou seulement ceux qui ont changé depuis « since ».
+-- { at : à redonner la prochaine fois, count : nombre total d'artistes, artists : [...] }
+-- (5 minutes de marge : une écriture commencée avant cette lecture peut se terminer après.)
+create or replace function public.artist_index(since timestamptz default null) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'at', now() - interval '5 minutes',
+    'count', (select count(*) from public.artists),
+    'artists', coalesce((
+      select jsonb_agg(to_jsonb(f)) from public.artist_facts f
+      where f.listed and (since is null or f.id in (select a.id from public.artists a where a.updated_at > since))
+    ), '[]'::jsonb)
+  );
+$$;
+
+-- Ces artistes-là, même absents de l'Index (cartes venues d'un autre téléphone). 500 au plus.
+create or replace function public.artists_by_id(ids text[]) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(to_jsonb(f)), '[]'::jsonb) from public.artist_facts f where f.id = any (ids[1:500]);
+$$;
+
+-- Recherche. q : ce qui est tapé, simplifié comme « keys » (fait aussi ici).
 -- Classement : nom exact, puis nom qui commence par ce qui est tapé, puis qui le contient, puis nom
 -- proche (fautes de frappe) ; à égalité, le plus suivi. hit : 3, 2, 1 ou 0 (proche seulement).
 create or replace function public.search_catalog(q text)
@@ -191,53 +152,19 @@ language sql stable security definer set search_path = '' as $$
            end as hit,
            (select max(extensions.similarity(k, typed.t)) from unnest(a.keys) k) as sim
     from public.artists a, typed
-    where char_length(typed.t) >= 2 and a.seen_at > now() - interval '10 days'
+    where char_length(typed.t) >= 2
   )
-  select s.id, s.name, s.disambiguation, s.country, s.genre, s.spotify_id, s.spotify_url, s.images, s.hit
+  select s.id, s.name, s.disambiguation, s.country, s.genre, s.spotify_id,
+         'https://open.spotify.com/artist/' || s.spotify_id, s.images, s.hit
   from scored s
   where s.hit > 0 or s.sim >= 0.45
   order by s.hit desc, s.sim desc, s.fans desc nulls last
   limit 8;
 $$;
 
--- Photos Spotify des cartes : pour ces identifiants d'artistes (500 au plus), ceux du catalogue.
-create or replace function public.catalog_photos(ids text[])
-returns table (id text, name text, spotify_id text, spotify_url text, images jsonb)
-language sql stable security definer set search_path = '' as $$
-  select a.id, a.name, a.spotify_id, a.spotify_url, a.images
-  from public.artists a
-  where a.id = any (ids[1:500]) and a.spotify_id is not null;
-$$;
-
-revoke all on function public.search_catalog(text), public.catalog_photos(text[]) from public;
-grant execute on function public.search_catalog(text), public.catalog_photos(text[]) to anon, authenticated;
-
--- Artistes proposés au catalogue (décembre 2026) : ceux que la recherche complète de l'appli a trouvés
--- (MusicBrainz, Wikidata, Spotify) et que le catalogue n'a pas encore. Le calcul quotidien
--- (scripts/catalog.mjs) les revérifie (musicien, sur scène depuis 2000, compte Spotify à lui, assez de
--- fans Deezer) avant de les ajouter : le catalogue se remplit au fur et à mesure des recherches.
--- verdict : null = à vérifier, « ok » = ajouté, autre = refusé (reproposable au bout de 30 jours).
-create table if not exists public.artist_requests (
-  id         text        primary key
-             check (id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' or id ~ '^spotify:[A-Za-z0-9]{10,40}$'),
-  name       text        not null check (char_length(name) between 1 and 200),
-  spotify_id text        check (spotify_id ~ '^[A-Za-z0-9]{10,40}$'),
-  -- Photos Spotify vues par l'appli : [{ url, width }] (i.scdn.co seulement)
-  images     jsonb       not null default '[]',
-  asks       integer     not null default 1,
-  asked_at   timestamptz not null default now(),
-  verdict    text        check (char_length(verdict) <= 30),
-  checked_at timestamptz
-);
-
-create index if not exists artist_requests_todo on public.artist_requests (asks desc, asked_at) where verdict is null;
-
-revoke all on public.artist_requests from anon, authenticated;
-grant all on public.artist_requests to service_role;
-alter table public.artist_requests enable row level security;
-
--- Proposer des artistes trouvés par la recherche : [{ id, name, spotify_id, images }], 10 au plus par
--- appel. Les artistes déjà au catalogue et les données mal formées sont ignorés. Renvoie le nombre gardé.
+-- Proposer des artistes qui ne sont pas dans la liste : [{ id, name, genre, spotify_id, images }], 10 au
+-- plus par appel (trouvés par la recherche complète, ou ajoutés à une collection). Le script de nuit les
+-- vérifie. Ceux déjà connus et les données mal formées sont ignorés. Renvoie le nombre gardé.
 create or replace function public.suggest_artists(items jsonb) returns integer
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -249,7 +176,7 @@ begin
   if jsonb_typeof(items) is distinct from 'array' then
     return 0;
   end if;
-  -- Garde-fou : la file ne grossit pas sans fin si le calcul quotidien ne tourne plus.
+  -- Garde-fou : la file ne grossit pas sans fin si le script de nuit ne tourne plus.
   if (select count(*) from public.artist_requests r where r.verdict is null) >= 5000 then
     return 0;
   end if;
@@ -257,7 +184,7 @@ begin
     if jsonb_typeof(item) is distinct from 'object'
        or coalesce(item ->> 'id', '') !~ '^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|spotify:[A-Za-z0-9]{10,40})$'
        or char_length(coalesce(item ->> 'name', '')) not between 1 and 200
-       or exists (select 1 from public.artists a where a.id = item ->> 'id' and a.seen_at > now() - interval '10 days') then
+       or exists (select 1 from public.artists a where a.id = item ->> 'id') then
       continue;
     end if;
     sid := case when coalesce(item ->> 'spotify_id', '') ~ '^[A-Za-z0-9]{10,40}$' then item ->> 'spotify_id' end;
@@ -268,24 +195,168 @@ begin
       from (select value as i from jsonb_array_elements(
               case when jsonb_typeof(item -> 'images') = 'array' then item -> 'images' else '[]'::jsonb end) limit 4) s
      where coalesce(i ->> 'url', '') ~ '^https://i\.scdn\.co/image/[A-Za-z0-9]{10,60}$';
-    insert into public.artist_requests as r (id, name, spotify_id, images)
-    values (item ->> 'id', item ->> 'name', sid, clean_images)
+    insert into public.artist_requests as r (id, name, genre, spotify_id, images)
+    values (item ->> 'id', item ->> 'name',
+            case when item ->> 'genre' in ('rap', 'chant', 'dj') then item ->> 'genre' end, sid, clean_images)
+    -- Déjà proposé : on complète, sans changer son nom (il s'affiche sur les cartes des autres).
     on conflict (id) do update set
       asks = least(r.asks + 1, 1000000),
       asked_at = now(),
-      name = excluded.name,
-      spotify_id = coalesce(excluded.spotify_id, r.spotify_id),
-      images = case when jsonb_array_length(excluded.images) > 0 then excluded.images else r.images end,
+      genre = coalesce(r.genre, excluded.genre),
+      spotify_id = coalesce(r.spotify_id, excluded.spotify_id),
+      images = case when jsonb_array_length(r.images) > 0 then r.images else excluded.images end,
       -- Refusé il y a plus de 30 jours (il a pu grandir) : revérifié.
-      verdict = case when r.verdict <> 'ok' and r.checked_at < now() - interval '30 days' then null else r.verdict end;
+      verdict = case when r.checked_at < now() - interval '30 days' then null else r.verdict end;
     kept := kept + 1;
   end loop;
   return kept;
 end;
 $$;
 
-revoke all on function public.suggest_artists(jsonb) from public;
-grant execute on function public.suggest_artists(jsonb) to anon, authenticated;
+revoke all on function public.artist_index(timestamptz), public.artists_by_id(text[]), public.search_catalog(text),
+  public.suggest_artists(jsonb) from public;
+grant execute on function public.artist_index(timestamptz), public.artists_by_id(text[]), public.search_catalog(text),
+  public.suggest_artists(jsonb) to anon, authenticated;
+
+-- =====================================================================================================
+-- Cartes des joueurs. Le téléphone reste la référence : cette table sert de sauvegarde et de synchro
+-- entre appareils (src/lib/sync.ts). Nom, photo et rareté sont ceux de l'artiste (table artists).
+-- =====================================================================================================
+
+create table if not exists public.cards (
+  user_id      uuid        not null references auth.users (id) on delete cascade,
+  artist_id    text        not null check (char_length(artist_id) between 1 and 100),
+  unlocked_at  timestamptz not null,
+  times_seen   integer     not null check (times_seen between 1 and 10000),
+  last_seen_at timestamptz not null,
+  note         text        check (char_length(note) <= 2000),
+  -- Dernière modification sur un téléphone (sert à départager deux téléphones)
+  updated_at   timestamptz not null,
+  -- Carte retirée : on garde une trace pour que le retrait arrive aussi sur les autres téléphones
+  deleted_at   timestamptz,
+  -- Heure d'arrivée sur le serveur (posée par le serveur) : sert à ne récupérer que les nouveautés
+  synced_at    timestamptz not null default now(),
+  primary key (user_id, artist_id)
+);
+
+create index if not exists cards_user_synced on public.cards (user_id, synced_at);
+
+-- Joueurs connectés seulement, et chacun ne voit et ne modifie que ses cartes.
+revoke all on public.cards from anon;
+grant select, insert, update on public.cards to authenticated;
+alter table public.cards enable row level security;
+
+drop policy if exists "Mes cartes : lecture" on public.cards;
+drop policy if exists "Mes cartes : ajout" on public.cards;
+drop policy if exists "Mes cartes : modification" on public.cards;
+create policy "Mes cartes : lecture" on public.cards
+  for select to authenticated using (user_id = (select auth.uid()));
+create policy "Mes cartes : ajout" on public.cards
+  for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "Mes cartes : modification" on public.cards
+  for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+-- Pas de suppression directe : une carte retirée garde deleted_at (voir plus haut).
+
+-- Le serveur pose l'heure d'arrivée, et refuse d'écraser une carte par une version plus ancienne
+-- (un téléphone resté hors ligne qui renvoie de vieilles données).
+create or replace function public.cards_before_write() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if tg_op = 'UPDATE' and new.updated_at < old.updated_at then
+    return null; -- version plus ancienne : ignorée
+  end if;
+  new.synced_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists cards_before_write on public.cards;
+create trigger cards_before_write before insert or update on public.cards
+  for each row execute function public.cards_before_write();
+
+-- Les artistes présents dans au moins une collection (la base du classement des raretés), pour le script
+-- de nuit seulement.
+create or replace function public.collected_ids() returns text[]
+language sql stable security definer set search_path = '' as $$
+  select coalesce(array_agg(distinct c.artist_id), '{}') from public.cards c where c.deleted_at is null;
+$$;
+
+revoke all on function public.collected_ids() from public, anon, authenticated;
+grant execute on function public.collected_ids() to service_role;
+
+-- =====================================================================================================
+-- Passage à cette version (décembre 2026). Avant, chaque carte recopiait le nom, le genre, la photo et la
+-- rareté de l'artiste. Ce bloc ne perd rien, et laisse marcher l'ancienne version de l'appli sur les
+-- téléphones pas encore à jour. Deux semaines plus tard : lancer supabase/nettoyage.sql, qui retire ces
+-- anciennes colonnes ; ce bloc ne fait alors plus rien.
+-- =====================================================================================================
+
+do $transition$
+begin
+  if not exists (select 1 from information_schema.columns
+                 where table_schema = 'public' and table_name = 'cards' and column_name = 'name') then
+    return;
+  end if;
+
+  -- Photos Wikimedia et décès déjà trouvés par les téléphones : ils vont à l'artiste.
+  update public.artists a set photo = coalesce(a.photo, c.photo), death = coalesce(a.death, c.death)
+  from (select artist_id,
+               (array_agg(photo order by updated_at desc) filter (where photo is not null and photo <> 'null'::jsonb))[1] as photo,
+               max(death) as death
+        from public.cards group by artist_id) c
+  where c.artist_id = a.id
+    and ((a.photo is null and c.photo is not null) or (a.death is null and c.death is not null));
+
+  -- Artistes acceptés : ils n'ont plus rien à faire dans les demandes.
+  delete from public.artist_requests r where exists (select 1 from public.artists a where a.id = r.id);
+  update public.artist_requests set verdict = null, checked_at = null where verdict = 'ok';
+
+  -- Artistes d'une collection que la liste ne connaît pas encore : à vérifier cette nuit.
+  insert into public.artist_requests (id, name, genre, spotify_id)
+  select c.artist_id,
+         (array_agg(c.name order by c.updated_at desc))[1],
+         mode() within group (order by c.genre),
+         (array_agg(c.spotify_id order by c.updated_at desc) filter (where c.spotify_id ~ '^[A-Za-z0-9]{10,40}$'))[1]
+  from public.cards c
+  where c.deleted_at is null
+    and (c.artist_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+         or c.artist_id ~ '^spotify:[A-Za-z0-9]{10,40}$')
+    and not exists (select 1 from public.artists a where a.id = c.artist_id)
+  group by c.artist_id
+  on conflict (id) do nothing;
+
+  -- La nouvelle appli n'envoie plus ces colonnes : remplies ici pour l'ancienne.
+  execute $f$
+    create or replace function public.cards_fill_old() returns trigger
+    language plpgsql security definer set search_path = '' as $body$
+    declare
+      f record;
+    begin
+      if tg_op = 'UPDATE' and new.death is null then
+        new.death := old.death;
+      end if;
+      if new.name is null or new.genre is null then
+        select * into f from public.artist_facts x where x.id = new.artist_id;
+        new.name := coalesce(new.name, f.name, 'Artiste');
+        new.genre := coalesce(new.genre, f.genre, 'chant');
+        new.spotify_id := coalesce(new.spotify_id, f.spotify_id);
+        new.rarity := coalesce(new.rarity, f.rarity);
+        new.death := coalesce(new.death, f.death);
+      end if;
+      return new;
+    end;
+    $body$
+  $f$;
+  revoke all on function public.cards_fill_old() from public, anon, authenticated;
+  drop trigger if exists cards_fill_old on public.cards;
+  create trigger cards_fill_old before insert or update on public.cards
+    for each row execute function public.cards_fill_old();
+end;
+$transition$;
+
+-- =====================================================================================================
+-- Compte
+-- =====================================================================================================
 
 -- Supprimer son compte (bouton du Profil) : le compte et toutes ses cartes disparaissent.
 create or replace function public.delete_my_account() returns void
@@ -566,18 +637,20 @@ language sql stable security definer set search_path = '' as $$
   order by p.name;
 $$;
 
--- Les cartes de tous mes amis (sans leurs notes) : leur collection, le fil d'activité et le classement.
--- (drop : la liste des colonnes a changé avec « death », create or replace ne suffit pas)
+-- Les cartes de tous mes amis (sans leurs notes), avec ce qu'il faut pour les dessiner.
+-- (drop : la liste des colonnes a changé, create or replace ne suffit pas)
 drop function if exists public.friends_cards();
 create function public.friends_cards()
 returns table (
-  user_id uuid, artist_id text, name text, genre text, unlocked_at timestamptz, times_seen integer,
-  last_seen_at timestamptz, rarity text, photo jsonb, spotify_id text, death date
+  user_id uuid, artist_id text, unlocked_at timestamptz, times_seen integer, last_seen_at timestamptz,
+  name text, genre text, rarity text, death date, spotify_id text, images jsonb, photo jsonb
 )
 language sql stable security definer set search_path = '' as $$
-  select c.user_id, c.artist_id, c.name, c.genre, c.unlocked_at, c.times_seen,
-         c.last_seen_at, c.rarity, c.photo, c.spotify_id, c.death
+  select c.user_id, c.artist_id, c.unlocked_at, c.times_seen, c.last_seen_at,
+         coalesce(f.name, 'Artiste'), coalesce(f.genre, 'chant'), f.rarity, f.death, f.spotify_id,
+         coalesce(f.images, '[]'::jsonb), f.photo
   from public.cards c
+  left join public.artist_facts f on f.id = c.artist_id
   where c.deleted_at is null and c.user_id in (select public.my_friend_ids());
 $$;
 

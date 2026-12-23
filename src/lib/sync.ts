@@ -1,10 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getAuthState, subscribeAuth } from './auth'
-import { db, fillMissingPhotos, onLocalChange, type StoredCard } from './db'
-import type { Genre } from './genre'
-import type { WikiPhoto } from './photo'
-import type { Rarity } from './rarity'
+import { refreshOwnArtists } from './artists'
+import { db, onLocalChange, type StoredCard } from './db'
 import { getSupabase } from './supabase'
 
 /**
@@ -18,6 +16,7 @@ import { getSupabase } from './supabase'
  * sans rien perdre (date d'obtention la plus ancienne, nombre de concerts le plus grand…).
  *
  * Quand : à la connexion, au lancement, au retour du réseau, et 1,5 s après chaque modification.
+ * Le nom, la photo et la rareté sont ceux de l'artiste : ils ne passent pas par là (voir artists.ts).
  * Ta photo du concert (ownPhoto) reste sur le téléphone : elle n'est pas envoyée.
  */
 
@@ -50,77 +49,45 @@ export function useSyncStatus(): SyncStatus {
 type Row = {
   user_id: string
   artist_id: string
-  name: string
-  genre: Genre
   unlocked_at: string
   times_seen: number
   last_seen_at: string
-  rarity: Rarity | null
-  rarity_frozen_at: string | null
-  photo: WikiPhoto | null
-  spotify_id: string | null
   note: string | null
   updated_at: string
   deleted_at: string | null
-  /** Décès trouvé sur Wikidata (« 2025-05-17 ») ; null = pas connu (le serveur garde l'ancien) */
-  death: string | null
 }
+type ServerRow = Omit<Row, 'user_id'> & { synced_at: string }
 
-/** Une vraie date de décès (null = vérifié vivant, undefined = pas encore vérifié). */
-const deathOf = (card: Pick<StoredCard, 'death'> | undefined) =>
-  typeof card?.death === 'string' ? card.death : undefined
+const COLUMNS = 'artist_id, unlocked_at, times_seen, last_seen_at, note, updated_at, deleted_at, synced_at'
 
 /** Les dates du serveur (« 2026-12-20T21:30:00+00:00 ») au format du téléphone (« …T21:30:00.000Z »). */
 const iso = (value: string) => new Date(value).toISOString()
-const isoOrUndefined = (value: string | null) => (value ? iso(value) : undefined)
 
-function toRow(card: StoredCard, userId: string): Row {
-  return {
-    user_id: userId,
-    artist_id: card.id,
-    name: card.name,
-    genre: card.genre,
-    unlocked_at: card.unlockedAt,
-    times_seen: card.timesSeen,
-    last_seen_at: card.lastSeenAt,
-    rarity: card.rarity ?? null,
-    rarity_frozen_at: card.rarityFrozenAt ?? null,
-    photo: card.photo ?? null,
-    spotify_id: card.spotifyId ?? null,
-    note: card.note ?? null,
-    updated_at: card.updatedAt,
-    deleted_at: card.deletedAt ?? null,
-    death: deathOf(card) ?? null,
-  }
-}
+const toRow = (card: StoredCard, userId: string): Row => ({
+  user_id: userId,
+  artist_id: card.id,
+  unlocked_at: card.unlockedAt,
+  times_seen: card.timesSeen,
+  last_seen_at: card.lastSeenAt,
+  note: card.note ?? null,
+  updated_at: card.updatedAt,
+  deleted_at: card.deletedAt ?? null,
+})
 
-/** La carte venue du serveur, en gardant ce qui ne quitte pas le téléphone (ta photo, recherche de photo). */
-function fromRow(row: Row, local: StoredCard | undefined): StoredCard {
-  return {
-    id: row.artist_id,
-    name: row.name,
-    genre: row.genre,
-    unlockedAt: iso(row.unlocked_at),
-    timesSeen: row.times_seen,
-    lastSeenAt: iso(row.last_seen_at),
-    // Vaut seulement pour ce dernier concert-là (pas envoyé au serveur)
-    previousSeenAt: local?.lastSeenAt === iso(row.last_seen_at) ? local.previousSeenAt : undefined,
-    note: row.note ?? undefined,
-    rarity: row.rarity ?? undefined,
-    rarityFrozenAt: isoOrUndefined(row.rarity_frozen_at),
-    // Pas de photo sur le serveur : on garde celle du téléphone, sinon fillMissingPhotos cherchera.
-    photo: row.photo ?? local?.photo,
-    photoCheckedAt: local?.photoCheckedAt,
-    ownPhoto: local?.ownPhoto,
-    spotifyId: row.spotify_id ?? local?.spotifyId,
-    // Décès trouvé par ce téléphone ou par un autre (venu du serveur)
-    death: deathOf(local) ?? row.death ?? local?.death,
-    deathCheckedAt: local?.deathCheckedAt,
-    updatedAt: iso(row.updated_at),
-    deletedAt: isoOrUndefined(row.deleted_at),
-    dirty: 0,
-  }
-}
+/** La carte venue du serveur, en gardant ce qui ne quitte pas le téléphone (ta photo du concert). */
+const fromRow = (row: ServerRow, local: StoredCard | undefined): StoredCard => ({
+  id: row.artist_id,
+  unlockedAt: iso(row.unlocked_at),
+  timesSeen: row.times_seen,
+  lastSeenAt: iso(row.last_seen_at),
+  // Vaut seulement pour ce dernier concert-là (pas envoyé au serveur)
+  previousSeenAt: local?.lastSeenAt === iso(row.last_seen_at) ? local.previousSeenAt : undefined,
+  note: row.note ?? undefined,
+  ownPhoto: local?.ownPhoto,
+  updatedAt: iso(row.updated_at),
+  deletedAt: row.deleted_at ? iso(row.deleted_at) : undefined,
+  dirty: 0,
+})
 
 const earliest = (a: string, b: string) => (a < b ? a : b)
 const latest = (a: string, b: string) => (a > b ? a : b)
@@ -136,24 +103,13 @@ function merge(local: StoredCard, remote: StoredCard): StoredCard {
     const alive = local.deletedAt ? { ...remote, ownPhoto: local.ownPhoto } : local
     return { ...alive, updatedAt: now, dirty: 1 }
   }
-  // Rareté : celle qui a été figée en premier, sauf « icône » (un statut, pas une cote) qui l'emporte.
-  const frozen =
-    [local, remote].find((c) => c.rarity === 'icone' && c.rarityFrozenAt) ??
-    [local, remote]
-      .filter((c) => c.rarity && c.rarityFrozenAt)
-      .sort((a, b) => a.rarityFrozenAt!.localeCompare(b.rarityFrozenAt!))[0]
   return {
     ...local,
     unlockedAt: earliest(local.unlockedAt, remote.unlockedAt),
     lastSeenAt: latest(local.lastSeenAt, remote.lastSeenAt),
     // Le plus grand nombre de concerts : additionner compterait deux fois le même concert.
     timesSeen: Math.max(local.timesSeen, remote.timesSeen),
-    rarity: frozen?.rarity ?? local.rarity ?? remote.rarity,
-    rarityFrozenAt: frozen?.rarityFrozenAt,
-    photo: local.photo ?? remote.photo,
-    spotifyId: local.spotifyId ?? remote.spotifyId,
     note: local.note ?? remote.note,
-    death: deathOf(local) ?? deathOf(remote) ?? local.death,
     updatedAt: now,
     dirty: 1,
   }
@@ -171,19 +127,18 @@ async function pull(client: SupabaseClient, userId: string) {
   const cursor = localStorage.getItem(cursorKey(userId))
   const first = cursor === null
   let maxSynced: string | null = null
-  let gotPhotoless = false
 
   for (let offset = 0; ; offset += PAGE) {
     let query = client
       .from('cards')
-      .select('*')
+      .select(COLUMNS)
       .order('synced_at')
       .order('artist_id')
       .range(offset, offset + PAGE - 1)
     if (cursor) query = query.gt('synced_at', cursor)
     const { data, error } = await query
     if (error) throw error
-    const rows = data as (Row & { synced_at: string })[]
+    const rows = data as ServerRow[]
 
     await db.transaction('rw', db.cards, async () => {
       for (const row of rows) {
@@ -197,7 +152,6 @@ async function pull(client: SupabaseClient, userId: string) {
           await db.cards.put(remote)
         }
         // Sinon la version du téléphone est plus récente : elle partira à l'envoi.
-        if (remote.photo === undefined && !remote.deletedAt) gotPhotoless = true
       }
     })
 
@@ -211,7 +165,8 @@ async function pull(client: SupabaseClient, userId: string) {
     // Compte vide : la prochaine fois, on ne relit que les nouveautés.
     localStorage.setItem(cursorKey(userId), new Date(0).toISOString())
   }
-  if (gotPhotoless) void fillMissingPhotos()
+  // Nom, photo et rareté des cartes venues d'un autre téléphone.
+  void refreshOwnArtists().catch(() => {})
 }
 
 async function push(client: SupabaseClient, userId: string) {

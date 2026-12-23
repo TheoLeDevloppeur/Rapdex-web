@@ -4,12 +4,13 @@ import { Card } from '../components/Card'
 import { CardBack } from '../components/CardBack'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
-import { addCard, checkDeaths, getStoredCard, undoAdd } from '../lib/db'
+import { findListed } from '../lib/artists'
+import { addCard, getStoredCard, undoAdd } from '../lib/db'
 import { checkArtists } from '../lib/eligibility'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic } from '../lib/motion'
-import { deathFor, longDeathDate, RARITY_LABELS } from '../lib/rarity'
-import { knownSpotifyIds, refreshSocial, useSocial } from '../lib/social'
+import { longDeathDate, RARITY_LABELS } from '../lib/rarity'
+import { refreshSocial, useSocial } from '../lib/social'
 import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
 import './Amis.css'
@@ -55,9 +56,7 @@ export function AmiCarte() {
     .filter((c) => c.ownerId === id)
     .sort((a, b) => a.unlockedAt.localeCompare(b.unlockedAt))
   const index = theirs.findIndex((c) => c.id === artistId)
-  // Sans identifiant Spotify sur sa carte : celui de ta carte ou d'un autre ami (photo Spotify).
-  const spotifyId = index >= 0 ? (theirs[index].spotifyId ?? knownSpotifyIds(mine, social.cards).get(theirs[index].id)) : undefined
-  const card = index >= 0 ? { ...theirs[index], spotifyId, number: index + 1 } : undefined
+  const card = index >= 0 ? { ...theirs[index], number: index + 1 } : undefined
 
   if (!friend || !card) {
     return (
@@ -73,7 +72,7 @@ export function AmiCarte() {
 
   const current = card
   const owned = mine.some((c) => c.id === card.id)
-  const death = deathFor(card.id, card.death)
+  const { death } = card
 
   function flip() {
     setFlipped((f) => !f)
@@ -84,20 +83,16 @@ export function AmiCarte() {
   async function addToMine() {
     setBusy(true)
     try {
-      // Même règle que la recherche (voir eligibility.ts)
+      // Pas dans l'Index : même vérification que la recherche (voir eligibility.ts)
       const onSpotify = new Set(current.spotifyId ? [current.id] : [])
-      if ((await checkArtists([{ id: current.id, name: current.name }], { onSpotify })).get(current.id) !== 'ok') {
+      const allowed =
+        (await findListed(current.id)) !== undefined ||
+        (await checkArtists([{ id: current.id, name: current.name }], { onSpotify })).get(current.id) === 'ok'
+      if (!allowed) {
         return void showToast(`${current.name} ne peut pas avoir de carte : seuls les artistes de musique sur Spotify, assez écoutés, en ont une.`)
       }
       const previous = await getStoredCard(current.id)
-      await addCard({
-        id: current.id,
-        name: current.name,
-        genre: current.genre,
-        photo: current.photo,
-        spotifyId: current.spotifyId,
-      })
-      void checkDeaths()
+      await addCard(current)
       haptic.success()
       showToast(`${current.name} rejoint ta collection`, {
         label: 'Annuler',
@@ -131,7 +126,7 @@ export function AmiCarte() {
         >
           <div className="flip-card-in">
             <div className="flip-face flip-front" aria-hidden={flipped}>
-              <Card artist={card} number={card.number} spotifySearch={false} />
+              <Card artist={card} number={card.number} />
             </div>
             <div className="flip-face flip-back" aria-hidden={!flipped}>
               <CardBack card={card} total={theirs.length} />

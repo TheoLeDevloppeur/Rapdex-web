@@ -1,6 +1,7 @@
 import { checkArtists, endedTooLongAgo, knownVerdict } from './eligibility'
 import type { Genre } from './genre'
 import { sleep, waitForSlot } from './mbSlot'
+import { guessGenre, guessSpotifyOnly } from './rules'
 import {
   describedAsNotMusic,
   filledCount,
@@ -37,8 +38,8 @@ export type MbArtist = {
   secondary: boolean
   /** Le même artiste sur Spotify (photo des résultats et de la carte). */
   spotify?: SpotifyArtist
-  /** Vient du catalogue (catalog.ts) : déjà vérifié, il peut avoir une carte. */
-  fromCatalog?: boolean
+  /** Vient de la base (artists.ts) : déjà vérifié, il peut avoir une carte. */
+  fromIndex?: boolean
 }
 
 export type SearchErrorKind = 'offline' | 'busy' | 'unknown'
@@ -52,31 +53,6 @@ export class SearchError extends Error {
 }
 
 type RawArtist = MbCandidate
-
-// ---------- Devinette du genre ----------
-
-const RAP = /\b(rap|rapper|rappeur|rappeuse|hip[ -]?hop|trap|drill|grime)\b/i
-/** « rapper », « hip hop » : sûrement du rap. (« trap » seul ne suffit pas : DJ Snake est « EDM/trap producer ».) */
-const RAP_STRONG = /\b(rap|rapper|rappeur|rappeuse|hip[ -]?hop|mc)\b/i
-const DJ = /\b(dj|electronic|electro|house|techno|edm|dance|trance|dubstep|drum and bass|producer)\b/i
-
-/**
- * Rap, chant ou DJ d'après le nom, la description puis les tags (les plus votés d'abord).
- * La description passe avant les tags : Orelsan a le tag « dubstep » mais la description « French rapper ».
- */
-export function guessGenre(artist: Pick<RawArtist, 'name' | 'disambiguation' | 'tags'>): Genre {
-  const text = artist.disambiguation ?? ''
-  if (/^dj\b/i.test(artist.name)) return 'dj'
-  if (RAP_STRONG.test(text)) return 'rap'
-  if (DJ.test(text)) return 'dj'
-  if (RAP.test(text)) return 'rap'
-  const tags = [...(artist.tags ?? [])].sort((a, b) => b.count - a.count)
-  for (const tag of tags) {
-    if (RAP.test(tag.name)) return 'rap'
-    if (DJ.test(tag.name)) return 'dj'
-  }
-  return 'chant'
-}
 
 // ---------- Requête ----------
 
@@ -442,9 +418,6 @@ async function withSpotify(
   const rest = results.filter((r) => !position.has(r)).map((r) => (linked.length > 0 ? { ...r, secondary: true } : r))
   return [...linked.map((l) => l.artist), ...rest]
 }
-
-/** Genre d'un artiste que seul Spotify connaît (aucune description) : DJ si son nom le dit, sinon rap. */
-const guessSpotifyOnly = (name: string): Genre => (/^dj\b/i.test(name) ? 'dj' : 'rap')
 
 /** La recherche MusicBrainz brute (requête Lucene), avec 1 requête par seconde et réessais. */
 async function fetchMusicBrainz(lucene: string, signal?: AbortSignal): Promise<RawArtist[]> {

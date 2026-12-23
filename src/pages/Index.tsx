@@ -3,8 +3,8 @@ import { Link } from 'react-router'
 import { Card, LockedCard } from '../components/Card'
 import { Logo } from '../components/Logo'
 import { genreWord } from '../lib/genre'
-import { displayRarity, RARITIES, RARITY_LABELS, trackedArtists, type Rarity } from '../lib/rarity'
-import { useCards, type CollectionCard } from '../lib/useCards'
+import { displayRarity, RARITIES, RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { useCards, useIndex, type CollectionCard } from '../lib/useCards'
 import { Picker } from './Collection'
 import './Collection.css'
 import './Index.css'
@@ -20,24 +20,25 @@ const SHOWS = [
 ]
 
 /**
- * Index : toutes les cartes du jeu (les artistes du fichier de rareté, plus les tiennes), rangées de la
- * plus rare à la plus courante. Celles que tu n'as pas sont grisées, nom caché (« ??? ») : touche-la
- * pour ouvrir l'ajout. Rien n'est demandé au réseau pour les cartes cachées (pas de photo).
+ * Index : toutes les cartes du jeu, exactement la table « artists » de la base, rangées de la plus rare à la
+ * plus courante. Celles que tu n'as pas sont grisées, nom caché (« ??? ») : touche-la pour ouvrir l'ajout.
+ * Une carte que le script de nuit n'a pas encore vérifiée (ou a refusée) reste dans ta collection seulement.
+ * Rien n'est demandé au réseau pour les cartes cachées (pas de photo).
  */
 export function Index() {
   const cards = useCards()
+  const artists = useIndex()
   const [rarity, setRarity] = useState<Rarity | 'all'>('all')
   const [show, setShow] = useState<Show>('all')
 
-  if (!cards) return <section className="screen collection" aria-busy="true" />
+  if (!cards || !artists) return <section className="screen collection" aria-busy="true" />
 
   const owned = new Map(cards.map((c) => [c.id, c]))
-  const entries: Entry[] = [
-    ...cards.map((card) => ({ id: card.id, rarity: card.rarity, card })),
-    ...trackedArtists()
-      .filter((id) => !owned.has(id))
-      .map((id) => ({ id, rarity: displayRarity(id) })),
-  ]
+  const entries: Entry[] = [...artists.values()].map((a) => ({
+    id: a.id,
+    rarity: displayRarity(a),
+    card: owned.get(a.id),
+  }))
   // De la plus rare à la plus courante ; dans une rareté, tes cartes d'abord (par nom), puis les cachées.
   entries.sort(
     (a, b) =>
@@ -47,7 +48,7 @@ export function Index() {
   )
 
   const total = entries.length
-  const found = cards.length
+  const found = entries.filter((e) => e.card).length
   const percent = total ? Math.round((found / total) * 100) : 0
   const countOf = (r: Rarity) => entries.filter((e) => e.rarity === r)
   const shown = entries.filter(

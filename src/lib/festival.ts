@@ -79,9 +79,6 @@ export function useFestival() {
     open: (edition?: string) => setFestival((f) => switchTo(f, edition)),
     add: (pick: NewCard) =>
       setFestival((f) => (f.picks.some((p) => p.id === pick.id) ? f : { ...f, picks: [...f.picks, pick] })),
-    /** Photo ou décès trouvés après coup. */
-    complete: (id: string, info: Pick<NewCard, 'photo' | 'death'>) =>
-      setFestival((f) => ({ ...f, picks: f.picks.map((p) => (p.id === id ? { ...p, ...info } : p)) })),
     remove: (id: string) => setFestival((f) => ({ ...f, picks: f.picks.filter((p) => p.id !== id) })),
     /** Remplace toute la sélection : vidée une fois les cartes ajoutées, rendue si l'ajout est annulé. */
     replace: (picks: NewCard[]) => setFestival((f) => ({ ...f, picks })),

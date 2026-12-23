@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { searchCatalog, suggestArtists } from './catalog'
+import { searchIndex, suggestResults } from './artists'
 import { searchArtists, SearchError, type MbArtist, type SearchErrorKind } from './musicbrainz'
 
 const DEBOUNCE_MS = 300
@@ -10,20 +10,20 @@ export type SearchState =
   | { status: 'loading' }
   /**
    * `refining` : liste provisoire, la recherche complète va la remplacer.
-   * `source` : « catalog » (catalogue des artistes, immédiat) ou « everywhere » (recherche complète).
+   * `source` : « index » (la base des artistes, immédiat) ou « everywhere » (recherche complète).
    */
-  | { status: 'done'; results: MbArtist[]; refining: boolean; source: 'catalog' | 'everywhere' }
+  | { status: 'done'; results: MbArtist[]; refining: boolean; source: 'index' | 'everywhere' }
   | { status: 'error'; kind: SearchErrorKind }
 
 /**
  * Recherche « pendant la frappe » : on attend 300 ms sans nouvelle touche avant de chercher,
  * et on annule la recherche précédente si le texte change.
  *
- * 1. D'abord le catalogue des artistes (catalog.ts) : s'il a un artiste dont le nom est ce qui est tapé
+ * 1. D'abord la base des artistes (artists.ts) : si elle a un artiste dont le nom est ce qui est tapé
  *    (ou commence par là), ses résultats suffisent, en une fraction de seconde.
  * 2. Sinon, la recherche complète (MusicBrainz, Wikidata, Spotify : voir musicbrainz.ts), plus lente ;
- *    les résultats approchants du catalogue s'affichent en attendant.
- * `searchEverywhere` lance la recherche complète même si le catalogue a répondu (« Ce n'est pas lui ? »).
+ *    les résultats approchants de la base s'affichent en attendant.
+ * `searchEverywhere` lance la recherche complète même si la base a répondu (« Ce n'est pas lui ? »).
  * `retry` relance la même recherche (après une erreur).
  */
 export function useArtistSearch(query: string): {
@@ -51,12 +51,12 @@ export function useArtistSearch(query: string): {
       let fallback: MbArtist[] = []
       try {
         if (!wide) {
-          const catalog = await searchCatalog(text, signal)
-          if (catalog?.strong) return set({ status: 'done', results: catalog.results, refining: false, source: 'catalog' })
-          fallback = catalog?.results ?? []
+          const index = await searchIndex(text, signal)
+          if (index?.strong) return set({ status: 'done', results: index.results, refining: false, source: 'index' })
+          fallback = index?.results ?? []
           set(
             fallback.length > 0
-              ? { status: 'done', results: fallback, refining: true, source: 'catalog' }
+              ? { status: 'done', results: fallback, refining: true, source: 'index' }
               : { status: 'loading' },
           )
         } else {
@@ -66,12 +66,12 @@ export function useArtistSearch(query: string): {
           set({ status: 'done', results: partial, refining: true, source: 'everywhere' }),
         )
         set({ status: 'done', results, refining: false, source: 'everywhere' })
-        // Trouvés ailleurs que dans le catalogue : proposés au catalogue (la prochaine fois, immédiat).
-        if (!signal.aborted) suggestArtists(results)
+        // Pas encore dans la base : proposés, le script de nuit les vérifie (la prochaine fois, immédiat).
+        if (!signal.aborted) suggestResults(results)
       } catch (err: unknown) {
         if (signal.aborted) return
-        // Recherche complète en échec : les résultats du catalogue valent mieux qu'une erreur.
-        if (fallback.length > 0) return set({ status: 'done', results: fallback, refining: false, source: 'catalog' })
+        // Recherche complète en échec : les résultats de la base valent mieux qu'une erreur.
+        if (fallback.length > 0) return set({ status: 'done', results: fallback, refining: false, source: 'index' })
         set({ status: 'error', kind: err instanceof SearchError ? err.kind : 'unknown' })
       }
     }, DEBOUNCE_MS)

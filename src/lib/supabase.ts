@@ -18,7 +18,7 @@ const KEY: string | undefined =
 export const accountsEnabled = URL !== undefined && KEY !== undefined
 
 /**
- * Appel direct d'une fonction publique de la base (catalogue des artistes), sans charger la librairie
+ * Appel direct d'une fonction publique de la base (liste des artistes, voir artists.ts), sans charger la librairie
  * Supabase : la recherche reste légère, même sans compte. null si Supabase n'est pas configuré.
  */
 export async function callPublic<T>(fn: string, args: object, signal?: AbortSignal): Promise<T | null> {

@@ -5,13 +5,13 @@ import { CardBack } from '../components/CardBack'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
 import { badgesText, badgesWon } from '../lib/badges'
-import { addCard, getStoredCard, removeCard, removeConcert, setOwnPhoto, undoAdd, type StoredCard } from '../lib/db'
+import { addCard, getStoredCard, removeCard, removeConcert, setOwnPhoto, undoAdd, type CollectionCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
-import { useCardSpotify } from '../lib/catalog'
+import { spotifyUrl } from '../lib/spotify'
 import { SpotifyIcon } from '../components/SpotifyIcon'
-import { deathFor, longDeathDate, RARITY_LABELS } from '../lib/rarity'
+import { longDeathDate, RARITY_LABELS } from '../lib/rarity'
 import { showToast } from '../lib/toast'
 import { useCards } from '../lib/useCards'
 import './Detail.css'
@@ -54,7 +54,7 @@ export function Detail() {
   }
 
   const cardId = card.id
-  const death = deathFor(card.id, card.death)
+  const { death } = card
   function finishRemove() {
     // On quitte l'écran d'abord, puis on retire : pas de « Carte introuvable » entre les deux.
     navigate('/', { replace: true })
@@ -82,7 +82,7 @@ export function Detail() {
     try {
       const won = badgesWon(cards ?? [], current)
       const previous = await getStoredCard(current.id)
-      await addCard({ id: current.id, name: current.name, genre: current.genre, photo: current.photo })
+      await addCard(current)
       haptic.success()
       const { label, names } = badgesText(won)
       showToast(`Concert ajouté · vu ${current.timesSeen + 1}×${won.length > 0 ? `. ${label} : ${names}` : ''}`, {
@@ -242,12 +242,11 @@ export function Detail() {
  * Crédit de la photo (les licences libres de Wikimedia demandent de citer l'auteur)
  * et boutons pour mettre ta propre photo du concert.
  */
-function PhotoBlock({ card }: { card: StoredCard }) {
+function PhotoBlock({ card }: { card: CollectionCard }) {
   const input = useRef<HTMLInputElement>(null)
   const [error, setError] = useState(false)
   // Même photo que la carte : ta photo, sinon Spotify, sinon Wikimedia (voir Card.tsx).
-  const spotify = useCardSpotify(card, !card.ownPhoto)
-  const spotifyPhoto = spotify?.images.length ? spotify : null
+  const fromSpotify = !!card.images?.length
 
   async function choose(file: File | undefined) {
     if (!file) return
@@ -262,18 +261,17 @@ function PhotoBlock({ card }: { card: StoredCard }) {
 
   let credit: ReactNode = null
   if (card.ownPhoto) credit = 'Photo : la tienne, prise au concert'
-  else if (spotifyPhoto)
+  else if (fromSpotify && card.spotifyId)
     // Logo + lien vers l'artiste sur Spotify.
     credit = (
       <>
         Photo : Spotify ·{' '}
-        <a className="spotify-link" href={spotifyPhoto.url} target="_blank" rel="noreferrer">
+        <a className="spotify-link" href={spotifyUrl(card.spotifyId)} target="_blank" rel="noreferrer">
           <SpotifyIcon className="spotify-logo" />
           Ouvrir sur Spotify
         </a>
       </>
     )
-  else if (spotify === undefined) credit = null
   else if (card.photo)
     credit = (
       <>
@@ -284,7 +282,7 @@ function PhotoBlock({ card }: { card: StoredCard }) {
         </a>
       </>
     )
-  else if (card.photo === null) credit = 'Pas encore de photo de cet artiste : ajoute la tienne !'
+  else if (!fromSpotify) credit = 'Pas encore de photo de cet artiste : ajoute la tienne !'
 
   return (
     <div className="photo-block">
@@ -306,7 +304,7 @@ function PhotoBlock({ card }: { card: StoredCard }) {
         </button>
         {card.ownPhoto && (
           <button type="button" className="text-link" onClick={() => void setOwnPhoto(card.id, undefined)}>
-            {card.photo || spotifyPhoto ? "Revenir à la photo de l'artiste" : 'Retirer ma photo'}
+            {card.photo || fromSpotify ? "Revenir à la photo de l'artiste" : 'Retirer ma photo'}
           </button>
         )}
       </div>

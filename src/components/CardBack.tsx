@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { GENRE_INFO } from '../lib/genre'
-import { deathFor, RARITY_LABELS } from '../lib/rarity'
+import { RARITY_LABELS } from '../lib/rarity'
 import type { CollectionCard } from '../lib/useCards'
 import { GenreIcon } from './GenreBadge'
 import { TicketMark } from './Logo'
@@ -17,20 +17,19 @@ const shortDate = (iso: string) => {
 /** Ce qu'il faut pour le dos : une carte de ta collection, ou celle d'un ami. */
 export type BackCard = Pick<
   CollectionCard,
-  'id' | 'name' | 'genre' | 'rarity' | 'unlockedAt' | 'timesSeen' | 'number'
-> & { death?: string | null }
+  'name' | 'genre' | 'rarity' | 'death' | 'unlockedAt' | 'timesSeen' | 'number'
+>
 
 /**
  * Dos d'une carte de la collection : ses infos, façon verso de carte à collectionner.
  * Même cadre que le recto (Card.tsx : couleur de la rareté, encoches, perforation), tailles en cqi.
  */
 export function CardBack({ card, total }: { card: BackCard; total: number }) {
-  const death = deathFor(card.id, card.death)
   const facts: { label: string; value: string; note?: string }[] = [
     { label: 'Obtenue le', value: shortDate(card.unlockedAt) },
     { label: 'Vu en concert', value: `${card.timesSeen}×` },
     { label: 'Rareté', value: RARITY_LABELS[card.rarity] },
-    ...(death ? [{ label: 'En mémoire', value: shortDate(death) }] : []),
+    ...(card.death ? [{ label: 'En mémoire', value: shortDate(card.death) }] : []),
     { label: 'Numéro', value: `#${pad(card.number)} sur ${total}` },
   ]
 

@@ -1,5 +1,5 @@
 # Publie RapDex sur GitHub Pages : https://theoledevloppeur.github.io/Rapdex-web/
-# À chaque envoi sur main, après chaque calcul de rareté (quotidien), ou à la main (onglet Actions).
+# À chaque envoi sur main, ou à la main (onglet Actions).
 #
 # À régler une fois sur GitHub : Settings → Pages → Build and deployment → Source : « GitHub Actions ».
 name: Publication GitHub Pages
@@ -7,11 +7,6 @@ name: Publication GitHub Pages
 on:
   push:
     branches: [main]
-  # Le commit du calcul de rareté (fait par GitHub Actions) ne relance pas les autres workflows :
-  # on republie quand ce calcul est fini.
-  workflow_run:
-    workflows: ['Rareté']
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -43,7 +38,7 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /Rapdex-web/
-          # Relais Spotify (dossier worker/) : photos d'artistes en dernier recours. Adresse publique, pas un secret.
+          # Relais Spotify (dossier worker/) : recherche complète. Adresse publique, pas un secret.
           VITE_SPOTIFY_PROXY: https://rapdex-spotify.theo-rapdex.workers.dev
           # Comptes Discord (Supabase) : variables du dépôt (Settings → Secrets and variables → Actions → Variables).
           # Vides : l'appli est publiée sans comptes.

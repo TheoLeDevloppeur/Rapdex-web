@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from 'react'
 import type { Artist } from './artist'
 import { getAuthState, subscribeAuth } from './auth'
-import { checkArtists } from './eligibility'
 import type { Genre } from './genre'
 import type { WikiPhoto } from './photo'
 import { displayRarity, RARITIES, type Rarity } from './rarity'
+import type { SpotifyImage } from './spotify'
 import { getSupabase } from './supabase'
 
 /**
@@ -26,8 +26,6 @@ export type FriendCard = Artist & {
   unlockedAt: string
   timesSeen: number
   lastSeenAt: string
-  /** Décès trouvé par le téléphone de ton ami (Wikidata) */
-  death?: string
 }
 
 export type MyCodes = { friendCode: string; inviteToken: string }
@@ -60,7 +58,8 @@ type Row = {
   rarity: Rarity | null
   photo: WikiPhoto | null
   spotify_id: string | null
-  death?: string | null
+  images: SpotifyImage[] | null
+  death: string | null
 }
 
 let state: SocialState = { status: 'loading' }
@@ -74,38 +73,20 @@ function set(next: SocialState) {
 
 const cacheKey = (userId: string) => `rapdex-amis-${userId}`
 
-/**
- * Identifiant Spotify de chaque artiste, d'après tes cartes et celles de tes amis. La carte d'un ami
- * sans identifiant (trouvé par son téléphone avant qu'il soit envoyé au serveur) prend celui-ci, pour
- * avoir sa photo Spotify sans recherche par le nom (Spotify limite les appels).
- */
-export function knownSpotifyIds(mine: { id: string; spotifyId?: string }[], friends: FriendCard[]) {
-  const ids = new Map<string, string>()
-  for (const card of [...mine, ...friends]) if (card.spotifyId && !ids.has(card.id)) ids.set(card.id, card.spotifyId)
-  return ids
-}
-
-function toCard(row: Row): FriendCard {
-  return {
-    ownerId: row.user_id,
-    id: row.artist_id,
-    name: row.name,
-    genre: row.genre,
-    // Éternel si l'artiste est décédé (décès du calcul quotidien, ou trouvé par le téléphone de ton
-    // ami), sinon sa rareté figée
-    rarity: displayRarity(
-      row.artist_id,
-      row.rarity && RARITIES.includes(row.rarity) ? row.rarity : undefined,
-      row.death ?? undefined,
-    ),
-    death: row.death ?? undefined,
-    photo: row.photo,
-    spotifyId: row.spotify_id ?? undefined,
-    unlockedAt: row.unlocked_at,
-    timesSeen: row.times_seen,
-    lastSeenAt: row.last_seen_at,
-  }
-}
+const toCard = (row: Row): FriendCard => ({
+  ownerId: row.user_id,
+  id: row.artist_id,
+  name: row.name,
+  genre: row.genre,
+  rarity: displayRarity(row),
+  death: row.death,
+  photo: row.photo,
+  spotifyId: row.spotify_id ?? undefined,
+  images: row.images ?? [],
+  unlockedAt: row.unlocked_at,
+  timesSeen: row.times_seen,
+  lastSeenAt: row.last_seen_at,
+})
 
 async function client() {
   const supabase = getSupabase()
@@ -147,19 +128,6 @@ export async function refreshSocial() {
     ])
     const error = profile.error ?? friends.error ?? cards.error ?? requests.error
     if (error) throw error
-    // Cartes de non-musiciens, d'artistes trop anciens ou absents de Spotify (ajoutées avant la règle,
-    // téléphone de l'ami pas encore mis à jour) : on ne les montre pas (voir eligibility.ts). Pas de
-    // fiche MusicBrainz ouverte ici (trop lent pour toutes les cartes des amis) : seules les cartes
-    // dont on sait déjà qu'elles n'ont rien à faire là sont cachées ; le téléphone de l'ami les retire.
-    const rows = cards.data as Row[]
-    const verdicts = await checkArtists(
-      rows.map((c) => ({ id: c.artist_id, name: c.name })),
-      {
-        onSpotify: new Set(rows.filter((c) => c.spotify_id).map((c) => c.artist_id)),
-        maxLookups: 0,
-        checkSize: false,
-      },
-    )
     if (getAuthState().status !== 'signed-in' || loadedFor !== userId) return
     const code = (profile.data as { friend_code: string; invite_token: string }[])[0]
     const next: Extract<SocialState, { status: 'ready' }> = {
@@ -168,9 +136,7 @@ export async function refreshSocial() {
       friends: (friends.data as { user_id: string; name: string; avatar_url: string | null; since: string }[]).map(
         (f) => ({ id: f.user_id, name: f.name, avatarUrl: f.avatar_url ?? undefined, since: f.since }),
       ),
-      cards: rows
-        .filter((c) => ['ok', 'unchecked'].includes(verdicts.get(c.artist_id) ?? 'ok'))
-        .map(toCard),
+      cards: (cards.data as Row[]).map(toCard),
       requests: (
         requests.data as { user_id: string; name: string; avatar_url: string | null; direction: 'in' | 'out'; created_at: string }[]
       ).map((r) => ({

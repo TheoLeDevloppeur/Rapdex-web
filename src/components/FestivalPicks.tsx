@@ -17,12 +17,7 @@ export function FestivalPicks({ picks, onRemove }: { picks: NewCard[]; onRemove:
         {[...picks].reverse().map((p) => (
           <li key={p.id}>
             <button type="button" className="pick" onClick={() => onRemove(p.id)} aria-label={`Retirer ${p.name} de la sélection`}>
-              <ArtistAvatar
-                name={p.name}
-                genre={p.genre}
-                lookup={{ id: p.id, spotifyId: p.spotifyId }}
-                fallback={p.photo?.url}
-              />
+              <ArtistAvatar genre={p.genre} images={p.images} />
               <span>{p.name}</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />

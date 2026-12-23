@@ -1,0 +1,43 @@
+# Le script de nuit (scripts/artists.mjs) : met à jour la table Supabase « artists », la seule liste
+# d'artistes de l'appli (Index, recherche, raretés, photos). Rien n'est enregistré dans le dépôt.
+# Le résumé (nouveaux artistes, raretés, refus) est sur la page de chaque lancement.
+#
+# À configurer une fois sur GitHub (Settings → Secrets and variables → Actions) :
+#   Secrets   : SETLISTFM_API_KEY
+#               SUPABASE_SECRET_KEY (Supabase → Project Settings → API Keys → Secret keys)
+#   Variables : VITE_SUPABASE_URL (déjà là pour le site)
+#               RAPDEX_CONTACT (optionnel, contact demandé par MusicBrainz et Wikimedia)
+# Lancement à la main : onglet Actions → « Rareté » → Run workflow.
+name: Rareté
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # chaque jour à 4 h (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un seul à la fois : lancé à la main pendant celui du matin, le second attend son tour.
+concurrency:
+  group: rarete
+  cancel-in-progress: false
+
+jobs:
+  artists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: node scripts/artists.mjs
+        env:
+          SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SPOTIFY_PROXY: https://rapdex-spotify.theo-rapdex.workers.dev
+          RAPDEX_CONTACT: ${{ vars.RAPDEX_CONTACT }}

@@ -119,10 +119,10 @@ export function Profil() {
                     <Link to={`/carte/${card.id}`} className="seen-list-row">
                       <span className="seen-list-rank">{i + 1}</span>
                       <ArtistAvatar
-                        name={card.name}
                         genre={card.genre}
-                        lookup={card.ownPhoto ? undefined : { id: card.id, spotifyId: card.spotifyId }}
-                        fallback={card.ownPhoto ?? card.photo?.url}
+                        images={card.images}
+                        fallback={card.photo?.url}
+                        own={card.ownPhoto}
                       />
                       <span className="seen-list-name">{card.name}</span>
                       <span className="seen-list-count">
