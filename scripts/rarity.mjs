@@ -24,6 +24,7 @@
  * qu'ils atteignent.
  * Rareté figée : la première rareté donnée à un artiste ne change plus (sauf s'il devient icône) ; le
  * calcul du jour ne sert qu'aux nouveaux artistes. Tout le monde a la même rareté pour le même artiste.
+ * Exception : un artiste mesuré sur le mauvais compte Deezer est reclassé une fois (voir fixDeezerAccounts).
  *
  * Artistes suivis aussi : ceux que la recherche de l'appli a fait entrer au catalogue (scripts/catalog.json,
  * « requested »), MAX_NEW_FROM_SEARCH nouveaux par calcul.
@@ -99,7 +100,8 @@ const MEASURE_MAX_AGE_MS = 6 * 24 * 3600 * 1000
  * Version du calcul, écrite dans rarity.json. Quand elle change, l'appli refige une fois la rareté
  * des cartes déjà obtenues (src/lib/db.ts, freezeRarities). 1 : vues Wikipédia ; 2 : fans Deezer ;
  * 3 : rareté figée par artiste (même calcul que 2 : les cartes prennent une fois la rareté figée de
- * leur artiste, tout le monde a ainsi la même).
+ * leur artiste, tout le monde a ainsi la même). Au-delà, elle monte toute seule quand des artistes sont
+ * reclassés : la version publiée peut donc dépasser FORMULA.
  */
 const FORMULA = 3
 /** Depuis cette version, le calcul est le même : les raretés déjà données sont gardées (figées). */
@@ -224,25 +226,89 @@ async function deezerIdFromMusicBrainz(mbid) {
 }
 
 /**
+ * Comptes Deezer de chaque artiste d'après Wikidata (propriété P2722) : Map MBID → [identifiants].
+ * Wikidata en panne : table vide, on fait sans.
+ */
+async function deezerIdsFromWikidata(mbids) {
+  const ids = new Map()
+  for (let i = 0; i < mbids.length; i += 150) {
+    const values = mbids.slice(i, i + 150).map((m) => `"${m}"`).join(' ')
+    const query = `SELECT ?mbid ?deezer WHERE { VALUES ?mbid { ${values} } ?item wdt:P434 ?mbid; wdt:P2722 ?deezer }`
+    try {
+      await waitWikidata()
+      const response = await fetch('https://query.wikidata.org/sparql', {
+        method: 'POST',
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'application/sparql-results+json',
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `query=${encodeURIComponent(query)}`,
+      })
+      if (!response.ok) throw new Error(`Wikidata : ${response.status}`)
+      for (const row of (await response.json()).results.bindings) {
+        const id = Number(row.deezer.value)
+        if (id) ids.set(row.mbid.value, [...new Set([...(ids.get(row.mbid.value) ?? []), id])])
+      }
+    } catch (err) {
+      console.log(`  ! ${err.message} (comptes Deezer pas vérifiés cette fois)`)
+    }
+  }
+  return ids
+}
+
+/** Le plus suivi de ces comptes Deezer, ou null si aucun n'existe. */
+async function mostFollowed(ids) {
+  let best = null
+  for (const id of ids) {
+    const data = await deezer(`/artist/${id}`)
+    if (data && (!best || (data.nb_fan ?? 0) > best.fans)) best = { deezerId: data.id, deezerName: data.name, fans: data.nb_fan ?? 0 }
+  }
+  return best
+}
+
+/**
+ * Deezer a parfois un deuxième compte presque vide pour un même artiste, et MusicBrainz pointe dessus
+ * (Skrillex : 6 fans au lieu de 3,8 millions). Quand Wikidata donne un autre compte, on garde le plus
+ * suivi des deux. Jamais un compte trouvé seulement par le nom : ce serait celui d'un homonyme
+ * (« Zed », 28 fans, n'est pas le « Zed » à 241 000 fans).
+ * L'artiste corrigé est marqué `regrade` : sa rareté, figée sur une mauvaise mesure, est recalculée.
+ */
+async function fixDeezerAccounts(cache, names, wikidataIds) {
+  for (const name of names) {
+    const entry = cache[name]
+    const others = (wikidataIds.get(entry.mbid) ?? []).filter((id) => id !== entry.deezerId)
+    if (!entry.deezerId || entry.deezerVia !== 'musicbrainz' || others.length === 0) continue
+    try {
+      const found = await mostFollowed(others)
+      if (!found || found.fans <= (entry.fans ?? 0)) continue
+      console.log(`  ${name} : mauvais compte Deezer corrigé (${entry.fans ?? 0} → ${found.fans} fans)`)
+      Object.assign(entry, found, { fansAt: new Date().toISOString(), regrade: true })
+    } catch (err) {
+      console.log(`  ! ${name} (compte Deezer) : ${err.message}`)
+    }
+  }
+}
+
+/**
  * L'artiste Deezer d'une fiche MusicBrainz :
- * 1. le lien Deezer de la fiche MusicBrainz, s'il existe : c'est le bon artiste à coup sûr ;
+ * 1. le lien Deezer de la fiche MusicBrainz ou de Wikidata (`wikidataIds`) ; s'ils donnent plusieurs
+ *    comptes, le plus suivi (voir fixDeezerAccounts) ;
  * 2. sinon, l'artiste Deezer portant exactement ce nom (le plus suivi s'il y en a plusieurs),
  *    sauf pour un homonyme d'un artiste déjà suivi (« Zed [8ad166a1] ») : son nom désigne surtout
  *    l'autre, plus connu ; on le laisse sans demande plutôt que de lui donner les fans d'un autre.
  */
-async function resolveDeezer(mbid, name, homonym) {
+async function resolveDeezer(mbid, name, homonym, wikidataIds = []) {
   // MusicBrainz débordé (il refuse parfois une requête sur deux) : on passe au nom, sauf pour un homonyme
   // dont le lien est la seule façon de trouver le bon compte (il sera mesuré au prochain calcul).
   let linked = null
   try {
     linked = await deezerIdFromMusicBrainz(mbid)
   } catch (err) {
-    if (homonym) throw err
+    if (homonym && wikidataIds.length === 0) throw err
   }
-  if (linked) {
-    const data = await deezer(`/artist/${linked}`)
-    if (data) return { deezerId: data.id, deezerName: data.name, fans: data.nb_fan ?? 0, deezerVia: 'musicbrainz' }
-  }
+  const known = await mostFollowed(new Set([linked, ...wikidataIds].filter(Boolean)))
+  if (known) return { ...known, deezerVia: 'musicbrainz' }
   if (homonym) return { deezerId: null }
   const data = await deezer(`/search/artist?limit=25&q=${encodeURIComponent(name)}`)
   const target = fold(name)
@@ -721,6 +787,11 @@ async function main() {
   if (todo.some((name) => !recent(cache[name].measuredAt)) && !process.env.SETLISTFM_API_KEY) {
     throw new Error('Variable SETLISTFM_API_KEY manquante (mets ta clé setlist.fm dans .env.local, voir .env.example).')
   }
+  // Bon compte Deezer : vérifié sur Wikidata à chaque calcul, même pour les artistes déjà mesurés.
+  const wikidataDeezer = await deezerIdsFromWikidata([...new Set(measurable.map((name) => cache[name].mbid))])
+  await fixDeezerAccounts(cache, measurable, wikidataDeezer)
+  await saveCache()
+
   const failed = []
   /** Toujours en échec après le second essai : nom → raison (écrite dans le rapport). */
   const failedReasons = new Map()
@@ -741,7 +812,12 @@ async function main() {
         // Demande : l'artiste Deezer est cherché une fois (même nom exact), puis on relit ses fans.
         let fans = entry.deezerId ? await deezerFans(entry.deezerId) : null
         if (fans === null) {
-          const found = await resolveDeezer(entry.mbid, entry.mbName ?? name, / \[[0-9a-f]{8}\]$/.test(name))
+          const found = await resolveDeezer(
+            entry.mbid,
+            entry.mbName ?? name,
+            / \[[0-9a-f]{8}\]$/.test(name),
+            wikidataDeezer.get(entry.mbid),
+          )
           Object.assign(entry, found)
           fans = found.fans ?? 0
         }
@@ -867,7 +943,10 @@ async function main() {
       ? previous.$nonMesures
       : Object.keys(previous).filter((id) => previous[id] === 'commune' && unmeasurableNow.has(id)),
   )
-  const frozenOf = (id) => (carryOver && isTier(previous[id]) && !prevUnmeasured.has(id) ? previous[id] : undefined)
+  // Mesurés sur le mauvais compte Deezer (voir fixDeezerAccounts) : reclassés une fois.
+  const regraded = new Set(artists.filter((name) => cache[name]?.regrade).map((name) => cache[name].mbid))
+  const frozenOf = (id) =>
+    carryOver && isTier(previous[id]) && !prevUnmeasured.has(id) && !regraded.has(id) ? previous[id] : undefined
   let newlyRated = 0
   for (const row of rows) {
     const computed = TIERS.find((t) => t.rarity === 'commune' || (minScore[t.rarity] !== undefined && row.score >= minScore[t.rarity])).rarity
@@ -889,6 +968,11 @@ async function main() {
   )
 
   // 6. Fichiers de sortie
+  // Un artiste reclassé : la version monte, et chaque téléphone reprend une fois la rareté du fichier
+  // pour ses cartes (src/lib/db.ts, freezeRarities).
+  const changed = rows.filter((r) => regraded.has(r.mbid) && isTier(previous[r.mbid]) && previous[r.mbid] !== r.rarity)
+  const version = Math.max(FORMULA, Number(previous.$formule) || 0) + (changed.length ? 1 : 0)
+  if (changed.length) console.log(`Reclassés (mauvais compte Deezer) : ${changed.map((r) => `${r.name} ${previous[r.mbid]} → ${r.rarity}`).join(', ')}`)
   const rarity = sortKeys({
     ...kept,
     ...Object.fromEntries(unscored.map((u) => [u.mbid, frozenOf(u.mbid) ?? 'commune'])),
@@ -896,18 +980,23 @@ async function main() {
     ...Object.fromEntries(rows.map((r) => [r.mbid, r.rarity])),
     // Icône même sans mesure possible (pas sur Deezer…) : c'est la notoriété qui compte.
     ...Object.fromEntries([...iconMbids].map((mbid) => [mbid, 'icone'])),
-    $formule: FORMULA,
+    $formule: version,
     // « commune » par défaut (pas mesurables) : pas figées, voir frozenOf.
     $nonMesures: [
       ...new Set([
         ...[...unmeasurableNow].filter((id) => !frozenOf(id) && !iconMbids.has(id)),
-        ...Object.keys(kept).filter((id) => prevUnmeasured.has(id) && !scoredIds.has(id)),
+        ...Object.keys(kept).filter((id) => (prevUnmeasured.has(id) || regraded.has(id)) && !scoredIds.has(id)),
       ]),
     ].sort(),
     $deces: sortKeys(deaths),
     $vivants: alive,
   })
-  if (!dryRun) await writeFile(OUTPUT_FILE, JSON.stringify(rarity, null, 2) + '\n')
+  if (!dryRun) {
+    await writeFile(OUTPUT_FILE, JSON.stringify(rarity, null, 2) + '\n')
+    // Reclassés : leur nouvelle rareté est figée comme les autres.
+    for (const name of artists) if (cache[name]?.regrade && scoredIds.has(cache[name].mbid)) delete cache[name].regrade
+    await saveCache()
+  }
   const special = {
     icons: iconNames.map((name) => `${name} (${cache[name].wikipedias ?? 0} Wikipédia)`),
     deaths: measurable

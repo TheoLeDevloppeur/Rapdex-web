@@ -451,6 +451,24 @@ async function remove(ids) {
   if (!response.ok) throw new Error(`Supabase : ${response.status} ${await response.text()}`)
 }
 
+/**
+ * Défige dans la base les artistes dont la rareté n'est plus celle de rarity.json (reclassés après une
+ * erreur de compte Deezer, voir scripts/rarity.mjs) : sans ça, artists_keep_rarity garderait l'ancienne.
+ * « commune » sans date = pas figée ; l'envoi qui suit y met la bonne rareté.
+ */
+async function unfreezeChanged(rows) {
+  for (const rarity of new Set(rows.map((r) => r.rarity).filter(Boolean))) {
+    const ids = rows.filter((r) => r.rarity === rarity).map((r) => `"${r.id}"`)
+    for (let i = 0; i < ids.length; i += 100) {
+      const list = encodeURIComponent(ids.slice(i, i + 100).join(','))
+      await supabase(`artists?rarity=neq.${rarity}&rarity_frozen_at=not.is.null&id=in.(${list})`, {
+        method: 'PATCH',
+        body: JSON.stringify({ rarity: 'commune', rarity_frozen_at: null }),
+      })
+    }
+  }
+}
+
 // ---------- Programme principal ----------
 
 async function main() {
@@ -637,6 +655,7 @@ async function main() {
   const withPhoto = rows.filter((r) => r.images.length > 0).length
   console.log(`${rows.length} artistes au catalogue (${withPhoto} avec photo Spotify), ${ids.length - rows.length} sans Spotify connu.`)
   if (dryRun) return console.log('Essai : rien envoyé à Supabase.')
+  await unfreezeChanged(rows)
   await upsert(rows)
   // Homonymes retirés : effacés tout de suite (sinon ils resteraient visibles 10 jours).
   unconfirmed.forEach((id) => dropped.add(id))
