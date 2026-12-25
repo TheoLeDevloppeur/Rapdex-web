@@ -25,7 +25,8 @@ create table if not exists public.artists (
   disambiguation   text        check (char_length(disambiguation) <= 300),
   country          text        check (char_length(country) <= 10),
   -- Deviné une fois ; peut être corrigé ici à la main, le script n'y touche plus
-  genre            text        not null check (genre in ('rap', 'chant', 'dj')),
+  -- (rap, chant = « Pop » dans l'appli, rock, dj : voir artist_genres plus bas)
+  genre            text        not null,
   spotify_id       text        check (char_length(spotify_id) <= 64),
   -- Photos Spotify : [{ url, width }], de la plus grande à la plus petite
   images           jsonb       not null default '[]',
@@ -88,7 +89,18 @@ create table if not exists public.artist_requests (
   verdict    text        check (char_length(verdict) <= 30),
   checked_at timestamptz
 );
-alter table public.artist_requests add column if not exists genre text check (genre in ('rap', 'chant', 'dj'));
+alter table public.artist_requests add column if not exists genre text;
+
+-- Les genres acceptés. Le script de nuit la lit aussi : sans elle, il sait que « rock » serait refusé.
+create or replace function public.artist_genres() returns text[]
+language sql immutable set search_path = '' as $$ select array['rap', 'chant', 'rock', 'dj'] $$;
+revoke all on function public.artist_genres() from public, anon, authenticated;
+grant execute on function public.artist_genres() to service_role;
+
+alter table public.artists drop constraint if exists artists_genre_check;
+alter table public.artists add constraint artists_genre_check check (genre in ('rap', 'chant', 'rock', 'dj'));
+alter table public.artist_requests drop constraint if exists artist_requests_genre_check;
+alter table public.artist_requests add constraint artist_requests_genre_check check (genre in ('rap', 'chant', 'rock', 'dj'));
 
 create index if not exists artist_requests_todo on public.artist_requests (asks desc, asked_at) where verdict is null;
 
@@ -197,7 +209,7 @@ begin
      where coalesce(i ->> 'url', '') ~ '^https://i\.scdn\.co/image/[A-Za-z0-9]{10,60}$';
     insert into public.artist_requests as r (id, name, genre, spotify_id, images)
     values (item ->> 'id', item ->> 'name',
-            case when item ->> 'genre' in ('rap', 'chant', 'dj') then item ->> 'genre' end, sid, clean_images)
+            case when item ->> 'genre' in ('rap', 'chant', 'rock', 'dj') then item ->> 'genre' end, sid, clean_images)
     -- Déjà proposé : on complète, sans changer son nom (il s'affiche sur les cartes des autres).
     on conflict (id) do update set
       asks = least(r.asks + 1, 1000000),
@@ -372,6 +384,9 @@ begin
     and not exists (select 1 from public.artists a where a.id = c.artist_id)
   group by c.artist_id
   on conflict (id) do nothing;
+
+  -- Copie du genre sur chaque carte : elle n'acceptait pas « rock », et la carte aurait été refusée.
+  alter table public.cards drop constraint if exists cards_genre_check;
 
   -- La nouvelle appli n'envoie plus ces colonnes : remplies ici pour l'ancienne.
   execute $f$

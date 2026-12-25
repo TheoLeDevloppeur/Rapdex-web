@@ -43,6 +43,7 @@ export type BadgeId =
   | 'genres'
   | 'rap-10'
   | 'chant-10'
+  | 'rock-5'
   | 'dj-5'
 
 export type Badge = {
@@ -145,9 +146,10 @@ export function badgeGroups(cards: CardFacts[]): BadgeGroup[] {
     {
       title: 'Styles',
       badges: [
-        badge('genres', 'Tous les sons', 'Du rap, du chant et un DJ', GENRES.filter((g) => ofGenre(g) > 0).length, GENRES.length),
+        badge('genres', 'Tous les sons', '3 genres différents', GENRES.filter((g) => ofGenre(g) > 0).length, 3),
         badge('rap-10', 'Tête de rap', '10 cartes rap', ofGenre('rap'), 10),
-        badge('chant-10', 'À pleins poumons', '10 cartes chant', ofGenre('chant'), 10),
+        badge('chant-10', 'À pleins poumons', '10 cartes pop', ofGenre('chant'), 10),
+        badge('rock-5', 'Premier pogo', '5 cartes rock', ofGenre('rock'), 5),
         badge('dj-5', 'Derrière les platines', '5 cartes DJ', ofGenre('dj'), 5),
       ],
     },

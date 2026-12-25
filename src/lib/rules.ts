@@ -44,29 +44,50 @@ export const MUSIC_CLAUSE = `BIND(EXISTS {
 const RAP = /\b(rap|rapper|rappeur|rappeuse|hip[ -]?hop|trap|drill|grime)\b/i
 /** « rapper », « hip hop » : sûrement du rap. (« trap » seul ne suffit pas : DJ Snake est « EDM/trap producer ».) */
 const RAP_STRONG = /\b(rap|rapper|rappeur|rappeuse|hip[ -]?hop|mc)\b/i
-const DJ = /\b(dj|electronic|electro|house|techno|edm|dance|trance|dubstep|drum and bass|producer)\b/i
+const DJ =
+  /\b(dj|electronic|electro|house|techno|edm|dance|trance|dubstep|brostep|drum and bass|hardstyle|frenchcore|gabber|uptempo|synthwave|producer)\b/i
+const ROCK = /\b(rock|metal|metalcore|punk|grunge)\b/i
+/** Pop au sens large : chanson, R&B, soul, reggae, afro… « dance-pop » et « electropop » sont de la pop, pas du DJ. */
+const POP =
+  /pop\b|\b(r&b|rnb|soul|funk|disco|jazz|folk|reggae|dancehall|zouk|afrobeats?|chanson|vari[ée]t[ée]|singer|songwriter|chanteuse|chanteur)\b/i
+/** Dans une description : « English pop singer », sans rien d'électronique. */
+const POP_STRONG = /pop\b/i
 
-/**
- * Rap, chant ou DJ d'après le nom, la description puis les tags (les plus votés d'abord).
- * La description passe avant les tags : Orelsan a le tag « dubstep » mais la description « French rapper ».
- */
-export function guessGenre(artist: {
+type Described = {
   name: string
   disambiguation?: string | null
   tags?: { name: string; count: number }[] | null
-}): Genre {
+}
+
+/** Le genre d'un tag ; l'ordre compte : « pop rap » est du rap, « pop rock » du rock, « dance-pop » de la pop. */
+const genreOfTag = (tag: string): Genre | undefined =>
+  RAP.test(tag) ? 'rap' : ROCK.test(tag) ? 'rock' : POP.test(tag) ? 'chant' : DJ.test(tag) ? 'dj' : undefined
+
+/**
+ * Rap, pop, rock ou DJ d'après le nom, la description, puis les tags : le genre qui a le plus de votes en
+ * tout (le tag le plus voté ne suffit pas : « dance-pop » faisait de Rihanna une DJ).
+ * La description passe avant les tags : Orelsan a le tag « dubstep » mais la description « French rapper ».
+ * undefined : rien ne permet de le dire.
+ */
+export function knownGenre(artist: Described): Genre | undefined {
   const text = artist.disambiguation ?? ''
   if (/^dj\b/i.test(artist.name)) return 'dj'
   if (RAP_STRONG.test(text)) return 'rap'
+  if (ROCK.test(text)) return 'rock'
+  if (POP_STRONG.test(text)) return 'chant'
   if (DJ.test(text)) return 'dj'
   if (RAP.test(text)) return 'rap'
-  const tags = [...(artist.tags ?? [])].sort((a, b) => b.count - a.count)
-  for (const tag of tags) {
-    if (RAP.test(tag.name)) return 'rap'
-    if (DJ.test(tag.name)) return 'dj'
+  const votes = new Map<Genre, number>()
+  for (const { name, count } of artist.tags ?? []) {
+    const genre = genreOfTag(name)
+    if (genre) votes.set(genre, (votes.get(genre) ?? 0) + Math.max(count, 1))
   }
-  return 'chant'
+  const [best] = [...votes].sort((a, b) => b[1] - a[1])
+  return best?.[0] ?? (POP.test(text) ? 'chant' : undefined)
 }
+
+/** Le même, avec Pop quand rien ne permet de le dire. */
+export const guessGenre = (artist: Described): Genre => knownGenre(artist) ?? 'chant'
 
 /** Genre d'un artiste que seul Spotify connaît (aucune description) : DJ si son nom le dit, sinon rap. */
 export const guessSpotifyOnly = (name: string): Genre => (/^dj\b/i.test(name) ? 'dj' : 'rap')

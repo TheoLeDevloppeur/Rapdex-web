@@ -17,7 +17,8 @@
 
   /* Couleurs de genre (gardées en plus de la rareté : pastille ronde sur la carte) */
   --rap: #ff6b2c;
-  --chant: #c59bff;
+  --chant: #c59bff; /* Pop (voir lib/genre.ts) */
+  --rock: #ff6f9c;
   --dj: #2ee6c8;
 
   /* Couleurs de rareté (toujours doublées d'un libellé) */

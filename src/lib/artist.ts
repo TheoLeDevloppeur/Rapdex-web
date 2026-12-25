@@ -8,7 +8,7 @@ export type Artist = {
   /** Identifiant unique : le MBID MusicBrainz, ou « spotify:… » pour un artiste que seul Spotify connaît. */
   id: string
   name: string
-  /** Rap, chant ou DJ : la pastille ronde de la carte, le billet et le dos de carte de la révélation. */
+  /** Rap, pop, rock ou DJ : la pastille ronde de la carte, le billet et le dos de carte de la révélation. */
   genre: Genre
   /** Rareté affichée (displayRarity) : tout l'habillage de la carte (cadre, pastille, initiales, motif, halo). */
   rarity: Rarity

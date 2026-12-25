@@ -382,7 +382,7 @@ export function Ajouter() {
           autoCorrect="off"
           spellCheck={false}
           enterKeyHint="search"
-          placeholder="Rappeur, chanteuse, DJ…"
+          placeholder="Rappeur, chanteuse, groupe, DJ…"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value)

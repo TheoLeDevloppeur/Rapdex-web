@@ -29,7 +29,7 @@
  * Option : --dry-run   tout calculer sans rien écrire dans la base
  */
 import { appendFile, readdir } from 'node:fs/promises'
-import { guessGenre, guessSpotifyOnly, isMbid, MIN_FANS, simpleName } from '../src/lib/rules.ts'
+import { guessGenre, guessSpotifyOnly, isMbid, knownGenre, MIN_FANS, simpleName } from '../src/lib/rules.ts'
 import { importOldFiles } from './import/import.mjs'
 import {
   concertsByYear,
@@ -66,6 +66,8 @@ const IMAGES_AGE = 30 * DAY
 const MAX_NEW = 50
 /** Artistes proposés vérifiés par nuit. Un refus est revu 30 jours plus tard si l'artiste est reproposé. */
 const MAX_REQUESTS = 150
+/** À augmenter quand les règles de genre (rules.ts) changent : chaque artiste est reclassé une fois. */
+const GENRE_RULES = 2
 
 const dryRun = process.argv.includes('--dry-run')
 const DB = process.env.VITE_SUPABASE_URL?.trim()
@@ -110,6 +112,17 @@ async function loadArtists() {
   }
 }
 
+/**
+ * La base accepte « rock » (dernier schema.sql lancé). Sinon il est écrit « chant » (Pop) en attendant : une
+ * seule ligne refusée ferait échouer tout l'envoi.
+ */
+let rockReady = false
+async function readGenres() {
+  rockReady = ((await db('rpc/artist_genres', { method: 'POST', body: {} }).catch(() => null)) ?? []).includes('rock')
+  if (!rockReady) log('! Genres : lance supabase/schema.sql dans Supabase pour avoir le rock')
+}
+const storedGenre = (genre) => (genre === 'rock' && !rockReady ? 'chant' : genre)
+
 /** Ce qui est dans la base, pour n'envoyer que les lignes changées. */
 const saved = new Map()
 const line = (artist) => JSON.stringify(COLUMNS.map((column) => artist[column] ?? null))
@@ -121,7 +134,10 @@ async function save(artists) {
     await write('artists?on_conflict=id', {
       method: 'POST',
       headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-      body: batch.map((a) => Object.fromEntries(COLUMNS.map((column) => [column, a[column] ?? null]))),
+      body: batch.map((a) => ({
+        ...Object.fromEntries(COLUMNS.map((column) => [column, a[column] ?? null])),
+        genre: storedGenre(a.genre),
+      })),
     })
     for (const a of batch) saved.set(a.id, line(a))
   }
@@ -138,7 +154,7 @@ async function refuse(artists, refused) {
   if (refused.size === 0) return
   const rows = [...refused].map(([id, verdict]) => {
     const a = artists.get(id)
-    return { id, name: a.name, genre: a.genre, spotify_id: a.spotify_id, images: a.images, verdict, checked_at: now }
+    return { id, name: a.name, genre: storedGenre(a.genre), spotify_id: a.spotify_id, images: a.images, verdict, checked_at: now }
   })
   await write('artist_requests?on_conflict=id', {
     method: 'POST',
@@ -334,6 +350,15 @@ async function refreshCards(artists, festivals, order) {
     if (!a.genre && (a.notes.mbAt || !isMbid(a.id))) {
       a.genre = festivals.get(a.id)?.genre ?? (isMbid(a.id) ? guessGenre({ ...a, tags: a.notes.tags }) : guessSpotifyOnly(a.name))
     }
+    // Règles de genre changées : reclassé une fois, seulement si quelque chose dit son genre.
+    if (rockReady && a.genre && a.notes.genreRules !== GENRE_RULES && (a.notes.mbAt || !isMbid(a.id))) {
+      const genre = festivals.get(a.id)?.genre ?? (isMbid(a.id) ? knownGenre({ ...a, tags: a.notes.tags }) : undefined)
+      if (genre && genre !== a.genre) {
+        log(`- Genre : ${a.name}, ${a.genre} → ${genre}`)
+        a.genre = genre
+      }
+      a.notes.genreRules = GENRE_RULES
+    }
     a.keys = [...new Set([a.name, a.notes.mbName, ...(a.notes.aliases ?? [])].filter(Boolean).map(simpleName).filter(Boolean))]
   }
   await save(artists)
@@ -463,6 +488,7 @@ async function main() {
   for (const name of ['VITE_SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'SETLISTFM_API_KEY']) {
     if (!process.env[name]?.trim()) throw new Error(`${name} manquante (voir .env.example)`)
   }
+  await readGenres()
   const artists = await loadArtists()
   for (const a of artists.values()) saved.set(a.id, line(a))
   const collected = new Set(await db('rpc/collected_ids', { method: 'POST', body: {} }))

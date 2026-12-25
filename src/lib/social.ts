@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { Artist } from './artist'
 import { getAuthState, subscribeAuth } from './auth'
-import type { Genre } from './genre'
+import { asGenre, type Genre } from './genre'
 import type { WikiPhoto } from './photo'
 import { displayRarity, RARITIES, type Rarity } from './rarity'
 import type { SpotifyImage } from './spotify'
@@ -77,7 +77,7 @@ const toCard = (row: Row): FriendCard => ({
   ownerId: row.user_id,
   id: row.artist_id,
   name: row.name,
-  genre: row.genre,
+  genre: asGenre(row.genre),
   rarity: displayRarity(row),
   death: row.death,
   photo: row.photo,

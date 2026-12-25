@@ -1,5 +1,5 @@
 import { db, onLocalChange, type StoredArtist } from './db'
-import type { Genre } from './genre'
+import { asGenre, type Genre } from './genre'
 import type { MbArtist } from './musicbrainz'
 import type { WikiPhoto } from './photo'
 import type { Rarity } from './rarity'
@@ -55,7 +55,7 @@ function toStored(row: Row, local: StoredArtist | undefined): StoredArtist {
   return {
     id: row.id,
     name: row.name,
-    genre: row.genre,
+    genre: asGenre(row.genre),
     rarity: row.rarity ?? local?.rarity,
     death: row.listed ? row.death : (row.death ?? local?.death),
     spotifyId: row.spotify_id ?? local?.spotifyId,
@@ -196,7 +196,7 @@ export async function searchIndex(input: string, signal?: AbortSignal): Promise<
         name: row.name,
         disambiguation: row.disambiguation ?? undefined,
         country: row.country ?? undefined,
-        genre: row.genre,
+        genre: asGenre(row.genre),
         secondary: false,
         spotify: row.spotify_id ? { id: row.spotify_id, name: row.name, images: row.images ?? [] } : undefined,
         fromIndex: true,

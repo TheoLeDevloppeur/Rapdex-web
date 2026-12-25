@@ -51,6 +51,7 @@ const PINS: Record<Exclude<BadgeId, FestivalBadgeId>, Pin> = {
   'souvenirs-10': { face: '10', color: 'var(--rare)' },
   'rap-10': { face: <GenreIcon genre="rap" />, color: 'var(--rap)' },
   'chant-10': { face: <GenreIcon genre="chant" />, color: 'var(--chant)' },
+  'rock-5': { face: <GenreIcon genre="rock" />, color: 'var(--rock)' },
   'dj-5': { face: <GenreIcon genre="dj" />, color: 'var(--dj)' },
   'epique-5': { face: '5', color: 'var(--epique)' },
   'legendaire-3': { face: '3', color: 'var(--legendaire)' },
@@ -76,7 +77,7 @@ const PINS: Record<Exclude<BadgeId, FestivalBadgeId>, Pin> = {
         <path d="M4 10h4v10H4zM10 4h4v16h-4zM16 13h4v7h-4z" />
       </svg>
     ),
-    color: blend(['rap', 'chant', 'dj']),
+    color: blend(['rap', 'chant', 'rock', 'dj']),
   },
 }
 

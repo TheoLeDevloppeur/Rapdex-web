@@ -138,7 +138,7 @@ type Props = {
  * - La rareté donne tout l'habillage : cadre, pastille, couleur des initiales, motif, halo (classe r-<rareté>).
  * - L'image : ta photo du concert, sinon la photo Spotify, sinon la photo Wikimedia (les deux viennent
  *   de la base, lib/artists.ts), sinon un motif réglé par le nom (lib/visual.ts) avec les initiales.
- * - Le genre (rap, chant, DJ) garde son code couleur : la pastille ronde en bas à droite.
+ * - Le genre (rap, pop, rock, DJ) garde son code couleur : la pastille ronde en bas à droite.
  */
 export function Card({ artist, number }: Props) {
   const genre = GENRE_INFO[artist.genre]
