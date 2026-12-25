@@ -9,7 +9,7 @@ export type Version = {
   name: string
 }
 
-const VERSIONS: Version[] = [
+export const VERSIONS: Version[] = [
   { level: 1, at: 3, name: 'Grand format' },
   { level: 2, at: 5, name: 'Full art' },
   { level: 3, at: 10, name: 'Collector' },

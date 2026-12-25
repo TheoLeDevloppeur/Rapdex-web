@@ -7,11 +7,18 @@ import { getLastAdded, markLanded } from '../lib/lastAdded'
 import { haptic, useReducedMotion } from '../lib/motion'
 import { RARITIES, RARITY_LABELS, type Rarity } from '../lib/rarity'
 import { nameContains } from '../lib/searchRanking'
-import { versionOf } from '../lib/version'
+import { VERSIONS, versionOf } from '../lib/version'
 import { useCards } from '../lib/useCards'
 import './Collection.css'
 
 const plural = (n: number) => (n > 1 ? 'cartes' : 'carte')
+
+/** Filtre par version : son niveau en texte (menu déroulant), « 0 » pour une carte classique (moins de 3 concerts). */
+const versionKey = (timesSeen: number) => String(versionOf(timesSeen)?.level ?? 0)
+const VERSION_FILTERS = [
+  { value: '0', name: 'Classique' },
+  ...VERSIONS.map((v) => ({ value: String(v.level), name: v.name })),
+]
 
 /** Ordre de la grille, gardé d'une visite à l'autre. */
 type Sort = 'recent' | 'rarity' | 'name'
@@ -75,6 +82,7 @@ export function Collection() {
   const [query, setQuery] = useState('')
   const [genre, setGenre] = useState<Genre | 'all'>('all')
   const [rarity, setRarity] = useState<Rarity | 'all'>('all')
+  const [version, setVersion] = useState('all')
   const [sort, setSort] = useState<Sort>(savedSort)
   function changeSort(value: Sort) {
     setSort(value)
@@ -127,6 +135,7 @@ export function Collection() {
     (a) =>
       (genre === 'all' || a.genre === genre) &&
       (rarity === 'all' || a.rarity === rarity) &&
+      (version === 'all' || versionKey(a.timesSeen) === version) &&
       nameContains(a.name, query),
   )
   // Tri : les plus récentes d'abord (ordre de base), les plus rares d'abord, ou par nom.
@@ -150,6 +159,7 @@ export function Collection() {
   const filterLabel = [
     genre !== 'all' ? genreWord(genre) : null,
     rarity !== 'all' ? RARITY_LABELS[rarity].toLowerCase() : null,
+    VERSION_FILTERS.find((v) => v.value === version)?.name.toLowerCase(),
   ]
     .filter(Boolean)
     .join(' ')
@@ -215,8 +225,8 @@ export function Collection() {
             />
           </div>
 
-          {/* Une seule ligne : genre, rareté, tri. Menus natifs (roue de sélection sur iPhone). */}
-          <div className="filter-bar">
+          {/* Genre, rareté, version, tri : deux par ligne sur téléphone. Menus natifs (roue de sélection sur iPhone). */}
+          <div className="filter-bar by-two">
             <Picker
               label="Filtrer par genre"
               placeholder="Genre"
@@ -250,6 +260,19 @@ export function Collection() {
               ]}
             />
             <Picker
+              label="Filtrer par version"
+              placeholder="Version"
+              value={version}
+              onChange={setVersion}
+              options={[
+                { value: 'all', label: 'Toutes les versions', short: 'Version' },
+                ...VERSION_FILTERS.map(({ value, name }) => {
+                  const count = collection.filter((c) => versionKey(c.timesSeen) === value).length
+                  return { value, label: `${name} (${count})`, short: name, disabled: count === 0 && version !== value }
+                }),
+              ]}
+            />
+            <Picker
               label="Trier les cartes"
               value={sort}
               onChange={(v) => changeSort(v as Sort)}
@@ -270,6 +293,7 @@ export function Collection() {
                   setQuery('')
                   setGenre('all')
                   setRarity('all')
+                  setVersion('all')
                 }}
               >
                 Tout afficher

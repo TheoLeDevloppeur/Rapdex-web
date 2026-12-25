@@ -48,10 +48,18 @@
   text-transform: uppercase;
 }
 
-/* ---------- Filtres : une seule ligne de 3 menus (genre, rareté, tri) ---------- */
+/* ---------- Filtres : une ligne de menus (genre, rareté, tri) ---------- */
 .filter-bar {
   display: flex;
   gap: var(--space-sm);
+}
+
+/* Collection : 4 menus (version en plus), deux par ligne tant que l'écran est étroit */
+@media (max-width: 559px) {
+  .filter-bar.by-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .picker {
