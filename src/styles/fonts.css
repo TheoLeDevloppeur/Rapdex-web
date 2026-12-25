@@ -1,7 +1,9 @@
 /*
- * Les trois voix de la direction artistique (Google Fonts, hébergées avec l'app : ça marche hors ligne).
+ * Les voix de la direction artistique (Google Fonts, hébergées avec l'app : ça marche hors ligne).
  * Anton : titres, noms d'artistes, logo. Inter Tight : interface. JetBrains Mono : numéros, labels, dates.
+ * Caveat : l'écriture à la main du carnet (les mêmes lettres sur tous les téléphones).
  */
 @import '@fontsource/anton/400.css';
 @import '@fontsource-variable/inter-tight/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource-variable/caveat/wght.css';

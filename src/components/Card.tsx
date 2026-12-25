@@ -79,6 +79,41 @@ export function LockedCard({ id, rarity }: { id: string; rarity: Rarity }) {
   )
 }
 
+/** L'image d'un artiste (carte, carnet), à poser dans un bloc de classe r-<rareté>. */
+export function CardArt({ artist }: { artist: Artist }) {
+  const visual = { ...visualFor(artist.name), pattern: RARITY_PATTERN[artist.rarity] }
+  const letters = initials(artist.name)
+  // Ta photo du concert d'abord, puis la photo Spotify, puis la photo Wikimedia, sinon motif + initiales.
+  const spotifyPhoto = artist.images?.[0]?.url
+  const [failed, setFailed] = useState<string[]>([])
+  const photoUrl = [artist.ownPhoto, spotifyPhoto, artist.photo?.url].find((url) => url !== undefined && !failed.includes(url))
+  const fromSpotify = photoUrl !== undefined && photoUrl === spotifyPhoto
+
+  return (
+    <div className={`card-art${photoUrl ? ' has-photo' : ''}`}>
+      {photoUrl ? (
+        <img
+          key={photoUrl}
+          className="card-photo"
+          src={photoUrl}
+          srcSet={fromSpotify ? imageSrcSet(artist.images ?? []) : undefined}
+          sizes={fromSpotify ? '(max-width: 600px) 45vw, 320px' : undefined}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          onError={() => setFailed((list) => [...list, photoUrl])}
+        />
+      ) : (
+        <>
+          <CardVisual visual={visual} />
+          <div className={`card-initials${letters.length > 2 ? ' n3' : ''}`}>{letters}</div>
+        </>
+      )}
+    </div>
+  )
+}
+
 type Props = {
   artist: Artist & { unlockedAt?: string }
   /** Numéro affiché en haut à gauche (#0001). */
@@ -93,16 +128,8 @@ type Props = {
  * - Le genre (rap, chant, DJ) garde son code couleur : la pastille ronde en bas à droite.
  */
 export function Card({ artist, number }: Props) {
-  const visual = { ...visualFor(artist.name), pattern: RARITY_PATTERN[artist.rarity] }
   const genre = GENRE_INFO[artist.genre]
   const nameSize = Math.min(13, 88 / (artist.name.length * 0.52))
-  const letters = initials(artist.name)
-  // Ta photo du concert d'abord, puis la photo Spotify, puis la photo Wikimedia, sinon motif + initiales.
-  const spotifyPhoto = artist.images?.[0]?.url
-  const [failed, setFailed] = useState<string[]>([])
-  const photoUrl = [artist.ownPhoto, spotifyPhoto, artist.photo?.url].find((url) => url !== undefined && !failed.includes(url))
-  const fromSpotify = photoUrl !== undefined && photoUrl === spotifyPhoto
-  const showPhoto = photoUrl !== undefined
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
 
   return (
@@ -112,27 +139,7 @@ export function Card({ artist, number }: Props) {
           <span>#{pad(number)}</span>
           <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
         </div>
-        <div className={`card-art${showPhoto ? ' has-photo' : ''}`}>
-          {showPhoto ? (
-            <img
-              key={photoUrl}
-              className="card-photo"
-              src={photoUrl}
-              srcSet={fromSpotify ? imageSrcSet(artist.images ?? []) : undefined}
-              sizes={fromSpotify ? '(max-width: 600px) 45vw, 320px' : undefined}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              onError={() => setFailed((list) => [...list, photoUrl])}
-            />
-          ) : (
-            <>
-              <CardVisual visual={visual} />
-              <div className={`card-initials${letters.length > 2 ? ' n3' : ''}`}>{letters}</div>
-            </>
-          )}
-        </div>
+        <CardArt artist={artist} />
         <div className="card-perf" />
         <div className="card-name" style={{ '--nfs': `${nameSize.toFixed(2)}cqi` } as CSSProperties}>
           {artist.name}

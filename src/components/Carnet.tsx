@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Form
 import { dayOf, NOTE_MAX, PLACE_MAX, sortConcerts, type Concert } from '../lib/concerts'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import type { CollectionCard } from '../lib/useCards'
+import { CardArt } from './Card'
 import { ToastHost } from './Toast'
 import './Carnet.css'
 
@@ -33,8 +34,9 @@ export function ClosedCarnet({ card, onOpen }: { card: CollectionCard; onOpen: (
     <button type="button" className="carnet-closed" style={tone(card)} onClick={onOpen}>
       <span className="mini-carnet" aria-hidden="true">
         <span className="mini-page" />
-        <span className="mini-cover" />
-        <span className="spiral" />
+        <span className="mini-cover">
+          <Polaroid card={card} />
+        </span>
       </span>
       <span className="carnet-closed-text">
         <strong>Mon carnet</strong>
@@ -51,6 +53,19 @@ export function ClosedCarnet({ card, onOpen }: { card: CollectionCard; onOpen: (
 
 const tone = (card: CollectionCard) => ({ '--g': `var(--${card.rarity})` }) as CSSProperties
 
+/** La photo de l'artiste (ou la tienne), scotchée dans l'album. */
+function Polaroid({ card, name }: { card: CollectionCard; name?: string }) {
+  return (
+    <div className={`polaroid r-${card.rarity}`} aria-hidden="true">
+      <CardArt artist={card} />
+      {name && <span>{name}</span>}
+    </div>
+  )
+}
+
+/** Le mot le plus long du nom tient sur une ligne de la couverture. */
+const coverNameSize = (name: string) => Math.min(76, 540 / Math.max(...name.split(/\s+/).map((word) => word.length)))
+
 type Props = {
   card: CollectionCard
   /** Ouvrir sur la page blanche (« J'y étais encore »). */
@@ -66,8 +81,9 @@ type Props = {
 }
 
 /**
- * Le carnet de concerts d'une carte, en plein écran : un carnet à spirale. La couverture tourne à l'ouverture
- * et se referme à la fin ; une page par concert, le plus récent d'abord, et une page blanche pour le suivant.
+ * Le carnet de concerts d'une carte : un album souvenir (photo scotchée, billet, mot écrit à la main), en plein
+ * écran sur téléphone. La couverture tourne à l'ouverture et se referme à la fin ; une page par concert,
+ * le plus récent d'abord, et une page vide pour le suivant.
  * On tourne les pages en glissant le doigt, avec les flèches du bas ou celles du clavier.
  */
 export function Carnet({ card, startNew, places, onAdd, onSave, onRemove, onClose }: Props) {
@@ -182,7 +198,6 @@ export function Carnet({ card, startNew, places, onAdd, onSave, onRemove, onClos
     return (
       <>
         <div className="page-head">
-          <span className="t-label">Concert n° {concerts.length - concerts.indexOf(concert)}</span>
           <button type="button" className="page-edit" onClick={() => setEditing(true)}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 20l1-5L16 4l4 4L9 19z" />
@@ -190,8 +205,12 @@ export function Carnet({ card, startNew, places, onAdd, onSave, onRemove, onClos
             Modifier
           </button>
         </div>
-        <p className={`page-date${concert.date ? '' : ' unknown'}`}>{concert.date ? formatDay(concert.date) : 'Date inconnue'}</p>
-        {concert.place && <p className="page-place">{concert.place}</p>}
+        <Polaroid card={card} name={card.name} />
+        <div className="ticket-souvenir">
+          <small>Concert n° {concerts.length - concerts.indexOf(concert)}</small>
+          <p className="page-date">{concert.date ? formatDay(concert.date) : 'Date inconnue'}</p>
+          {concert.place && <p className="page-place">{concert.place}</p>}
+        </div>
         {concert.note && <p className="page-note">{concert.note}</p>}
         {!concert.place && !concert.note && (
           <button type="button" className="page-empty" onClick={() => setEditing(true)}>
@@ -222,15 +241,6 @@ export function Carnet({ card, startNew, places, onAdd, onSave, onRemove, onClos
         if (e.key === 'ArrowLeft') goTo(current - 1)
       }}
     >
-      <div className="carnet-top">
-        <button type="button" className="carnet-close" onClick={close}>
-          Fermer le carnet
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      </div>
-
       <div className="carnet-table" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <div
           className="book"
@@ -242,7 +252,7 @@ export function Carnet({ card, startNew, places, onAdd, onSave, onRemove, onClos
             if (e.animationName === 'book-out') dialog.current?.close()
           }}
         >
-          <div className="book-end" />
+          <div className="book-end paper" />
           {pages.map((page, i) => (
             <div
               key={page}
@@ -256,29 +266,36 @@ export function Carnet({ card, startNew, places, onAdd, onSave, onRemove, onClos
           ))}
           <div className={`leaf cover${stage === 'open' ? ' turned' : ''}`} style={{ zIndex: pages.length + 1 }} aria-hidden="true">
             <div className="leaf-front">
-              <div className="cover-label">
-                <small>Carnet de concerts</small>
-                <strong>{card.name}</strong>
-                <small>{countLabel(card.timesSeen)}</small>
+              <Polaroid card={card} />
+              <div className="cover-title">
+                <strong style={{ fontSize: coverNameSize(card.name) }}>{card.name}</strong>
+                <span>Mes souvenirs · {countLabel(card.timesSeen)}</span>
               </div>
             </div>
             <div className="leaf-back" />
           </div>
-          <span className="spiral" style={{ zIndex: pages.length + 2 }} aria-hidden="true" />
         </div>
-      </div>
 
-      <div className="carnet-nav" inert={stage !== 'open'}>
-        <TurnButton label="Page précédente" path="M15 5l-7 7 7 7" disabled={editing || current === 0} onClick={() => goTo(current - 1)} />
-        <span className="t-label" aria-live="polite">
-          Page {current + 1} / {pages.length}
-        </span>
-        <TurnButton
-          label="Page suivante"
-          path="M9 5l7 7-7 7"
-          disabled={editing || current === pages.length - 1}
-          onClick={() => goTo(current + 1)}
-        />
+        <button type="button" className="carnet-close" onClick={close}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          Fermer
+        </button>
+
+        <div className="carnet-nav" inert={stage !== 'open'}>
+          <TurnButton label="Page précédente" path="M15 5l-7 7 7 7" disabled={editing || current === 0} onClick={() => goTo(current - 1)} />
+          <span className="t-label" aria-live="polite">
+            <span className="visually-hidden">Page </span>
+            {current + 1} / {pages.length}
+          </span>
+          <TurnButton
+            label="Page suivante"
+            path="M9 5l7 7-7 7"
+            disabled={editing || current === pages.length - 1}
+            onClick={() => goTo(current + 1)}
+          />
+        </div>
       </div>
 
       {/* Les messages (« Annuler ») passent aussi devant le carnet */}
