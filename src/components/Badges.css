@@ -15,10 +15,26 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-xl) var(--space-sm);
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-panel {
+  display: grid;
+  gap: 36px;
   padding: var(--space-xl) var(--space-sm);
   border-radius: var(--radius-lg);
   background: var(--asphalte);
-  list-style: none;
+}
+
+.badge-group {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.badge-group h3 {
+  padding: 0 var(--space-sm);
+  font: 700 16px/1.2 var(--body);
 }
 
 .badge {
@@ -50,6 +66,29 @@
   width: 32px;
   height: 32px;
   color: inherit;
+}
+
+/* Badge de festival : le dessin du booster (Pack.tsx), d'une seule encre */
+.badge-pin .badge-fest {
+  width: 46px;
+  height: 36px;
+}
+
+.badge-fest path {
+  fill: currentColor;
+}
+
+.badge-fest .art-back {
+  opacity: 0.35;
+}
+
+.badge-fest .art-light {
+  opacity: 0.5;
+  fill: var(--pin);
+}
+
+.badge:not(.done) .badge-fest .art-light {
+  opacity: 0;
 }
 
 /* Grand chelem : les quatre symboles de rareté */
@@ -112,6 +151,9 @@
 @media (min-width: 1024px) {
   .badge-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .badge-panel {
     padding: var(--space-xl) var(--space-lg);
   }
 }

@@ -346,7 +346,7 @@
 }
 
 /* ---------- Couverture ---------- */
-.cover .leaf-front {
+.album-cover .leaf-front {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -356,11 +356,11 @@
   color: var(--encre);
 }
 
-.cover .leaf-back {
+.album-cover .leaf-back {
   background: color-mix(in srgb, var(--g) 55%, var(--encre));
 }
 
-.cover .polaroid {
+.album-cover .polaroid {
   align-self: center;
   width: min(280px, 42dvh);
   transform: rotate(4deg);
@@ -467,13 +467,13 @@
 }
 
 /* ---------- Sommaire ---------- */
-.summary {
+.contents {
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.summary button {
+.contents button {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2px;
@@ -487,7 +487,7 @@
   text-transform: uppercase;
 }
 
-.summary-place {
+.contents-place {
   overflow: hidden;
   color: var(--brume);
   font: 500 15px/1.35 var(--body);

@@ -5,7 +5,7 @@ import { CardBack } from '../components/CardBack'
 import { Carnet, ClosedCarnet } from '../components/Carnet'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
-import { badgesText, badgesWon } from '../lib/badges'
+import { badgesText, badgesWon, withConcerts } from '../lib/badges'
 import type { Concert } from '../lib/concerts'
 import { addCard, getStoredCard, removeCard, removeConcert, saveConcert, setOwnPhoto, undoAdd, type CollectionCard, type StoredCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
@@ -99,26 +99,34 @@ export function Detail() {
     }
   }
 
+  /** « . Badge débloqué : Fidèle », ou rien. */
+  function wonText(after: Parameters<typeof badgesWon>[1]) {
+    const { label, names } = badgesText(badgesWon(cards ?? [], after))
+    return names && `. ${label} : ${names}`
+  }
+
   /** Revu en concert : un concert de plus, sans repasser par la recherche. Renvoie son identifiant. */
   const seenAgain = (concert: Omit<Concert, 'id'>) =>
     change(async () => {
-      const { label, names } = badgesText(badgesWon(cards ?? [], current))
+      const won = wonText(withConcerts(cards ?? [], { ...current, concert }))
       const previous = await getStoredCard(current.id)
       await addCard({ ...current, concert })
       haptic.success()
       return {
         value: (await getStoredCard(current.id))?.concerts.at(-1)?.id,
-        message: `Concert ajouté · vu ${current.timesSeen + 1}×${names ? `. ${label} : ${names}` : ''}`,
+        message: `Concert ajouté · vu ${current.timesSeen + 1}×${won}`,
         previous,
       }
     })
 
   const correct = async (concert: Concert) =>
     (await change(async () => {
+      const concerts = current.concerts.map((c) => (c.id === concert.id ? concert : c))
+      const won = wonText((cards ?? []).map((c) => (c.id === current.id ? { ...c, concerts } : c)))
       const previous = await saveConcert(current.id, concert)
       if (!previous) throw new Error('carte absente')
       haptic.light()
-      return { value: true, message: 'Page enregistrée', previous }
+      return { value: true, message: `Page enregistrée${won}`, previous }
     })) ?? false
 
   /** Concert compté en trop : la carte reste. */

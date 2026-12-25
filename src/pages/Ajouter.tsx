@@ -4,7 +4,7 @@ import { Booster, type BoosterInfo } from '../components/Booster'
 import { FestivalPicks } from '../components/FestivalPicks'
 import { EditionList, FestivalProgram } from '../components/FestivalProgram'
 import { Reveal, type RevealInfo } from '../components/Reveal'
-import { badgesWon } from '../lib/badges'
+import { badgesWon, withConcerts } from '../lib/badges'
 import { findListed } from '../lib/artists'
 import { addCard, addCards, db, getStoredCard, undoAdd, undoAdds, type Added, type NewCard, type StoredCard } from '../lib/db'
 import { concertAt, editionById, searchEdition, type EditionArtist } from '../lib/editions'
@@ -143,7 +143,8 @@ export function Ajouter() {
     setValidating(true)
     try {
       // Booster : le carnet sait déjà le festival et le jour.
-      const added = await addCards(picks.map((p) => (edition ? { ...p, concert: concertAt(edition, p.id) } : p)))
+      const seen = picks.map((p) => (edition ? { ...p, concert: concertAt(edition, p.id) } : p))
+      const added = await addCards(seen)
       const isNew = new Set(added.filter((a) => a.result === 'new').map((a) => a.id))
       const stored = await db.artists.bulkGet(picks.map((p) => p.id))
       const artists = picks.map((p, i) => ({ ...p, ...stored[i], rarity: displayRarity(stored[i] ?? {}) }))
@@ -161,7 +162,10 @@ export function Ajouter() {
         again: picks
           .filter((p) => !isNew.has(p.id))
           .map((p) => ({ id: p.id, name: p.name, timesSeen: (owned.get(p.id)?.timesSeen ?? 0) + 1 })),
-        badges: badgesWon(cards, ...artists.map((a, i) => ({ id: a.id, genre: a.genre, baseRarity: stored[i]?.rarity ?? 'commune' }))),
+        badges: badgesWon(
+          cards,
+          withConcerts(cards, ...seen.map((p, i) => ({ ...p, genre: artists[i].genre, baseRarity: stored[i]?.rarity ?? 'commune' }))),
+        ),
       })
       festival.replace([])
       festival.setActive(false)
@@ -216,7 +220,7 @@ export function Ajouter() {
         timesSeen: (before?.timesSeen ?? 0) + 1,
         total: result === 'new' ? cards.length + 1 : cards.length,
         unlockedAt: before?.unlockedAt,
-        badges: badgesWon(cards, { id: artist.id, genre: stored.genre, baseRarity: stored.rarity ?? 'commune' }),
+        badges: badgesWon(cards, withConcerts(cards, { id: artist.id, genre: stored.genre, baseRarity: stored.rarity ?? 'commune' })),
       })
     } catch {
       // Stockage du téléphone indisponible (navigation privée, plein…) : rien n'a été ajouté.

@@ -153,12 +153,12 @@ export function Carnet({ card, startNew, places, onAdd, onSave, onRemove, onClos
       return (
         <>
           <h3 className="page-title">Sommaire</h3>
-          <ul className="summary">
+          <ul className="contents">
             {concerts.map((c) => (
               <li key={c.id}>
                 <button type="button" onClick={() => goTo(pages.indexOf(c.id))}>
                   <span>{c.date ? formatDay(c.date, 'short') : 'Date inconnue'}</span>
-                  <span className="summary-place">{c.place ?? 'Où ça ?'}</span>
+                  <span className="contents-place">{c.place ?? 'Où ça ?'}</span>
                 </button>
               </li>
             ))}
@@ -264,7 +264,7 @@ export function Carnet({ card, startNew, places, onAdd, onSave, onRemove, onClos
               <div className="leaf-back paper" aria-hidden="true" />
             </div>
           ))}
-          <div className={`leaf cover${stage === 'open' ? ' turned' : ''}`} style={{ zIndex: pages.length + 1 }} aria-hidden="true">
+          <div className={`leaf album-cover${stage === 'open' ? ' turned' : ''}`} style={{ zIndex: pages.length + 1 }} aria-hidden="true">
             <div className="leaf-front">
               <Polaroid card={card} />
               <div className="cover-title">

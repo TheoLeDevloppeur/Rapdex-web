@@ -1,7 +1,7 @@
 import ardentes2026 from '../data/festivals/ardentes-2026.json'
 import goldenCoast2026 from '../data/festivals/golden-coast-2026.json'
 import yardland2026 from '../data/festivals/yardland-2026.json'
-import { dayOf } from './concerts'
+import { dayOf, type Concert } from './concerts'
 import type { Genre } from './genre'
 import { fold } from './searchRanking'
 
@@ -42,18 +42,33 @@ export function artistsOf(edition: Edition): EditionArtist[] {
 
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 
+/** Les jours où l'artiste joue (« Jeudi 2 » + « du 2 au 5 juillet 2026 » → « 2026-07-02 »). */
+function daysOf(edition: Edition, artistId: string): string[] {
+  const month = MONTHS.findIndex((m) => edition.dates.includes(m)) + 1
+  if (month === 0) return []
+  return edition.days
+    .filter((d) => d.stages.some((s) => s.artists.some((a) => a.id === artistId)))
+    .flatMap((d) => d.name.match(/\d+/)?.[0] ?? [])
+    .map((number) => `${edition.year}-${String(month).padStart(2, '0')}-${number.padStart(2, '0')}`)
+}
+
 /**
- * Le concert d'un artiste à ce festival, pour le carnet : le nom du festival, et le jour où il joue
- * (« Jeudi 2 » + « du 2 au 5 juillet 2026 »). Programmé deux fois : le premier jour. Pas encore passé : aujourd'hui.
+ * Le concert d'un artiste à ce festival, pour le carnet : le nom du festival, et le jour où il joue.
+ * Programmé deux fois : le premier jour. Pas encore passé : aujourd'hui.
  */
 export function concertAt(edition: Edition, artistId: string, today = dayOf(new Date())): { date: string; place: string } {
-  const place = `${edition.name}, ${edition.place}`
-  const day = edition.days.find((d) => d.stages.some((s) => s.artists.some((a) => a.id === artistId)))
-  const number = day?.name.match(/\d+/)?.[0]
-  const month = MONTHS.findIndex((m) => edition.dates.includes(m)) + 1
-  if (!number || month === 0) return { date: today, place }
-  const date = `${edition.year}-${String(month).padStart(2, '0')}-${number.padStart(2, '0')}`
-  return { date: date < today ? date : today, place }
+  const [date = today] = daysOf(edition, artistId)
+  return { date: date < today ? date : today, place: `${edition.name}, ${edition.place}` }
+}
+
+/**
+ * Ce concert était-il à ce festival ? Le lieu le dit (« Ardentes 2026, Liège », ou « Ardentes » avec une date de
+ * 2026). Sans lieu : l'artiste est au programme, et le jour est le bon.
+ */
+export function seenAt(edition: Edition, artistId: string, { date, place }: Concert): boolean {
+  if (!place) return date !== undefined && daysOf(edition, artistId).includes(date)
+  const year = place.match(/\b20\d\d\b/)?.[0] ?? date?.slice(0, 4)
+  return year === edition.year && fold(place).includes(fold(edition.title))
 }
 
 /** Les artistes du programme dont un mot du nom commence par ce qui est tapé (2 lettres au moins). */

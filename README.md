@@ -78,7 +78,8 @@ photos : entorse assumée.
 
 ## Badges
 
-Les 12 badges du profil sont dans `src/lib/badges.ts` (règles) et `src/components/Badges.tsx` (dessin). Ils se
+Les badges du profil sont dans `src/lib/badges.ts` (règles) et `src/components/Badges.tsx` (dessin). Chaque booster
+de festival a le sien, créé tout seul quand on ajoute le festival : il suffit d'y avoir vu un artiste. Ils se
 déduisent de la collection : rien n'est enregistré, ni sur le téléphone ni dans Supabase. Le nombre total de
 concerts n'a pas de badge, c'est déjà le rang du pass.
 

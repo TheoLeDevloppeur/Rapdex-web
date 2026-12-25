@@ -7,7 +7,7 @@ import { GenreIcon } from '../components/GenreBadge'
 import { TicketMark } from '../components/Logo'
 import { RarityIcon } from '../components/RarityBadge'
 import { deleteAccount, signInWithDiscord, signOut, useAuth, type AuthState } from '../lib/auth'
-import { badgesFor } from '../lib/badges'
+import { badgeGroups } from '../lib/badges'
 import { GENRES, GENRE_INFO } from '../lib/genre'
 import { isInstalled, isIOS, useInstallPrompt } from '../lib/install'
 import {
@@ -82,7 +82,7 @@ export function Profil() {
         </div>
       ) : (
         <>
-          <Badges badges={badgesFor(cards)} />
+          <Badges groups={badgeGroups(cards)} />
 
           <Split
             title="Par rareté"
