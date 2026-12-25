@@ -1,9 +1,11 @@
 import { useSyncExternalStore } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { accountsEnabled, getSupabase, SESSION_KEY } from './supabase'
+import { showToast } from './toast'
 
 /**
- * Compte RapDex : connexion avec Discord, Google ou Apple (via Supabase). Pas de mot de passe chez nous.
+ * Compte RapDex : connexion avec Discord, Google, Apple, ou une adresse e-mail et un mot de passe (via Supabase,
+ * qui garde les mots de passe : RapDex ne les enregistre nulle part).
  *
  * Il faut un compte pour utiliser l'appli (voir components/Layout.tsx) : la collection est sauvegardée et synchronisée
  * entre tes appareils (voir sync.ts). Des cartes déjà sur le téléphone sans compte partent dans le premier qui s'y
@@ -22,6 +24,8 @@ export type Provider = (typeof PROVIDERS)[number]
 export const PROVIDER_NAMES: Record<Provider, string> = { discord: 'Discord', google: 'Google', apple: 'Apple' }
 
 export const PSEUDO_MAX = 30
+/** Le même minimum est à régler dans Supabase (Authentication → Sign In / Providers → Email). */
+export const PASSWORD_MIN = 8
 
 export type Account = {
   id: string
@@ -32,6 +36,8 @@ export type Account = {
   pseudo: string
   /** Services reliés à ce compte. */
   providers: Provider[]
+  /** Compte avec e-mail et mot de passe. */
+  withPassword: boolean
 }
 
 export type AuthState =
@@ -68,14 +74,16 @@ export function useAuth(): AuthState {
  * est montré. Les infos de Discord passent avant (relier Google ne change pas un pseudo Discord).
  */
 function accountOf({ user }: Pick<Session, 'user'>): Account {
-  const providers = PROVIDERS.filter((p) => ((user.app_metadata?.providers ?? []) as string[]).includes(p))
+  const linked = (user.app_metadata?.providers ?? []) as string[]
+  const providers = PROVIDERS.filter((p) => linked.includes(p))
   const discord = user.identities?.find((i) => i.provider === 'discord')?.identity_data
   const mine = user.user_metadata ?? {}
   const from = discord ?? mine
   const full: string = from.custom_claims?.global_name || from.full_name || from.name || from.user_name || ''
   const pseudo: string = typeof mine.pseudo === 'string' ? mine.pseudo : ''
   const name = pseudo || (discord || providers.includes('discord') ? full : full.trim().split(/\s+/)[0]) || 'Joueur'
-  return { id: user.id, name, avatarUrl: from.avatar_url || from.picture || undefined, pseudo, providers }
+  const avatarUrl = from.avatar_url || from.picture || undefined
+  return { id: user.id, name, avatarUrl, pseudo, providers, withPassword: linked.includes('email') }
 }
 
 /**
@@ -156,6 +164,83 @@ export async function signInWith(provider: Provider, back: '' | 'amis') {
     },
   })
   if (error) set({ status: 'signed-out', error: error.message })
+}
+
+// ---------- E-mail et mot de passe ----------
+// Une erreur est toujours lancée avec un message prêt à afficher.
+
+const MAIL_ERRORS: Record<string, string> = {
+  invalid_credentials: 'E-mail ou mot de passe incorrect.',
+  email_exists: 'Cette adresse a déjà un compte. Connecte-toi.',
+  user_already_exists: 'Cette adresse a déjà un compte. Connecte-toi.',
+  email_address_invalid: "Cette adresse e-mail n'est pas valide.",
+  validation_failed: "Cette adresse e-mail n'est pas valide.",
+  weak_password: `Mot de passe trop simple : ${PASSWORD_MIN} caractères minimum, évite les plus courants.`,
+  otp_expired: 'Code faux ou trop vieux. Vérifie-le ou demandes-en un nouveau.',
+  over_email_send_rate_limit: "Trop d'e-mails demandés. Attends un peu et réessaie.",
+  over_request_rate_limit: "Trop d'essais. Attends quelques minutes et réessaie.",
+  email_address_not_authorized: "RapDex n'arrive pas à envoyer d'e-mail pour l'instant. Essaie une autre connexion.",
+  signup_disabled: 'Les inscriptions sont fermées pour le moment.',
+}
+
+type MailError = { code?: string; status?: number; name?: string }
+
+function mailError({ code, status, name }: MailError): Error {
+  if (name === 'AuthRetryableFetchError' && !status) return new Error(`Pas de réseau : ${NO_NETWORK}`)
+  return new Error(MAIL_ERRORS[code ?? ''] ?? "Ça n'a pas marché. Réessaie dans un moment.")
+}
+
+async function mailClient() {
+  const client = navigator.onLine ? await getSupabase()?.catch(() => undefined) : undefined
+  if (!client) throw new Error(`Pas de réseau : ${NO_NETWORK}`)
+  return client.auth
+}
+
+/** 'to-confirm' : l'adresse n'a pas encore été vérifiée, il faut un code. */
+type Entry = 'signed-in' | 'to-confirm'
+
+export async function signInWithPassword(email: string, password: string): Promise<Entry> {
+  const { error } = await (await mailClient()).signInWithPassword({ email: email.trim(), password })
+  if (error?.code === 'email_not_confirmed') return 'to-confirm'
+  if (error) throw mailError(error)
+  return 'signed-in'
+}
+
+/** Adresse déjà prise : Supabase ne le dit pas (pour ne pas révéler qui a un compte), et n'envoie pas de code. */
+export async function createAccount(email: string, password: string, pseudo: string): Promise<Entry> {
+  const { data, error } = await (
+    await mailClient()
+  ).signUp({ email: email.trim(), password, options: { data: { pseudo: pseudo.trim().slice(0, PSEUDO_MAX) } } })
+  if (error) throw mailError(error)
+  return data.session ? 'signed-in' : 'to-confirm'
+}
+
+export async function sendConfirmCode(email: string) {
+  const { error } = await (await mailClient()).resend({ type: 'signup', email: email.trim() })
+  if (error) throw mailError(error)
+}
+
+export async function confirmEmail(email: string, code: string) {
+  const { error } = await (await mailClient()).verifyOtp({ type: 'signup', email: email.trim(), token: code })
+  if (error) throw mailError(error)
+}
+
+export async function sendResetCode(email: string) {
+  const { error } = await (await mailClient()).resetPasswordForEmail(email.trim())
+  if (error) throw mailError(error)
+}
+
+/** Code reçu juste avant, puis nouveau mot de passe. Marche aussi pour en ajouter un à un compte Google ou Discord. */
+export async function resetPassword(email: string, code: string, password: string) {
+  const auth = await mailClient()
+  const { error } = await auth.verifyOtp({ type: 'recovery', email: email.trim(), token: code })
+  if (error) throw mailError(error)
+  // Le code est bon, donc on est connecté : si la suite rate, l'écran a déjà changé, d'où le message en bas.
+  const changed = await auth.updateUser({ password })
+  if (changed.error && changed.error.code !== 'same_password') {
+    showToast("Tu es connecté, mais le mot de passe n'a pas changé. Refais « Mot de passe oublié ».")
+    throw mailError(changed.error)
+  }
 }
 
 /** Change le pseudo ; vide : retour au nom du service de connexion. L'écran suit tout seul (onAuthStateChange). */

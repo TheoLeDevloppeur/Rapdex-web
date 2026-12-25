@@ -17,6 +17,11 @@
   font-size: 36px;
 }
 
+/* Formulaire e-mail ouvert : toute la place pour lui, même avec le clavier du téléphone */
+.welcome:has(.mail-form) :is(.screen-head, .welcome-kept) {
+  display: none;
+}
+
 .welcome-box {
   display: grid;
   gap: var(--space-lg);

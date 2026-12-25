@@ -26,7 +26,7 @@ remplis-les. `.env.local` n'est jamais envoyé sur GitHub.
 Chaque push sur `main` reconstruit l'appli et la publie sur https://theoledevloppeur.github.io/Rapdex-web/
 (`.github/workflows/pages.yml`).
 
-## Comptes (Discord, Google, Apple)
+## Comptes (Discord, Google, Apple, e-mail)
 
 Connexion par Supabase. L'appli demande à Supabase quels services sont activés et n'affiche que leurs boutons
 (`src/components/SignIn.tsx`) : en activer un suffit. Le compte sauvegarde la collection et la synchronise entre
@@ -62,6 +62,15 @@ sa date à changer) dès qu'on enregistre une nouvelle donnée ou qu'on ajoute u
 **Ajouter Apple** (compte Apple Developer payant, 99 $ par an) : suivre
 [le guide Supabase](https://supabase.com/docs/guides/auth/social-login/auth-apple) (App ID, Services ID, clé), puis
 activer Apple au même endroit. Le secret Apple est à refaire tous les 6 mois, sinon la connexion s'arrête.
+
+**Ajouter l'e-mail et le mot de passe** (`src/components/EmailSignIn.tsx`), dans cet ordre :
+1. Un service d'envoi : celui de Supabase n'écrit qu'aux membres du projet, 2 e-mails par heure. Supabase →
+   Authentication → Emails → SMTP Settings → Enable custom SMTP. Avec Gmail : `smtp.gmail.com`, port 465, l'adresse, et
+   un « mot de passe d'application » (pas celui du compte).
+2. Emails → Templates : « Confirm signup » et « Reset password » doivent contenir le code `{{ .Token }}`, pas le lien
+   (l'appli demande de recopier un code).
+3. Sign In / Providers → Email : activer, garder « Confirm email » (sinon n'importe qui peut prendre l'adresse d'un
+   autre), 8 caractères minimum.
 
 Jamais la clé `service_role` dans le site. À tester sur un vrai iPhone, appli installée : le retour de la connexion
 vers l'appli est le point fragile.

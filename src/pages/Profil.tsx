@@ -303,6 +303,8 @@ function AccountBlock() {
   if (auth.status !== 'signed-in') return null
 
   const { account } = auth
+  const ways = account.providers.map((p) => PROVIDER_NAMES[p])
+  if (account.withPassword) ways.push('un e-mail')
   let syncText: string
   if (sync.state === 'syncing') syncText = 'Synchro en cours…'
   else if (sync.state === 'offline') syncText = 'Hors ligne : la synchro reprendra au retour du réseau.'
@@ -338,7 +340,7 @@ function AccountBlock() {
       </p>
       <p className="t-body-small">
         Connecté
-        {account.providers.length > 0 && ` avec ${account.providers.map((p) => PROVIDER_NAMES[p]).join(' et ')}`} en tant que{' '}
+        {ways.length > 0 && ` avec ${ways.join(' et ')}`} en tant que{' '}
         {account.name}.
       </p>
       <PseudoForm key={account.id + account.pseudo} account={account} />

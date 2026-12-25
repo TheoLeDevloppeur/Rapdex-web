@@ -29,6 +29,12 @@
   color: #fff;
 }
 
+.btn-sign-in.email {
+  --fond: var(--asphalte-2);
+  --bord: var(--beton);
+  color: var(--papier);
+}
+
 .btn-sign-in.apple {
   color: #000;
 }
@@ -42,6 +48,68 @@
 .btn-sign-in:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 var(--bord);
+}
+
+/* E-mail et mot de passe */
+.mail-form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.mail-back {
+  justify-self: start;
+}
+
+.mail-field {
+  display: grid;
+  gap: 6px;
+}
+
+.mail-field label {
+  font: 600 15px/1.4 var(--body);
+}
+
+.mail-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-md);
+  border: 2px solid var(--beton);
+  border-radius: var(--radius-md);
+  background: var(--asphalte);
+  color: var(--papier);
+  font: 500 17px var(--body);
+}
+
+.mail-field input:focus {
+  border-color: var(--volt);
+  outline: none;
+}
+
+#mail-code {
+  font: 600 22px var(--mono);
+  letter-spacing: 0.2em;
+}
+
+.mail-show {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch-min);
+  margin: calc(-1 * var(--space-md)) 0;
+  font: 500 15px var(--body);
+}
+
+.mail-show input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--volt);
+}
+
+.mail-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-lg);
 }
 
 .btn-sign-in:disabled {

@@ -78,12 +78,20 @@ export function Confidentialite() {
         <ul>
           <li>
             ce que transmet le service avec lequel tu te connectes (Discord, Google ou Apple) : ton identifiant, ton nom ou
-            pseudo, ton avatar et ton adresse e-mail. RapDex ne t'écrit pas et ne montre ton adresse à personne. Avec Google,
-            seul ton prénom est affiché, et tu peux choisir un pseudo à la place ;
+            pseudo, ton avatar et ton adresse e-mail. Avec Google, seul ton prénom est affiché, et tu peux choisir un pseudo
+            à la place ;
+          </li>
+          <li>
+            si tu t'inscris avec un e-mail : ton adresse, ton pseudo et ton mot de passe, gardé sous une forme illisible,
+            même pour RapDex ;
           </li>
           <li>tes cartes et ton carnet : dates, lieux et souvenirs ;</li>
           <li>ton code ami, ton lien d'invitation, tes amis et tes demandes d'ami.</li>
         </ul>
+        <p>
+          RapDex ne montre ton adresse e-mail à personne et ne t'écrit que pour les codes que tu demandes : inscription ou
+          mot de passe oublié.
+        </p>
         <p>
           Tes amis acceptés voient ton pseudo, ton avatar, tes cartes, leur date et ton nombre de concerts. Quelqu'un qui
           utilise ton code ami voit ton pseudo et ton avatar.
@@ -109,6 +117,7 @@ export function Confidentialite() {
           <li>GitHub : héberge l'appli.</li>
           <li>Supabase : les comptes, les cartes sauvegardées et la liste des artistes.</li>
           <li>Discord, Google ou Apple, selon ton choix : la connexion et l'avatar.</li>
+          <li>Un service d'envoi d'e-mails : ton adresse, seulement si tu demandes un code.</li>
           <li>
             Cloudflare : le relais qui interroge Spotify et Deezer. Ils reçoivent le nom d'artiste cherché, pas ton identité.
           </li>

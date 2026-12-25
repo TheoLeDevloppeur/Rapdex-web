@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { PROVIDER_NAMES, PROVIDERS, signInWith, type Provider } from '../lib/auth'
 import { enabledProviders } from '../lib/supabase'
+import { EmailSignIn } from './EmailSignIn'
 import { PrivacyLink } from './PrivacyLink'
 import './SignIn.css'
 
@@ -36,10 +37,14 @@ const LOGOS: Record<Provider, ReactNode> = {
 
 const KEY = 'rapdex-connexions'
 
+/** Les boutons possibles, dans l'ordre. */
+const WAYS = [...PROVIDERS, 'email'] as const
+type Way = (typeof WAYS)[number]
+
 /** Les connexions activées dans Supabase, telles qu'à la dernière visite. Au moins Discord. */
-function savedProviders(): Provider[] {
+function savedWays(): Way[] {
   const saved = localStorage.getItem(KEY)?.split(',') ?? []
-  const known = PROVIDERS.filter((p) => saved.includes(p))
+  const known = WAYS.filter((w) => saved.includes(w))
   return known.length > 0 ? known : ['discord']
 }
 
@@ -48,16 +53,17 @@ function savedProviders(): Provider[] {
  * en activer un là-bas suffit pour que son bouton apparaisse ici.
  */
 export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
-  const [providers, setProviders] = useState(savedProviders)
+  const [ways, setWays] = useState(savedWays)
+  const [byMail, setByMail] = useState(false)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     let gone = false
     enabledProviders()
       .then((enabled) => {
-        const list = PROVIDERS.filter((p) => enabled[p])
+        const list = WAYS.filter((w) => enabled[w])
         if (gone || list.length === 0) return
-        setProviders(list)
+        setWays(list)
         localStorage.setItem(KEY, list.join())
       })
       .catch(() => {
@@ -68,10 +74,12 @@ export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
     }
   }, [])
 
+  if (byMail) return <EmailSignIn onBack={() => setByMail(false)} />
+
   return (
     <div className="sign-in">
       {error && <p className="t-body-small account-error">La connexion n'a pas marché : {error}</p>}
-      {providers.map((provider) => (
+      {PROVIDERS.filter((p) => ways.includes(p)).map((provider) => (
         <button
           key={provider}
           type="button"
@@ -86,9 +94,16 @@ export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
           Continuer avec {PROVIDER_NAMES[provider]}
         </button>
       ))}
+      {ways.includes('email') && (
+        <button type="button" className="btn-sign-in email" onClick={() => setByMail(true)}>
+          Continuer avec un e-mail
+        </button>
+      )}
       <p className="t-body-small">
-        Pas encore de compte ? Il se crée tout seul.
-        {providers.length > 1 && " Déjà un compte ? Reprends la même connexion que d'habitude pour retrouver tes cartes."}
+        {ways.includes('email')
+          ? 'Avec un e-mail, tu choisis un mot de passe. Avec les autres, le compte se crée tout seul.'
+          : 'Pas encore de compte ? Il se crée tout seul.'}
+        {ways.length > 1 && " Déjà un compte ? Reprends la même connexion que d'habitude pour retrouver tes cartes."}
       </p>
       <PrivacyLink />
     </div>
