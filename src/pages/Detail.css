@@ -299,8 +299,13 @@
   position: relative;
 }
 
-.removing.fall .detail-fall {
+.card-falls .detail-fall {
   animation: card-fall 0.48s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+}
+
+/* Le tampon géant et la carte qui tombe n'agrandissent pas la page (téléphone qui dézoome, barre de défilement) */
+.card-leaves {
+  overflow: clip;
 }
 
 @keyframes card-fall {
@@ -317,12 +322,8 @@
   }
 }
 
-.removing.fall .detail-tags,
-.removing.fall .flip-hint,
-.removing.fall .detail-actions,
-.removing.fall .carnet-closed,
-.removing.fall .photo-block,
-.removing.fall .btn-danger {
+.card-falls > :not(.detail-card),
+.card-falls .flip-hint {
   opacity: 0;
   transition: opacity 0.48s;
 }

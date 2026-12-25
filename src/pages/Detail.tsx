@@ -24,8 +24,9 @@ export function Detail() {
   const cards = useCards()
   const dialog = useRef<HTMLDialogElement>(null)
 
-  // Animation de retrait (comme l'app Expo) : tampon « RETIRÉE », puis la carte tombe.
-  const [removing, setRemoving] = useState<'stamp' | 'fall' | null>(null)
+  // Animation de retrait : la page remonte jusqu'à la carte, tampon « RETIRÉE », la carte tombe, puis la collection.
+  const [removing, setRemoving] = useState<'aim' | 'stamp' | 'fall' | 'gone' | null>(null)
+  const cardBox = useRef<HTMLDivElement>(null)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
@@ -41,8 +42,8 @@ export function Detail() {
     haptic.selection()
   }
 
-  // Pendant le chargement de la base, on n'affiche rien.
-  if (!cards) return <section className="screen detail" aria-busy="true" />
+  // Pendant le chargement de la base, et entre le retrait et la collection, on n'affiche rien.
+  if (!cards || removing === 'gone') return <section className="screen detail" aria-busy="true" />
 
   const card = cards.find((c) => c.id === id)
 
@@ -60,22 +61,47 @@ export function Detail() {
 
   const cardId = card.id
   const { death } = card
-  function finishRemove() {
-    // On quitte l'écran d'abord, puis on retire : pas de « Carte introuvable » entre les deux.
-    navigate('/', { replace: true })
-    void removeCard(cardId)
+  /** La carte est retirée d'abord : la collection s'ouvre déjà sans elle. */
+  async function finishRemove() {
+    if (saving.current) return
+    saving.current = true
+    timers.current.forEach(clearTimeout)
+    setRemoving('gone')
+    try {
+      await removeCard(cardId)
+      navigate('/', { replace: true })
+    } catch {
+      saving.current = false
+      setRemoving(null)
+      showToast("La carte n'a pas pu être retirée. Réessaie dans un instant.")
+    }
   }
 
+  /**
+   * Les étapes suivent la vraie fin des animations de Detail.css : un téléphone lent les voit en entier.
+   * Le minuteur le plus long ne sert que de secours, si le navigateur ne les joue pas.
+   */
   function confirmRemove() {
     dialog.current?.close()
-    if (prefersReducedMotion()) return finishRemove()
-    haptic.warning()
-    // Le tampon frappe (240 ms), on le laisse lire, la carte tombe à 520 ms, on part à 1 s.
-    setRemoving('stamp')
-    timers.current.push(
-      setTimeout(() => setRemoving('fall'), 520),
-      setTimeout(finishRemove, 1000),
-    )
+    if (prefersReducedMotion()) return void finishRemove()
+    const later = (ms: number, action: () => void) => timers.current.push(setTimeout(action, ms))
+    const strike = () => {
+      haptic.warning()
+      setRemoving('stamp')
+    }
+    later(5000, () => void finishRemove())
+    // Le bouton est en bas de la page : sur téléphone, on remonte voir la carte avant de la tamponner.
+    if ((cardBox.current?.getBoundingClientRect().top ?? 0) >= 0) return strike()
+    setRemoving('aim')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const waitForTop = (left: number) => later(50, () => (window.scrollY <= 0 || left === 0 ? strike() : waitForTop(left - 1)))
+    waitForTop(24)
+  }
+
+  function onRemoveAnimationEnd(name: string) {
+    // Le temps de lire le tampon, puis la carte tombe.
+    if (name === 'stamp-hit') timers.current.push(setTimeout(() => setRemoving('fall'), 280))
+    if (name === 'card-fall') void finishRemove()
   }
 
   const current = card
@@ -159,11 +185,11 @@ export function Detail() {
   }
 
   return (
-    <section className={`screen detail${removing ? ` removing ${removing}` : ''}`} inert={removing !== null}>
+    <section className={`screen detail${removing ? ' card-leaves' : ''}${removing === 'fall' ? ' card-falls' : ''}`} inert={removing !== null}>
       <BackLink />
 
-      <div className="detail-card">
-        <div className="detail-fall">
+      <div ref={cardBox} className="detail-card">
+        <div className="detail-fall" onAnimationEnd={(e) => onRemoveAnimationEnd(e.animationName)}>
           <div
             className={`flip-card${flipped ? ' flipped' : ''}`}
             role="button"
@@ -187,7 +213,7 @@ export function Detail() {
               </div>
             </div>
           </div>
-          {removing && (
+          {(removing === 'stamp' || removing === 'fall') && (
             <div className="removed-layer" aria-hidden="true">
               <span className="removed-stamp">Retirée</span>
             </div>
