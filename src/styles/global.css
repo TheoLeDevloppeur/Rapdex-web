@@ -111,6 +111,14 @@ button {
   font: 700 16px var(--body);
 }
 
+/* Un lien avec l'allure d'un bouton : texte centré, pas souligné */
+a.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 /* Retour visuel au toucher pour les boutons secondaires */
 .btn-ghost:active,
 .btn-danger:active {

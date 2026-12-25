@@ -51,9 +51,16 @@ export type StoredArtist = {
 /** Ce qu'il faut pour ajouter une carte : l'artiste vu en concert. */
 export type NewCard = Pick<StoredArtist, 'id' | 'name' | 'genre' | 'spotifyId'> & { images?: SpotifyImage[] }
 
+/**
+ * Un compte connecté sur ce téléphone. Les cartes de `cards` sont celles du compte courant ; celles d'un autre
+ * compte sont mises de côté ici, avec leurs photos, et reviennent quand on s'y reconnecte (sync.ts).
+ */
+export type StoredAccount = { id: string; current: boolean; cards: StoredCard[] }
+
 export const db = new Dexie('rapdex') as Dexie & {
   cards: Table<StoredCard, string>
   artists: Table<StoredArtist, string>
+  accounts: Table<StoredAccount, string>
 }
 
 // Pour changer le schéma, ajouter une version en dessous, ne jamais modifier les précédentes.
@@ -134,6 +141,19 @@ db.version(6)
       }),
     )
   })
+
+/** Ce qui reste d'une carte retirée : ni les souvenirs, ni la photo (un concert vide : la liste n'est jamais vide). */
+const emptied = () => ({ concerts: [{ id: '1' }], ownPhoto: undefined })
+
+// Version 7 : les cartes de chaque compte à part, et les cartes déjà retirées vidées de leur contenu.
+db.version(7)
+  .stores({ cards: 'id, unlockedAt, lastSeenAt, dirty', artists: 'id', accounts: 'id' })
+  .upgrade((tx) =>
+    tx
+      .table<StoredCard>('cards')
+      .filter((card) => !!card.deletedAt)
+      .modify({ ...emptied(), dirty: 1 }),
+  )
 
 // ---------- Prévenir la synchro qu'une carte a changé ----------
 
@@ -216,7 +236,7 @@ export async function undoAdds(added: Pick<Added, 'id' | 'previous'>[]) {
   await db.transaction('rw', db.cards, async () => {
     for (const { id, previous } of added) {
       if (previous) await db.cards.put({ ...previous, ...touched() })
-      else await db.cards.update(id, { deletedAt: new Date().toISOString(), ...touched() })
+      else await db.cards.update(id, { deletedAt: new Date().toISOString(), ...emptied(), ...touched() })
     }
   })
   changed()
@@ -244,10 +264,10 @@ export const saveConcert = (id: string, concert: Concert) =>
 export const removeConcert = (id: string, concertId: string) =>
   editConcerts(id, (all) => all.filter((c) => c.id !== concertId))
 
-/** Retire une carte de la collection (gardée en trace pour les autres téléphones). */
+/** Retire une carte de la collection : son contenu est effacé, il reste une trace pour les autres téléphones. */
 export async function removeCard(id: string): Promise<void> {
   const at = new Date().toISOString()
-  await db.cards.update(id, { deletedAt: at, ...touched(at) })
+  await db.cards.update(id, { deletedAt: at, ...emptied(), ...touched(at) })
   changed()
 }
 

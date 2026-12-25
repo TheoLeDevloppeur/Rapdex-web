@@ -30,7 +30,11 @@ Chaque push sur `main` reconstruit l'appli et la publie sur https://theoledevlop
 
 Connexion avec Discord uniquement, via Supabase. Le compte sauvegarde la collection et la synchronise entre
 appareils (`src/lib/auth.ts`, `src/lib/sync.ts`). Sans configuration, l'appli marche sans compte.
-Ta photo du concert reste sur le téléphone (pas envoyée).
+Ta photo du concert reste sur le téléphone (pas envoyée). Deux comptes sur le même téléphone : les cartes du premier
+sont mises de côté et reviennent quand on s'y reconnecte.
+
+La page « Confidentialité et crédits » (`src/pages/Confidentialite.tsx`) décrit ce qui est gardé et où : à relire (et
+sa date à changer) dès qu'on enregistre une nouvelle donnée ou qu'on ajoute un service.
 
 À faire une fois :
 1. Créer un projet sur [supabase.com](https://supabase.com) (région Europe).

@@ -5,6 +5,7 @@ import { Badges } from '../components/Badges'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { TicketMark } from '../components/Logo'
+import { PrivacyLink } from '../components/PrivacyLink'
 import { RarityIcon } from '../components/RarityBadge'
 import { deleteAccount, signInWithDiscord, signOut, useAuth, type AuthState } from '../lib/auth'
 import { badgeGroups } from '../lib/badges'
@@ -151,6 +152,13 @@ export function Profil() {
         <AccountBlock />
         <AnimationsBlock />
         <InstallBlock />
+        <div className="setting">
+          <h3 className="setting-title">Confidentialité et crédits</h3>
+          <p className="t-body-small">Ce que RapDex garde sur toi, qui le voit, et d'où viennent les infos des artistes.</p>
+          <Link to="/confidentialite" className="text-link">
+            Lire la page
+          </Link>
+        </div>
       </section>
     </section>
   )
@@ -304,6 +312,7 @@ function AccountBlock() {
         >
           Se connecter avec Discord
         </button>
+        <PrivacyLink />
       </div>
     )
   }
@@ -320,7 +329,7 @@ function AccountBlock() {
     setDeleteError(false)
     try {
       await deleteAccount()
-      forgetSync(account.id)
+      await forgetSync(account.id)
       dialog.current?.close()
       showToast('Compte supprimé. Tes cartes restent sur ce téléphone.')
     } catch {

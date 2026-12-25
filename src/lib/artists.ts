@@ -122,9 +122,10 @@ const asked = new Set<string>()
 export async function refreshOwnArtists() {
   const ids = (await db.cards.filter((c) => !c.deletedAt).primaryKeys()).filter((id) => !asked.has(id))
   const local = await db.artists.bulkGet(ids)
-  const missing = ids.filter((_, i) => !local[i]?.listed)
+  // 500 par demande (limite de la base) ; le reste à la prochaine.
+  const missing = ids.filter((_, i) => !local[i]?.listed).slice(0, 500)
   if (missing.length === 0) return
-  const rows = await callPublic<Row[]>('artists_by_id', { ids: missing.slice(0, 500) }, AbortSignal.timeout(8000))
+  const rows = await callPublic<Row[]>('artists_by_id', { ids: missing }, AbortSignal.timeout(8000))
   if (!rows) return
   missing.forEach((id) => asked.add(id))
   await store(rows)

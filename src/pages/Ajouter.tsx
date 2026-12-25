@@ -238,7 +238,11 @@ export function Ajouter() {
   /** Mauvais artiste touché : on revient à la recherche, avec le même texte pour choisir le bon. */
   async function cancelAdd() {
     if (!undo) return
-    await undoAdd(undo.id, undo.previous)
+    try {
+      await undoAdd(undo.id, undo.previous)
+    } catch {
+      return showToast("L'ajout n'a pas pu être annulé. Réessaie dans un instant.")
+    }
     clearLastAdded(undo.id)
     setUndo(null)
     setReveal(null)

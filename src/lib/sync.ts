@@ -5,6 +5,7 @@ import { refreshOwnArtists } from './artists'
 import { mergeConcerts, type Concert } from './concerts'
 import { db, onLocalChange, type StoredCard } from './db'
 import { getSupabase } from './supabase'
+import { showToast } from './toast'
 
 /**
  * Synchro de la collection avec le compte (table « cards », voir supabase/schema.sql).
@@ -15,6 +16,8 @@ import { getSupabase } from './supabase'
  * 2. Envoyer : les cartes modifiées sur ce téléphone (dirty = 1).
  * Première synchro d'un compte sur ce téléphone : les cartes présentes des deux côtés sont fusionnées
  * sans rien perdre (date d'obtention la plus ancienne, les concerts des deux carnets…).
+ *
+ * Autre compte sur le même téléphone : les cartes du premier sont mises de côté (claimCards), jamais mélangées.
  *
  * Quand : à la connexion, au lancement, au retour du réseau, et 1,5 s après chaque modification.
  * Le nom, la photo et la rareté sont ceux de l'artiste : ils ne passent pas par là (voir artists.ts).
@@ -115,7 +118,49 @@ const PAGE = 500
 /** Marge de sécurité : on relit la dernière minute (une écriture peut arriver avec un léger retard). */
 const OVERLAP_MS = 60_000
 
-const cursorKey = (userId: string) => `rapdex-sync-${userId}`
+const CURSOR = 'rapdex-sync-'
+const cursorKey = (userId: string) => `${CURSOR}${userId}`
+
+/** Le compte connecté en ce moment (il peut changer pendant une synchro). */
+function accountId() {
+  const auth = getAuthState()
+  return auth.status === 'signed-in' ? auth.account.id : null
+}
+
+/**
+ * Les cartes du téléphone deviennent celles de ce compte.
+ * - Elles n'étaient à aucun compte (jamais connecté, ou compte supprimé) : toutes sont à envoyer.
+ * - Elles étaient à un autre compte : mises de côté, et celles de ce compte reviennent.
+ */
+async function claimCards(userId: string) {
+  const synced = localStorage.getItem(cursorKey(userId)) !== null
+  // Téléphone d'avant la version 7 : le compte des cartes se devine à la synchro déjà faite.
+  const others = Object.keys(localStorage).filter((key) => key.startsWith(CURSOR) && key !== cursorKey(userId))
+  let setAside = 0
+  await db.transaction('rw', db.cards, db.accounts, async () => {
+    const accounts = await db.accounts.toArray()
+    const guessed = accounts.length === 0 && !synced ? others[0]?.slice(CURSOR.length) : undefined
+    const owner = accounts.find((a) => a.current)?.id ?? guessed
+    if (owner === userId) return
+    const saved = accounts.find((a) => a.id === userId)?.cards
+    if (owner) {
+      const cards = await db.cards.toArray()
+      setAside = cards.filter((c) => !c.deletedAt).length
+      await db.accounts.put({ id: owner, current: false, cards })
+      await db.cards.clear()
+      // Rien de côté pour ce compte : tout relire sur le serveur.
+      if (!saved) localStorage.removeItem(cursorKey(userId))
+    } else if (accounts.length > 0 || others.length === 0) {
+      await db.cards.filter((c) => !c.deletedAt).modify({ dirty: 1 })
+    }
+    if (saved) {
+      const here = new Set(await db.cards.toCollection().primaryKeys())
+      await db.cards.bulkPut(saved.filter((c) => !here.has(c.id)))
+    }
+    await db.accounts.put({ id: userId, current: true, cards: [] })
+  })
+  if (setAside > 0) showToast("Voici la collection de ce compte. L'autre reviendra quand tu t'y reconnecteras.", undefined, 8000)
+}
 
 async function pull(client: SupabaseClient, userId: string) {
   const cursor = localStorage.getItem(cursorKey(userId))
@@ -132,6 +177,8 @@ async function pull(client: SupabaseClient, userId: string) {
     if (cursor) query = query.gt('synced_at', cursor)
     const { data, error } = await query
     if (error) throw error
+    // Déconnecté ou autre compte entre-temps : cette réponse n'est plus pour les cartes affichées.
+    if (accountId() !== userId) return
     const rows = data as ServerRow[]
 
     await db.transaction('rw', db.cards, async () => {
@@ -165,7 +212,7 @@ async function pull(client: SupabaseClient, userId: string) {
 
 async function push(client: SupabaseClient, userId: string) {
   const dirty = await db.cards.where('dirty').equals(1).toArray()
-  for (let i = 0; i < dirty.length; i += PAGE) {
+  for (let i = 0; i < dirty.length && accountId() === userId; i += PAGE) {
     const batch = dirty.slice(i, i + PAGE)
     // Le serveur ignore une version plus ancienne que la sienne (voir supabase/schema.sql).
     const { error } = await client
@@ -190,9 +237,8 @@ let timer: ReturnType<typeof setTimeout> | undefined
 
 /** Synchronise maintenant (si connecté et en ligne). Une seule synchro à la fois. */
 export async function syncNow() {
-  const auth = getAuthState()
   const supabase = getSupabase()
-  if (auth.status !== 'signed-in' || !supabase) return
+  if (!accountId() || !supabase) return
   if (!navigator.onLine) return setStatus({ state: 'offline', lastAt: status.lastAt })
   if (running) {
     again = true
@@ -204,13 +250,18 @@ export async function syncNow() {
     const client = await supabase
     do {
       again = false
-      await pull(client, auth.account.id)
-      await push(client, auth.account.id)
+      // Relu à chaque tour : le compte a pu changer pendant le précédent.
+      const userId = accountId()
+      if (!userId) break
+      await claimCards(userId)
+      await pull(client, userId)
+      await push(client, userId)
     } while (again)
-    setStatus({ state: 'idle', lastAt: Date.now() })
+    setStatus(accountId() ? { state: 'idle', lastAt: Date.now() } : { state: 'idle' })
   } catch (err) {
     console.warn('Synchro :', err)
-    setStatus({ state: navigator.onLine ? 'error' : 'offline', lastAt: status.lastAt })
+    if (!accountId()) setStatus({ state: 'idle' })
+    else setStatus({ state: navigator.onLine ? 'error' : 'offline', lastAt: status.lastAt })
   } finally {
     running = false
   }
@@ -236,7 +287,11 @@ export function startSync() {
   window.addEventListener('online', () => void syncNow())
 }
 
-/** Oublie où en était la synchro de ce compte (après suppression du compte). */
-export function forgetSync(userId: string) {
+/** Compte supprimé : les cartes du téléphone ne sont plus à personne, le prochain compte les sauvegardera toutes. */
+export async function forgetSync(userId: string) {
   localStorage.removeItem(cursorKey(userId))
+  await db.transaction('rw', db.cards, db.accounts, async () => {
+    await db.accounts.delete(userId)
+    await db.cards.filter((c) => !!c.deletedAt).delete()
+  })
 }

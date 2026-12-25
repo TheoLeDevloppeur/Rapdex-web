@@ -18,10 +18,18 @@ export function sleep(ms: number, signal?: AbortSignal) {
   })
 }
 
-/** Attend son tour : au moins MIN_GAP_MS entre deux requêtes, même si plusieurs partent en même temps. */
+/**
+ * Attend son tour : au moins MIN_GAP_MS entre deux requêtes, même si plusieurs partent en même temps.
+ * Annulée pendant l'attente (une touche de plus) : son tour est rendu, sinon chaque lettre tapée retarderait la
+ * dernière recherche d'une seconde.
+ */
 export function waitForSlot(signal?: AbortSignal) {
   const now = Date.now()
   const at = Math.max(now, nextSlot)
-  nextSlot = at + MIN_GAP_MS
-  return sleep(at - now, signal)
+  const after = at + MIN_GAP_MS
+  nextSlot = after
+  return sleep(at - now, signal).catch((reason: unknown) => {
+    if (nextSlot === after) nextSlot = at
+    throw reason
+  })
 }

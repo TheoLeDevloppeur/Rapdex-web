@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Artist } from './artist'
 import { getAuthState, subscribeAuth } from './auth'
 import { asGenre, type Genre } from './genre'
@@ -94,6 +95,23 @@ async function client() {
   return supabase
 }
 
+/** La base répond par pages de 1 000 lignes au plus : au-delà, il manquerait des cartes sans le dire. */
+const PAGE = 1000
+
+async function friendsCards(supabase: SupabaseClient): Promise<Row[]> {
+  const rows: Row[] = []
+  for (;;) {
+    const { data, error } = await supabase
+      .rpc('friends_cards')
+      .order('user_id')
+      .order('artist_id')
+      .range(rows.length, rows.length + PAGE - 1)
+    if (error) throw error
+    rows.push(...(data as Row[]))
+    if (data.length < PAGE) return rows
+  }
+}
+
 /** Recharge mon code, mes amis et leurs cartes. */
 export async function refreshSocial() {
   const auth = getAuthState()
@@ -123,10 +141,10 @@ export async function refreshSocial() {
     const [profile, friends, cards, requests] = await Promise.all([
       supabase.rpc('my_profile'),
       supabase.rpc('my_friends'),
-      supabase.rpc('friends_cards'),
+      friendsCards(supabase),
       supabase.rpc('my_requests'),
     ])
-    const error = profile.error ?? friends.error ?? cards.error ?? requests.error
+    const error = profile.error ?? friends.error ?? requests.error
     if (error) throw error
     if (getAuthState().status !== 'signed-in' || loadedFor !== userId) return
     const code = (profile.data as { friend_code: string; invite_token: string }[])[0]
@@ -136,7 +154,7 @@ export async function refreshSocial() {
       friends: (friends.data as { user_id: string; name: string; avatar_url: string | null; since: string }[]).map(
         (f) => ({ id: f.user_id, name: f.name, avatarUrl: f.avatar_url ?? undefined, since: f.since }),
       ),
-      cards: (cards.data as Row[]).map(toCard),
+      cards: cards.map(toCard),
       requests: (
         requests.data as { user_id: string; name: string; avatar_url: string | null; direction: 'in' | 'out'; created_at: string }[]
       ).map((r) => ({
@@ -147,9 +165,15 @@ export async function refreshSocial() {
         at: r.created_at,
       })),
     }
-    localStorage.setItem(cacheKey(userId), JSON.stringify(next))
     set(next)
+    try {
+      localStorage.setItem(cacheKey(userId), JSON.stringify(next))
+    } catch {
+      // Stockage plein : les amis ne s'afficheront pas hors ligne, c'est tout.
+    }
   } catch {
+    // Déconnecté ou autre compte entre-temps : l'erreur n'est plus pour l'écran affiché.
+    if (loadedFor !== userId) return
     // Hors ligne ou serveur indisponible : on garde la dernière réponse s'il y en a une.
     if (state.status === 'ready') set({ ...state, offline: true })
     else set({ status: 'error' })

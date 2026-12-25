@@ -32,7 +32,7 @@ export function Ami() {
   }, [])
 
   const back = (
-    <Link to="/amis" className="back-link">
+    <Link to="/amis" state={{ back: true }} className="back-link">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M15 5l-7 7 7 7" />
       </svg>

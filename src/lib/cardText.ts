@@ -3,9 +3,9 @@
 /** 47 → « 0047 » */
 export const pad = (n: number) => String(n).padStart(4, '0')
 
-/** « 2026-02-02T… » → « 02.02.2026 » */
+/** « 2026-02-02T… » ou « 2026-02-02 » (à midi : pas de décalage de jour selon le fuseau) → « 02.02.2026 » */
 export const shortDate = (iso: string) => {
-  const d = new Date(iso)
+  const d = new Date(iso.length === 10 ? `${iso}T12:00` : iso)
   return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`
 }
 

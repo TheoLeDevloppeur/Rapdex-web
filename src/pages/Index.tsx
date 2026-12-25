@@ -49,7 +49,8 @@ export function Index() {
 
   const total = entries.length
   const found = entries.filter((e) => e.card).length
-  const percent = total ? Math.round((found / total) * 100) : 0
+  // Arrondi vers le bas : 100 % seulement quand il ne manque plus rien.
+  const percent = total ? Math.floor((found / total) * 100) : 0
   const countOf = (r: Rarity) => entries.filter((e) => e.rarity === r)
   const shown = entries.filter(
     (e) =>

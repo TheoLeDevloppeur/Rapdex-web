@@ -33,6 +33,9 @@ export async function callPublic<T>(fn: string, args: object, signal?: AbortSign
   return response.json() as Promise<T>
 }
 
+/** Où la session est gardée dans le navigateur. */
+export const SESSION_KEY = 'rapdex-session'
+
 let client: Promise<SupabaseClient> | null = null
 
 /** Le client Supabase (créé au premier appel), ou null si les comptes sont désactivés. */
@@ -46,9 +49,11 @@ export function getSupabase(): Promise<SupabaseClient> | null {
         detectSessionInUrl: true,
         persistSession: true,
         autoRefreshToken: true,
-        storageKey: 'rapdex-session',
+        storageKey: SESSION_KEY,
       },
     }),
   )
+  // Librairie pas chargée (réseau coupé) : on pourra réessayer.
+  client.catch(() => (client = null))
   return client
 }

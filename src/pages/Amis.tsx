@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Logo } from '../components/Logo'
+import { PrivacyLink } from '../components/PrivacyLink'
 import { RarityIcon } from '../components/RarityBadge'
 import { signInWithDiscord, useAuth } from '../lib/auth'
 import { RARITY_LABELS } from '../lib/rarity'
@@ -122,7 +123,7 @@ export function Amis() {
 
       {auth.status === 'off' && <p className="t-body">Les amis ne sont pas disponibles sur cette version de RapDex.</p>}
 
-      {auth.status === 'signed-out' && <SignedOut />}
+      {auth.status === 'signed-out' && <SignedOut error={auth.error} />}
 
       {social.status === 'error' && (
         <div className="setting">
@@ -168,7 +169,7 @@ export function Amis() {
   )
 }
 
-function SignedOut() {
+function SignedOut({ error }: { error?: string }) {
   const [busy, setBusy] = useState(false)
   const invited = pendingInvite() !== null
   return (
@@ -179,6 +180,7 @@ function SignedOut() {
           ? "Tu as reçu un lien d'invitation. Connecte-toi avec Discord pour envoyer ta demande d'ami."
           : 'Connecte-toi avec Discord pour ajouter tes amis, voir leurs cartes, vos concerts en commun et le classement.'}
       </p>
+      {error && <p className="t-body-small account-error">La connexion n'a pas marché : {error}</p>}
       <button
         type="button"
         className="btn-discord"
@@ -190,6 +192,7 @@ function SignedOut() {
       >
         Se connecter avec Discord
       </button>
+      <PrivacyLink />
     </div>
   )
 }
@@ -571,7 +574,7 @@ function AddFriend({ codes }: { codes?: MyCodes }) {
             onClick={() =>
               void navigator.clipboard.writeText(formatCode(codes.friendCode)).then(
                 () => showToast('Code copié.'),
-                () => {},
+                () => showToast('Impossible de copier le code.'),
               )
             }
             aria-label={`Ton code ami : ${formatCode(codes.friendCode).split('').join(' ')}. Toucher pour copier.`}

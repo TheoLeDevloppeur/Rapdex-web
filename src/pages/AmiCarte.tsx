@@ -34,7 +34,7 @@ export function AmiCarte() {
 
   const friend = social.status === 'ready' ? social.friends.find((f) => f.id === id) : undefined
   const back = (
-    <Link to={friend ? `/amis/${friend.id}` : '/amis'} className="back-link">
+    <Link to={friend ? `/amis/${friend.id}` : '/amis'} state={{ back: true }} className="back-link">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M15 5l-7 7 7 7" />
       </svg>

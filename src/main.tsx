@@ -21,8 +21,10 @@ import { Ami } from './pages/Ami'
 import { AmiCarte } from './pages/AmiCarte'
 import { Amis } from './pages/Amis'
 import { Collection } from './pages/Collection'
+import { Confidentialite } from './pages/Confidentialite'
 import { Detail } from './pages/Detail'
 import { Index } from './pages/Index'
+import { Crash, Introuvable } from './pages/Perdu'
 import { Profil } from './pages/Profil'
 
 // Lien d'invitation d'un ami (« ?invite=… ») : gardé, et l'appli s'ouvre sur l'onglet Amis.
@@ -31,6 +33,7 @@ captureInvite()
 const router = createBrowserRouter([
   {
     element: <Layout />,
+    errorElement: <Crash />,
     children: [
       { path: '/', element: <Collection /> },
       { path: '/ajouter', element: <Ajouter /> },
@@ -40,6 +43,8 @@ const router = createBrowserRouter([
       { path: '/amis/:id', element: <Ami /> },
       { path: '/amis/:id/carte/:artistId', element: <AmiCarte /> },
       { path: '/profil', element: <Profil /> },
+      { path: '/confidentialite', element: <Confidentialite /> },
+      { path: '*', element: <Introuvable /> },
     ],
   },
   // Sur GitHub Pages, l'appli vit dans /Rapdex-web/ : les adresses /carte/… deviennent /Rapdex-web/carte/…

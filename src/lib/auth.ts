@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { accountsEnabled, getSupabase } from './supabase'
+import { accountsEnabled, getSupabase, SESSION_KEY } from './supabase'
 
 /**
  * Compte RapDex : connexion avec Discord seulement (via Supabase).
@@ -50,11 +50,30 @@ export function useAuth(): AuthState {
   return useSyncExternalStore(subscribeAuth, getAuthState)
 }
 
-function accountOf(session: Session): Account {
+function accountOf(session: Pick<Session, 'user'>): Account {
   const meta = session.user.user_metadata ?? {}
   const name: string =
     meta.custom_claims?.global_name || meta.full_name || meta.name || meta.user_name || 'Joueur'
   return { id: session.user.id, name, avatarUrl: meta.avatar_url || meta.picture || undefined }
+}
+
+/**
+ * Le compte de la session gardée dans le navigateur. Hors ligne, une session de plus d'une heure ne peut pas être
+ * renouvelée et la librairie répond « pas de session » : tu es pourtant toujours connecté. Une session vraiment
+ * finie, elle, est effacée du navigateur.
+ */
+function keptAccount(): Account | undefined {
+  try {
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY) ?? 'null') as Pick<Session, 'user'> | null
+    return session?.user?.id ? accountOf(session) : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** Déconnecté : la copie des amis et de leurs cartes (social.ts) ne reste pas sur le téléphone. */
+function forgetFriends() {
+  for (const key of Object.keys(localStorage)) if (key.startsWith('rapdex-amis-')) localStorage.removeItem(key)
 }
 
 /** Erreur renvoyée par Discord ou Supabase dans l'adresse au retour (« ?error_description=… »). */
@@ -63,9 +82,10 @@ function takeErrorFromUrl(): string | undefined {
   const hash = new URLSearchParams(url.hash.slice(1))
   const error = url.searchParams.get('error_description') ?? hash.get('error_description')
   if (!error) return undefined
+  const refused = (url.searchParams.get('error') ?? hash.get('error')) === 'access_denied'
   for (const key of ['error', 'error_code', 'error_description']) url.searchParams.delete(key)
   history.replaceState(history.state, '', url.pathname + url.search)
-  return error
+  return refused ? "tu as annulé l'autorisation." : error
 }
 
 /** Démarre le suivi de la session. Appelé une fois au lancement (main.tsx). */
@@ -78,10 +98,14 @@ export async function startAuth() {
     set({ status: 'signed-out', error })
     error = undefined
   }
+  // Déjà connecté : affiché tout de suite, même hors ligne (sauf retour de Discord, peut-être un autre compte).
+  const kept = error || new URL(location.href).searchParams.has('code') ? undefined : keptAccount()
+  if (kept) set({ status: 'signed-in', account: kept })
   try {
     const client = await supabase
-    client.auth.onAuthStateChange((_event, session) => {
-      if (session) set({ status: 'signed-in', account: accountOf(session) })
+    client.auth.onAuthStateChange((event, session) => {
+      const account = session ? accountOf(session) : event === 'SIGNED_OUT' ? undefined : keptAccount()
+      if (account) set({ status: 'signed-in', account })
       else signedOut()
     })
     // La session gardée, ou celle qui arrive avec le code de Discord dans l'adresse.
@@ -89,7 +113,7 @@ export async function startAuth() {
     if (!data.session && state.status === 'loading') signedOut()
   } catch {
     // Librairie pas chargée (hors ligne au premier lancement) : on reste sans compte pour cette fois.
-    set({ status: 'signed-out' })
+    if (!kept) set({ status: 'signed-out' })
   }
 }
 
@@ -111,6 +135,7 @@ export async function signOut() {
   if (!supabase) return
   const client = await supabase
   await client.auth.signOut({ scope: 'local' })
+  forgetFriends()
 }
 
 /**
@@ -124,4 +149,5 @@ export async function deleteAccount() {
   const { error } = await client.rpc('delete_my_account')
   if (error) throw error
   await client.auth.signOut({ scope: 'local' })
+  forgetFriends()
 }
