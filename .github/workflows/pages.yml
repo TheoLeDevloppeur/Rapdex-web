@@ -49,6 +49,9 @@ jobs:
       # 404.html = l'appli elle-même, qui affiche alors la bonne page.
       - name: Page 404 = l'appli
         run: cp dist/index.html dist/404.html
+      # La page de confidentialité a son propre fichier : elle répond 200 et non 404 (Google vérifie son adresse).
+      - name: Page de confidentialité = l'appli
+        run: cp dist/index.html dist/confidentialite.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
