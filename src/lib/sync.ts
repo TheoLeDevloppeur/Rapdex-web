@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getAuthState, subscribeAuth } from './auth'
 import { refreshOwnArtists } from './artists'
+import { mergeConcerts, type Concert } from './concerts'
 import { db, onLocalChange, type StoredCard } from './db'
 import { getSupabase } from './supabase'
 
@@ -13,7 +14,7 @@ import { getSupabase } from './supabase'
  *    Pour une même carte, la modification la plus récente gagne (updatedAt).
  * 2. Envoyer : les cartes modifiées sur ce téléphone (dirty = 1).
  * Première synchro d'un compte sur ce téléphone : les cartes présentes des deux côtés sont fusionnées
- * sans rien perdre (date d'obtention la plus ancienne, nombre de concerts le plus grand…).
+ * sans rien perdre (date d'obtention la plus ancienne, les concerts des deux carnets…).
  *
  * Quand : à la connexion, au lancement, au retour du réseau, et 1,5 s après chaque modification.
  * Le nom, la photo et la rareté sont ceux de l'artiste : ils ne passent pas par là (voir artists.ts).
@@ -50,15 +51,14 @@ type Row = {
   user_id: string
   artist_id: string
   unlocked_at: string
-  times_seen: number
   last_seen_at: string
-  note: string | null
+  concerts: Concert[]
   updated_at: string
   deleted_at: string | null
 }
 type ServerRow = Omit<Row, 'user_id'> & { synced_at: string }
 
-const COLUMNS = 'artist_id, unlocked_at, times_seen, last_seen_at, note, updated_at, deleted_at, synced_at'
+const COLUMNS = 'artist_id, unlocked_at, last_seen_at, concerts, updated_at, deleted_at, synced_at'
 
 /** Les dates du serveur (« 2026-12-20T21:30:00+00:00 ») au format du téléphone (« …T21:30:00.000Z »). */
 const iso = (value: string) => new Date(value).toISOString()
@@ -67,9 +67,8 @@ const toRow = (card: StoredCard, userId: string): Row => ({
   user_id: userId,
   artist_id: card.id,
   unlocked_at: card.unlockedAt,
-  times_seen: card.timesSeen,
   last_seen_at: card.lastSeenAt,
-  note: card.note ?? null,
+  concerts: card.concerts,
   updated_at: card.updatedAt,
   deleted_at: card.deletedAt ?? null,
 })
@@ -78,11 +77,8 @@ const toRow = (card: StoredCard, userId: string): Row => ({
 const fromRow = (row: ServerRow, local: StoredCard | undefined): StoredCard => ({
   id: row.artist_id,
   unlockedAt: iso(row.unlocked_at),
-  timesSeen: row.times_seen,
   lastSeenAt: iso(row.last_seen_at),
-  // Vaut seulement pour ce dernier concert-là (pas envoyé au serveur)
-  previousSeenAt: local?.lastSeenAt === iso(row.last_seen_at) ? local.previousSeenAt : undefined,
-  note: row.note ?? undefined,
+  concerts: row.concerts,
   ownPhoto: local?.ownPhoto,
   updatedAt: iso(row.updated_at),
   deletedAt: row.deleted_at ? iso(row.deleted_at) : undefined,
@@ -107,9 +103,7 @@ function merge(local: StoredCard, remote: StoredCard): StoredCard {
     ...local,
     unlockedAt: earliest(local.unlockedAt, remote.unlockedAt),
     lastSeenAt: latest(local.lastSeenAt, remote.lastSeenAt),
-    // Le plus grand nombre de concerts : additionner compterait deux fois le même concert.
-    timesSeen: Math.max(local.timesSeen, remote.timesSeen),
-    note: local.note ?? remote.note,
+    concerts: mergeConcerts(local.concerts, remote.concerts),
     updatedAt: now,
     dirty: 1,
   }

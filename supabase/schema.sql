@@ -4,7 +4,7 @@
 -- artists          LA liste des artistes : l'Index, la recherche, les raretés, les photos. Une ligne = une
 --                  carte de l'Index. Remplie chaque nuit par scripts/artists.mjs, personne d'autre n'y écrit.
 -- artist_requests  les artistes qui n'y sont pas : à vérifier cette nuit (verdict vide), ou refusés.
--- cards            les cartes des joueurs : seulement ce qui est à eux (quand, combien de fois, note).
+-- cards            les cartes des joueurs : seulement ce qui est à eux (quand, et le carnet de concerts).
 -- profiles, friendships, friend_requests, friend_attempts : les amis (plus bas).
 
 create extension if not exists pg_trgm with schema extensions;
@@ -229,7 +229,6 @@ create table if not exists public.cards (
   unlocked_at  timestamptz not null,
   times_seen   integer     not null check (times_seen between 1 and 10000),
   last_seen_at timestamptz not null,
-  note         text        check (char_length(note) <= 2000),
   -- Dernière modification sur un téléphone (sert à départager deux téléphones)
   updated_at   timestamptz not null,
   -- Carte retirée : on garde une trace pour que le retrait arrive aussi sur les autres téléphones
@@ -257,14 +256,59 @@ create policy "Mes cartes : modification" on public.cards
   for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 -- Pas de suppression directe : une carte retirée garde deleted_at (voir plus haut).
 
+-- Le carnet : [{ "id": "1", "date": "2026-07-02", "place": "Ardentes", "note": "…" }], tout facultatif sauf
+-- id. times_seen est sa longueur, posée par le déclencheur : jamais à écrire à la main. Privé : tes amis
+-- voient le nombre de concerts, pas le carnet.
+alter table public.cards add column if not exists concerts jsonb not null default '[]'
+  check (jsonb_typeof(concerts) = 'array' and octet_length(concerts::text) <= 1000000);
+
+-- Carnet d'une carte qui n'a que son nombre de concerts : le premier et le dernier jour, le reste sans date.
+create or replace function public.concerts_from_count(n integer, first_at timestamptz, last_at timestamptz)
+returns jsonb language sql stable set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
+    'id', i::text,
+    'date', case i when 1 then to_char(first_at at time zone 'Europe/Zurich', 'YYYY-MM-DD')
+                   when n then to_char(last_at at time zone 'Europe/Zurich', 'YYYY-MM-DD') end
+  )) order by i), '[]')
+  from generate_series(1, n) i;
+$$;
+
+revoke all on function public.concerts_from_count(integer, timestamptz, timestamptz) from public, anon;
+grant execute on function public.concerts_from_count(integer, timestamptz, timestamptz) to authenticated;
+
 -- Le serveur pose l'heure d'arrivée, et refuse d'écraser une carte par une version plus ancienne
 -- (un téléphone resté hors ligne qui renvoie de vieilles données).
 create or replace function public.cards_before_write() returns trigger
 language plpgsql set search_path = '' as $$
+declare
+  n integer;
 begin
   if tg_op = 'UPDATE' and new.updated_at < old.updated_at then
     return null; -- version plus ancienne : ignorée
   end if;
+  -- Une version de l'appli d'avant le carnet n'envoie que le nombre de concerts : le carnet suit.
+  n := jsonb_array_length(new.concerts);
+  if tg_op = 'INSERT' then
+    if n = 0 then
+      new.concerts := public.concerts_from_count(new.times_seen, new.unlocked_at, new.last_seen_at);
+    end if;
+  elsif new.concerts = old.concerts then
+    if new.unlocked_at <> old.unlocked_at and old.deleted_at is not null and new.deleted_at is null then
+      -- Carte retirée puis rajoutée : elle repart de zéro.
+      new.concerts := public.concerts_from_count(new.times_seen, new.unlocked_at, new.last_seen_at);
+    elsif new.times_seen > n then
+      new.concerts := new.concerts || (
+        select jsonb_agg(jsonb_build_object(
+          'id', left(replace(gen_random_uuid()::text, '-', ''), 12),
+          'date', to_char(new.last_seen_at at time zone 'Europe/Zurich', 'YYYY-MM-DD')))
+        from generate_series(n + 1, new.times_seen));
+    elsif new.times_seen < n then
+      new.concerts := (
+        select jsonb_agg(c order by i) from jsonb_array_elements(new.concerts) with ordinality x(c, i)
+        where i <= new.times_seen);
+    end if;
+  end if;
+  new.times_seen := jsonb_array_length(new.concerts);
   new.synced_at := now();
   return new;
 end;
@@ -273,6 +317,10 @@ $$;
 drop trigger if exists cards_before_write on public.cards;
 create trigger cards_before_write before insert or update on public.cards
   for each row execute function public.cards_before_write();
+
+-- Cartes d'avant le carnet.
+update public.cards set concerts = public.concerts_from_count(times_seen, unlocked_at, last_seen_at)
+where concerts = '[]';
 
 -- Les artistes présents dans au moins une collection (la base du classement des raretés), pour le script
 -- de nuit seulement.

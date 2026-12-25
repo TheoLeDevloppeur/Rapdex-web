@@ -2,10 +2,12 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link, useNavigate, useParams } from 'react-router'
 import { Card } from '../components/Card'
 import { CardBack } from '../components/CardBack'
+import { ConcertForm, ConcertList } from '../components/Concerts'
 import { GenreIcon } from '../components/GenreBadge'
 import { RarityIcon } from '../components/RarityBadge'
 import { badgesText, badgesWon } from '../lib/badges'
-import { addCard, getStoredCard, removeCard, removeConcert, setOwnPhoto, undoAdd, type CollectionCard } from '../lib/db'
+import type { Concert } from '../lib/concerts'
+import { addCard, getStoredCard, removeCard, removeConcert, saveConcert, setOwnPhoto, undoAdd, type CollectionCard } from '../lib/db'
 import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
@@ -29,8 +31,10 @@ export function Detail() {
 
   // La carte se retourne au toucher : ses infos sont au dos.
   const [flipped, setFlipped] = useState(false)
-  /** « +1 » en cours : un double toucher ne compte pas deux concerts. */
-  const adding = useRef(false)
+  /** Fiche ouverte : un concert du carnet, ou « new » pour un concert de plus. */
+  const [form, setForm] = useState<Concert | 'new' | null>(null)
+  /** Enregistrement en cours : un double toucher ne compte pas deux concerts. */
+  const saving = useRef(false)
   function flip() {
     setFlipped((f) => !f)
     haptic.selection()
@@ -75,45 +79,57 @@ export function Detail() {
 
   const current = card
 
-  /** Revu en concert : un concert de plus, sans repasser par la recherche (annulable). */
-  async function seenAgain() {
-    if (adding.current) return
-    adding.current = true
+  /** Tous les lieux déjà écrits, pour ne pas les retaper. */
+  const places = [...new Set(cards.flatMap((c) => c.concerts.flatMap((k) => k.place ?? [])))].sort((a, b) => a.localeCompare(b, 'fr'))
+
+  /** Enregistre un changement du carnet, ferme la fiche et propose d'annuler. */
+  async function change(action: () => Promise<{ message: string; undo: () => Promise<unknown> } | undefined>) {
+    if (saving.current) return
+    saving.current = true
     try {
-      const won = badgesWon(cards ?? [], current)
-      const previous = await getStoredCard(current.id)
-      await addCard(current)
-      haptic.success()
-      const { label, names } = badgesText(won)
-      showToast(`Concert ajouté · vu ${current.timesSeen + 1}×${won.length > 0 ? `. ${label} : ${names}` : ''}`, {
-        label: 'Annuler',
-        run: () => void undoAdd(current.id, previous),
-      })
+      const done = await action()
+      setForm(null)
+      if (done) showToast(done.message, { label: 'Annuler', run: () => void done.undo() })
     } catch {
-      showToast("Le concert n'a pas pu être ajouté. Réessaie dans un instant.")
+      // La fiche reste ouverte : ce qui est écrit n'est pas perdu.
+      showToast("Le concert n'a pas pu être enregistré. Réessaie dans un instant.")
     } finally {
-      adding.current = false
+      saving.current = false
     }
   }
 
-  /** Concert compté en trop : un de moins, à tout moment (annulable). La carte reste. */
-  async function seenLess() {
-    if (adding.current) return
-    adding.current = true
-    try {
-      const previous = await removeConcert(current.id)
-      if (!previous) return
+  /** Revu en concert : un concert de plus, sans repasser par la recherche. */
+  const seenAgain = (concert: Omit<Concert, 'id'>) =>
+    change(async () => {
+      const { label, names } = badgesText(badgesWon(cards ?? [], current))
+      const previous = await getStoredCard(current.id)
+      await addCard({ ...current, concert })
+      haptic.success()
+      return {
+        message: `Concert ajouté · vu ${current.timesSeen + 1}×${names ? `. ${label} : ${names}` : ''}`,
+        undo: () => undoAdd(current.id, previous),
+      }
+    })
+
+  const correct = (concert: Concert) =>
+    change(async () => {
+      const previous = await saveConcert(current.id, concert)
       haptic.light()
-      showToast(`Concert retiré · vu ${previous.timesSeen - 1}×`, {
-        label: 'Annuler',
-        run: () => void undoAdd(current.id, previous),
-      })
-    } catch {
-      showToast("Le concert n'a pas pu être retiré. Réessaie dans un instant.")
-    } finally {
-      adding.current = false
-    }
-  }
+      return previous && { message: 'Concert enregistré', undo: () => undoAdd(current.id, previous) }
+    })
+
+  /** Concert compté en trop : la carte reste. */
+  const removeOne = (concert: Concert) =>
+    change(async () => {
+      const previous = await removeConcert(current.id, concert.id)
+      haptic.light()
+      return (
+        previous && {
+          message: `Concert retiré · vu ${previous.concerts.length - 1}×`,
+          undo: () => undoAdd(current.id, previous),
+        }
+      )
+    })
 
   /** Partage la carte (menu de partage du téléphone, sinon texte copié). */
   async function share() {
@@ -194,7 +210,7 @@ export function Detail() {
       </div>
 
       <div className="detail-actions">
-        <button type="button" className="btn-primary" onClick={() => void seenAgain()}>
+        <button type="button" className="btn-primary" onClick={() => setForm('new')}>
           J'y étais encore · +1
         </button>
         <button type="button" className="btn-ghost btn-share" onClick={() => void share()}>
@@ -203,18 +219,26 @@ export function Detail() {
           </svg>
           Partager
         </button>
-        {card.timesSeen > 1 && (
-          <button type="button" className="btn-ghost btn-less" onClick={() => void seenLess()}>
-            Vu {card.timesSeen}× · Retirer un concert
-          </button>
-        )}
       </div>
+
+      <ConcertList concerts={card.concerts} onOpen={setForm} />
 
       <PhotoBlock card={card} />
 
       <button type="button" className="btn-danger" onClick={() => dialog.current?.showModal()}>
         Retirer de ma collection
       </button>
+
+      {form && (
+        <ConcertForm
+          concert={form === 'new' ? undefined : form}
+          artist={card.name}
+          places={places}
+          onSave={(details) => void (form === 'new' ? seenAgain(details) : correct({ id: form.id, ...details }))}
+          onRemove={form !== 'new' && card.timesSeen > 1 ? () => void removeOne(form) : undefined}
+          onClose={() => setForm(null)}
+        />
+      )}
 
       <dialog ref={dialog} className="confirm" aria-labelledby="confirm-title">
         <h2 id="confirm-title" className="t-heading">

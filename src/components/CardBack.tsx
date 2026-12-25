@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS } from '../lib/rarity'
+import { sortConcerts } from '../lib/concerts'
 import type { CollectionCard } from '../lib/useCards'
 import { GenreIcon } from './GenreBadge'
 import { TicketMark } from './Logo'
@@ -18,16 +19,18 @@ const shortDate = (iso: string) => {
 export type BackCard = Pick<
   CollectionCard,
   'name' | 'genre' | 'rarity' | 'death' | 'unlockedAt' | 'timesSeen' | 'number'
->
+> & { concerts?: CollectionCard['concerts'] }
 
 /**
  * Dos d'une carte de la collection : ses infos, façon verso de carte à collectionner.
  * Même cadre que le recto (Card.tsx : couleur de la rareté, encoches, perforation), tailles en cqi.
  */
 export function CardBack({ card, total }: { card: BackCard; total: number }) {
+  /** Lieu du dernier concert (tes cartes seulement : le carnet d'un ami est privé). */
+  const place = sortConcerts(card.concerts ?? [])[0]?.place
   const facts: { label: string; value: string; note?: string }[] = [
     { label: 'Obtenue le', value: shortDate(card.unlockedAt) },
-    { label: 'Vu en concert', value: `${card.timesSeen}×` },
+    { label: 'Vu en concert', value: `${card.timesSeen}×`, note: place },
     { label: 'Rareté', value: RARITY_LABELS[card.rarity] },
     ...(card.death ? [{ label: 'En mémoire', value: shortDate(card.death) }] : []),
     { label: 'Numéro', value: `#${pad(card.number)} sur ${total}` },

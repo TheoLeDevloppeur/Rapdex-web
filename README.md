@@ -57,7 +57,7 @@ Une ligne = une carte de l'Index.
 | --- | --- | --- |
 | `artists` | les artistes de l'Index | le script de nuit |
 | `artist_requests` | les artistes à vérifier, et ceux refusés avec la raison (`verdict`) | l'appli propose, le script tranche |
-| `cards` | les cartes des joueurs : artiste, dates, nombre de concerts, note | l'appli |
+| `cards` | les cartes des joueurs : artiste, dates, carnet de concerts (jour, lieu, souvenir) | l'appli |
 
 - **L'appli** (`src/lib/artists.ts`) garde une copie de la liste sur le téléphone et ne redemande que ce qui a
   changé.

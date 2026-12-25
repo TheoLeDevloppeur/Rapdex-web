@@ -72,22 +72,24 @@
 
 /* Actions principales : un concert de plus, partager */
 .detail-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
 }
 
+/* Trop étroit pour les deux : « Partager » passe dessous, le texte n'est jamais écrasé */
+.detail-actions .btn-primary {
+  flex: 1 1 190px;
+}
+
 .btn-share {
+  flex: 1 0 auto;
+  justify-content: center;
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
   min-height: var(--touch-primary);
   padding: 0 18px;
-}
-
-/* « Retirer un concert » : sur toute la largeur, sous les deux autres */
-.btn-less {
-  grid-column: 1 / -1;
 }
 
 .btn-share svg {
@@ -318,6 +320,7 @@
 .removing.fall .detail-tags,
 .removing.fall .flip-hint,
 .removing.fall .detail-actions,
+.removing.fall .concerts,
 .removing.fall .photo-block,
 .removing.fall .btn-danger {
   opacity: 0;
@@ -329,7 +332,7 @@
   .detail {
     grid-template-columns: 380px minmax(0, 520px);
     /* La dernière ligne prend la place restante : les infos restent groupées en haut */
-    grid-template-rows: repeat(6, auto) 1fr;
+    grid-template-rows: repeat(7, auto) 1fr;
     justify-content: center;
     gap: var(--space-lg) 64px;
   }

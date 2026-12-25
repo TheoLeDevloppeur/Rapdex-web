@@ -7,7 +7,7 @@ import { Reveal, type RevealInfo } from '../components/Reveal'
 import { badgesWon } from '../lib/badges'
 import { findListed } from '../lib/artists'
 import { addCard, addCards, db, getStoredCard, undoAdd, undoAdds, type Added, type NewCard, type StoredCard } from '../lib/db'
-import { editionById, searchEdition, type EditionArtist } from '../lib/editions'
+import { concertAt, editionById, searchEdition, type EditionArtist } from '../lib/editions'
 import { checkArtists } from '../lib/eligibility'
 import { useFestival } from '../lib/festival'
 import { clearLastAdded, setLastAdded } from '../lib/lastAdded'
@@ -142,7 +142,8 @@ export function Ajouter() {
     if (!cards || validating || saving || picks.length === 0) return
     setValidating(true)
     try {
-      const added = await addCards(picks)
+      // Booster : le carnet sait déjà le festival et le jour.
+      const added = await addCards(picks.map((p) => (edition ? { ...p, concert: concertAt(edition, p.id) } : p)))
       const isNew = new Set(added.filter((a) => a.result === 'new').map((a) => a.id))
       const stored = await db.artists.bulkGet(picks.map((p) => p.id))
       const artists = picks.map((p, i) => ({ ...p, ...stored[i], rarity: displayRarity(stored[i] ?? {}) }))

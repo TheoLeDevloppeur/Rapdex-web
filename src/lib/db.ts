@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import type { Artist } from './artist'
+import { concertsFromCount, dayOf, newConcert, type Concert } from './concerts'
 import type { Genre } from './genre'
 import type { WikiPhoto } from './photo'
 import { displayRarity, type Rarity } from './rarity'
@@ -8,7 +9,7 @@ import type { SpotifyImage } from './spotify'
 /**
  * Ce que le téléphone garde (IndexedDB) : tes cartes, et une copie des artistes de la base.
  *
- * - `cards` : seulement ce qui est à toi (quand, combien de fois, ta note, ta photo). Le téléphone est la
+ * - `cards` : seulement ce qui est à toi (le carnet de concerts, ta photo). Le téléphone est la
  *   référence, avec ou sans compte ; connecté, les cartes modifiées (dirty = 1) partent sur le serveur et
  *   celles des autres téléphones arrivent (sync.ts).
  * - `artists` : nom, genre, rareté, photos… La base est la référence (artists.ts) ; la copie sert à
@@ -17,16 +18,12 @@ import type { SpotifyImage } from './spotify'
 export type StoredCard = {
   /** Identifiant de l'artiste. */
   id: string
-  /** Premier concert : date et heure ISO (« 2026-12-20T21:30:00.000Z »). */
+  /** Carte obtenue le : date et heure ISO (« 2026-12-20T21:30:00.000Z »). Donne son numéro. */
   unlockedAt: string
-  /** Nombre de concerts de cet artiste. */
-  timesSeen: number
-  /** Dernier concert : date et heure ISO. */
+  /** Dernier concert ajouté le (pas le jour du concert) : date et heure ISO. */
   lastSeenAt: string
-  /** Le concert d'avant le dernier, pour retrouver sa date si on retire le dernier. Reste sur ce téléphone. */
-  previousSeenAt?: string
-  /** Souvenir du concert (optionnel). */
-  note?: string
+  /** Le carnet, dans l'ordre d'ajout. Jamais vide. */
+  concerts: Concert[]
   /** Ta photo du concert, en JPEG réduit (data URL). Passe avant toutes les autres photos. Reste sur ce téléphone. */
   ownPhoto?: string
   /** Dernière modification de la carte : date et heure ISO (départage deux téléphones). */
@@ -79,8 +76,11 @@ db.version(2)
 // le script de nuit qui s'en charge maintenant).
 db.version(4).stores({ cards: 'id, unlockedAt, lastSeenAt, dirty' })
 
+/** Une carte d'avant la version 6 : seulement un nombre de concerts, pas de carnet. */
+type CountedCard = Omit<StoredCard, 'concerts'> & { timesSeen: number; previousSeenAt?: string; note?: string }
+
 /** Une carte d'avant la version 5 : elle recopiait les infos de son artiste. */
-type OldCard = StoredCard & Partial<Omit<StoredArtist, 'images' | 'listed'>>
+type OldCard = CountedCard & Partial<Omit<StoredArtist, 'images' | 'listed'>>
 
 // Version 5 (une seule liste d'artistes) : nom, genre, rareté, photo… passent des cartes aux artistes.
 db.version(5)
@@ -102,7 +102,7 @@ db.version(5)
           listed: false,
         })),
     )
-    await tx.table<StoredCard>('cards').bulkPut(
+    await tx.table<CountedCard>('cards').bulkPut(
       old.map((c) => ({
         id: c.id,
         unlockedAt: c.unlockedAt,
@@ -115,6 +115,23 @@ db.version(5)
         deletedAt: c.deletedAt,
         dirty: c.dirty,
       })),
+    )
+  })
+
+// Version 6 (carnet) : chaque concert a sa date, son lieu et son souvenir. Le nombre de concerts devient la
+// longueur de la liste.
+db.version(6)
+  .stores({ cards: 'id, unlockedAt, lastSeenAt, dirty', artists: 'id' })
+  .upgrade(async (tx) => {
+    const old: CountedCard[] = await tx.table('cards').toArray()
+    await tx.table<StoredCard>('cards').bulkPut(
+      old.map(({ timesSeen, previousSeenAt, note, ...card }) => {
+        const concerts = concertsFromCount(timesSeen, card.unlockedAt, card.lastSeenAt, previousSeenAt)
+        if (note) concerts[concerts.length - 1].note = note
+        // L'avant-dernier jour n'est connu que de ce téléphone : à envoyer (la base a déjà le reste).
+        const extra = (timesSeen > 2 && previousSeenAt) || note
+        return { ...card, concerts, ...(extra && touched()) }
+      }),
     )
   })
 
@@ -137,12 +154,15 @@ const isLive = (card: StoredCard | undefined): card is StoredCard => !!card && !
 
 // ---------- Ajouter, annuler, retirer ----------
 
+/** Un artiste vu en concert, avec les détails du concert s'ils sont connus (sinon : aujourd'hui). */
+export type Seen = NewCard & { concert?: Omit<Concert, 'id'> }
+
 /**
  * Ajoute la carte d'un artiste vu en concert.
  * Un artiste = une carte : s'il est déjà dans la collection, on compte un concert de plus.
  * Renvoie « new » pour une nouvelle carte, « again » pour un artiste déjà vu.
  */
-export async function addCard(artist: NewCard, now = new Date()): Promise<'new' | 'again'> {
+export async function addCard(artist: Seen, now = new Date()): Promise<'new' | 'again'> {
   const [added] = await addCards([artist], now)
   return added.result
 }
@@ -151,23 +171,23 @@ export async function addCard(artist: NewCard, now = new Date()): Promise<'new' 
 export type Added = { id: string; result: 'new' | 'again'; previous: StoredCard | undefined }
 
 /** Ajoute plusieurs artistes d'un coup (mode festival) : tous ou, si le téléphone refuse, aucun. */
-export async function addCards(artists: NewCard[], now = new Date()): Promise<Added[]> {
+export async function addCards(artists: Seen[], now = new Date()): Promise<Added[]> {
   const added = await db.transaction('rw', db.cards, db.artists, async () => {
     const list: Added[] = []
     for (const [i, artist] of artists.entries()) {
       // Une milliseconde d'écart : les cartes gardent l'ordre de la sélection (numéros #0012, #0013…).
       const at = new Date(now.getTime() + i).toISOString()
       const previous = await db.cards.get(artist.id)
+      const concert = newConcert(artist.concert ?? { date: dayOf(now) })
       if (isLive(previous)) {
         await db.cards.update(artist.id, {
-          timesSeen: previous.timesSeen + 1,
+          concerts: [...previous.concerts, concert],
           lastSeenAt: at,
-          previousSeenAt: previous.lastSeenAt,
           ...touched(at),
         })
       } else {
         // Nouvelle carte (ou carte retirée autrefois, qui repart de zéro).
-        await db.cards.put({ id: artist.id, unlockedAt: at, timesSeen: 1, lastSeenAt: at, ...touched(at) })
+        await db.cards.put({ id: artist.id, unlockedAt: at, lastSeenAt: at, concerts: [concert], ...touched(at) })
       }
       // Pas dans la base : ses infos viennent de la recherche, en attendant le script de nuit.
       if (!(await db.artists.get(artist.id))) {
@@ -202,27 +222,27 @@ export async function undoAdds(added: Pick<Added, 'id' | 'previous'>[]) {
   changed()
 }
 
-/**
- * Retire le dernier concert d'un artiste vu plusieurs fois ; la carte reste (pour la retirer : removeCard).
- * Renvoie la carte telle qu'elle était, pour pouvoir annuler, ou undefined s'il n'y a qu'un concert.
- */
-export async function removeConcert(id: string): Promise<StoredCard | undefined> {
+/** Modifie le carnet d'une carte. Renvoie la carte d'avant, pour pouvoir annuler ; undefined : rien de changé. */
+async function editConcerts(id: string, edit: (concerts: Concert[]) => Concert[]): Promise<StoredCard | undefined> {
   const previous = await db.transaction('rw', db.cards, async () => {
     const card = await db.cards.get(id)
-    if (!isLive(card) || card.timesSeen < 2) return undefined
-    const timesSeen = card.timesSeen - 1
-    await db.cards.update(id, {
-      timesSeen,
-      // Il ne reste que le premier concert : sa date est celle de la carte. Date inconnue : on garde la dernière.
-      lastSeenAt: timesSeen === 1 ? card.unlockedAt : (card.previousSeenAt ?? card.lastSeenAt),
-      previousSeenAt: undefined,
-      ...touched(),
-    })
+    if (!isLive(card)) return undefined
+    const concerts = edit(card.concerts)
+    if (concerts.length === 0) return undefined
+    await db.cards.update(id, { concerts, ...touched() })
     return card
   })
   if (previous) changed()
   return previous
 }
+
+/** Corrige la date, le lieu ou le souvenir d'un concert. */
+export const saveConcert = (id: string, concert: Concert) =>
+  editConcerts(id, (all) => all.map((c) => (c.id === concert.id ? concert : c)))
+
+/** Retire un concert ; le dernier qui reste ne se retire pas (pour retirer la carte : removeCard). */
+export const removeConcert = (id: string, concertId: string) =>
+  editConcerts(id, (all) => all.filter((c) => c.id !== concertId))
 
 /** Retire une carte de la collection (gardée en trace pour les autres téléphones). */
 export async function removeCard(id: string): Promise<void> {
@@ -241,6 +261,8 @@ export function setOwnPhoto(id: string, ownPhoto: string | undefined) {
 /** Une carte de la collection, avec son artiste, prête à afficher. */
 export type CollectionCard = StoredCard &
   Artist & {
+    /** Nombre de concerts : la longueur du carnet. */
+    timesSeen: number
     /** Rareté de l'artiste, même décédé (`rarity` vaut alors « eternel »). */
     baseRarity: Rarity
     /** Numéro de la carte dans la collection : #0001 pour la première débloquée. */
@@ -257,6 +279,7 @@ export async function getCards(): Promise<CollectionCard[]> {
     return {
       ...artist,
       ...card,
+      timesSeen: card.concerts.length,
       rarity: displayRarity(artist),
       baseRarity: artist.rarity ?? 'commune',
       number: i + 1,
