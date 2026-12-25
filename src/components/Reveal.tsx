@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import type { Artist } from '../lib/artist'
 import { badgesText, type Badge } from '../lib/badges'
 import { haptic, prefersReducedMotion } from '../lib/motion'
+import { versionWonAt } from '../lib/version'
 import { Card } from './Card'
 import { CardCover } from './CardCover'
 import './Reveal.css'
@@ -51,6 +52,8 @@ export function Reveal({ info, onAnother, onUndo }: RevealProps) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
   const primary = useRef<HTMLButtonElement>(null)
   const { artist } = info
+  /** Ce concert fait gagner une version à la carte (la photo grandit). */
+  const version = isNew ? undefined : versionWonAt(info.timesSeen)
   const won = info.badges.length > 0 ? badgesText(info.badges) : null
   // Nouvelle carte : la date du jour (« Ajoutée le … ») ; artiste déjà vu : sa date d'obtention.
   const [unlockedAt] = useState(() => info.unlockedAt ?? new Date().toISOString())
@@ -125,7 +128,7 @@ export function Reveal({ info, onAnother, onUndo }: RevealProps) {
               <CardCover />
             </div>
             <div className="face front">
-              <Card artist={{ ...artist, unlockedAt }} number={info.number} />
+              <Card artist={{ ...artist, unlockedAt, timesSeen: info.timesSeen }} number={info.number} />
               <div className="flash" />
             </div>
           </div>
@@ -134,7 +137,7 @@ export function Reveal({ info, onAnother, onUndo }: RevealProps) {
       </div>
 
       <div className="rv-copy">
-        <h2 id="reveal-title">{isNew ? 'Nouvelle carte !' : 'Encore un concert !'}</h2>
+        <h2 id="reveal-title">{isNew ? 'Nouvelle carte !' : version ? `Version ${version.name} !` : 'Encore un concert !'}</h2>
         <p>
           {isNew ? (
             <>

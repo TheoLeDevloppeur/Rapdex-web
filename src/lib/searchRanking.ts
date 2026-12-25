@@ -91,6 +91,12 @@ export const describedAsNotMusic = (a: Pick<MbCandidate, 'disambiguation'>) =>
 const words = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 const squash = (s: string) => words(s).join('')
 
+/** Le nom contient ce texte, sans tenir compte des accents, des majuscules et de la ponctuation (« bushi » trouve Bu$hi). */
+export function nameContains(name: string, text: string) {
+  const joined = squash(text)
+  return fold(name).includes(fold(text)) || (joined !== '' && squash(name.replaceAll('$', 's')).includes(joined))
+}
+
 /** Distance entre deux textes (fautes de frappe : lettre en trop, en moins, changée ou inversée). */
 function typoDistance(a: string, b: string) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)])

@@ -6,6 +6,8 @@ import { GENRES, GENRE_INFO, genreWord, type Genre } from '../lib/genre'
 import { getLastAdded, markLanded } from '../lib/lastAdded'
 import { haptic, useReducedMotion } from '../lib/motion'
 import { RARITIES, RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { nameContains } from '../lib/searchRanking'
+import { versionOf } from '../lib/version'
 import { useCards } from '../lib/useCards'
 import './Collection.css'
 
@@ -70,6 +72,7 @@ export function Picker(props: {
 
 export function Collection() {
   const cards = useCards()
+  const [query, setQuery] = useState('')
   const [genre, setGenre] = useState<Genre | 'all'>('all')
   const [rarity, setRarity] = useState<Rarity | 'all'>('all')
   const [sort, setSort] = useState<Sort>(savedSort)
@@ -121,7 +124,10 @@ export function Collection() {
   const countBy = <K extends 'genre' | 'rarity'>(key: K, value: string) =>
     collection.filter((a) => a[key] === value).length
   const shown = collection.filter(
-    (a) => (genre === 'all' || a.genre === genre) && (rarity === 'all' || a.rarity === rarity),
+    (a) =>
+      (genre === 'all' || a.genre === genre) &&
+      (rarity === 'all' || a.rarity === rarity) &&
+      nameContains(a.name, query),
   )
   // Tri : les plus récentes d'abord (ordre de base), les plus rares d'abord, ou par nom.
   if (sort === 'rarity') shown.sort((a, b) => RARITIES.indexOf(b.rarity) - RARITIES.indexOf(a.rarity))
@@ -139,7 +145,8 @@ export function Collection() {
     legendaries > 0 ? `${legendaries} ${legendaries > 1 ? 'légendaires' : 'légendaire'}` : null,
   ].filter((h): h is string => h !== null)
 
-  // « Aucune carte rap légendaire pour l'instant. »
+  const searched = query.trim()
+  // « Aucune carte rap légendaire pour l'instant. », « Aucune carte rap au nom de « Damso ». »
   const filterLabel = [
     genre !== 'all' ? genreWord(genre) : null,
     rarity !== 'all' ? RARITY_LABELS[rarity].toLowerCase() : null,
@@ -183,6 +190,31 @@ export function Collection() {
         </div>
       ) : (
         <>
+          <div className="search">
+            <label htmlFor="collection-search" className="visually-hidden">
+              Chercher dans ta collection
+            </label>
+            <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4-4" />
+            </svg>
+            <input
+              id="collection-search"
+              type="search"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="search"
+              placeholder="Chercher dans ta collection"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              // Les cartes sont déjà filtrées : « Rechercher » ferme juste le clavier du téléphone.
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.currentTarget.blur()
+              }}
+            />
+          </div>
+
           {/* Une seule ligne : genre, rareté, tri. Menus natifs (roue de sélection sur iPhone). */}
           <div className="filter-bar">
             <Picker
@@ -228,11 +260,14 @@ export function Collection() {
 
           {shown.length !== total && (
             <p className="filter-result">
-              {shown.length} sur {total}
+              <span role="status">
+                {shown.length} sur {total}
+              </span>
               <button
                 type="button"
                 className="text-link"
                 onClick={() => {
+                  setQuery('')
                   setGenre('all')
                   setRarity('all')
                 }}
@@ -248,7 +283,7 @@ export function Collection() {
                 <Link
                   to={`/carte/${card.id}`}
                   className={`card-link${card.id === landingId ? ' landing' : ''}`}
-                  aria-label={`${card.id === newId ? 'Nouvelle carte, ' : ''}${card.name}, ${genreWord(card.genre)}, ${RARITY_LABELS[card.rarity].toLowerCase()}${card.timesSeen > 1 ? `, vu ${card.timesSeen} fois` : ''}`}
+                  aria-label={`${card.id === newId ? 'Nouvelle carte, ' : ''}${card.name}, ${genreWord(card.genre)}, ${RARITY_LABELS[card.rarity].toLowerCase()}${card.timesSeen > 1 ? `, vu ${card.timesSeen} fois` : ''}${versionOf(card.timesSeen) ? `, version ${versionOf(card.timesSeen)?.name}` : ''}`}
                 >
                   {card.id === newId && (
                     <span className="new-tag" aria-hidden="true">
@@ -265,7 +300,9 @@ export function Collection() {
               </li>
             ))}
             {shown.length === 0 && (
-              <li className="none">Aucune carte {filterLabel} pour l'instant.</li>
+              <li className="none">
+                Aucune carte {filterLabel} {searched ? `au nom de « ${searched} »` : "pour l'instant"}.
+              </li>
             )}
             <li>
               <Link to="/ajouter" className="slot">

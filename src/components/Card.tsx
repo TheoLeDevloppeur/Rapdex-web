@@ -3,6 +3,7 @@ import type { Artist } from '../lib/artist'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS, type Rarity } from '../lib/rarity'
 import { imageSrcSet } from '../lib/spotify'
+import { versionOf } from '../lib/version'
 import { visualFor, type Pattern } from '../lib/visual'
 import { CardVisual } from './CardVisual'
 import { GenreIcon } from './GenreBadge'
@@ -14,6 +15,17 @@ function initials(name: string) {
   if (words.length === 1 && name.trim().length <= 3) return name.trim().toUpperCase()
   const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : name.slice(0, 2)
   return letters.toUpperCase()
+}
+
+/** Taille du nom en très grand (carte collector) : sur une ligne, ou sur deux si ça le grossit. Voir --nfs-xl. */
+function bigNameSize(name: string) {
+  const words = name.trim().split(/\s+/)
+  const fit = (letters: number, max: number) => Math.min(max, 88 / (letters * 0.52))
+  const twoLines = words.slice(1).map((_, i) => {
+    const lines = [words.slice(0, i + 1), words.slice(i + 1)]
+    return fit(Math.max(...lines.map((line) => line.join(' ').length)), 22)
+  })
+  return Math.max(fit(name.trim().length, 34), ...twoLines)
 }
 
 const pad = (n: number) => String(n).padStart(4, '0')
@@ -79,8 +91,8 @@ export function LockedCard({ id, rarity }: { id: string; rarity: Rarity }) {
   )
 }
 
-/** L'image d'un artiste (carte, carnet), à poser dans un bloc de classe r-<rareté>. */
-export function CardArt({ artist }: { artist: Artist }) {
+/** L'image d'un artiste (carte, carnet), à poser dans un bloc de classe r-<rareté>. tall : toute la hauteur de la carte. */
+export function CardArt({ artist, tall = false }: { artist: Artist; tall?: boolean }) {
   const visual = { ...visualFor(artist.name), pattern: RARITY_PATTERN[artist.rarity] }
   const letters = initials(artist.name)
   // Ta photo du concert d'abord, puis la photo Spotify, puis la photo Wikimedia, sinon motif + initiales.
@@ -97,7 +109,7 @@ export function CardArt({ artist }: { artist: Artist }) {
           className="card-photo"
           src={photoUrl}
           srcSet={fromSpotify ? imageSrcSet(artist.images ?? []) : undefined}
-          sizes={fromSpotify ? '(max-width: 600px) 45vw, 320px' : undefined}
+          sizes={fromSpotify ? (tall ? '(max-width: 600px) 70vw, 480px' : '(max-width: 600px) 45vw, 320px') : undefined}
           alt=""
           loading="lazy"
           decoding="async"
@@ -115,7 +127,8 @@ export function CardArt({ artist }: { artist: Artist }) {
 }
 
 type Props = {
-  artist: Artist & { unlockedAt?: string }
+  /** timesSeen : la version de la carte (la photo grandit à partir de 3 concerts, voir lib/version.ts). */
+  artist: Artist & { unlockedAt?: string; timesSeen?: number }
   /** Numéro affiché en haut à gauche (#0001). */
   number: number
 }
@@ -131,17 +144,24 @@ export function Card({ artist, number }: Props) {
   const genre = GENRE_INFO[artist.genre]
   const nameSize = Math.min(13, 88 / (artist.name.length * 0.52))
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
+  const version = versionOf(artist.timesSeen ?? 1)
 
   return (
-    <div className={`card r-${artist.rarity}`} style={{ '--genre': `var(--${artist.genre})` } as CSSProperties}>
+    <div
+      className={`card r-${artist.rarity}${version ? ` version-${version.level}` : ''}`}
+      style={{ '--genre': `var(--${artist.genre})` } as CSSProperties}
+    >
       <div className="card-in">
         <div className="card-top">
           <span>#{pad(number)}</span>
           <span className="card-rarity">{RARITY_LABELS[artist.rarity]}</span>
         </div>
-        <CardArt artist={artist} />
+        <CardArt artist={artist} tall={version !== undefined && version.level > 1} />
         <div className="card-perf" />
-        <div className="card-name" style={{ '--nfs': `${nameSize.toFixed(2)}cqi` } as CSSProperties}>
+        <div
+          className="card-name"
+          style={{ '--nfs': `${nameSize.toFixed(2)}cqi`, '--nfs-xl': `${bigNameSize(artist.name).toFixed(2)}cqi` } as CSSProperties}
+        >
           {artist.name}
         </div>
         {date && <div className="card-date">Ajoutée le {date}</div>}

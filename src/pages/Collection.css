@@ -316,7 +316,8 @@
     font-size: 80px;
   }
 
-  .filter-bar {
+  .filter-bar,
+  .collection > .search {
     max-width: 560px;
   }
 

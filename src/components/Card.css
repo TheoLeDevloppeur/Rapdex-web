@@ -466,6 +466,155 @@
 }
 
 /*
+ * ---------- Versions (lib/version.ts) : la photo grandit quand on revoit l'artiste ----------
+ * 3 concerts, grand format : elle touche les bords, jusqu'à la perforation. 5, full art : elle remplit la carte.
+ * 10, collector : plus de bandeau, le nom en très grand et un second cadre. La couleur reste celle de la rareté.
+ */
+.version-1 .card-art,
+.version-2 .card-art,
+.version-3 .card-art {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.version-1 .card-art {
+  bottom: auto;
+  height: var(--perf);
+}
+
+/* La photo ne pousse plus le nom : on garde sa place */
+.version-1 .card-top,
+.version-2 .card-top,
+.version-3 .card-top {
+  margin-bottom: 84cqi;
+  color: var(--papier);
+}
+
+/* Ombre en haut de la photo : le numéro se lit toujours */
+.version-1 .card-art::before,
+.version-2 .card-art::before,
+.version-3 .card-art::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 30cqi;
+  background: linear-gradient(rgb(11 11 15 / 0.7), transparent);
+}
+
+.version-2 .card-perf {
+  z-index: 1;
+  border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+}
+
+.version-2 .card-date,
+.version-3 .card-date {
+  position: relative;
+  z-index: 1;
+  color: var(--papier);
+}
+
+/* Full art : le bas du billet passe par-dessus la photo */
+.version-2 .card-in::before {
+  content: '';
+  position: absolute;
+  inset: var(--perf) 0 0;
+  z-index: 1;
+  background: rgb(11 11 15 / 0.66);
+}
+
+.r-icone.version-2 .card-in::before {
+  background: rgb(247 238 214 / 0.84);
+}
+
+.r-icone.version-2 .card-date {
+  color: var(--encre);
+}
+
+/* Sans photo : les initiales restent dans le haut de la carte */
+.version-2 .card-initials,
+.version-3 .card-initials {
+  bottom: auto;
+  height: 102.5cqi;
+}
+
+/* Collector : la photo s'assombrit en bas pour porter le nom */
+.version-3 .card-art::after,
+.version-3 .card-art.has-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgb(11 11 15 / 0.92) 8%, rgb(11 11 15 / 0.55) 30%, transparent 55%);
+}
+
+.version-3 .card-in::before {
+  content: '';
+  position: absolute;
+  inset: 2.2cqi;
+  z-index: 1;
+  border: max(1px, 0.7cqi) solid var(--frame, var(--tone));
+  border-radius: 3cqi;
+  pointer-events: none;
+}
+
+.r-icone.version-3 {
+  --frame: var(--or);
+}
+
+.version-3 .card-perf {
+  display: none;
+}
+
+.version-3 .card-name {
+  position: absolute;
+  left: 6cqi;
+  right: 6cqi;
+  bottom: 18cqi;
+  margin: 0;
+  color: var(--papier);
+  font-size: var(--nfs-xl);
+  line-height: 1.02;
+  white-space: normal;
+  text-wrap: balance;
+  overflow: visible;
+  /* Contour de la couleur du cadre (des ombres nettes : elles restent derrière les lettres partout) */
+  --o: 0.9cqi;
+  --d: 0.64cqi;
+  --line: var(--frame, var(--tone));
+  text-shadow:
+    var(--o) 0 var(--line),
+    calc(-1 * var(--o)) 0 var(--line),
+    0 var(--o) var(--line),
+    0 calc(-1 * var(--o)) var(--line),
+    var(--d) var(--d) var(--line),
+    calc(-1 * var(--d)) var(--d) var(--line),
+    var(--d) calc(-1 * var(--d)) var(--line),
+    calc(-1 * var(--d)) calc(-1 * var(--d)) var(--line);
+}
+
+/* Contour blanc : lettres noires. Contour gris : plus sombre, sinon il se confond avec les lettres. */
+.r-eternel.version-3 .card-name {
+  color: var(--encre);
+}
+
+.r-commune.version-3 .card-name {
+  --line: #4d4d58;
+}
+
+.version-3 .card-date {
+  position: absolute;
+  left: 6cqi;
+  bottom: 8cqi;
+  margin: 0;
+}
+
+/*
  * Carte pas encore obtenue (Index) : tout est gris et éteint, sauf la pastille de rareté.
  * .card.locked l'emporte sur les habillages de rareté (ivoire, halo…).
  */

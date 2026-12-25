@@ -12,6 +12,7 @@ import { GENRE_INFO } from '../lib/genre'
 import { haptic, prefersReducedMotion } from '../lib/motion'
 import { shrinkPhoto } from '../lib/photo'
 import { spotifyUrl } from '../lib/spotify'
+import { nextVersion, versionOf, versionWonAt } from '../lib/version'
 import { SpotifyIcon } from '../components/SpotifyIcon'
 import { longDeathDate, RARITY_LABELS } from '../lib/rarity'
 import { showToast } from '../lib/toast'
@@ -105,6 +106,8 @@ export function Detail() {
   }
 
   const current = card
+  const version = versionOf(card.timesSeen)
+  const next = nextVersion(card.timesSeen)
 
   /** Tous les lieux déjà écrits, pour ne pas les retaper. */
   const places = [...new Set(cards.flatMap((c) => c.concerts.flatMap((k) => k.place ?? [])))].sort((a, b) => a.localeCompare(b, 'fr'))
@@ -135,12 +138,13 @@ export function Detail() {
   const seenAgain = (concert: Omit<Concert, 'id'>) =>
     change(async () => {
       const won = wonText(withConcerts(cards ?? [], { ...current, concert }))
+      const version = versionWonAt(current.timesSeen + 1)
       const previous = await getStoredCard(current.id)
       await addCard({ ...current, concert })
       haptic.success()
       return {
         value: (await getStoredCard(current.id))?.concerts.at(-1)?.id,
-        message: `Concert ajouté · vu ${current.timesSeen + 1}×${won}`,
+        message: `Concert ajouté · vu ${current.timesSeen + 1}×${version ? `. Ta carte passe en version ${version.name}` : ''}${won}`,
         previous,
       }
     })
@@ -235,10 +239,17 @@ export function Detail() {
           <RarityIcon rarity={card.rarity} />
           {RARITY_LABELS[card.rarity]}
         </span>
+        {version && <span className="tag tag-version">{version.name}</span>}
         {death && (
           <span className="tag tag-memorial" style={{ '--g': 'var(--papier)' } as CSSProperties}>
             En mémoire · {longDeathDate(death)}
           </span>
+        )}
+        {next && (
+          <p className="version-next">
+            Encore {next.at - card.timesSeen} {next.at - card.timesSeen > 1 ? 'concerts' : 'concert'} pour la version{' '}
+            {next.name}
+          </p>
         )}
       </div>
 

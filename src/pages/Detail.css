@@ -70,6 +70,22 @@
   color: var(--g);
 }
 
+/* Version de la carte (lib/version.ts) */
+.tag-version {
+  border-color: var(--papier);
+  background: var(--papier);
+  color: var(--encre);
+}
+
+/* Ce qu'il manque pour la suivante, sur sa propre ligne */
+.version-next {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--brume);
+  font: 500 14px/1.4 var(--body);
+  text-align: center;
+}
+
 /* Actions principales : un concert de plus, partager */
 .detail-actions {
   display: flex;
@@ -355,6 +371,10 @@
 
   .detail-tags {
     justify-content: start;
+  }
+
+  .version-next {
+    text-align: left;
   }
 
   .photo-block {

@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS } from '../lib/rarity'
 import { sortConcerts } from '../lib/concerts'
+import { versionOf } from '../lib/version'
 import type { CollectionCard } from '../lib/useCards'
 import { GenreIcon } from './GenreBadge'
 import { TicketMark } from './Logo'
@@ -28,10 +29,12 @@ export type BackCard = Pick<
 export function CardBack({ card, total }: { card: BackCard; total: number }) {
   /** Lieu du dernier concert (tes cartes seulement : le carnet d'un ami est privé). */
   const place = sortConcerts(card.concerts ?? [])[0]?.place
+  const version = versionOf(card.timesSeen)
   const facts: { label: string; value: string; note?: string }[] = [
     { label: 'Obtenue le', value: shortDate(card.unlockedAt) },
     { label: 'Vu en concert', value: `${card.timesSeen}×`, note: place },
     { label: 'Rareté', value: RARITY_LABELS[card.rarity] },
+    ...(version ? [{ label: 'Version', value: version.name }] : []),
     ...(card.death ? [{ label: 'En mémoire', value: shortDate(card.death) }] : []),
     { label: 'Numéro', value: `#${pad(card.number)} sur ${total}` },
   ]
