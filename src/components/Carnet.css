@@ -1,0 +1,575 @@
+/* Le carnet de concerts (Carnet.tsx) : un carnet à spirale. --g : couleur de la rareté, sur la couverture. */
+
+.carnet,
+.carnet-closed {
+  --encre-stylo: #23336f;
+  --ligne: rgb(35 51 111 / 0.14);
+  --couverture: color-mix(in srgb, var(--g) 82%, var(--encre));
+  --main: 'Bradley Hand', 'Segoe Print', 'Noteworthy', 'Dancing Script', cursive;
+}
+
+/* La spirale : un anneau tous les 24 px, à cheval sur le bord gauche */
+.spiral {
+  position: absolute;
+  inset: 14px auto 14px -11px;
+  width: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Ccircle cx='20' cy='12' r='3.4' fill='%230b0b0f'/%3E%3Cpath d='M20 11C16 4 3 4 3 11s11 7 17 2' fill='none' stroke='%2355555f' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 10.4C16 3.6 3 3.8 3 10.6' fill='none' stroke='%23d9d9e2' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 0 / 26px 24px no-repeat round;
+  pointer-events: none;
+}
+
+/* ---------- Fermé, sur la page de la carte ---------- */
+.carnet-closed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 100%;
+  padding: 14px 16px 14px 20px;
+  border: 1.5px solid var(--beton);
+  border-radius: var(--radius-lg);
+  background: var(--asphalte);
+  text-align: left;
+}
+
+.mini-carnet {
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 80px;
+  perspective: 400px;
+}
+
+.mini-page,
+.mini-cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 8px 8px 3px;
+}
+
+.mini-page {
+  background: repeating-linear-gradient(transparent 0 9px, rgb(35 51 111 / 0.25) 9px 10px) var(--papier);
+}
+
+.mini-cover {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.25), transparent 22%) var(--couverture);
+  transform-origin: left;
+  transform: rotateY(-14deg);
+  transition: transform 0.35s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+/* Étiquette de la petite couverture */
+.mini-cover::after {
+  content: '';
+  position: absolute;
+  inset: 18px 10px auto 16px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--papier);
+}
+
+.mini-carnet .spiral {
+  inset: 4px auto 4px -5px;
+  width: 13px;
+  background-size: 13px 12px;
+}
+
+@media (hover: hover) {
+  .carnet-closed:hover .mini-cover {
+    transform: rotateY(-48deg);
+  }
+}
+
+.carnet-closed:active .mini-cover {
+  transform: rotateY(-60deg);
+}
+
+.carnet-closed-text {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--brume);
+  font: 500 14px/1.35 var(--body);
+}
+
+.carnet-closed-text strong {
+  color: var(--papier);
+  font: 400 22px/1.1 var(--display);
+  text-transform: uppercase;
+}
+
+.carnet-open-word {
+  flex: none;
+  color: var(--volt);
+  font: 700 15px var(--body);
+}
+
+/* ---------- Plein écran ---------- */
+.carnet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  border: 0;
+  background: transparent;
+  color: var(--papier);
+  /* Les pages qui tournent sortent de l'écran : jamais de barre de défilement */
+  overflow: clip;
+  overscroll-behavior: contain;
+}
+
+.carnet[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.carnet:focus-visible {
+  outline: none;
+}
+
+.carnet::backdrop {
+  background: rgb(11 11 15 / 0.97);
+  animation: carnet-fade 0.3s ease-out;
+}
+
+.carnet.leaving::backdrop {
+  opacity: 0;
+  transition: opacity 0.35s 0.6s;
+}
+
+@keyframes carnet-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.carnet-top,
+.carnet-nav {
+  display: flex;
+  align-items: center;
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding: 6px var(--space-lg);
+  transition: opacity 0.25s;
+}
+
+.carnet:not(.open) :is(.carnet-top, .carnet-nav) {
+  opacity: 0;
+}
+
+.carnet-top {
+  justify-content: flex-end;
+}
+
+.carnet-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch-min);
+  padding: 0 0 0 12px;
+  border: 0;
+  background: none;
+  font: 700 15px var(--body);
+}
+
+.carnet-close svg,
+.turn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carnet-nav {
+  justify-content: space-between;
+}
+
+.turn {
+  display: grid;
+  place-items: center;
+  width: var(--touch-primary);
+  height: var(--touch-min);
+  border: 1.5px solid var(--beton);
+  border-radius: var(--radius-pill);
+  background: var(--asphalte);
+}
+
+.turn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Le carnet ---------- */
+.carnet-table {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 4px 14px 8px 26px;
+  perspective: 1700px;
+  touch-action: pan-y;
+}
+
+.book {
+  position: relative;
+  width: min(100%, 400px);
+  height: min(100%, 610px);
+  transform-style: preserve-3d;
+  animation: book-in 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+@keyframes book-in {
+  from {
+    opacity: 0;
+    transform: translateY(45vh) rotate(-7deg) scale(0.7);
+  }
+}
+
+/* La couverture se referme (0,6 s), puis le carnet repart */
+.carnet.leaving .book {
+  animation: book-out 0.35s 0.6s cubic-bezier(0.5, 0, 0.8, 0.3) forwards;
+}
+
+@keyframes book-out {
+  to {
+    opacity: 0;
+    transform: translateY(45vh) rotate(-7deg) scale(0.7);
+  }
+}
+
+/* Dos cartonné et tranche des pages, qui dépassent un peu */
+.book-end {
+  position: absolute;
+  inset: -4px -6px -6px 0;
+  border-radius: 6px 18px 18px 6px;
+  background: var(--couverture);
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.28),
+    0 26px 60px -18px #000;
+}
+
+.leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s cubic-bezier(0.45, 0.05, 0.25, 1),
+    opacity 0.15s,
+    visibility 0s;
+}
+
+/* Tournée : passée derrière la spirale, elle disparaît une fois à plat */
+.leaf.turned {
+  transform: rotateY(-180deg);
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.45, 0.05, 0.25, 1),
+    opacity 0.18s 0.4s,
+    visibility 0s;
+}
+
+/* Loin de la page ouverte : pas dessinée (un carnet de 50 concerts reste fluide) */
+.leaf.far {
+  visibility: hidden;
+  transition-delay: 0s, 0.4s, 0.6s;
+}
+
+.leaf-front,
+.leaf-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 14px 14px 4px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.leaf-back {
+  transform: rotateY(180deg);
+}
+
+/* Papier ligné : 32 px entre les lignes, l'écriture se pose dessus */
+.paper {
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.14), transparent 26px),
+    linear-gradient(90deg, transparent 37px, rgb(255 77 46 / 0.35) 37px 38.5px, transparent 38.5px),
+    repeating-linear-gradient(transparent 0 31px, var(--ligne) 31px 32px) local,
+    var(--papier);
+  color: var(--encre);
+  color-scheme: light;
+}
+
+.leaf-front.paper {
+  padding: 16px 18px 32px 50px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Couverture ---------- */
+.cover .leaf-front {
+  display: grid;
+  place-items: center;
+  padding: 0 32px 18% 44px;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 12%),
+    /* L'élastique */ linear-gradient(90deg, transparent calc(100% - 38px), rgb(11 11 15 / 0.75) calc(100% - 38px) calc(100% - 28px), transparent calc(100% - 28px)),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 7px),
+    var(--couverture);
+}
+
+.cover .leaf-back {
+  background: linear-gradient(-90deg, rgb(0 0 0 / 0.35), transparent 20%) color-mix(in srgb, var(--couverture) 70%, var(--encre));
+}
+
+.cover-label {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 250px;
+  padding: 18px 16px;
+  border-radius: 4px;
+  background: var(--papier);
+  color: var(--encre);
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
+  transform: rotate(-2deg);
+}
+
+.cover-label small {
+  font: 500 11px/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cover-label strong {
+  font: 400 34px/1.05 var(--display);
+  text-transform: uppercase;
+}
+
+/* ---------- Une page écrite ---------- */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch-min);
+}
+
+.paper .t-label {
+  color: #5a5a66;
+}
+
+.page-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-min);
+  padding: 0 0 0 12px;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 700 14px var(--body);
+}
+
+.page-edit svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* La date : un coup de tampon. (Tout ce qui est au-dessus du texte fait un multiple de 32 px : il reste sur les lignes.) */
+.page-date {
+  width: fit-content;
+  height: 48px;
+  margin: 16px 0 32px;
+  padding: 8px 12px 0;
+  border: 3px solid #c23318;
+  border-radius: 8px;
+  color: #c23318;
+  font: 400 26px/1.1 var(--display);
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.page-date.unknown {
+  border-style: dashed;
+  border-color: #6c6c78;
+  color: #5a5a66;
+}
+
+.page-place,
+.page-note,
+.page-empty {
+  color: var(--encre-stylo);
+  font-family: var(--main);
+  line-height: 32px;
+  overflow-wrap: anywhere;
+}
+
+.page-place {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.page-note {
+  font-size: 20px;
+  white-space: pre-line;
+}
+
+.page-empty {
+  width: 100%;
+  min-height: 96px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  text-align: left;
+  opacity: 0.8;
+}
+
+.page-title {
+  height: 48px;
+  margin: 0;
+  padding-top: 10px;
+  font: 400 26px/1.1 var(--display);
+  text-transform: uppercase;
+}
+
+/* ---------- Sommaire ---------- */
+.summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Deux lignes du cahier par concert : la date, puis le lieu */
+.summary button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 700 15px/32px var(--body);
+  text-align: left;
+}
+
+.summary-place {
+  overflow: hidden;
+  color: var(--encre-stylo);
+  font: 700 20px/32px var(--main);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Une page en cours d'écriture ---------- */
+.page-form {
+  display: grid;
+  gap: 12px;
+}
+
+.page-form .page-title {
+  height: auto;
+}
+
+.page-form label {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #4c4c58;
+  font: 600 13px/1.3 var(--body);
+}
+
+/* 16 px au moins : en dessous, l'iPhone zoome sur le champ */
+.page-form input,
+.page-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-bottom: 2px solid var(--encre-stylo);
+  border-radius: 6px 6px 0 0;
+  background: rgb(255 255 255 / 0.75);
+  color: var(--encre-stylo);
+  font: 600 18px/28px var(--main);
+}
+
+.page-form input[type='date'] {
+  font-family: var(--body);
+  font-size: 17px;
+}
+
+.page-form textarea {
+  resize: none;
+}
+
+.page-form :is(input, textarea)::placeholder {
+  color: #6c6c78;
+}
+
+.paper :focus-visible {
+  outline-color: var(--encre-stylo);
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-lg);
+}
+
+.ink-button {
+  min-height: var(--touch-min);
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--encre);
+  color: var(--volt);
+  font: 800 16px var(--body);
+}
+
+.ink-link {
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 700 15px var(--body);
+}
+
+.ink-link.danger {
+  color: #b42a10;
+}
+
+.page-private {
+  color: #5a5a66;
+  font: 500 12px/1.4 var(--body);
+}
+
+/* Messages : au-dessus des flèches, centrés sur le carnet */
+.carnet .toast-host {
+  left: 0;
+  bottom: calc(68px + env(safe-area-inset-bottom));
+}
+
+/* Animations coupées : le carnet et les pages changent d'un coup */
+.reduce-motion :is(.book, .leaf, .leaf.turned, .leaf.far, .mini-cover, .carnet-top, .carnet-nav, .carnet::backdrop) {
+  animation: none !important;
+  transition: none !important;
+}
+
+.reduce-motion .carnet::backdrop {
+  animation: none;
+}
