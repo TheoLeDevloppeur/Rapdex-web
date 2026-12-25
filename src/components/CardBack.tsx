@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { bigNameSize, pad, shortDate } from '../lib/cardText'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS } from '../lib/rarity'
 import { sortConcerts } from '../lib/concerts'
@@ -8,69 +9,100 @@ import { GenreIcon } from './GenreBadge'
 import { TicketMark } from './Logo'
 import { RarityIcon } from './RarityBadge'
 
-const pad = (n: number) => String(n).padStart(4, '0')
-
-/** « 2026-02-02T… » → « 02.02.2026 » */
-const shortDate = (iso: string) => {
-  const d = new Date(iso)
-  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`
-}
-
 /** Ce qu'il faut pour le dos : une carte de ta collection, ou celle d'un ami. */
 export type BackCard = Pick<
   CollectionCard,
   'name' | 'genre' | 'rarity' | 'death' | 'unlockedAt' | 'timesSeen' | 'number'
 > & { concerts?: CollectionCard['concerts'] }
 
+/** Code-barres décoratif, tiré du nom : toujours le même pour un artiste. */
+function Barcode({ text }: { text: string }) {
+  let seed = [...text].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7)
+  const bars: { x: number; width: number }[] = []
+  for (let x = 0; x < 96; ) {
+    seed = (seed * 137 + 59) % 9973
+    const width = 1 + (seed % 3)
+    bars.push({ x, width })
+    x += width + 1 + (Math.floor(seed / 3) % 2)
+  }
+  return (
+    <svg className="cb-bars" viewBox="0 0 98 10" preserveAspectRatio="none" aria-hidden="true">
+      {bars.map((bar) => (
+        <rect key={bar.x} x={bar.x} width={bar.width} height="10" />
+      ))}
+    </svg>
+  )
+}
+
 /**
- * Dos d'une carte de la collection : ses infos, façon verso de carte à collectionner.
- * Même cadre que le recto (Card.tsx : couleur de la rareté, encoches, perforation), tailles en cqi.
+ * Dos d'une carte de la collection : un billet de concert imprimé à l'encre sur la couleur de la rareté.
+ * Même forme que le recto (Card.tsx : encoches, perforation), tailles en cqi. Sous la perforation, le talon.
  */
 export function CardBack({ card, total }: { card: BackCard; total: number }) {
   /** Lieu du dernier concert (tes cartes seulement : le carnet d'un ami est privé). */
   const place = sortConcerts(card.concerts ?? [])[0]?.place
   const version = versionOf(card.timesSeen)
-  const facts: { label: string; value: string; note?: string }[] = [
-    { label: 'Obtenue le', value: shortDate(card.unlockedAt) },
-    { label: 'Vu en concert', value: `${card.timesSeen}×`, note: place },
-    { label: 'Rareté', value: RARITY_LABELS[card.rarity] },
-    ...(version ? [{ label: 'Version', value: version.name }] : []),
-    ...(card.death ? [{ label: 'En mémoire', value: shortDate(card.death) }] : []),
-    { label: 'Numéro', value: `#${pad(card.number)} sur ${total}` },
-  ]
 
   return (
-    <div className={`card card-back-info r-${card.rarity}`} style={{ '--genre': `var(--${card.genre})` } as CSSProperties}>
+    <div
+      className={`card card-back-info r-${card.rarity}${place && card.death ? ' cb-full' : ''}`}
+      style={{ '--nfs-xl': `${bigNameSize(card.name, 28, 19).toFixed(2)}cqi` } as CSSProperties}
+    >
       <div className="card-in">
-        <div className="card-top">
-          <span>#{pad(card.number)}</span>
-          <span className="card-rarity">
-            <RarityIcon rarity={card.rarity} className="cb-rarity-icon" />
-            {RARITY_LABELS[card.rarity]}
-          </span>
-        </div>
+        <div className="cb-main">
+          <div className="cb-top">
+            <span className="cb-brand">
+              <TicketMark simple className="cb-mark" />
+              RapDex
+            </span>
+            <span className="cb-rarity">
+              <RarityIcon rarity={card.rarity} />
+              {RARITY_LABELS[card.rarity]}
+            </span>
+          </div>
 
-        <div className="cb-name">{card.name}</div>
-        <div className="cb-genre">
-          <GenreIcon genre={card.genre} />
-          {GENRE_INFO[card.genre].label}
-        </div>
+          <div className="cb-name">{card.name}</div>
 
-        <dl className="cb-facts">
-          {facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
+          <dl className="cb-facts">
+            {place && (
+              <div className="cb-wide">
+                <dt>Dernier concert</dt>
+                <dd className={place.length > 20 ? 'cb-long' : undefined}>{place}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Obtenue le</dt>
+              <dd>{shortDate(card.unlockedAt)}</dd>
+            </div>
+            <div>
+              <dt>Genre</dt>
               <dd>
-                {f.value}
-                {f.note && <small>{f.note}</small>}
+                <GenreIcon genre={card.genre} />
+                {GENRE_INFO[card.genre].label}
               </dd>
             </div>
-          ))}
-        </dl>
+            {card.death && (
+              <div className="cb-wide">
+                <dt>En mémoire</dt>
+                <dd>{shortDate(card.death)}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
 
-        <div className="cb-foot">
-          <TicketMark simple className="cb-mark" />
-          <span>Va les voir. Garde la carte.</span>
+        <div className="card-perf" />
+
+        <div className="cb-stub">
+          <div className="cb-code">
+            <Barcode text={card.name} />
+            <span>
+              Carte {pad(card.number)} / {pad(total)}
+            </span>
+          </div>
+          <div className="cb-count">
+            <b>{card.timesSeen}×</b>
+            <span>{version?.name ?? 'en concert'}</span>
+          </div>
         </div>
       </div>
     </div>

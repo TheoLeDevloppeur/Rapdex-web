@@ -185,24 +185,6 @@
   transform: rotate(7deg);
 }
 
-/* Étiquette « Vu 2× » quand on a vu l'artiste plusieurs fois */
-.seen-tag {
-  position: absolute;
-  /* En bas à droite, à côté de la rareté, pour ne pas cacher la pastille du genre */
-  bottom: 4%;
-  right: -5px;
-  z-index: 4;
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: var(--volt);
-  color: var(--encre);
-  font: 600 10px/1 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  box-shadow: 0 3px 0 var(--volt-ombre);
-  transform: rotate(7deg);
-}
-
 .card-link {
   position: relative;
   display: block;

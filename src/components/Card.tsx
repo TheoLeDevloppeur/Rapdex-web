@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import type { Artist } from '../lib/artist'
+import { bigNameSize, pad, shortDate } from '../lib/cardText'
 import { GENRE_INFO } from '../lib/genre'
 import { RARITY_LABELS, type Rarity } from '../lib/rarity'
 import { imageSrcSet } from '../lib/spotify'
@@ -15,25 +16,6 @@ function initials(name: string) {
   if (words.length === 1 && name.trim().length <= 3) return name.trim().toUpperCase()
   const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : name.slice(0, 2)
   return letters.toUpperCase()
-}
-
-/** Taille du nom en très grand (carte collector) : sur une ligne, ou sur deux si ça le grossit. Voir --nfs-xl. */
-function bigNameSize(name: string) {
-  const words = name.trim().split(/\s+/)
-  const fit = (letters: number, max: number) => Math.min(max, 88 / (letters * 0.52))
-  const twoLines = words.slice(1).map((_, i) => {
-    const lines = [words.slice(0, i + 1), words.slice(i + 1)]
-    return fit(Math.max(...lines.map((line) => line.join(' ').length)), 22)
-  })
-  return Math.max(fit(name.trim().length, 34), ...twoLines)
-}
-
-const pad = (n: number) => String(n).padStart(4, '0')
-
-/** « 2026-02-02T… » → « 02.02.2026 » */
-const shortDate = (iso: string) => {
-  const d = new Date(iso)
-  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`
 }
 
 /** Chaque rareté a son motif ; le nom de l'artiste en règle l'angle, le centre et la taille. */
@@ -127,7 +109,7 @@ export function CardArt({ artist, tall = false }: { artist: Artist; tall?: boole
 }
 
 type Props = {
-  /** timesSeen : la version de la carte (la photo grandit à partir de 3 concerts, voir lib/version.ts). */
+  /** timesSeen : le talon « Vu 2 fois », et la version de la carte (la photo grandit, voir lib/version.ts). */
   artist: Artist & { unlockedAt?: string; timesSeen?: number }
   /** Numéro affiché en haut à gauche (#0001). */
   number: number
@@ -144,11 +126,12 @@ export function Card({ artist, number }: Props) {
   const genre = GENRE_INFO[artist.genre]
   const nameSize = Math.min(13, 88 / (artist.name.length * 0.52))
   const date = artist.unlockedAt ? shortDate(artist.unlockedAt) : null
-  const version = versionOf(artist.timesSeen ?? 1)
+  const timesSeen = artist.timesSeen ?? 1
+  const version = versionOf(timesSeen)
 
   return (
     <div
-      className={`card r-${artist.rarity}${version ? ` version-${version.level}` : ''}`}
+      className={`card r-${artist.rarity}${timesSeen > 1 ? ' has-stub' : ''}${version ? ` version-${version.level}` : ''}`}
       style={{ '--genre': `var(--${artist.genre})` } as CSSProperties}
     >
       <div className="card-in">
@@ -164,7 +147,11 @@ export function Card({ artist, number }: Props) {
         >
           {artist.name}
         </div>
-        {date && <div className="card-date">Ajoutée le {date}</div>}
+        {timesSeen > 1 ? (
+          <div className="card-stub">Vu {timesSeen} fois</div>
+        ) : (
+          date && <div className="card-date">Ajoutée le {date}</div>
+        )}
         <span className="card-genre" title={genre.label} aria-label={genre.label}>
           <GenreIcon genre={artist.genre} />
         </span>

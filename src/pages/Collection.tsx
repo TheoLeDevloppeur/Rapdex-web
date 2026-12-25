@@ -290,11 +290,6 @@ export function Collection() {
                       NEW
                     </span>
                   )}
-                  {card.timesSeen > 1 && (
-                    <span className="seen-tag" aria-hidden="true">
-                      Vu {card.timesSeen}×
-                    </span>
-                  )}
                   <Card artist={card} number={card.number} />
                 </Link>
               </li>
