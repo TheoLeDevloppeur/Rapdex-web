@@ -1,13 +1,22 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { ArtistAvatar } from '../components/ArtistAvatar'
 import { Badges } from '../components/Badges'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { TicketMark } from '../components/Logo'
-import { PrivacyLink } from '../components/PrivacyLink'
+import { SignIn } from '../components/SignIn'
 import { RarityIcon } from '../components/RarityBadge'
-import { deleteAccount, signInWithDiscord, signOut, useAuth, type AuthState } from '../lib/auth'
+import {
+  deleteAccount,
+  PROVIDER_NAMES,
+  PSEUDO_MAX,
+  savePseudo,
+  signOut,
+  useAuth,
+  type Account,
+  type AuthState,
+} from '../lib/auth'
 import { badgeGroups } from '../lib/badges'
 import { GENRES, GENRE_INFO } from '../lib/genre'
 import { isInstalled, isIOS, useInstallPrompt } from '../lib/install'
@@ -18,9 +27,11 @@ import {
   type AnimationSetting,
 } from '../lib/motion'
 import { RARITIES, RARITY_LABELS, type Rarity } from '../lib/rarity'
+import { refreshSocial } from '../lib/social'
 import { forgetSync, syncNow, useSyncStatus } from '../lib/sync'
 import { showToast } from '../lib/toast'
 import { useCards, type CollectionCard } from '../lib/useCards'
+import './Amis.css'
 import './Profil.css'
 
 const longDate = (iso: string) =>
@@ -167,7 +178,7 @@ export function Profil() {
 // ---------- Le pass ----------
 
 /**
- * Le haut du profil, façon pass de concert (le billet du logo) : ton pseudo Discord et ton avatar
+ * Le haut du profil, façon pass de concert (le billet du logo) : ton pseudo et ton avatar
  * si tu es connecté, ton rang selon tes concerts, et tes trois chiffres clés sous la perforation.
  */
 function Pass(props: { auth: AuthState; total: number; concerts: number; best: Rarity | null; since?: string }) {
@@ -282,7 +293,7 @@ function Milestone({ title, card }: { title: string; card: CollectionCard }) {
 
 const time = (ms: number) => new Date(ms).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
 
-/** Compte Discord : sauvegarde et synchro de la collection (rien si les comptes sont désactivés). */
+/** Compte : sauvegarde et synchro de la collection (rien si les comptes sont désactivés). */
 function AccountBlock() {
   const auth = useAuth()
   const sync = useSyncStatus()
@@ -300,19 +311,7 @@ function AccountBlock() {
           Connecte-toi pour sauvegarder ta collection et la retrouver sur tous tes appareils. Sans compte, elle reste
           sur ce téléphone.
         </p>
-        {auth.error && <p className="t-body-small account-error">La connexion n'a pas marché : {auth.error}</p>}
-        <button
-          type="button"
-          className="btn-discord"
-          disabled={busy}
-          onClick={() => {
-            setBusy(true)
-            void signInWithDiscord().finally(() => setBusy(false))
-          }}
-        >
-          Se connecter avec Discord
-        </button>
-        <PrivacyLink />
+        <SignIn back="profil" error={auth.error} />
       </div>
     )
   }
@@ -351,7 +350,12 @@ function AccountBlock() {
           </button>
         )}
       </p>
-      <p className="t-body-small">Connecté avec Discord en tant que {account.name}.</p>
+      <p className="t-body-small">
+        Connecté
+        {account.providers.length > 0 && ` avec ${account.providers.map((p) => PROVIDER_NAMES[p]).join(' et ')}`} en tant que{' '}
+        {account.name}.
+      </p>
+      <PseudoForm key={account.id + account.pseudo} account={account} />
       <div className="account-actions">
         <button type="button" className="btn-ghost" onClick={() => void signOut()}>
           Se déconnecter
@@ -382,6 +386,50 @@ function AccountBlock() {
         </div>
       </dialog>
     </div>
+  )
+}
+
+/** Le nom que voient tes amis. */
+function PseudoForm({ account }: { account: Account }) {
+  const [value, setValue] = useState(account.pseudo)
+  const [busy, setBusy] = useState(false)
+  const changed = value.trim() !== account.pseudo
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    if (!changed || busy) return
+    setBusy(true)
+    try {
+      await savePseudo(value)
+      // La base recopie le pseudo dans le profil que voient les amis (my_profile).
+      void refreshSocial()
+      showToast(value.trim() ? 'Pseudo enregistré.' : 'Pseudo retiré.')
+    } catch {
+      showToast("Le pseudo n'a pas pu être enregistré. Vérifie ta connexion et réessaie.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <form className="pseudo-form" onSubmit={(e) => void submit(e)}>
+      <label htmlFor="pseudo">Ton pseudo, celui que voient tes amis</label>
+      <div className="add-row">
+        <input
+          id="pseudo"
+          className="field"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder={account.name}
+          maxLength={PSEUDO_MAX}
+          autoComplete="nickname"
+          spellCheck={false}
+        />
+        <button type="submit" className="btn-ghost" disabled={busy || !changed}>
+          {busy ? '…' : 'Enregistrer'}
+        </button>
+      </div>
+    </form>
   )
 }
 

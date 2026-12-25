@@ -444,7 +444,7 @@ grant execute on function public.delete_my_account() to authenticated;
 -- voit la collection de l'autre) qu'une fois la demande acceptée.
 -- =====================================================================================================
 
--- Pseudo et avatar Discord (recopiés à chaque ouverture de l'onglet Amis), code ami et jeton d'invitation.
+-- Pseudo et avatar (recopiés à chaque ouverture de l'onglet Amis), code ami et jeton d'invitation.
 create table if not exists public.profiles (
   user_id      uuid        primary key references auth.users (id) on delete cascade,
   name         text        not null check (char_length(name) between 1 and 100),
@@ -520,29 +520,41 @@ $$;
 
 revoke all on function public.my_friend_ids() from public, anon, authenticated;
 
--- Mon profil : créé au premier appel, pseudo et avatar Discord mis à jour à chaque appel.
+-- Mon profil : créé au premier appel, pseudo et avatar mis à jour à chaque appel.
+-- Le nom : le pseudo choisi dans RapDex, sinon celui de Discord, sinon le prénom seul (Google donne le nom
+-- complet : il ne doit pas arriver chez les amis). Même règle dans src/lib/auth.ts (accountOf).
 create or replace function public.my_profile()
 returns table (friend_code text, invite_token text)
 language plpgsql security definer set search_path = '' as $$
 declare
   uid uuid := auth.uid();
   meta jsonb;
+  discord jsonb;
+  source jsonb;
+  full_name text;
 begin
   if uid is null then
     raise exception 'Pas connecté';
   end if;
-  select u.raw_user_meta_data into meta from auth.users u where u.id = uid;
+  select coalesce(u.raw_user_meta_data, '{}') into meta from auth.users u where u.id = uid;
+  select i.identity_data into discord from auth.identities i where i.user_id = uid and i.provider = 'discord' limit 1;
+  source := coalesce(discord, meta);
+  full_name := btrim(coalesce(
+    nullif(source -> 'custom_claims' ->> 'global_name', ''),
+    nullif(source ->> 'full_name', ''),
+    nullif(source ->> 'name', ''),
+    nullif(source ->> 'user_name', ''),
+    ''
+  ));
   insert into public.profiles as p (user_id, name, avatar_url, friend_code, invite_token)
   values (
     uid,
     left(coalesce(
-      nullif(meta -> 'custom_claims' ->> 'global_name', ''),
-      nullif(meta ->> 'full_name', ''),
-      nullif(meta ->> 'name', ''),
-      nullif(meta ->> 'user_name', ''),
+      nullif(left(btrim(meta ->> 'pseudo'), 30), ''),
+      nullif(case when discord is null then split_part(full_name, ' ', 1) else full_name end, ''),
       'Joueur'
     ), 100),
-    left(coalesce(meta ->> 'avatar_url', meta ->> 'picture'), 500),
+    left(coalesce(source ->> 'avatar_url', source ->> 'picture'), 500),
     public.new_code(6),
     public.new_code(24)
   )

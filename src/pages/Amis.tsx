@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Logo } from '../components/Logo'
-import { PrivacyLink } from '../components/PrivacyLink'
+import { SignIn } from '../components/SignIn'
 import { RarityIcon } from '../components/RarityBadge'
-import { signInWithDiscord, useAuth } from '../lib/auth'
+import { useAuth } from '../lib/auth'
 import { RARITY_LABELS } from '../lib/rarity'
 import {
   acceptRequest,
@@ -32,7 +32,7 @@ import { useCards } from '../lib/useCards'
 import './Amis.css'
 import './Profil.css'
 
-/** Photo Discord ronde, sinon l'initiale du pseudo. */
+/** Avatar rond, sinon l'initiale du pseudo. */
 export function FriendAvatar({ name, url, size = 44 }: { name: string; url?: string; size?: number }) {
   const [failed, setFailed] = useState(false)
   return (
@@ -86,7 +86,7 @@ type Tab = 'classement' | 'amis'
 
 /**
  * Onglet Amis : classement entre amis (podium), liste d'amis et ajout d'un ami
- * (code ami ou lien d'invitation). Demande un compte Discord.
+ * (code ami ou lien d'invitation). Demande un compte.
  */
 export function Amis() {
   const auth = useAuth()
@@ -170,29 +170,16 @@ export function Amis() {
 }
 
 function SignedOut({ error }: { error?: string }) {
-  const [busy, setBusy] = useState(false)
   const invited = pendingInvite() !== null
   return (
     <div className="setting">
       <h3 className="setting-title">{invited ? 'Invitation reçue' : 'Joue avec tes amis'}</h3>
       <p className="t-body-small">
         {invited
-          ? "Tu as reçu un lien d'invitation. Connecte-toi avec Discord pour envoyer ta demande d'ami."
-          : 'Connecte-toi avec Discord pour ajouter tes amis, voir leurs cartes, vos concerts en commun et le classement.'}
+          ? "Tu as reçu un lien d'invitation. Connecte-toi pour envoyer ta demande d'ami."
+          : 'Connecte-toi pour ajouter tes amis, voir leurs cartes, vos concerts en commun et le classement.'}
       </p>
-      {error && <p className="t-body-small account-error">La connexion n'a pas marché : {error}</p>}
-      <button
-        type="button"
-        className="btn-discord"
-        disabled={busy}
-        onClick={() => {
-          setBusy(true)
-          void signInWithDiscord('amis').finally(() => setBusy(false))
-        }}
-      >
-        Se connecter avec Discord
-      </button>
-      <PrivacyLink />
+      <SignIn back="amis" error={error} />
     </div>
   )
 }

@@ -26,9 +26,10 @@ remplis-les. `.env.local` n'est jamais envoyé sur GitHub.
 Chaque push sur `main` reconstruit l'appli et la publie sur https://theoledevloppeur.github.io/Rapdex-web/
 (`.github/workflows/pages.yml`).
 
-## Comptes (Discord, optionnel)
+## Comptes (Discord, Google, Apple ; optionnel)
 
-Connexion avec Discord uniquement, via Supabase. Le compte sauvegarde la collection et la synchronise entre
+Connexion par Supabase. L'appli demande à Supabase quels services sont activés et n'affiche que leurs boutons
+(`src/components/SignIn.tsx`) : en activer un suffit. Le compte sauvegarde la collection et la synchronise entre
 appareils (`src/lib/auth.ts`, `src/lib/sync.ts`). Sans configuration, l'appli marche sans compte.
 Ta photo du concert reste sur le téléphone (pas envoyée). Deux comptes sur le même téléphone : les cartes du premier
 sont mises de côté et reviennent quand on s'y reconnecte.
@@ -49,7 +50,18 @@ sa date à changer) dès qu'on enregistre une nouvelle donnée ou qu'on ajoute u
    - en local : `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` dans `.env.local` ;
    - en ligne : mêmes noms en **variables** du dépôt GitHub (Settings → Secrets and variables → Actions → Variables).
 
-Jamais la clé `service_role` dans le site. À tester sur un vrai iPhone, appli installée : le retour de Discord
+**Ajouter Google** (gratuit), après avoir relancé `supabase/schema.sql` (sans lui, les amis verraient le nom complet) :
+1. [Google Cloud](https://console.cloud.google.com) → nouveau projet → Google Auth Platform : nom de l'appli, e-mail,
+   public « External », puis Audience → Publish app (sinon seuls les comptes de test peuvent se connecter).
+2. Clients → Create client → Web application. Authorized JavaScript origins : `https://theoledevloppeur.github.io`.
+   Authorized redirect URIs : `https://<projet>.supabase.co/auth/v1/callback`.
+3. Supabase → Authentication → Sign In / Providers → Google : activer, coller Client ID et Client Secret.
+
+**Ajouter Apple** (compte Apple Developer payant, 99 $ par an) : suivre
+[le guide Supabase](https://supabase.com/docs/guides/auth/social-login/auth-apple) (App ID, Services ID, clé), puis
+activer Apple au même endroit. Le secret Apple est à refaire tous les 6 mois, sinon la connexion s'arrête.
+
+Jamais la clé `service_role` dans le site. À tester sur un vrai iPhone, appli installée : le retour de la connexion
 vers l'appli est le point fragile.
 
 ## Les artistes : une seule liste

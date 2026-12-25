@@ -454,30 +454,14 @@
   color: var(--sirene);
 }
 
-/* Bouton Discord : couleur de la marque Discord (Blurple), texte blanc */
-.btn-discord {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: var(--touch-primary);
-  padding: 0 18px;
-  border: 0;
-  border-radius: 16px;
-  background: #5865f2;
-  color: #fff;
-  font: 800 17px/1.2 var(--body);
-  box-shadow: 0 4px 0 #3c45a5;
+/* Changer de pseudo */
+.pseudo-form {
+  display: grid;
+  gap: var(--space-sm);
 }
 
-.btn-discord:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #3c45a5;
-}
-
-.btn-discord:disabled {
-  opacity: 0.6;
-  cursor: progress;
+.pseudo-form label {
+  font: 600 15px/1.4 var(--body);
 }
 
 /* Choix Auto / Toujours / Jamais */

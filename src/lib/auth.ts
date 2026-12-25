@@ -3,29 +3,41 @@ import type { Session } from '@supabase/supabase-js'
 import { accountsEnabled, getSupabase, SESSION_KEY } from './supabase'
 
 /**
- * Compte RapDex : connexion avec Discord seulement (via Supabase).
+ * Compte RapDex : connexion avec Discord, Google ou Apple (via Supabase). Pas de mot de passe chez nous.
  *
  * Le compte est optionnel : sans compte, la collection reste sur le téléphone comme avant.
  * Connecté, elle est sauvegardée et synchronisée entre tes appareils (voir sync.ts).
  *
- * Déroulé : le bouton envoie sur discord.com, Discord renvoie sur RapDex avec un code (?code=…),
+ * Même adresse e-mail vérifiée sur deux services : Supabase les relie au même compte.
+ *
+ * Déroulé : le bouton envoie chez le service choisi, qui renvoie sur RapDex avec un code (?code=…),
  * le client Supabase l'échange contre une session, gardée dans le navigateur.
- * Attention iPhone : une appli installée sur l'écran d'accueil peut revenir de Discord dans Safari
+ * Attention iPhone : une appli installée sur l'écran d'accueil peut revenir de la connexion dans Safari
  * au lieu de l'appli ; à tester sur un vrai iPhone.
  */
 
+export const PROVIDERS = ['discord', 'google', 'apple'] as const
+export type Provider = (typeof PROVIDERS)[number]
+export const PROVIDER_NAMES: Record<Provider, string> = { discord: 'Discord', google: 'Google', apple: 'Apple' }
+
+export const PSEUDO_MAX = 30
+
 export type Account = {
   id: string
-  /** Pseudo Discord affiché (nom d'affichage, sinon nom d'utilisateur). */
+  /** Ton pseudo, sinon celui de Discord, sinon ton prénom (Google). C'est ce que voient tes amis. */
   name: string
   avatarUrl?: string
+  /** Pseudo choisi dans RapDex ; vide : pas choisi. */
+  pseudo: string
+  /** Services reliés à ce compte. */
+  providers: Provider[]
 }
 
 export type AuthState =
   /** Comptes désactivés (pas de projet Supabase configuré). */
   | { status: 'off' }
   | { status: 'loading' }
-  /** `error` : la dernière connexion a échoué (refus sur Discord, lien expiré…). */
+  /** `error` : la dernière connexion a échoué (autorisation refusée, lien expiré…). */
   | { status: 'signed-out'; error?: string }
   | { status: 'signed-in'; account: Account }
 
@@ -50,11 +62,19 @@ export function useAuth(): AuthState {
   return useSyncExternalStore(subscribeAuth, getAuthState)
 }
 
-function accountOf(session: Pick<Session, 'user'>): Account {
-  const meta = session.user.user_metadata ?? {}
-  const name: string =
-    meta.custom_claims?.global_name || meta.full_name || meta.name || meta.user_name || 'Joueur'
-  return { id: session.user.id, name, avatarUrl: meta.avatar_url || meta.picture || undefined }
+/**
+ * Le nom affiché : même règle que my_profile (supabase/schema.sql). Google donne le nom complet : seul le prénom
+ * est montré. Les infos de Discord passent avant (relier Google ne change pas un pseudo Discord).
+ */
+function accountOf({ user }: Pick<Session, 'user'>): Account {
+  const providers = PROVIDERS.filter((p) => ((user.app_metadata?.providers ?? []) as string[]).includes(p))
+  const discord = user.identities?.find((i) => i.provider === 'discord')?.identity_data
+  const mine = user.user_metadata ?? {}
+  const from = discord ?? mine
+  const full: string = from.custom_claims?.global_name || from.full_name || from.name || from.user_name || ''
+  const pseudo: string = typeof mine.pseudo === 'string' ? mine.pseudo : ''
+  const name = pseudo || (discord || providers.includes('discord') ? full : full.trim().split(/\s+/)[0]) || 'Joueur'
+  return { id: user.id, name, avatarUrl: from.avatar_url || from.picture || undefined, pseudo, providers }
 }
 
 /**
@@ -76,7 +96,7 @@ function forgetFriends() {
   for (const key of Object.keys(localStorage)) if (key.startsWith('rapdex-amis-')) localStorage.removeItem(key)
 }
 
-/** Erreur renvoyée par Discord ou Supabase dans l'adresse au retour (« ?error_description=… »). */
+/** Erreur renvoyée par le service de connexion ou Supabase dans l'adresse au retour (« ?error_description=… »). */
 function takeErrorFromUrl(): string | undefined {
   const url = new URL(location.href)
   const hash = new URLSearchParams(url.hash.slice(1))
@@ -92,13 +112,13 @@ function takeErrorFromUrl(): string | undefined {
 export async function startAuth() {
   const supabase = getSupabase()
   if (!supabase) return
-  // L'erreur du retour de Discord n'est montrée qu'une fois.
+  // L'erreur du retour de connexion n'est montrée qu'une fois.
   let error = takeErrorFromUrl()
   const signedOut = () => {
     set({ status: 'signed-out', error })
     error = undefined
   }
-  // Déjà connecté : affiché tout de suite, même hors ligne (sauf retour de Discord, peut-être un autre compte).
+  // Déjà connecté : affiché tout de suite, même hors ligne (sauf retour de connexion, peut-être un autre compte).
   const kept = error || new URL(location.href).searchParams.has('code') ? undefined : keptAccount()
   if (kept) set({ status: 'signed-in', account: kept })
   try {
@@ -108,7 +128,7 @@ export async function startAuth() {
       if (account) set({ status: 'signed-in', account })
       else signedOut()
     })
-    // La session gardée, ou celle qui arrive avec le code de Discord dans l'adresse.
+    // La session gardée, ou celle qui arrive avec le code dans l'adresse.
     const { data } = await client.auth.getSession()
     if (!data.session && state.status === 'loading') signedOut()
   } catch {
@@ -117,16 +137,28 @@ export async function startAuth() {
   }
 }
 
-/** Part sur Discord pour se connecter ; on revient ensuite sur le Profil (ou l'onglet Amis). */
-export async function signInWithDiscord(back: 'profil' | 'amis' = 'profil') {
+/** Part chez ce service pour se connecter ; on revient ensuite sur le Profil (ou l'onglet Amis). */
+export async function signInWith(provider: Provider, back: 'profil' | 'amis') {
   const supabase = getSupabase()
   if (!supabase) return
   const client = await supabase
   const { error } = await client.auth.signInWithOAuth({
-    provider: 'discord',
-    options: { redirectTo: `${location.origin}${import.meta.env.BASE_URL}${back}` },
+    provider,
+    options: {
+      redirectTo: `${location.origin}${import.meta.env.BASE_URL}${back}`,
+      // Plusieurs comptes Google sur le téléphone : on choisit lequel.
+      queryParams: provider === 'google' ? { prompt: 'select_account' } : undefined,
+    },
   })
   if (error) set({ status: 'signed-out', error: error.message })
+}
+
+/** Change le pseudo ; vide : retour au nom du service de connexion. L'écran suit tout seul (onAuthStateChange). */
+export async function savePseudo(pseudo: string) {
+  const client = await getSupabase()
+  if (!client) return
+  const { error } = await client.auth.updateUser({ data: { pseudo: pseudo.trim().slice(0, PSEUDO_MAX) || null } })
+  if (error) throw error
 }
 
 /** Déconnexion de ce téléphone seulement. Les cartes restent sur le téléphone. */

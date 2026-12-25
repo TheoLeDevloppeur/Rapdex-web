@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 /**
- * Connexion à Supabase (comptes Discord et sauvegarde des cartes, voir auth.ts et sync.ts).
+ * Connexion à Supabase (comptes et sauvegarde des cartes, voir auth.ts et sync.ts).
  *
  * L'adresse du projet et sa clé publique (« anon » ou « publishable ») sont faites pour être dans le
  * site : la sécurité vient des règles de la base (supabase/schema.sql), pas du secret de la clé.
@@ -33,6 +33,14 @@ export async function callPublic<T>(fn: string, args: object, signal?: AbortSign
   return response.json() as Promise<T>
 }
 
+/** Les services de connexion activés dans Supabase : { discord: true, google: false… }. */
+export async function enabledProviders(): Promise<Record<string, boolean>> {
+  if (!accountsEnabled) return {}
+  const response = await fetch(`${URL}/auth/v1/settings`, { headers: { apikey: KEY! }, signal: AbortSignal.timeout(8000) })
+  if (!response.ok) throw new Error(`Supabase : ${response.status}`)
+  return ((await response.json()) as { external?: Record<string, boolean> }).external ?? {}
+}
+
 /** Où la session est gardée dans le navigateur. */
 export const SESSION_KEY = 'rapdex-session'
 
@@ -44,7 +52,7 @@ export function getSupabase(): Promise<SupabaseClient> | null {
   client ??= import('@supabase/supabase-js').then(({ createClient }) =>
     createClient(URL!, KEY!, {
       auth: {
-        // PKCE : Discord renvoie un code (?code=…) que le client échange contre la session.
+        // PKCE : le service de connexion renvoie un code (?code=…) que le client échange contre la session.
         flowType: 'pkce',
         detectSessionInUrl: true,
         persistSession: true,

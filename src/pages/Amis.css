@@ -5,7 +5,7 @@
   max-width: 680px;
 }
 
-/* Avatar Discord rond, sinon l'initiale */
+/* Avatar rond, sinon l'initiale */
 .friend-avatar {
   display: grid;
   place-items: center;
