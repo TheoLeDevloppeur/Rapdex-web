@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { useAuth } from '../lib/auth'
 import './Confidentialite.css'
 import './Detail.css'
 
@@ -24,13 +25,15 @@ const Out = ({ href, children }: { href: string; children: ReactNode }) => (
  * enregistré (supabase/schema.sql, lib/db.ts), la connexion (lib/auth.ts) ou les services appelés.
  */
 export function Confidentialite() {
+  // Lisible sans compte, depuis l'écran de connexion.
+  const signedOut = useAuth().status === 'signed-out'
   return (
     <article className="screen legal">
-      <Link to="/profil" state={{ back: true }} className="back-link">
+      <Link to={signedOut ? '/' : '/profil'} state={{ back: true }} className="back-link">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M15 5l-7 7 7 7" />
         </svg>
-        Profil
+        {signedOut ? 'Connexion' : 'Profil'}
       </Link>
       <header className="screen-head">
         <h1 className="t-title">Confidentialité et crédits</h1>
@@ -41,8 +44,8 @@ export function Confidentialite() {
         <h2 className="t-heading">En bref</h2>
         <ul>
           <li>Pas de pub, pas de statistiques de visite, pas de revente de données.</li>
-          <li>Sans compte, ta collection reste sur ton appareil.</li>
-          <li>Avec un compte, elle est sauvegardée en ligne. Tu peux tout supprimer depuis ton profil.</li>
+          <li>Il faut un compte : ta collection y est sauvegardée en ligne.</li>
+          <li>Tu peux supprimer ton compte et sa sauvegarde depuis ton profil.</li>
           <li>Tes amis voient tes cartes, jamais tes lieux ni tes souvenirs.</li>
         </ul>
       </section>
@@ -59,7 +62,8 @@ export function Confidentialite() {
         <h2 className="t-heading">Sur ton appareil</h2>
         <p>
           Tes cartes, ton carnet de concerts, tes réglages, tes dernières recherches, et une copie des artistes et de leurs
-          photos pour que l'appli marche sans réseau. Connecté : aussi ta session, et une copie des cartes de tes amis.
+          photos pour que l'appli marche sans réseau. Connecté : aussi ta session, et une copie des cartes de tes amis. Tes
+          cartes restent sur l'appareil après une déconnexion ou la suppression du compte.
         </p>
         <p>
           Les photos de concert que tu ajoutes ne quittent jamais ton appareil. RapDex n'utilise pas de cookies publicitaires
@@ -69,7 +73,7 @@ export function Confidentialite() {
       </section>
 
       <section>
-        <h2 className="t-heading">Avec un compte</h2>
+        <h2 className="t-heading">Dans ton compte</h2>
         <p>Pour sauvegarder ta collection et te relier à tes amis, la base de RapDex garde :</p>
         <ul>
           <li>

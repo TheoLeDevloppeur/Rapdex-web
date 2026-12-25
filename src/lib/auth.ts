@@ -5,8 +5,9 @@ import { accountsEnabled, getSupabase, SESSION_KEY } from './supabase'
 /**
  * Compte RapDex : connexion avec Discord, Google ou Apple (via Supabase). Pas de mot de passe chez nous.
  *
- * Le compte est optionnel : sans compte, la collection reste sur le téléphone comme avant.
- * Connecté, elle est sauvegardée et synchronisée entre tes appareils (voir sync.ts).
+ * Il faut un compte pour utiliser l'appli (voir components/Layout.tsx) : la collection est sauvegardée et synchronisée
+ * entre tes appareils (voir sync.ts). Des cartes déjà sur le téléphone sans compte partent dans le premier qui s'y
+ * connecte.
  *
  * Même adresse e-mail vérifiée sur deux services : Supabase les relie au même compte.
  *
@@ -132,16 +133,20 @@ export async function startAuth() {
     const { data } = await client.auth.getSession()
     if (!data.session && state.status === 'loading') signedOut()
   } catch {
-    // Librairie pas chargée (hors ligne au premier lancement) : on reste sans compte pour cette fois.
-    if (!kept) set({ status: 'signed-out' })
+    // Librairie pas chargée (hors ligne) : le compte gardé s'il y en a un, sinon l'écran de connexion.
+    const account = keptAccount()
+    set(account ? { status: 'signed-in', account } : { status: 'signed-out', error })
   }
 }
 
-/** Part chez ce service pour se connecter ; on revient ensuite sur le Profil (ou l'onglet Amis). */
-export async function signInWith(provider: Provider, back: 'profil' | 'amis') {
+const NO_NETWORK = 'vérifie ta connexion internet et réessaie.'
+
+/** Part chez ce service pour se connecter ; on revient ensuite sur la Collection (ou l'onglet Amis). */
+export async function signInWith(provider: Provider, back: '' | 'amis') {
   const supabase = getSupabase()
   if (!supabase) return
-  const client = await supabase
+  const client = navigator.onLine ? await supabase.catch(() => undefined) : undefined
+  if (!client) return set({ status: 'signed-out', error: NO_NETWORK })
   const { error } = await client.auth.signInWithOAuth({
     provider,
     options: {

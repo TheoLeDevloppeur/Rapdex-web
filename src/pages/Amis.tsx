@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Logo } from '../components/Logo'
-import { SignIn } from '../components/SignIn'
 import { RarityIcon } from '../components/RarityBadge'
 import { useAuth } from '../lib/auth'
 import { RARITY_LABELS } from '../lib/rarity'
@@ -123,8 +122,6 @@ export function Amis() {
 
       {auth.status === 'off' && <p className="t-body">Les amis ne sont pas disponibles sur cette version de RapDex.</p>}
 
-      {auth.status === 'signed-out' && <SignedOut error={auth.error} />}
-
       {social.status === 'error' && (
         <div className="setting">
           <p className="t-body-small">Impossible de charger tes amis. Vérifie ta connexion.</p>
@@ -166,21 +163,6 @@ export function Amis() {
         </>
       )}
     </section>
-  )
-}
-
-function SignedOut({ error }: { error?: string }) {
-  const invited = pendingInvite() !== null
-  return (
-    <div className="setting">
-      <h3 className="setting-title">{invited ? 'Invitation reçue' : 'Joue avec tes amis'}</h3>
-      <p className="t-body-small">
-        {invited
-          ? "Tu as reçu un lien d'invitation. Connecte-toi pour envoyer ta demande d'ami."
-          : 'Connecte-toi pour ajouter tes amis, voir leurs cartes, vos concerts en commun et le classement.'}
-      </p>
-      <SignIn back="amis" error={error} />
-    </div>
   )
 }
 

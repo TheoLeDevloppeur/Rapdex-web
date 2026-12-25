@@ -1,5 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router'
+import { useAuth } from '../lib/auth'
+import { Bienvenue } from '../pages/Bienvenue'
 import { NavBar } from './NavBar'
 import { ToastHost } from './Toast'
 
@@ -32,8 +34,22 @@ function useScrollPosition() {
   }, [key, pathname, back])
 }
 
+/**
+ * Il faut un compte : sans lui, toutes les adresses montrent l'écran de connexion, sauf la page de confidentialité
+ * (à lire avant de créer un compte). Comptes désactivés (pas de Supabase configuré) : l'appli s'ouvre normalement.
+ */
 export function Layout() {
   useScrollPosition()
+  const { status } = useAuth()
+  const { pathname } = useLocation()
+  if (status === 'signed-out' || status === 'loading') {
+    return (
+      <div className="app solo">
+        <main>{/^\/confidentialite\/?$/.test(pathname) ? <Outlet /> : <Bienvenue />}</main>
+        <ToastHost />
+      </div>
+    )
+  }
   return (
     <div className="app">
       <main>

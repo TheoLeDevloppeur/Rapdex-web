@@ -60,6 +60,6 @@ createRoot(document.getElementById('root')!).render(
 // à jour en arrière-plan.
 startArtists()
 
-// Compte (optionnel) et synchro de la collection. Rien ne se passe si les comptes sont désactivés.
+// Compte et synchro de la collection. Rien ne se passe si les comptes sont désactivés.
 startSync()
 void startAuth()

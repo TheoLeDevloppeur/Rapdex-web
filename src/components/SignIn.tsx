@@ -47,7 +47,7 @@ function savedProviders(): Provider[] {
  * Les boutons de connexion. Seulement les services activés dans Supabase (Authentication → Sign In / Providers) :
  * en activer un là-bas suffit pour que son bouton apparaisse ici.
  */
-export function SignIn({ back, error }: { back: 'profil' | 'amis'; error?: string }) {
+export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
   const [providers, setProviders] = useState(savedProviders)
   const [busy, setBusy] = useState(false)
 
@@ -83,12 +83,13 @@ export function SignIn({ back, error }: { back: 'profil' | 'amis'; error?: strin
           }}
         >
           {LOGOS[provider]}
-          Se connecter avec {PROVIDER_NAMES[provider]}
+          Continuer avec {PROVIDER_NAMES[provider]}
         </button>
       ))}
-      {providers.length > 1 && (
-        <p className="t-body-small">Déjà un compte ? Reprends la même connexion que d'habitude pour retrouver tes cartes.</p>
-      )}
+      <p className="t-body-small">
+        Pas encore de compte ? Il se crée tout seul.
+        {providers.length > 1 && " Déjà un compte ? Reprends la même connexion que d'habitude pour retrouver tes cartes."}
+      </p>
       <PrivacyLink />
     </div>
   )

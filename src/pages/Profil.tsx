@@ -5,7 +5,6 @@ import { Badges } from '../components/Badges'
 import { Card } from '../components/Card'
 import { GenreIcon } from '../components/GenreBadge'
 import { TicketMark } from '../components/Logo'
-import { SignIn } from '../components/SignIn'
 import { RarityIcon } from '../components/RarityBadge'
 import {
   deleteAccount,
@@ -301,20 +300,7 @@ function AccountBlock() {
   const [busy, setBusy] = useState(false)
   const [deleteError, setDeleteError] = useState(false)
 
-  if (auth.status === 'off' || auth.status === 'loading') return null
-
-  if (auth.status === 'signed-out') {
-    return (
-      <div className="setting">
-        <h3 className="setting-title">Sauvegarde</h3>
-        <p className="t-body-small">
-          Connecte-toi pour sauvegarder ta collection et la retrouver sur tous tes appareils. Sans compte, elle reste
-          sur ce téléphone.
-        </p>
-        <SignIn back="profil" error={auth.error} />
-      </div>
-    )
-  }
+  if (auth.status !== 'signed-in') return null
 
   const { account } = auth
   let syncText: string
@@ -330,7 +316,7 @@ function AccountBlock() {
       await deleteAccount()
       await forgetSync(account.id)
       dialog.current?.close()
-      showToast('Compte supprimé. Tes cartes restent sur ce téléphone.')
+      showToast('Compte supprimé.')
     } catch {
       setDeleteError(true)
     } finally {
@@ -370,8 +356,8 @@ function AccountBlock() {
           Supprimer ton compte ?
         </h2>
         <p className="t-body-small">
-          La sauvegarde de ta collection est effacée du serveur, pour de bon. Les cartes restent sur ce téléphone, mais
-          tes autres appareils ne seront plus synchronisés.
+          La sauvegarde de ta collection est effacée du serveur, pour de bon. Une copie des cartes
+          reste sur ce téléphone : tu la retrouveras si tu recrées un compte ici.
         </p>
         {deleteError && (
           <p className="t-body-small account-error">La suppression n'a pas marché. Réessaie une fois connecté.</p>

@@ -1,0 +1,29 @@
+/* Écran sans compte : le logo, une phrase, les boutons de connexion. */
+
+/* Sans barre de navigation : pas de place réservée pour elle. */
+.app.solo {
+  --nav-height: 0px;
+  --sidebar: 0px;
+}
+
+.welcome {
+  align-content: center;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+}
+
+.welcome .logo {
+  font-size: 36px;
+}
+
+.welcome-box {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.welcome-kept {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--asphalte);
+}

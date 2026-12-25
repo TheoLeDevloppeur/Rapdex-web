@@ -26,11 +26,13 @@ remplis-les. `.env.local` n'est jamais envoyé sur GitHub.
 Chaque push sur `main` reconstruit l'appli et la publie sur https://theoledevloppeur.github.io/Rapdex-web/
 (`.github/workflows/pages.yml`).
 
-## Comptes (Discord, Google, Apple ; optionnel)
+## Comptes (Discord, Google, Apple)
 
 Connexion par Supabase. L'appli demande à Supabase quels services sont activés et n'affiche que leurs boutons
 (`src/components/SignIn.tsx`) : en activer un suffit. Le compte sauvegarde la collection et la synchronise entre
-appareils (`src/lib/auth.ts`, `src/lib/sync.ts`). Sans configuration, l'appli marche sans compte.
+appareils (`src/lib/auth.ts`, `src/lib/sync.ts`). Sans compte, l'appli ne
+montre que l'écran de connexion (`src/pages/Bienvenue.tsx`) et la page de confidentialité. Sans configuration Supabase,
+elle s'ouvre sans rien demander.
 Ta photo du concert reste sur le téléphone (pas envoyée). Deux comptes sur le même téléphone : les cartes du premier
 sont mises de côté et reviennent quand on s'y reconnecte.
 
