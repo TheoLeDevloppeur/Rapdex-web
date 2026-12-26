@@ -17,8 +17,8 @@
   font-size: 36px;
 }
 
-/* Formulaire e-mail ouvert : toute la place pour lui, même avec le clavier du téléphone */
-.welcome:has(.mail-form) :is(.screen-head, .welcome-kept) {
+/* Code à recopier, mot de passe oublié : toute la place pour le formulaire */
+.welcome:not(:has(.sign-in)) :is(.screen-head, .welcome-kept) {
   display: none;
 }
 

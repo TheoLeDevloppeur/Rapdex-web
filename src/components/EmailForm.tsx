@@ -15,11 +15,9 @@ import { showToast } from '../lib/toast'
  * login : e-mail et mot de passe ; signup : nouveau compte ; confirm : code reçu à l'inscription ;
  * forgot : demander un code ; reset : ce code et le nouveau mot de passe.
  */
-type Step = 'login' | 'signup' | 'confirm' | 'forgot' | 'reset'
+export type Step = 'login' | 'signup' | 'confirm' | 'forgot' | 'reset'
 
-const TITLES: Record<Step, string> = {
-  login: 'Se connecter',
-  signup: 'Créer un compte',
+const TITLES: Partial<Record<Step, string>> = {
   confirm: 'Vérifie ton e-mail',
   forgot: 'Mot de passe oublié',
   reset: 'Nouveau mot de passe',
@@ -41,11 +39,17 @@ function Field({ label, id, ...input }: InputHTMLAttributes<HTMLInputElement> & 
   )
 }
 
+/** Gardée d'un écran à l'autre (inscription, code, mot de passe oublié). */
+let lastEmail = ''
+
 /** Compte avec e-mail et mot de passe. Les codes se recopient : un lien s'ouvrirait hors de l'appli installée. */
-export function EmailSignIn({ first, onBack }: { first: 'login' | 'signup'; onBack: () => void }) {
-  const [step, setStep] = useState<Step>(first)
+export function EmailForm({ step, setStep }: { step: Step; setStep: (step: Step) => void }) {
   const [pseudo, setPseudo] = useState('')
-  const [email, setEmail] = useState('')
+  const [email, setEmailState] = useState(lastEmail)
+  const setEmail = (value: string) => {
+    lastEmail = value
+    setEmailState(value)
+  }
   const [password, setPassword] = useState('')
   const [code, setCode] = useState('')
   const [shown, setShown] = useState(false)
@@ -79,9 +83,9 @@ export function EmailSignIn({ first, onBack }: { first: 'login' | 'signup'; onBa
       // Connecté : l'écran disparaît tout seul (components/Layout.tsx).
       if (step === 'login') {
         if ((await signInWithPassword(email, password)) === 'to-confirm') {
-          // L'écran d'abord : si l'envoi est refusé (trop tôt), le code déjà reçu peut servir.
+          // Si l'envoi est refusé (trop tôt), le code déjà reçu peut servir, sinon « Renvoyer un code ».
           go('confirm')
-          await sendConfirmCode(email)
+          await sendConfirmCode(email).catch(() => undefined)
         }
       } else if (step === 'signup') {
         if (!pseudo.trim()) throw new Error('Choisis un pseudo.')
@@ -109,10 +113,14 @@ export function EmailSignIn({ first, onBack }: { first: 'login' | 'signup'; onBa
 
   return (
     <form className="mail-form" onSubmit={submit}>
-      <button type="button" className="text-link mail-back" onClick={withCode || step === 'forgot' ? () => go('login') : onBack}>
-        ‹ Retour
-      </button>
-      <h2 className="t-heading">{TITLES[step]}</h2>
+      {TITLES[step] && (
+        <>
+          <button type="button" className="text-link mail-back" onClick={() => go('login')}>
+            ‹ Retour
+          </button>
+          <h2 className="t-heading">{TITLES[step]}</h2>
+        </>
+      )}
 
       {withCode && (
         <p className="t-body-small">
@@ -186,28 +194,16 @@ export function EmailSignIn({ first, onBack }: { first: 'login' | 'signup'; onBa
         {busy ? 'Un instant…' : BUTTONS[step]}
       </button>
 
-      <div className="mail-links">
-        {step === 'login' && (
-          <>
-            <button type="button" className="text-link" onClick={() => go('signup')}>
-              Créer un compte
-            </button>
-            <button type="button" className="text-link" onClick={() => go('forgot')}>
-              Mot de passe oublié
-            </button>
-          </>
-        )}
-        {step === 'signup' && (
-          <button type="button" className="text-link" onClick={() => go('login')}>
-            J'ai déjà un compte
-          </button>
-        )}
-        {withCode && (
-          <button type="button" className="text-link" disabled={busy} onClick={() => void again()}>
-            Renvoyer un code
-          </button>
-        )}
-      </div>
+      {step === 'login' && (
+        <button type="button" className="text-link mail-link" onClick={() => go('forgot')}>
+          Mot de passe oublié ?
+        </button>
+      )}
+      {withCode && (
+        <button type="button" className="text-link mail-link" disabled={busy} onClick={() => void again()}>
+          Renvoyer un code
+        </button>
+      )}
     </form>
   )
 }

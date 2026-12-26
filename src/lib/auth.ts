@@ -4,8 +4,8 @@ import { accountsEnabled, getSupabase, SESSION_KEY } from './supabase'
 import { showToast } from './toast'
 
 /**
- * Compte RapDex : connexion avec Discord, Google, Apple, ou une adresse e-mail et un mot de passe (via Supabase,
- * qui garde les mots de passe : RapDex ne les enregistre nulle part).
+ * Compte RapDex : une adresse e-mail et un mot de passe, ou Google, ou Discord (via Supabase, qui garde les mots de
+ * passe : RapDex ne les enregistre nulle part).
  *
  * Il faut un compte pour utiliser l'appli (voir components/Layout.tsx) : la collection est sauvegardée et synchronisée
  * entre tes appareils (voir sync.ts). Des cartes déjà sur le téléphone sans compte partent dans le premier qui s'y
@@ -19,9 +19,9 @@ import { showToast } from './toast'
  * au lieu de l'appli ; à tester sur un vrai iPhone.
  */
 
-export const PROVIDERS = ['discord', 'google', 'apple'] as const
+export const PROVIDERS = ['google', 'discord'] as const
 export type Provider = (typeof PROVIDERS)[number]
-export const PROVIDER_NAMES: Record<Provider, string> = { discord: 'Discord', google: 'Google', apple: 'Apple' }
+export const PROVIDER_NAMES: Record<Provider, string> = { google: 'Google', discord: 'Discord' }
 
 export const PSEUDO_MAX = 30
 /** Le même minimum est à régler dans Supabase (Authentication → Sign In / Providers → Email). */
@@ -180,6 +180,8 @@ const MAIL_ERRORS: Record<string, string> = {
   over_email_send_rate_limit: "Trop d'e-mails demandés. Attends un peu et réessaie.",
   over_request_rate_limit: "Trop d'essais. Attends quelques minutes et réessaie.",
   email_address_not_authorized: "RapDex n'arrive pas à envoyer d'e-mail pour l'instant. Essaie une autre connexion.",
+  // L'e-mail n'est pas activé dans Supabase (voir README, « Comptes »).
+  email_provider_disabled: "Les comptes par e-mail ne sont pas encore ouverts. Utilise Google ou Discord pour l'instant.",
   signup_disabled: 'Les inscriptions sont fermées pour le moment.',
 }
 

@@ -27,8 +27,7 @@ export function Bienvenue() {
         <div className="welcome-box">
           {count > 0 && (
             <p className="t-body welcome-kept">
-              {count > 1 ? `Tes ${count} cartes sont toujours là.` : 'Ta carte est toujours là.'} Connecte-toi pour les
-              retrouver.
+              {count > 1 ? `Tes ${count} cartes t'attendent.` : "Ta carte t'attend."}
             </p>
           )}
           <SignIn back={invited ? 'amis' : ''} error={auth.error} />

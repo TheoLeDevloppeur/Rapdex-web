@@ -26,10 +26,10 @@ remplis-les. `.env.local` n'est jamais envoyé sur GitHub.
 Chaque push sur `main` reconstruit l'appli et la publie sur https://theoledevloppeur.github.io/Rapdex-web/
 (`.github/workflows/pages.yml`).
 
-## Comptes (Discord, Google, Apple, e-mail)
+## Comptes (e-mail, Google, Discord)
 
-Connexion par Supabase. L'appli demande à Supabase quels services sont activés et n'affiche que leurs boutons
-(`src/components/SignIn.tsx`) : en activer un suffit. Le compte sauvegarde la collection et la synchronise entre
+Connexion par Supabase : un formulaire (e-mail, mot de passe), et les boutons Google et Discord s'ils sont activés dans
+Supabase (`src/components/SignIn.tsx`). Le compte sauvegarde la collection et la synchronise entre
 appareils (`src/lib/auth.ts`, `src/lib/sync.ts`). Sans compte, l'appli ne
 montre que l'écran de connexion (`src/pages/Bienvenue.tsx`) et la page de confidentialité. Sans configuration Supabase,
 elle s'ouvre sans rien demander.
@@ -59,11 +59,7 @@ sa date à changer) dès qu'on enregistre une nouvelle donnée ou qu'on ajoute u
    Authorized redirect URIs : `https://<projet>.supabase.co/auth/v1/callback`.
 3. Supabase → Authentication → Sign In / Providers → Google : activer, coller Client ID et Client Secret.
 
-**Ajouter Apple** (compte Apple Developer payant, 99 $ par an) : suivre
-[le guide Supabase](https://supabase.com/docs/guides/auth/social-login/auth-apple) (App ID, Services ID, clé), puis
-activer Apple au même endroit. Le secret Apple est à refaire tous les 6 mois, sinon la connexion s'arrête.
-
-**Ajouter l'e-mail et le mot de passe** (`src/components/EmailSignIn.tsx`), dans cet ordre :
+**Ajouter l'e-mail et le mot de passe** (`src/components/EmailForm.tsx`), dans cet ordre :
 1. Un service d'envoi : celui de Supabase n'écrit qu'aux membres du projet, 2 e-mails par heure. Supabase →
    Authentication → Emails → SMTP Settings → Enable custom SMTP. Avec Gmail : `smtp.gmail.com`, port 465, l'adresse, et
    un « mot de passe d'application » (pas celui du compte).

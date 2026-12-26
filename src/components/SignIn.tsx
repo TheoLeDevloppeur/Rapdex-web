@@ -1,12 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { PROVIDER_NAMES, PROVIDERS, signInWith, type Provider } from '../lib/auth'
 import { enabledProviders } from '../lib/supabase'
-import { EmailSignIn } from './EmailSignIn'
+import { EmailForm, type Step } from './EmailForm'
 import { PrivacyLink } from './PrivacyLink'
 import './SignIn.css'
 
 const LOGOS: Record<Provider, ReactNode> = {
-  discord: null,
   // Logo officiel de Google, dans ses quatre couleurs (demandé par ses règles de marque)
   google: (
     <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -28,44 +27,30 @@ const LOGOS: Record<Provider, ReactNode> = {
       />
     </svg>
   ),
-  apple: (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
-    </svg>
-  ),
+  discord: null,
 }
 
 const KEY = 'rapdex-connexions'
 
-/** Les boutons possibles, dans l'ordre. */
-const WAYS = [...PROVIDERS, 'email'] as const
-type Way = (typeof WAYS)[number]
-
-/** Les connexions activées dans Supabase, telles qu'à la dernière visite. Au moins Discord. */
-function savedWays(): Way[] {
-  const saved = localStorage.getItem(KEY)?.split(',') ?? []
-  const known = WAYS.filter((w) => saved.includes(w))
-  return known.length > 0 ? known : ['discord']
+/** Google et Discord, s'ils sont activés dans Supabase : tels qu'à la dernière visite. */
+function savedProviders(): Provider[] {
+  const saved = localStorage.getItem(KEY)?.split(',')
+  return saved ? PROVIDERS.filter((p) => saved.includes(p)) : [...PROVIDERS]
 }
 
-/**
- * Les boutons de connexion. Seulement les services activés dans Supabase (Authentication → Sign In / Providers) :
- * en activer un là-bas suffit pour que son bouton apparaisse ici.
- */
+/** Se connecter ou créer un compte : e-mail et mot de passe, ou Google et Discord en dessous. */
 export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
-  const [ways, setWays] = useState(savedWays)
-  const [byMail, setByMail] = useState(false)
-  // Avec Discord, Google ou Apple, les deux font la même chose : le compte est créé s'il n'existe pas.
-  const [isNew, setIsNew] = useState(false)
+  const [step, setStep] = useState<Step>('login')
+  const [providers, setProviders] = useState(savedProviders)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     let gone = false
     enabledProviders()
       .then((enabled) => {
-        const list = WAYS.filter((w) => enabled[w])
-        if (gone || list.length === 0) return
-        setWays(list)
+        if (gone) return
+        const list = PROVIDERS.filter((p) => enabled[p])
+        setProviders(list)
         localStorage.setItem(KEY, list.join())
       })
       .catch(() => {
@@ -76,46 +61,50 @@ export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
     }
   }, [])
 
-  if (byMail) return <EmailSignIn first={isNew ? 'signup' : 'login'} onBack={() => setByMail(false)} />
-
-  const verb = isNew ? "S'inscrire" : 'Se connecter'
+  // Un code à recopier ou un mot de passe oublié : rien d'autre à l'écran.
+  if (step !== 'login' && step !== 'signup') return <EmailForm step={step} setStep={setStep} />
 
   return (
     <div className="sign-in">
-      {error && <p className="t-body-small account-error">La connexion n'a pas marché : {error}</p>}
       <div className="segmented sign-choice" role="radiogroup" aria-label="Se connecter ou créer un compte">
-        {[false, true].map((value) => (
-          <label key={String(value)} className="segment">
-            <input type="radio" name="sign-choice" checked={isNew === value} onChange={() => setIsNew(value)} />
-            {value ? 'Créer un compte' : 'Se connecter'}
+        {(['login', 'signup'] as const).map((value) => (
+          <label key={value} className="segment">
+            <input type="radio" name="sign-choice" checked={step === value} onChange={() => setStep(value)} />
+            {value === 'signup' ? 'Créer un compte' : 'Se connecter'}
           </label>
         ))}
       </div>
-      {PROVIDERS.filter((p) => ways.includes(p)).map((provider) => (
-        <button
-          key={provider}
-          type="button"
-          className={`btn-sign-in ${provider}`}
-          disabled={busy}
-          onClick={() => {
-            setBusy(true)
-            void signInWith(provider, back).finally(() => setBusy(false))
-          }}
-        >
-          {LOGOS[provider]}
-          {verb} avec {PROVIDER_NAMES[provider]}
-        </button>
-      ))}
-      {ways.includes('email') && (
-        <button type="button" className="btn-sign-in email" onClick={() => setByMail(true)}>
-          {verb} avec un e-mail
-        </button>
+      {/* key : un message d'erreur de la connexion ne reste pas affiché à l'inscription. */}
+      <EmailForm key={step} step={step} setStep={setStep} />
+
+      {providers.length > 0 && (
+        <>
+          <p className="sign-or">ou continuer avec</p>
+          <div className="sign-others">
+            {providers.map((provider) => (
+              <button
+                key={provider}
+                type="button"
+                className={`btn-sign-in ${provider}`}
+                aria-label={`Continuer avec ${PROVIDER_NAMES[provider]}`}
+                disabled={busy}
+                onClick={() => {
+                  setBusy(true)
+                  void signInWith(provider, back).finally(() => setBusy(false))
+                }}
+              >
+                {LOGOS[provider]}
+                {PROVIDER_NAMES[provider]}
+              </button>
+            ))}
+          </div>
+        </>
       )}
-      <p className="t-body-small">
-        {isNew
-          ? 'Ton compte est créé tout de suite, et tes cartes y sont sauvegardées.'
-          : "Reprends la même connexion que d'habitude pour retrouver tes cartes."}
-      </p>
+      {error && (
+        <p className="t-body-small account-error" role="alert">
+          La connexion n'a pas marché : {error}
+        </p>
+      )}
       <PrivacyLink />
     </div>
   )
