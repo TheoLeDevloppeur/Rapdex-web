@@ -55,6 +55,8 @@ function savedWays(): Way[] {
 export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
   const [ways, setWays] = useState(savedWays)
   const [byMail, setByMail] = useState(false)
+  // Avec Discord, Google ou Apple, les deux font la même chose : le compte est créé s'il n'existe pas.
+  const [isNew, setIsNew] = useState(false)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
@@ -74,11 +76,21 @@ export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
     }
   }, [])
 
-  if (byMail) return <EmailSignIn onBack={() => setByMail(false)} />
+  if (byMail) return <EmailSignIn first={isNew ? 'signup' : 'login'} onBack={() => setByMail(false)} />
+
+  const verb = isNew ? "S'inscrire" : 'Se connecter'
 
   return (
     <div className="sign-in">
       {error && <p className="t-body-small account-error">La connexion n'a pas marché : {error}</p>}
+      <div className="segmented sign-choice" role="radiogroup" aria-label="Se connecter ou créer un compte">
+        {[false, true].map((value) => (
+          <label key={String(value)} className="segment">
+            <input type="radio" name="sign-choice" checked={isNew === value} onChange={() => setIsNew(value)} />
+            {value ? 'Créer un compte' : 'Se connecter'}
+          </label>
+        ))}
+      </div>
       {PROVIDERS.filter((p) => ways.includes(p)).map((provider) => (
         <button
           key={provider}
@@ -91,19 +103,18 @@ export function SignIn({ back, error }: { back: '' | 'amis'; error?: string }) {
           }}
         >
           {LOGOS[provider]}
-          Continuer avec {PROVIDER_NAMES[provider]}
+          {verb} avec {PROVIDER_NAMES[provider]}
         </button>
       ))}
       {ways.includes('email') && (
         <button type="button" className="btn-sign-in email" onClick={() => setByMail(true)}>
-          Continuer avec un e-mail
+          {verb} avec un e-mail
         </button>
       )}
       <p className="t-body-small">
-        {ways.includes('email')
-          ? 'Avec un e-mail, tu choisis un mot de passe. Avec les autres, le compte se crée tout seul.'
-          : 'Pas encore de compte ? Il se crée tout seul.'}
-        {ways.length > 1 && " Déjà un compte ? Reprends la même connexion que d'habitude pour retrouver tes cartes."}
+        {isNew
+          ? 'Ton compte est créé tout de suite, et tes cartes y sont sauvegardées.'
+          : "Reprends la même connexion que d'habitude pour retrouver tes cartes."}
       </p>
       <PrivacyLink />
     </div>

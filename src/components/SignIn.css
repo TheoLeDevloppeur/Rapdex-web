@@ -5,6 +5,11 @@
   gap: var(--space-md);
 }
 
+.segmented.sign-choice {
+  grid-template-columns: 1fr 1fr;
+  background: var(--asphalte);
+}
+
 .btn-sign-in {
   --fond: #fff;
   --bord: #b9b9c2;

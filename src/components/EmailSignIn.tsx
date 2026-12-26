@@ -42,8 +42,8 @@ function Field({ label, id, ...input }: InputHTMLAttributes<HTMLInputElement> & 
 }
 
 /** Compte avec e-mail et mot de passe. Les codes se recopient : un lien s'ouvrirait hors de l'appli installée. */
-export function EmailSignIn({ onBack }: { onBack: () => void }) {
-  const [step, setStep] = useState<Step>('login')
+export function EmailSignIn({ first, onBack }: { first: 'login' | 'signup'; onBack: () => void }) {
+  const [step, setStep] = useState<Step>(first)
   const [pseudo, setPseudo] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
